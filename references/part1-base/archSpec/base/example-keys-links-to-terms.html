@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Links from term or keyword elements"/>
+<meta name="abstract" content="The keyref attribute enables authors to specify that references to keywords or terms in a DITA topic can be rendered as a link to an associated resource."/>
+<meta name="description" content="The keyref attribute enables authors to specify that references to keywords or terms in a DITA topic can be rendered as a link to an associated resource."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-removing-link.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-conref-redirection.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_fwk_bhf_mp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Links from term or keyword elements</title>
+</head>
+<body id="concept_fwk_bhf_mp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.11 Example: Links from <code class="xmlelement">&lt;term&gt;</code> or <code class="xmlelement">&lt;keyword&gt;</code>
+  elements</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">The <code class="xmlatt">@keyref</code> attribute enables authors to specify that references to
+  keywords or terms in a DITA topic can be rendered as a link to an associated resource.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this scenario, a company with well-developed glossary wants to ensure that instances of a
+   term that is defined in the glossary always include a link to the glossary topic.</p>
+
+  <ol class="ol">
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">An information architect adds values for the <code class="xmlatt">@keys</code> attribute to all the of
+     the <code class="xmlelement">&lt;topicref&gt;</code> elements that are in the DITA map for the glossary, for
+     example:</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;Company-wide glossary&lt;/title&gt;
+  &lt;topicref keys="term-1" href="term-1.dita"/&gt;
+  &lt;topicref keys="term-2" href="term-2.dita"/&gt;
+  &lt;topicref keys="term-3" href="term-3.dita"/&gt;
+  &lt;topicref keys="term-4" href="term-4.dita"/&gt;
+&lt;/map&gt;</pre>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When authors refer to a term in a topic, they use the following mark-up:</p>
+
+    <pre class="pre codeblock">&lt;term keyref="term-1"/&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the <code class="xmlelement">&lt;term&gt;</code> element is rendered, the content <span class="ph">is provided</span>
+     by the <code class="xmlelement">&lt;title&gt;</code> element of the glossary topic. The
+      <code class="xmlelement">&lt;term&gt;</code> element <span class="ph">also is rendered as</span> a
+     link to the glossary topic.</p>
+
+   </li>
+
+  </ol>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-keys-removing-link.html" title="This scenario outlines how different authors can effectively remove or modify a link element in a shared topic.">2.3.4.10.10 Example: Link modification or removal</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-keys-conref-redirection.html" title="The conkeyref attribute enables authors to share DITA topics that reuse content. It also enables map authors to specify different key definitions for common keys.">2.3.4.10.12 Example: conref redirection</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_fwk_bhf_mp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

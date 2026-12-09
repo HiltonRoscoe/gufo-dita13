@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Overview of document-type shells"/>
+<meta name="abstract" content="A document type shell is an XML grammar file that specifies the elements and attributes that are allowed in a DITA document. The document type shell integrates structural modules, domain modules, and constraint modules. In addition, a document type shell specifies whether and how topics can nest."/>
+<meta name="description" content="A document type shell is an XML grammar file that specifies the elements and attributes that are allowed in a DITA document. The document type shell integrates structural modules, domain modules, and constraint modules. In addition, a document type shell specifies whether and how topics can nest."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/rules-document-type-shells.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="createCustomDocType"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Overview of document-type shells</title>
+</head>
+<body id="createCustomDocType">
+
+ 
+  <h1 class="title topictitle1">2.5.2.1 Overview of document-type shells</h1>
+ 
+   
+  <div class="body conbody"><p class="shortdesc"><span class="ph">A document type shell is an XML grammar
+          file that specifies the elements and attributes that are allowed in a DITA document. The
+          document type shell integrates structural modules, domain modules, and constraint modules.
+          In addition, a document type shell specifies whether and how topics can nest.</span> 
+  </p>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A DITA document must either have an associated document-type definition
+		or all required attributes must be made explicit in the document instances.
+		Most DITA documents have an associated document-type shell. DITA documents that
+		reference a document-type shell can be validated using standard XML processors.
+		Such validation enables processors to read the XML grammar files and determine
+		default values for the <code class="xmlatt">@domains</code> and <code class="xmlatt">@class</code>
+		attributes. 
+	 </p>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following figure illustrates the relationship between a DTD-based
+		DITA document, its document-type shell, and the various vocabulary modules that
+		it uses. 
+		<span class="ph">A similar structure applies to DITA documents that use other XML
+		  grammars.</span> 
+	 </p>
+ 
+	 <div class="fig fignone" id="createCustomDocType__fig_A20B8879F2D94F41B6B732A546C8D772"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Document type shell</span></div> 
+		 
+		<br/><img class="image" id="createCustomDocType__image_1EB5D8D620784EBA9C6D5F250A8C321B" src="../../images/instances-modules-declarations-01.png" height="484" width="541" alt="Diagram showing a typical architecture of a DITA document type shell. At the top left a DITA document file named 'myTopic.dita' refers to a document type of 'myTopic'. An arrow from this file points to a Document-type shell file named 'myTopic.dtd'. Arrows point to several other modules. A constraint module is named 'strictMyTopicConstraint.mod'. Structural modules are named 'mytopic.ent', 'mytopic.mod', 'topic.ent', and 'topic.mod'. Domain modules are named 'myPhraseDomain.ent', 'myPhraseDomain.mod', 'highlightDomain.ent', 'highlightDomain.mod', 'programmingDomain.ent', and 'programmingDomain.mod'. The Structural and Domain modules are grouped together and labeled Vocabulary modules."/><br/> 
+	 </div>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DITA specification contains a starter set of document-type shells.
+		These document type shells are commented and can be used as templates for
+		creating custom document-type shells. While the OASIS-provided document-type
+		shells can be used without any modification, creating custom document-type
+		shells is a best practice. If the document-type shells need to be modified in
+		the future, for example, to include a specialization or integrate a constraint,
+		the existing DITA documents will not need to be modified to reference a new
+		document-type shell. 
+	 </p>
+ 
+  </div>
+ 
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/configuration.html" title="Configuration enables the definition of DITA document types that include only the vocabulary modules that are required for a given set of documents. There is no need to modify the vocabulary modules. Configurations are implemented as document-type shells.">2.5.2 Configuration</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/configuration.html" title="Configuration enables the definition of DITA document types that include only the vocabulary modules that are required for a given set of documents. There is no need to modify the vocabulary modules. Configurations are implemented as document-type shells.">2.5.2 Configuration</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/rules-document-type-shells.html" title="This topic collects the rules that concern DITA document-type shells.">2.5.2.2 Rules for document-type shells</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#createCustomDocType">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

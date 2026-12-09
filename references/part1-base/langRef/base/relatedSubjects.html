@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="relatedSubjects"/>
+<meta name="abstract" content="The relatedSubjects element establishes associative relationships between each child subject and every other child subject (unless the association is restricted by the linking attribute of the subjects)."/>
+<meta name="description" content="The relatedSubjects element establishes associative relationships between each child subject and every other child subject (unless the association is restricted by the linking attribute of the subjects)."/>
+<meta name="DC.subject" content=", relatedSubjects, subjectScheme, elements"/>
+<meta name="keywords" content=", relatedSubjects, subjectScheme, elements"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/subjectScheme.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/subjectdef.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/subjectRelTable.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="relatedSubjects"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>relatedSubjects</title>
+</head>
+<body id="relatedSubjects">
+
+
+<h1 class="title topictitle1">3.6.1.15 <code class="xmlelement">&lt;relatedSubjects&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;relatedSubjects&gt;</code> element establishes associative
+relationships between each child subject and every other child subject (unless the association is
+restricted by the <code class="xmlatt">@linking</code> attribute of the subjects).</p>
+
+<div class="section" id="relatedSubjects__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For filtering and flagging, processors need only inspect
+the subordinate hierarchies under category subjects that are bound
+to attributes. Filtering and flagging processors do not have to understand
+specific types of relationships. Explicit relationships are useful
+primarily for information viewers with advanced capabilities.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The content provider can identify the relationship by specifying a <code class="xmlatt">@keys</code>
+attribute, label the relationship by specifying a <code class="xmlelement">&lt;navtitle&gt;</code> element or
+<code class="xmlatt">@navtitle</code> attribute, and provide a consensus definition of the
+relationship including by referencing a topic. If the relationship has an identifying key, the
+content provider can use the <code class="xmlatt">@keyref</code> attribute to specify the same relationship for
+different subjects.</p>
+</div>
+
+<div class="section" id="relatedSubjects__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbaser.html#cmbaser__relatedSubjects">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="relatedSubjects__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+map/topicref subjectScheme/relatedSubjects </p>
+</div>
+
+<div class="example" id="relatedSubjects__example"><h2 class="title sectiontitle">Example</h2><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following scheme
+establishes that the Linux, the Apache Web Server, and the MySQL Database
+are related:<pre class="pre codeblock">&lt;subjectScheme&gt;
+  &lt;!-- ... --&gt;
+  &lt;relatedSubjects&gt;
+    &lt;subjectdef keys="linux"     navtitle="Linux"/&gt;
+    &lt;subjectdef keys="apacheweb" navtitle="Apache Web Server"/&gt;
+    &lt;subjectdef keys="mysql"     navtitle="MySQL Database"/&gt;
+  &lt;/relatedSubjects&gt;
+  &lt;!-- ... --&gt;
+&lt;/subjectScheme&gt;</pre>
+</div>
+</div>
+
+<div class="section" id="relatedSubjects__attributes"><h2 class="title sectiontitle">Attributes</h2>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">Link relationship attribute group</a> (with a narrowed definition of
+<code class="xmlatt">@href</code>, given below), <code class="xmlatt">@navtitle</code> and <code class="xmlatt">@query</code> from <a class="xref" href="../attributes/topicrefElementAttributes.html" title="The topicref element attributes group includes attributes that are defined for the topicref element, and are reused on most or all specializations of the topicref element.">Topicref element attributes group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, <a class="xref" href="../attributes/thekeysattribute.html" title="A keys attribute consists of one or more space-separated keys. Map authors define keys using a topicref or topicref specialization that contains the keys attribute. Each key definition introduces an identifier for a resource referenced from a map. Keys resolve to the resources given as the href value on the key definition topicref element, to content contained within the key definition topicref element, or both."><code class="xmlatt">@keys</code></a>, and <a class="xref" href="../attributes/thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."><code class="xmlatt">@keyref</code></a>. This element also uses
+<code class="xmlatt">@processing-role</code>, <code class="xmlatt">@collection-type</code>, and a narrowed definition of
+<code class="xmlatt">@linking</code> (given below) from <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a>.</p>
+
+<dl class="dl">
+
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@href</code></dt>
+                                                <dd class="dd">A pointer to the resource represented by the
+                                                  <code class="xmlelement">&lt;topicref&gt;</code>. See <a class="xref" href="../attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">The href attribute</a> for detailed information on supported values
+                                                  and processing implications. References to DITA
+                                                  content cannot be below the topic level: that is,
+                                                  you cannot reference individual elements inside a
+                                                  topic. References to content other than DITA
+                                                  topics should use the <code class="xmlatt">@format</code>
+                                                  attribute to identify the kind of resource being
+                                                  referenced.</dd>
+
+                                        
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm" id="relatedSubjects__linking"><code class="xmlatt">@linking</code></dt>
+<dd class="dd">On this element, the <code class="xmlatt">@linking</code> attribute has a default value of "normal".
+Otherwise, the attribute is the same as defined in <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a>.</dd>
+
+
+</dl>
+
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/subjectScheme.html" title="Subject scheme maps are used to define sets of controlled values and taxonomic subjects; bind controlled values to attributes; and specify relationships among taxonomic subjects.">3.6.1 Subject scheme elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/subjectdef.html" title="The subjectdef element defines a subject (also known as a controlled value) within a subject scheme. The keys attribute specified on the subjectdef element assigns a key to the subject. A subject with a key can be addressed using a keyref attribute.">3.6.1.14 subjectdef</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/subjectRelTable.html" title="The subjectRelTable element is a specialized relationship table which establishes relationships between the subjects in different columns of the same row. This element provides an efficient way to author non-hierarchical relationships between subjects. Tools (such as search tools) that use subject relationships to find related content might use these associative relationships in a similar way to the hierarchical relationships.">3.6.1.16 subjectRelTable</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#relatedSubjects">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

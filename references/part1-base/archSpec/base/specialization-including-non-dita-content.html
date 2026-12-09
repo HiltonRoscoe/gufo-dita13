@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Specializing to include non-DITA content"/>
+<meta name="abstract" content="You can extend DITA to incorporate standard vocabularies for non-textual content, such as MathML and SVG, as markup within DITA documents. This is done by specializing the foreign or unknown elements."/>
+<meta name="description" content="You can extend DITA to incorporate standard vocabularies for non-textual content, such as MathML and SVG, as markup within DITA documents. This is done by specializing the foreign or unknown elements."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-domains-attribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-sharing-elements-across-modules.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept-1"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Specializing to include non-DITA content</title>
+</head>
+<body id="concept-1">
+
+
+  <h1 class="title topictitle1">2.5.3.8 Specializing to include non-DITA content</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">You can extend DITA to incorporate standard vocabularies for non-textual content, such
+    as MathML and SVG, <span class="ph">as markup within DITA documents.</span> This
+    is done by specializing the <code class="xmlelement">&lt;foreign&gt;</code> or <code class="xmlelement">&lt;unknown&gt;</code>
+    elements.</p>
+
+    <div class="section" id="concept-1__foreign-methods">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">There are three methods of incorporating foreign content into DITA. </p>
+
+      <ul class="ul">
+        <li class="li">A domain specialization of the <code class="xmlelement">&lt;foreign&gt;</code> or
+            <code class="xmlelement">&lt;unknown&gt;</code> element. This is the usual implementation.</li>
+
+        <li class="li">A structural specialization using the <code class="xmlelement">&lt;foreign&gt;</code> or
+            <code class="xmlelement">&lt;unknown&gt;</code> element. This affords more control over the
+          content.</li>
+
+        <li class="li">Directly embedding the non-DITA content within <code class="xmlelement">&lt;foreign&gt;</code> or
+            <code class="xmlelement">&lt;unknown&gt;</code> elements. If the non-DITA content has interoperability
+          or vocabulary naming issues such as those that are addressed by specialization in DITA,
+          they must be addressed by means that are appropriate to the non-DITA content.</li>
+
+      </ul>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;foreign&gt;</code> or <code class="xmlelement">&lt;unknown&gt;</code> elements should
+        not be used to include textual content or metadata in DITA documents, except where such
+        content acts as an example or display, rather than as the primary content of a topic.</p>
+
+      
+    </div>
+
+    
+    <div class="example" id="concept-1__example-svgDomain"><h2 class="title sectiontitle">Example: Creating an element domain specialization for SVG</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following code sample, which is from the <span class="ph filepath">svgDomain.ent</span> file, shows
+        the domain declaration for the SVG domain.</p>
+
+      <pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                   SVG DOMAIN ENTITIES                         --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!-- SVG elements must be prefixed, otherwise they conflict with
+     existing DITA elements (e.g., &lt;desc&gt; and &lt;title&gt;.
+  --&gt;
+&lt;!ENTITY % NS.prefixed "INCLUDE" &gt;
+&lt;!ENTITY % SVG.prefix "svg" &gt;
+
+&lt;!ENTITY % svg-d-foreign
+   "svg-container
+   "
+&gt;
+
+&lt;!ENTITY   svg-d-att     
+  "(topic svg-d)"
+&gt;</pre>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that the SVG-specific <code class="parameterentity">%SVG.prefix;</code> parameter entity
+        is declared. This establishes the default namespace prefix to be used for the SVG content
+        embedded with this domain. The namespace can be overridden in a document-type shell by
+        declaring the parameter entity before the reference to the
+          <span class="ph filepath">svgDomain.ent</span> file. Other foreign domains <span class="ph">might</span> need similar entities when required by the new vocabulary.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For more information, see the <span class="ph filepath">svgDomain.mod</span> file that is shipped with
+        the OASIS DITA distributions. For an example of including the SVG domain in a document type
+        shell, see <span class="ph filepath">task.dtd</span>.</p>
+
+    </div>
+
+    
+    
+    
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/specialization.html" title="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing.">2.5.3 Specialization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/specialization-domains-attribute.html" title="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences.">2.5.3.7 domains attribute rules and syntax</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/specialization-sharing-elements-across-modules.html" title="Specialization enables easy reuse of elements from ancestor specializations. However, it is also possible to reuse elements from non-ancestor specializations, as long as the dependency is properly declared in order to prevent invalid generalization or conref processing.">2.5.3.9 Sharing elements across specializations</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept-1">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

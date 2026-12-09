@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Branch filtering: Single condition set for a branch"/>
+<meta name="abstract" content="Using a single ditavalref element as a child of a map or map branch indicates that the map or map branch must be conditionally processed using the rules specified in the referenced DITAVAL document."/>
+<meta name="description" content="Using a single ditavalref element as a child of a map or map branch indicates that the map or map branch must be conditionally processed using the rules specified in the referenced DITAVAL document."/>
+<meta name="DC.subject" content="branch filtering"/>
+<meta name="keywords" content="branch filtering"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-multiple-sets.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="branch-filter-single-set"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Branch filtering: Single condition set for a branch</title>
+</head>
+<body id="branch-filter-single-set">
+
+
+    <h1 class="title topictitle1">2.4.4.2 Branch filtering: Single condition set for a branch</h1>
+
+    
+    
+    <div class="body conbody"><p class="shortdesc">Using a single <code class="xmlelement">&lt;ditavalref&gt;</code> element as a child of a map or map
+        branch indicates that the map or map branch must be conditionally processed using the rules
+        specified in the referenced DITAVAL document.</p>
+
+        
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following rules outline how the filtering conditions that are
+            specified in DITAVAL document are applied:</p>
+
+        <dl class="dl">
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;ditavalref&gt;</code> element as a direct child of a map</dt>
+                <dd class="dd">The filtering conditions are applied to the entire map.</dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;ditavalref&gt;</code> element within a map branch</dt>
+                <dd class="dd">The filtering conditions are used to process the entire branch, including the
+                    parent element that contains the <code class="xmlelement">&lt;ditavalref&gt;</code> element.
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;ditavalref&gt;</code> element within a
+                        <code class="xmlelement">&lt;topicref&gt;</code> reference to a local map</dt>
+                <dd class="dd">The filtering conditions are applied to the submap.</dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;ditavalref&gt;</code> element within a
+                        <code class="xmlelement">&lt;topicref&gt;</code> reference to peer map</dt>
+                <dd class="dd">The reference conditions are <strong class="ph b">not</strong> applied to the peer map.</dd>
+
+            
+        </dl>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering.html" title="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication.">2.4.4 Branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-overview.html" title="Maps or map branches can be filtered by adding a ditavalref element that specifies the DITAVAL document to use for that map or map branch.">2.4.4.1 Overview of branch filtering</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-multiple-sets.html" title="Using multiple ditavalref elements as the children of a map or map branch indicates that the map or map branch must be conditionally processed using the rules that are specified in the referenced DITAVAL documents.">2.4.4.3 Branch filtering: Multiple condition sets for a branch</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#branch-filter-single-set">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

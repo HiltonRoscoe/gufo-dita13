@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="reltable"/>
+<meta name="abstract" content="The reltable element is a relationship table that specifies relationships among topics, based on the familiar table model of rows (relrow), columns (relheader), and cells (relcell)."/>
+<meta name="description" content="The reltable element is a relationship table that specifies relationships among topics, based on the familiar table model of rows (relrow), columns (relheader), and cells (relcell)."/>
+<meta name="DC.subject" content="elements, basic map, reltable, examples, relationship tables, maps, relationship tables, overview"/>
+<meta name="keywords" content="elements, basic map, reltable, examples, relationship tables, maps, relationship tables, overview"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/basic-map-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/navref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/relrow.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="reltable"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>reltable</title>
+</head>
+<body id="reltable">
+
+
+<h1 class="title topictitle1">3.3.1.6 <code class="xmlelement">&lt;reltable&gt;</code></h1>
+
+
+  
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;reltable&gt;</code> element is a relationship table that specifies
+    relationships among topics, based on the familiar table model of rows
+      (<code class="xmlelement">&lt;relrow&gt;</code>), columns (<code class="xmlelement">&lt;relheader&gt;</code>), and cells
+      (<code class="xmlelement">&lt;relcell&gt;</code>).</p>
+
+<div class="section" id="reltable__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A frequently-used type of relationship table
+establishes relationships between task, concept, and reference topics.
+Each column in a relationship table typically represents a specific
+role in a set of relationships; for example, the first column often
+contains references to tasks, while the second and third columns often
+reference concept and reference topics. The relationship table rows
+define relationships between the resources referenced in different
+cells of the same row; in this example, each row establishes relationships
+between tasks and the concept and reference topics that support the
+tasks. When used in this manner, relationship tables make it easy
+to determine where related information is missing or undefined.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">By default, the contents of a <code class="xmlelement">&lt;reltable&gt;</code>
+element are not output for navigation or TOC purposes; they are used
+only to define relationships that can be expressed as topic-to-topic
+links. The <code class="xmlelement">&lt;relcell&gt;</code> elements can contain <code class="xmlelement">&lt;topicref&gt;</code>
+elements, which are then related to other <code class="xmlelement">&lt;topicref&gt;</code>
+elements in the same row (although not necessarily in the same cell).</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Relationship
+tables can be used in conjunction with hierarchies and groups to manage
+all the related links in an information set.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Within a map tree, the effective relationship table is the union of
+        all relationship tables in the map.</p>
+</div>
+
+<div class="section" id="reltable__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbaser.html#cmbaser__reltable">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="reltable__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+map/reltable </p>
+</div>
+
+<div class="example" id="reltable__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, a relationship table is defined with three columns; one for "concept", one for
+        "task", and one for "reference". Three cells are defined within one row. The first cell
+        contains one concept topic: <span class="ph filepath">batsonar.dita</span>. The second cell contains two
+        task topics: <span class="ph filepath">batcaring.dita</span> and <span class="ph filepath">batfeeding.dita</span>.
+        The third cell contains two reference topics: <span class="ph filepath">batguano.dita</span> and
+          <span class="ph filepath">bathistory.dita</span>.</p>
+<pre class="pre codeblock">&lt;map&gt;
+  &lt;reltable&gt;
+    &lt;relheader&gt;
+      &lt;relcolspec type="concept"/&gt;
+      &lt;relcolspec type="task"/&gt;
+      &lt;relcolspec type="reference"/&gt;
+    &lt;/relheader&gt;
+    &lt;relrow&gt;
+      &lt;relcell&gt;
+        &lt;topicref href="batsonar.dita"/&gt;
+      &lt;/relcell&gt;
+      &lt;relcell&gt;
+        &lt;topicref href="batcaring.dita"/&gt;
+        &lt;topicref href="batfeeding.dita"/&gt;
+      &lt;/relcell&gt;
+      &lt;relcell&gt;
+        &lt;topicref href="batguano.dita"/&gt;
+        &lt;topicref href="bathistory.dita"/&gt;
+      &lt;/relcell&gt;
+    &lt;/relrow&gt;
+  &lt;/reltable&gt;
+&lt;/map&gt;</pre>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A DITA-aware tool <span class="ph">might</span> represent the
+          <code class="xmlelement">&lt;reltable&gt;</code> element graphically:</p>
+<table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+<th valign="bottom" align="left" id="d119430e138" class="stentry">type="concept"</th>
+
+<th valign="bottom" align="left" id="d119430e141" class="stentry">type="task"</th>
+
+<th valign="bottom" align="left" id="d119430e144" class="stentry">type="reference"</th>
+
+</tr>
+<tr class="strow">
+<td valign="top" headers="d119430e138" class="stentry"><span class="ph filepath">batsonar.dita</span></td>
+
+<td valign="top" headers="d119430e141" class="stentry"><p class="lines"><span class="ph filepath">batcaring.dita</span><br/>
+<span class="ph filepath">batfeeding.dita</span></p>
+</td>
+
+<td valign="top" headers="d119430e144" class="stentry"><p class="lines"><span class="ph filepath">batguano.dita</span><br/>
+<span class="ph filepath">bathistory.dita</span></p>
+</td>
+
+</tr>
+</table>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">On output, links should be added to topics that are in the same row, but not in the same cell.
+        This allows simple maintenance of parallel relationships: for example, in this case,
+          <span class="ph filepath">batcaring.dita</span> and <span class="ph filepath">batfeeding.dita</span> are two tasks
+        that require the same supporting information (concept and reference topics) but might
+        otherwise be unrelated. When topics in the same cell are in fact related, the cell's
+          <code class="xmlatt">@collection-type</code> attribute can be set to family. If some cells or columns
+        are intended solely as supporting information and should not link back to topics in other
+        cells, you can set the <code class="xmlatt">@linking</code> attribute on the
+          <code class="xmlelement">&lt;relcell&gt;</code> or <code class="xmlelement">&lt;relcolspec&gt;</code> to
+        "targetonly".</p>
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, the related
+links would be as follows:<dl class="dl">
+<dt class="dt dlterm"><span class="ph filepath">batsonar.dita</span></dt>
+<dd class="dd"><span class="ph filepath">batcaring.dita</span>, <span class="ph filepath">batfeeding.dita</span>,
+                <span class="ph filepath">batguano.dita</span>, <span class="ph filepath">bathistory.dita</span></dd>
+
+
+<dt class="dt dlterm"><span class="ph filepath">batcaring.dita</span></dt>
+<dd class="dd"><span class="ph filepath">batsonar.dita</span>, <span class="ph filepath">batguano.dita</span>,
+                <span class="ph filepath">bathistory.dita</span></dd>
+
+
+<dt class="dt dlterm"><span class="ph filepath">batfeeding.dita</span></dt>
+<dd class="dd"><span class="ph filepath">batsonar.dita</span>, <span class="ph filepath">batguano.dita</span>,
+                <span class="ph filepath">bathistory.dita</span></dd>
+
+
+<dt class="dt dlterm"><span class="ph filepath">batguano.dita</span></dt>
+<dd class="dd"><span class="ph filepath">batsonar.dita</span>, <span class="ph filepath">batcaring.dita</span>,
+                <span class="ph filepath">batfeeding.dita</span></dd>
+
+
+<dt class="dt dlterm">
+              <span class="ph filepath">bathistory.dita</span></dt>
+<dd class="dd"><span class="ph filepath">batsonar.dita</span>, <span class="ph filepath">batcaring.dita</span>,
+                <span class="ph filepath">batfeeding.dita</span></dd>
+
+</dl>
+</div>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Although such tables <span class="ph">can</span> initially take some time to learn and
+        manipulate, they are inherently an efficient way to manage these links. In particular, they
+        increase the prospect for reuse among topics, because those topics do not contain
+        context-specific links. A relationship table also makes it easy to see and manage patterns;
+        for example, the fact that <span class="ph filepath">batfeeding.dita</span> and
+          <span class="ph filepath">batcaring.dita</span> have the same relationships to supporting information
+        is clear from the table, but would require some comparison and counting to determine from
+        the list summary just before this paragraph.</p>
+</div>
+
+<div class="section" id="reltable__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a> (without the <code class="xmlatt">@keyscope</code> attribute, and with a narrowed definition of
+<code class="xmlatt">@toc</code>, given below), <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and the attributes defined
+below. This element also uses <code class="xmlatt">@type</code>, <code class="xmlatt">@scope</code>, and
+<code class="xmlatt">@format</code> from <a class="xref" href="../attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">Link relationship attribute group</a>.</p>
+
+      <dl class="dl">
+        
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@toc</code></dt>
+                                                <dd class="dd">Specifies whether a topic appears in the table
+                                                  of contents (TOC). If the value is not specified
+                                                  locally, but is specified on an ancestor, the
+                                                  value will cascade from the closest ancestor. On
+                                                  this element the default value for
+                                                  <code class="xmlatt">@toc</code> is "no". See <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a> for a complete definition of
+                                                  <code class="xmlatt">@toc</code>.</dd>
+
+                                        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@title</code></dt>
+          <dd class="dd">An identifying title for this element.</dd>
+
+        
+      </dl>
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/basic-map-elements.html" title="DITA maps are built from a few core elements that are used for referencing and organizing topics. The topicmeta element is also available to specify metadata for the map, for individual topics, or for groups of topics. Many elements inside topicmeta are also available inside the topic prolog.">3.3.1 Basic map elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/navref.html" title="The navref element represents a pointer to another map which is preserved as a transcluding link in the result deliverable rather than resolved when the deliverable is produced. Output formats that support such linking can integrate the referenced resource when displaying the referencing map to an end user.">3.3.1.5 navref</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/relrow.html" title="The relrow element defines a row in the relationship table (reltable). It creates a relationship between the cells in the row, which is expressed in output as links between the topics or resources referenced in those cells.">3.3.1.7 relrow</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#reltable">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

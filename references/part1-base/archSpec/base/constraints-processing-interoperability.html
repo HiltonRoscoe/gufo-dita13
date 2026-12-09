@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Constraints, processing, and interoperability"/>
+<meta name="abstract" content="Because constraints can make optional elements required, documents that use the same vocabulary modules might have incompatible constraints. Thus the use of constraints can affect the ability for content from one topic or map to be used in another topic or map."/>
+<meta name="description" content="Because constraints can make optional elements required, documents that use the same vocabulary modules might have incompatible constraints. Thus the use of constraints can affect the ability for content from one topic or map to be used in another topic or map."/>
+<meta name="DC.subject" content="constraints, processing and interoperability, interoperability"/>
+<meta name="keywords" content="constraints, processing and interoperability, interoperability"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraint-rules.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-strong-and-weak.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_nqd_ys5_kq"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Constraints, processing, and interoperability</title>
+</head>
+<body id="concept_nqd_ys5_kq">
+
+
+ <h1 class="title topictitle1">2.5.5.3 Constraints, processing, and interoperability</h1>
+
+ 
+ 
+ <div class="body conbody"><p class="shortdesc">Because constraints can make optional elements required, documents that use the same
+  vocabulary modules might have incompatible constraints. Thus the use of constraints can affect the
+  ability for content from one topic or map to be used in another topic or map.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A constraint does not change basic or inherited element semantics. The constrained instances
+   remain valid instances of the unconstrained element type, and the element type retains the same
+   semantics and <code class="xmlatt">@class</code> attribute declaration. Thus, a constraint never creates a
+   new case to which content processing might need to react. </p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, a document type constrained to require the
+    <code class="xmlelement">&lt;shortdesc&gt;</code> element allows a subset of the possible instances of the
+   unconstrained document type with an optional <code class="xmlelement">&lt;shortdesc&gt;</code> element. Thus,
+   the content processing for topic still works when <code class="xmlelement">&lt;topic&gt;</code> is constrained
+   to require a short description.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A constrained document type allows only a subset of the possible instances of the unconstrained
+   document type. Thus, for a processor to determine whether a document instance is compatible with
+   another document type, the document instance <dfn class="term RFC-2119">MUST</dfn> declare any constraints on the document type. </p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, an unconstrained task is compatible with an unconstrained
+   topic, because the <code class="xmlelement">&lt;task&gt;</code> element can be generalized to
+    <code class="xmlelement">&lt;topic&gt;</code>. However, if the topic is constrained to require the
+    <code class="xmlelement">&lt;shortdesc&gt;</code> element, a document type with an unconstrained task is not
+   compatible with the constrained document type, because some instances of the task might not have
+   a <code class="xmlelement">&lt;shortdesc&gt;</code> element. However, if the task document type also has been
+   constrained to require the <code class="xmlelement">&lt;shortdesc&gt;</code> element, it is compatible with the
+   constrained topic document type. </p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/constraints.html" title="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types.">2.5.5 Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/constraint-rules.html" title="There are certain rules that apply to the design and implementation of constraints.">2.5.5.2 Constraint rules</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/constraints-strong-and-weak.html" title="Constraints can be classified into two categories: Weak and strong. This classification determines whether processors enforce strict compatibility during conref or conkeyref resolution.">2.5.5.4 Weak and strong constraints</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_nqd_ys5_kq">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

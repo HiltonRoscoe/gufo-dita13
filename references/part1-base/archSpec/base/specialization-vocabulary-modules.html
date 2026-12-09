@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Vocabulary modules"/>
+<meta name="abstract" content="A DITA element type or attribute is declared in exactly one vocabulary module."/>
+<meta name="description" content="A DITA element type or attribute is declared in exactly one vocabulary module."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-modularization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-rules-elements.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="vocabularymodules"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Vocabulary modules</title>
+</head>
+<body id="vocabularymodules">
+
+
+  <h1 class="title topictitle1">2.5.3.3 Vocabulary modules</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">A DITA element type
+    or attribute is declared in exactly one vocabulary module.</p>
+
+    
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following terminology is used to refer to DITA vocabulary modules:</p>
+
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">structural module</dt>
+        <dd class="dd">A vocabulary module that defines a top-level map or topic type. <span class="ph">Structural modules also can define specializations of, or
+            reuse elements from, domain or other structural modules. When this happens, the
+            structural module becomes dependent.</span></dd>
+
+      
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">element domain module</dt>
+        <dd class="dd">A vocabulary module that defines one or more specialized element types that <span class="ph">can be integrated with</span> maps or topics.</dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">attribute domain module</dt>
+        <dd class="dd">A vocabulary module that defines exactly one specialization of either the
+            <code class="xmlatt">@base</code> or <code class="xmlatt">@props</code> attribute.</dd>
+
+      
+    </dl>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For structural types, the module name is typically the same as the root element. For example,
+      "task" is the name of the structural vocabulary module whose root element is
+        <code class="xmlelement">&lt;task&gt;</code>.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For element domain modules, the module name is typically a name that reflects the subject
+      domain to which the domain applies, such as "highlight" or "software". Domain modules often
+      have an associated short name, such as "hi-d" for the highlighting domain or "sw-d" for the
+      software domain.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The name (or short name) of an element domain module is used to identify the module in
+        <code class="xmlatt">@class</code> and <code class="xmlatt">@domains</code> attribute values. While module names
+      need not be globally unique, module names must be unique within the scope of a given
+      specialization hierarchy. The short name must be a valid XML name token. </p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><span class="ph">Structural modules based on topic</span>
+      <dfn class="term RFC-2119">MAY</dfn> define additional topic types that
+      are then allowed to occur as subordinate topics within the top-level topic. However, such
+      subordinate topic types <dfn class="term RFC-2119">MAY NOT</dfn> be used
+      as the root elements of conforming DITA documents. For example, a top-level topic type might
+      require the use of subordinate topic types that would only ever be meaningful in the context
+      of their containing type and thus would never be candidates for standalone authoring or
+      aggregation using maps. In that case, the subordinate topic type can be declared in the module
+      for the top-level topic type that uses it. However, in most cases, potential subordinate
+      topics should be defined in their own vocabulary modules.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Domain elements intended for use in topics <dfn class="term RFC-2119">MUST</dfn> ultimately be specialized from elements that are defined in the topic module.
+      Domain elements intended for use in maps <dfn class="term RFC-2119">MUST</dfn> ultimately be specialized from elements defined by or used in the map module.
+      Maps share some element types with topics but no map-specific elements can be used within
+      topics.</p>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/specialization.html" title="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing.">2.5.3 Specialization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/specialization-modularization.html" title="Modularization is at the core of DITA design and implementation. It enables reuse and extension of the DITA specialization hierarchy.">2.5.3.2 Modularization</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/specialization-rules-elements.html" title="There are certain rules that apply to element type specializations.">2.5.3.4 Specialization rules for element types</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#vocabularymodules">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

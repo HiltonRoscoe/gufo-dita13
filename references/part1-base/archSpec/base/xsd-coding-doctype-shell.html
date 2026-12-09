@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="XML Schema: Coding requirements for document-type shells"/>
+<meta name="abstract" content="XSD-based document-type shells are organized into sections; each section contains a specific type of declaration."/>
+<meta name="description" content="XSD-based document-type shells are organized into sections; each section contains a specific type of declaration."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-element-types.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="topicShellPattern"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>XML Schema: Coding requirements for document-type shells</title>
+</head>
+<body id="topicShellPattern">
+
+
+  <h1 class="title topictitle1">2.6.5.2 XML Schema: Coding requirements for document-type shells</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">XSD-based document-type shells are organized into sections; each section contains a
+    specific type of declaration.</p>
+
+    
+    
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">XSD-based document-type shells use the XML Schema redefine feature
+        (<code class="xmlelement">&lt;xs:redefine&gt;</code>) to override base group definitions for content models
+      and attribute lists. This facility is analogous to the parameter entities that are used for
+      DTD-based document-type shells. Unlike DTD parameter entities, an
+        <code class="xmlelement">&lt;xs:redefine&gt;</code> both includes the XSD file that it redefines and holds
+      the redefinition that is applied to the groups in the included XSD file. Thus, for XSD files
+      that define groups, the file can be included using <code class="xmlelement">&lt;xs:include&gt;</code> if it
+      is used without modification or using <code class="xmlelement">&lt;xs:redefine&gt;</code> if any of its
+      groups are redefined.</p>
+
+    
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">XSD-based document-type shells contain the following sections.</p>
+
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Topic or map domains</dt>
+        <dd class="dd">
+          For each element or attribute domain that is integrated into the document-type shell,
+            this section uses an <code class="xmlelement">&lt;xs:include&gt;</code> element to include the XSD
+            module for that domain. 
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+            example:<pre class="pre codeblock">&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:deliveryTargetAttDomain.xsd:1.3"/&gt;
+&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:highlightDomain.xsd:1.3"/&gt;
+&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:indexingDomain.xsd:1.3"/&gt;</pre>
+</div>
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Group definitions</dt>
+        <dd class="dd">
+          The group inclusion section contains <code class="xmlelement">&lt;xs:include&gt;</code> or
+              <code class="xmlelement">&lt;xs:redefine&gt;</code> references for element groups. The group files
+            define named groups that are used to integrate domain-provided element and attribute
+            types into base content models. There is one group file for each structural type; domain
+            files can also have group files.
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For both map and topic shells, this section also must include or redefine the following
+            groups; it must also include the module file for each group:</p>
+
+          <ul class="ul">
+            <li class="li">Common element group (<span class="ph filepath">commonElementGrp.xsd</span> and
+                <span class="ph filepath">commonElementMod.xsd</span>)</li>
+
+            <li class="li">Metadata declaration group (<span class="ph filepath">metaDeclGrp.xsd</span> and
+                <span class="ph filepath">metaDeclMod.xsd</span>)</li>
+
+            <li class="li">Table model group (<span class="ph filepath">tblDeclGrp.xsd</span> and
+                <span class="ph filepath">tblDeclMod.xsd</span>)</li>
+
+          </ul>
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The group files and the module files for base groups can be specified in any order.</p>
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For each element extended by one or more domains, the document-type shell must redefine
+            the model group for the element to a list of alternatives including the literal name of
+            the element and the element extension model group from each domain that is providing
+            specializations. To integrate a new domain in the document-type shell, use the schema
+              <code class="xmlelement">&lt;xs:redefine&gt;</code> mechanism to import a group definition file while
+            redefining and extending an element from that group. The model group requires a
+            reference to itself to extend the base model group.</p>
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For each attribute extended by one or more domains, the document-type shell must
+            redefine the attribute extension model group for the attribute to a list of alternatives
+            including the literal name of the attribute and the attribute extension model group from
+            each domain that is providing specializations. To integrate a new attribute domain in
+            the document-type shell, use the schema <code class="xmlelement">&lt;xs:redefine&gt;</code> mechanism
+            to import the <span class="ph filepath">commonElementGrp.xsd</span> group file while redefining and
+            extending the base attribute.</p>
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following portion of a document-type shell
+            includes the common metadata module and then adds a domain extension of the
+              <code class="xmlelement">&lt;metadata&gt;</code> element from the metadata group. It also extends the
+              <code class="xmlatt">@props</code> attribute from the common element module to add the specialized
+            attribute
+            <code class="xmlatt">@deliveryTarget</code>.<pre class="pre codeblock">&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:metaDeclMod.xsd:1.3"/&gt;
+&lt;!-- ... --&gt;
+&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:commonElementGrp.xsd:1.3"&gt;
+  &lt;!-- ...Redefinition of any elements in common module --&gt;
+  &lt;xs:attributeGroup name="props-attribute-extensions"&gt;
+    &lt;xs:attributeGroup ref="props-attribute-extensions"/&gt;
+    &lt;xs:attributeGroup ref="deliveryTargetAtt-d-attribute"/&gt;
+  &lt;/xs:attributeGroup&gt;
+&lt;/xs:redefine&gt;
+&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:metaDeclGrp.xsd:1.3"&gt;
+  &lt;xs:group name="metadata"&gt;
+    &lt;xs:choice&gt;
+      &lt;xs:group ref="metadata"/&gt;
+      &lt;xs:group ref="relmgmt-d-metadata"/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:group&gt;
+&lt;/xs:redefine&gt;&gt;</pre>
+</div>
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Module inclusions</dt>
+        <dd class="dd">
+          The module inclusion section includes the module XSD files for structural types used in
+            the shell. These must be placed after the group and files and redefinitions. 
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This section must also include any other module XSD
+            files required by the topic or map types. <span class="ph">For example, if a
+              troubleshooting specialization is specialized from topic but includes elements from
+              task, then the task structural module must be included in the document shell.</span></p>
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If a structural type is constrained, that constraint will be included rather than the
+            module itself; for example, in a document-type shell that constrains the task
+            specialization, the task constraint module will be included rather than the task
+            module.</p>
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following portion of a document-type shell
+            includes the structural modules for topic and
+            concept:.<pre class="pre codeblock">&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.3"/&gt;
+&lt;xs:include schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.3"/&gt;</pre>
+</div>
+
+        </dd>
+
+      
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Domains attribute declaration</dt>
+        <dd class="dd">
+          The <code class="xmlatt">@domains</code> attribute declaration section declares the
+              <code class="xmlatt">@domains</code> attribute for the shell. It does this by redefining the
+              <samp class="ph codeph">domains-att</samp> group, adding one token for each vocabulary and
+            constraint module integrated by the shell. See <a class="xref" href="specialization-domains-attribute.html#domainsatt" title="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences.">domains attribute rules and syntax</a> for details on the syntax
+            for domains tokens.
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following sample defines the
+              <samp class="ph codeph">domains-att</samp> to include the OASIS domains for map group, indexing, and
+              <code class="xmlatt">@deliveryTarget</code>:<pre class="pre codeblock">&lt;xs:attributeGroup name="domains-att"&gt;
+  &lt;xs:attribute name="domains" type="xs:string"
+     default="(map mapgroup-d) (topic indexing-d) a(props deliveryTarget)"/&gt;
+&lt;/xs:attributeGroup&gt;</pre>
+</div>
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Info-types definition</dt>
+        <dd class="dd">
+          This section defines whether and how topics can nest by redefining the
+              <samp class="ph codeph">info-types</samp> group. That group is referenced but undefined in the
+            module files, so it must be defined in the shell. Topic testing can be disallowed by
+            setting the <samp class="ph codeph">info-types</samp> group to reference the
+              <code class="xmlelement">&lt;no-topic-nesting&gt;</code> element, with the <code class="xmlatt">@maxOccurs</code>
+            and <code class="xmlatt">@minOccurs</code> attributes each set to "0".
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Optionally, <samp class="ph codeph"><span class="keyword varname">topictype</span>-info-types</samp> groups can be
+            redefined to provide more fine grained control of nesting with specialized topic types.
+            As with domain extensions, this is done by redefining the group while importing the
+            module that defines the group.</p>
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, in the concept vocabulary module delivered by OASIS,
+            the <samp class="ph codeph">concept-info-types</samp> group controls which topics can nest inside the
+              <code class="xmlelement">&lt;concept&gt;</code> element. That group is defined as including
+              <code class="xmlelement">&lt;concept&gt;</code> plus the <samp class="ph codeph">info-types</samp> group. The
+            following examples demonstrate how to control topic nesting within
+              <code class="xmlelement">&lt;concept&gt;</code> using a document-type shell.</p>
+
+          <ul class="ul">
+            <li class="li">To have <code class="xmlelement">&lt;concept&gt;</code> only nest itself, the
+                <samp class="ph codeph">info-types</samp> group must be defined so that it does not add any
+              additional
+              topics:<pre class="pre codeblock">&lt;xs:group name="info-types"&gt;
+  &lt;xs:choice&gt;
+    &lt;xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/&gt;
+  &lt;/xs:choice&gt;
+&lt;/xs:group&gt;</pre>
+</li>
+
+            <li class="li">In order to turn off topic nesting entirely within <code class="xmlelement">&lt;concept&gt;</code>,
+              the <samp class="ph codeph">concept-info-types</samp> group must be redefined to remove
+                <code class="xmlelement">&lt;concept&gt;</code>, and the <samp class="ph codeph">info-types</samp> group must be
+              defined as
+              above:<pre class="pre codeblock">&lt;xs:group name="info-types"&gt;
+  &lt;xs:choice&gt;
+    &lt;xs:element ref="no-topic-nesting" maxOccurs="0" minOccurs="0"/&gt;
+  &lt;/xs:choice&gt;
+&lt;/xs:group&gt;
+
+&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.3" &gt;
+  &lt;xs:group name="concept-info-types"&gt;
+    &lt;xs:choice&gt;
+      &lt;xs:group ref="info-types"/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:group&gt;
+&lt;/xs:redefine&gt;</pre>
+</li>
+
+            <li class="li">In order to add <code class="xmlelement">&lt;topic&gt;</code> as a nesting topic within
+                <code class="xmlelement">&lt;concept&gt;</code>, define <samp class="ph codeph">info-types</samp> to allow any
+              number of <code class="xmlelement">&lt;topic&gt;</code>
+              elements:<pre class="pre codeblock">&lt;xs:group name="info-types"&gt;
+  &lt;xs:choice&gt;
+    &lt;xs:element ref="topic" maxOccurs="unbounded" minOccurs="0"/&gt;
+  &lt;/xs:choice&gt;
+&lt;/xs:group&gt;</pre>
+</li>
+
+            <li class="li">With the preceding example, <code class="xmlelement">&lt;concept&gt;</code> is allowed to nest
+              either <code class="xmlelement">&lt;concept&gt;</code> or <code class="xmlelement">&lt;topic&gt;</code>. In order to
+              make <code class="xmlelement">&lt;topic&gt;</code> the <em class="ph i">only</em> valid child topic, the
+                <samp class="ph codeph">concept-info-types</samp> must be redefined as
+              follows:<pre class="pre codeblock">&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:conceptMod.xsd:1.3" &gt;
+  &lt;xs:group name="concept-info-types"&gt;
+    &lt;xs:choice&gt;
+      &lt;xs:group ref="info-types"/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:group&gt;
+&lt;/xs:redefine&gt;</pre>
+</li>
+
+          </ul>
+
+        </dd>
+
+      
+    </dl>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/xsd-requirements.html" title="This section explains how to implement XML Schema (XSD) based document-type shells, specializations, and constraints.">2.6.5 XML Schema coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-overview.html" title="DITA coding practices for XML Schema rely on the XSD redefine facility in order to implement specializations or constraints. However, limitations in the redefine facility can present problems for some DITA modules implemented in XML Schema.">2.6.5.1 XML Schema: Overview and limitations of coding requirements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-element-types.html" title="Structural and domain vocabulary modules have the same XSD coding requirements for element type declarations.">2.6.5.3 XML Schema: Coding requirements for element type declarations</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#topicShellPattern">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

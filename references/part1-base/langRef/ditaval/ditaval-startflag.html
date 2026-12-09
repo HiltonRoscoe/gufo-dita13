@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="startflag"/>
+<meta name="abstract" content="The startflag takes an optional image reference and an optional alt-text element for identifying the beginning of flagged content. If an image is specified, the specified image will be used to flag the beginning of the content, with the alt-text contents as alternative text. If alt-text is specified without an image, that text will be used to flag the content instead of an image. If no image and no alt-text are specified, then this element has no defined purpose. The startflag element is allowed inside either prop or revprop."/>
+<meta name="description" content="The startflag takes an optional image reference and an optional alt-text element for identifying the beginning of flagged content. If an image is specified, the specified image will be used to flag the beginning of the content, with the alt-text contents as alternative text. If alt-text is specified without an image, that text will be used to flag the content instead of an image. If no image and no alt-text are specified, then this element has no defined purpose. The startflag element is allowed inside either prop or revprop."/>
+<meta name="DC.subject" content="DITAVAL elements, startflag"/>
+<meta name="keywords" content="DITAVAL elements, startflag"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ditaval-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-revprop.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-endflag.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="ditaval-startflag"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>startflag</title>
+</head>
+<body id="ditaval-startflag">
+
+
+<h1 class="title topictitle1">3.9.5 <code class="xmlelement">&lt;startflag&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;startflag&gt;</code> takes an optional image reference and an optional
+   <code class="xmlelement">&lt;alt-text&gt;</code> element for identifying the beginning of flagged content. If an
+  image is specified, the specified image will be used to flag the beginning of the content, with
+  the <code class="xmlelement">&lt;alt-text&gt;</code> contents as alternative text. If
+   <code class="xmlelement">&lt;alt-text&gt;</code> is specified without an image, that text will be used to flag
+  the content instead of an image. If no image and no <code class="xmlelement">&lt;alt-text&gt;</code> are
+  specified, then this element has no defined purpose. The <code class="xmlelement">&lt;startflag&gt;</code>
+  element is allowed inside either <code class="xmlelement">&lt;prop&gt;</code> or
+  <code class="xmlelement">&lt;revprop&gt;</code>.</p>
+
+<div class="section" id="ditaval-startflag__contains"><h2 class="title sectiontitle">Contains</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><a class="xref" href="ditaval-alt-text.html" title="The alt-text element is allowed inside either startflag or endflag to provide alternate text for an image when the imageref attribute sets an image to be used for flagging. When no alternate text is specified for a revision flag, the default alternate text for revprop start of change is a localized translation of &#34;Start of change&#34;, and the default alternate text for revprop end of change is a localized translation of &#34;End of change&#34;.">alt-text</a> (<em class="ph i">optional</em>)</p>
+</div>
+
+<div class="section" id="ditaval-startflag__containedby"><h2 class="title sectiontitle">Contained by</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><a class="xref" href="ditaval-prop.html" title="The prop element identifies an attribute, and usually values in the attribute, to take an action on. The attribute either must be a conditional-processing attribute (platform, product, audience, deliveryTarget, props, and otherprops) or a specialization of the props attribute.">prop</a>, <a class="xref" href="ditaval-revprop.html" title="Identifies a value in the rev attribute that should be flagged in some manner. Unlike the other conditional processing attributes, which can be used for both filtering and flagging, the rev attribute can only be used for flagging.">revprop</a></p>
+</div>
+
+<div class="example" id="ditaval-startflag__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See the example
+in the <a class="xref" href="ditaval-val.html" title="The val element is the root element of a DITAVAL file.">&lt;val&gt;</a> description.</p>
+</div>
+
+  <div class="section" id="ditaval-startflag__attributes"><h2 class="title sectiontitle">Attributes</h2>
+   
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attribute is available on this element:</p>
+
+   <dl class="dl">
+    
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@imageref</code></dt>
+                                                <dd class="dd">Provides a URI reference to the image file,
+                                                using the same syntax as the <code class="xmlatt">@href</code>
+                                                attribute. See <a class="xref" href="../attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">The href attribute</a> for information on supported values and
+                                                processing implications.</dd>
+
+                                        
+   </dl>
+
+   
+  </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">3.9 DITAVAL elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/ditaval/ditaval-revprop.html" title="Identifies a value in the rev attribute that should be flagged in some manner. Unlike the other conditional processing attributes, which can be used for both filtering and flagging, the rev attribute can only be used for flagging.">3.9.4 revprop</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/ditaval/ditaval-endflag.html" title="The endflag element takes an optional image reference and an optional alt-text element for identifying the end of flagged content. If an image is specified, the specified image will be used to flag the end of the content, with the alt-text contents as alternative text. If alt-text is specified without an image, that text will be used to flag the content instead of an image. If no image and no alt-text are specified, then this element has no defined purpose. The endflag element is allowed inside either prop or revprop.">3.9.6 endflag</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#ditaval-startflag">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

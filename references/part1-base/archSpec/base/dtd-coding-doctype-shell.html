@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DTD: Coding requirements for document-type shells"/>
+<meta name="abstract" content="A DTD-based document-type shell is organized into sections; each section contains entity declarations that follow specific coding rules."/>
+<meta name="description" content="A DTD-based document-type shell is organized into sections; each section contains entity declarations that follow specific coding rules."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-element-types.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="shell-dtd-coding-reqs"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DTD: Coding requirements for document-type shells</title>
+</head>
+<body id="shell-dtd-coding-reqs">
+
+
+    <h1 class="title topictitle1">2.6.3.2 DTD: Coding requirements for document-type shells</h1>
+
+    
+    <div class="body conbody"><p class="shortdesc">A DTD-based document-type shell is organized into sections; each section contains
+        entity declarations that follow specific coding rules.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DTD-based approach to configuration, specialization, and constraints relies heavily
+            upon parameter entities. Several of the parameter entities that are declared in document
+            type shells contain references to other parameter entities. Because parameter entities
+            must be declared before they are used, the order of the sections in a DTD-based
+            document-type shell is significant.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A DTD-based document-type shell contains the following sections:</p>
+
+        <ol class="ol">
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__topic-map-entity-declarations">Topic [or map] entity declarations</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__domain-constraint-integration">Domain constraint integration</a></li>
+
+            <li class="li"><a class="xref" href="#shell-dtd-coding-reqs__domain-entity-declarations">Domain entity declarations</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__domain-attributes-declarations">Domain attributes declarations</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__domain-extensions">Domain extensions</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__domain-attribute-extensions">Domain attribute extensions</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__topic-nesting-overrides">Topic nesting override</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__domains-attribute-override">Domains attribute override</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__content-constraint-integration">Content constraint integration</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__topic-map-element-integration">Topic [or map] element integration</a>
+            </li>
+
+            <li class="li">
+                <a class="xref" href="#shell-dtd-coding-reqs__domain-element-integration">Domain element integration</a>
+            </li>
+
+        </ol>
+
+        
+        
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each of the sections in a DTD-based document-type shell follows a pattern. These patterns
+            help ensure that the shell follows XML parsing rules for DTDs; they also establish a
+            modular design that simplifies creation of new document-type shells. By convention, an
+                <span class="ph filepath">.ent</span> file extension is used to indicate files that define only
+            parameter entities, while a <span class="ph filepath">.mod</span> file extension is used to indicate
+            files that define elements or constraints.</p>
+
+        <dl class="dl">
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__topic-map-entity-declarations"><!-- --></a> Topic [or map] entity declarations </dt>
+                <dd class="dd">
+                    This section declares and references an external parameter entity for each of
+                        the following: 
+
+                    <ul class="ul">
+                        <li class="li">The top-level topic or map type that the document-type shell
+                            configures</li>
+
+                        <li class="li">Any additional structural modules that are used by the document type
+                            shell</li>
+
+                    </ul>
+
+                    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each parameter entity (<span class="ph filepath">.ent</span>) file contributes a domain
+                        token for structural topics or maps. The parameter entity is named
+                                <samp class="ph codeph"><span class="keyword varname">type-name</span>-dec</samp>. </p>
+
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, a document-type shell that integrates the
+                            <code class="xmlelement">&lt;concept&gt;</code> specialization would
+                        include:<pre class="pre codeblock">&lt;!ENTITY % concept-dec     
+  PUBLIC "-//OASIS//ENTITIES DITA 1.3 Concept//EN" 
+         "concept.ent"
+&gt;%concept-dec;</pre>
+</div>
+
+                    
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__domain-constraint-integration"><!-- --></a>Domain constraint integration</dt>
+                <dd class="dd">
+                    For each domain constraint module that is integrated into the document type
+                        shell, this section declares a parameter entity and references the
+                        constraint module file where the constraint is defined. The parameter entity
+                        is named <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">descriptorDomainName</span>-c-dec</samp>.
+
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the entity file for a
+                        constraint module that reduces the highlighting domain to a subset is
+                        included in a document type
+                        shell:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                    DOMAIN CONSTRAINT INTEGRATION              --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY % HighlightingDomain-c-dec  
+  PUBLIC "-//ACME//ENTITIES DITA Highlighting Domain Constraint//EN" 
+  "acme-HighlightingDomainConstraint.mod"
+&gt;%basic-HighlightingDomain-c-dec;</pre>
+</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__domain-entity-declarations"><!-- --></a> Domain entity declarations </dt>
+                <dd class="dd">
+                    For each element domain that is integrated into the document-type shell, this
+                        section declares a parameter entity and references the external entities
+                        file where the element domain is defined. The parameter entity is named
+                                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">shortDomainName</span>-dec</samp>. 
+
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the entity file for the
+                        highlighting domain is included in a document-type shell:<pre class="pre codeblock">&lt;!ENTITY % hi-d-dec PUBLIC
+    "-//OASIS//ENTITIES DITA Highlight Domain//EN" 
+    "highlightDomain.ent"
+&gt;%hi-d-dec;</pre>
+</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__domain-attributes-declarations"><!-- --></a> Domain attributes declarations </dt>
+                <dd class="dd">
+                    For each attribute domain that is integrated into the document-type shell,
+                        this section declares a parameter entity and references the external
+                        entities file where the attribute domain is defined. The parameter entity is
+                        named <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">domainName</span>-dec</samp>.
+
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the entity file for the
+                            <code class="xmlatt">@deliveryTarget</code> attribute domain is included in a
+                        document-type shell:<pre class="pre codeblock">&lt;!ENTITY % deliveryTargetAtt-d-dec
+  PUBLIC "-//OASIS//ENTITIES DITA 1.3 Delivery Target Attribute Domain//EN"
+         "deliveryTargetAttDomain.ent"
+&gt;%deliveryTargetAtt-d-dec;</pre>
+</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__domain-extensions"><!-- --></a> Domain extensions </dt>
+                <dd class="dd">
+                    For each element that is extended by one or more domains, this section
+                        redefines the parameter entity for the element. These entities are used by
+                        later modules to define content models; redefining the entity adds domain
+                        specializations wherever the base element is allowed.
+
+                    
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the entity for the
+                            <code class="xmlelement">&lt;pre&gt;</code> element is redefined to add specializations
+                        from the programming, software, and user interface domains:<pre class="pre codeblock">&lt;!ENTITY % pre
+    "pre        | 
+     %pr-d-pre; | 
+     %sw-d-pre; | 
+     %ui-d-pre;"&gt;</pre>
+</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__domain-attribute-extensions"><!-- --></a> Domain attribute extensions </dt>
+                <dd class="dd">
+                    For each attribute domain that is integrated into the document-type shell,
+                        this section redefines the parameter entities for the attribute. It adds an
+                        extension to the parameter entity for the relevant attribute.
+
+                    
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the <code class="xmlatt">@props</code>
+                        attribute is specialized to create the <code class="xmlatt">@new</code> and
+                            <code class="xmlatt">@othernew</code> attributes, while the <code class="xmlatt">@base</code>
+                        attribute is specialized to create <code class="xmlatt">@newfrombase</code> and
+                            <code class="xmlatt">@othernewfrombase</code>
+                        attributes:<pre class="pre codeblock">&lt;!ENTITY % props-attribute-extensions
+        "%newAtt-d-attribute; 
+         %othernewAtt-d-attribute;"&gt;
+&lt;!ENTITY % base-attribute-extensions
+        "%newfrombaseAtt-d-attribute; 
+         %othernewfrombaseAtt-d-attribute;"&gt;
+</pre>
+</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__topic-nesting-overrides"><!-- --></a> Topic nesting override </dt>
+                <dd class="dd">
+                    For each topic type that is integrated into the document-type shell, this
+                        section specifies whether and how subtopics nest by redefining the
+                                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">topictype</span>-info-types</samp> entity. The
+                        definition is usually an OR list of the topic types that can be nested in
+                        the parent topic type. Use the literal root-element name, not the
+                        corresponding parameter entity. Topic nesting can be disallowed completely
+                        by specifying the <code class="xmlelement">&lt;no-topic-nesting&gt;</code> element.
+
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the parameter entity
+                        specifies that <code class="xmlelement">&lt;concept&gt;</code> can nest any number of
+                            <code class="xmlelement">&lt;concept&gt;</code> or <code class="xmlelement">&lt;myTopicType&gt;</code>
+                        topics, in any
+                        order:<pre class="pre codeblock">&lt;!ENTITY % concept-info-types "concept | myTopicType"&gt;</pre>
+</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__domains-attribute-override"><!-- --></a> Domains attribute override </dt>
+                <dd class="dd">
+                    This section sets the effective value of the <code class="xmlatt">@domains</code>
+                        attribute for the top-level document type that is configured by the document
+                        type shell. It redefines the <samp class="ph codeph">included-domains</samp> entity to
+                        include the text entity for each domain, constraint, and structural
+                        specialization that is either included or reused in the document type
+                        shell.
+
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example,
+                        entities are included for both the troubleshooting specialization and the
+                        task specialization on which the troubleshooting specialization depends; for
+                        the highlighting and utilities element domains; for the
+                            <samp class="ph codeph">newAtt-d</samp> attribute domain, and for the
+                            <samp class="ph codeph">noBasePre-c</samp> constraint module:<pre class="pre codeblock">&lt;!ENTITY included-domains
+    "&amp;troubleshooting-att;
+     &amp;task-att;
+     &amp;hi-d-att; 
+     &amp;ut-d-att; 
+     &amp;newAtt-d-att;
+     &amp;noBasePre-c-ph;
+   "
+&gt;</pre>
+</div>
+
+                    <div class="note note"><span class="notetitle">Note:</span> Although parameter entities (entities that begin with "%") must be defined
+                        before they are referenced, text entities (entities that begin with "&amp;")
+                        can be referenced before they are defined. This allows the
+                            <samp class="ph codeph">included-domains</samp>
+                        entity to include the constraint entity, which is not
+                        defined until the constraint module is referenced later in the document type
+                        shell.</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__content-constraint-integration"><!-- --></a> Content constraint integration </dt>
+                <dd class="dd">
+                    For each constraint module that is integrated into the document-type shell,
+                        this section declares and references the external module file where the
+                        constraint is defined. The parameter entity is named
+                                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">constraintName</span>-c-def</samp>.
+
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the constraint module that
+                        constrains the content model for the <code class="xmlelement">&lt;taskbody&gt;</code>
+                        element is integrated into the document-type shell for strict
+                        task:<pre class="pre codeblock">&lt;!ENTITY % strictTaskbody-c-def  
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Strict Taskbody Constraint//EN" 
+  "strictTaskbodyConstraint.mod"
+&gt;%strictTaskbody-c-def;</pre>
+</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__topic-map-element-integration"><!-- --></a> Topic [or map] element integration </dt>
+                <dd class="dd">
+                    For each structural module that is integrated into the document-type shell,
+                        this section declares a parameter entity and references the external module
+                        file where the structural module is defined. The parameter entity is named
+                                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">structuralType</span>-type</samp>. The modules
+                        must be included in ancestry order, so that the parameter entities that are
+                        used in an ancestor module are available for use in specializations. When a
+                        structural module depends on elements from a vocabulary module that is not
+                        part of its ancestry, the module upon which the structural module has a
+                        dependency (and any ancestor modules not already included) should be
+                        included before the module with a dependency.
+
+                    
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example declares and references the
+                        structural modules that are integrated into the document-type shell for
+                        troubleshooting:<pre class="pre codeblock">&lt;!ENTITY % topic-type
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Topic//EN"
+         "../../base/dtd/topic.mod"
+&gt;%topic-type;
+
+&lt;!ENTITY % task-type
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Task//EN"
+         "task.mod"
+&gt;%task-type;
+
+&lt;!ENTITY % troubleshooting-type
+  PUBLIC "-//OASIS//ELEMENTS DITA 1.3 Troubleshooting//EN"
+         "troubleshooting.mod"
+&gt;%troubleshooting-type;</pre>
+</div>
+
+                </dd>
+
+            
+            
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="shell-dtd-coding-reqs__domain-element-integration"><!-- --></a> Domain element integration </dt>
+                
+                <dd class="dd">
+                    For each element domain that is integrated into the document-type shell, this
+                        section declares a parameter entity and references the external module file
+                        where the element domain is defined. The parameter entity is named
+                                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">domainName</span>-def</samp>.
+
+                    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following code declares and references the parameter entity
+                        used for the highlighting domain:<pre class="pre codeblock">&lt;!ENTITY % hi-d-def PUBLIC
+    "-//OASIS//ELEMENTS DITA Highlight Domain//EN" 
+    "highlightDomain.mod"
+&gt;%hi-d-def;</pre>
+</div>
+
+                    <div class="note note"><span class="notetitle">Note:</span> If a structural module depends on a domain, the domain module should be
+                        included before the structural module. This erases the boundary between the
+                        final two sections, but it is necessary to ensure that modules are embedded
+                        after their dependencies. Technically, the only solid requirement is that
+                        both domain and structural modules be declared after all other modules that
+                        they specialize from or depend on.</div>
+
+                </dd>
+
+            
+        </dl>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-overview.html" title="DITA coding practices for DTDs rely heavily on entities to implement specialization and constrraints. As such, an understanding of entities is critical when working with DTD document-type shells, vocabulary modules, or constraint modules.">2.6.3.1 DTD: Overview of coding requirements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-element-types.html" title="This topic covers general coding requirements for defining element types in both structural and element-domain vocabulary modules. In addition, it covers how to create the domains attribute contribution for these modules.">2.6.3.3 DTD: Coding requirements for element type declarations</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#shell-dtd-coding-reqs">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

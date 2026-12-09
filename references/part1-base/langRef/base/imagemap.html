@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="imagemap"/>
+<meta name="abstract" content="The imagemap element supports the basic functionality of the HTML &#34;client-side&#34; image map markup. imagemap allows you to designate a linkable area or region over an image, allowing a link in that region to display another topic."/>
+<meta name="description" content="The imagemap element supports the basic functionality of the HTML &#34;client-side&#34; image map markup. imagemap allows you to designate a linkable area or region over an image, allowing a link in that region to display another topic."/>
+<meta name="DC.subject" content="imagemap, utilities domain"/>
+<meta name="keywords" content="imagemap, utilities domain"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ut-d.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/coords.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/shape.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="imagemap"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>imagemap</title>
+</head>
+<body id="imagemap">
+
+ 
+  <h1 class="title topictitle1">3.5.3.3 <code class="xmlelement">&lt;imagemap&gt;</code></h1>
+ 
+   
+   
+  <div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;imagemap&gt;</code> element supports the basic
+	 functionality of the HTML "client-side" image map markup.
+	 <code class="xmlelement">&lt;imagemap&gt;</code> allows you to designate a linkable area or
+	 region over an image, allowing a link in that region to display another topic. 
+  </p>
+ 
+	 <div class="section" id="imagemap__section-1"> 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">An HTML client-side image map binds an image to the navigation
+		  structure (the "map") by means of an ID association from the map to the image.
+		  In contrast, the DITA version of <code class="xmlelement">&lt;imagemap&gt;</code> markup
+		  simply includes the target image as the first required element in the markup,
+		  followed by a sequence of <code class="xmlelement">&lt;area&gt;</code> elements that represent
+		  the links associated with the contained image. 
+		</p>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">An <code class="xmlelement">&lt;imagemap&gt;</code> structure can be output either to a standard HTML image
+				map or to alternative forms of navigation (such as table-based image maps). When
+				output as PDF, the minimal form would be to represent at least the image; advanced
+				PDF output processors should provide equivalent region-oriented hyperlinks. </p>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;xref&gt;</code> content within
+		  <code class="xmlelement">&lt;area&gt;</code> contains the intended alternative text or hover
+		  text for that image map area. 
+		</p>
+ 
+	 </div>
+ 
+	 <div class="section" id="imagemap__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasei.html#cmbasei__imagemap">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+ 
+	 <div class="section" id="imagemap__inheritance"><h2 class="title sectiontitle">Inheritance</h2> 
+		 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">+ topic/fig ut-d/imagemap 
+		</p>
+ 
+	 </div>
+ 
+	 <div class="example" id="imagemap__example"><h2 class="title sectiontitle">Example</h2> 
+		 
+		<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A simple <code class="xmlelement">&lt;imagemap&gt;</code> looks like this (note that
+		  the rendering will depend on how this markup is supported for particular output
+		  formats): 
+		  <pre class="pre codeblock">&lt;imagemap&gt;
+ &lt;image href="imagemapworld.jpg"&gt;
+   &lt;alt&gt;Map of the world showing 5 areas&lt;/alt&gt;
+ &lt;/image&gt;
+ &lt;area&gt;&lt;shape&gt;rect&lt;/shape&gt;&lt;coords&gt;2,0,53,59&lt;/coords&gt;
+  &lt;xref href="d1-s1.dita"&gt;Section 1 alternative text&lt;/xref&gt;
+ &lt;/area&gt;
+ &lt;area&gt;&lt;shape&gt;rect&lt;/shape&gt;&lt;coords&gt;54,1,117,60&lt;/coords&gt;
+  &lt;xref href="d1-s2.dita"&gt;&lt;!-- Pull title from d1-s2.dita --&gt;&lt;/xref&gt;
+ &lt;/area&gt;
+ &lt;area&gt;&lt;shape&gt;rect&lt;/shape&gt;&lt;coords&gt;54,62,114,116&lt;/coords&gt;
+  &lt;xref href="#inline" type="topic"&gt;Alternative text for this rectangle&lt;/xref&gt;
+ &lt;/area&gt;
+ &lt;area&gt;&lt;shape&gt;circle&lt;/shape&gt;&lt;coords&gt;120,154,29&lt;/coords&gt;
+  &lt;xref format="html" href="test.html"&gt;Link to a test html file&lt;/xref&gt;
+ &lt;/area&gt;
+ &lt;area&gt;&lt;shape&gt;poly&lt;/shape&gt;
+  &lt;coords&gt;246,39,200,35,173,52,177,86,215,90,245,84,254,65&lt;/coords&gt;
+  &lt;xref format="pdf" href="test.pdf"&gt;Link to a test PDF file&lt;/xref&gt;
+ &lt;/area&gt;
+&lt;/imagemap&gt;</pre>
+ 
+		</div>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The areas defined correspond to this graphic image with the areas visible:<br/><img class="image" id="imagemap__image_445FC20D011A400F8D51CD6C31A3E1F4" src="../../images/imagemapworld.png" alt="Diagram showing a graphic image annotated to show the areas of an imagemap. Each area is indicated with a bordered region on the image. To the right of the image there is a list correlating the areas of the imagemap to the targets of their respective links."/><br/>
+			</p>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The values for use in the <code class="xmlelement">&lt;shape&gt;</code> and
+		  <code class="xmlelement">&lt;coords&gt;</code> elements follow the guidelines defined for
+		  image maps in HTML 4.1, 
+		  <a class="xref" href="http://www.w3.org/TR/html401/struct/objects.html#edef-MAP" target="_blank">Client-side image maps: the MAP and AREA elements</a> 
+		</p>
+ 
+	 </div>
+ 
+	 <div class="section" id="imagemap__attributes"><h2 class="title sectiontitle">Attributes</h2> 
+		 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available
+                                on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>,
+                                        <a class="xref" href="../attributes/displayAttributes.html" title="The display attribute group includes attributes whose values can be used for affecting the display of many elements.">Display attribute group</a>,
+                                        <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and <a class="xref" href="../attributes/specializationAttributes.html#specialization-atts__spectitle">spectitle</a>.</p>
+ 
+	 </div>
+ 
+  </div>
+ 
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/ut-d.html" title="The utilities domain elements represent common features of a language that might not necessarily be semantic, such as image maps.">3.5.3 Utilities elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/coords.html" title="The coords element specifies the coordinates of a linkable region in an imagemap.">3.5.3.2 coords</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/shape.html" title="The shape element defines the shape of a linkable area in an imagemap.">3.5.3.4 shape</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#imagemap">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

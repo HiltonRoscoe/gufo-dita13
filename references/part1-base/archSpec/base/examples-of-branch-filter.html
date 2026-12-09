@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Examples of branch filtering"/>
+<meta name="abstract" content="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements."/>
+<meta name="description" content="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-implications-of-processing-order.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-single-ditavalref-on-branch.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-single-ditavalref-on-branch.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-multiple-ditavalref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-as-child-of-map.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-with-mapref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-multiple-ditavalref-as-child-of-map.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-multiple-ditavalref-with-mapref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-in-filtered-branch.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-error-conditions.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="examples-of-branch-filter"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Examples of branch filtering</title>
+</head>
+<body id="examples-of-branch-filter">
+
+
+    <h1 class="title topictitle1">2.4.4.6 Examples of branch filtering</h1>
+
+    <p class="shortdesc">The branch filtering examples illustrate the processing expectations
+        for various scenarios that involve <code class="xmlelement">&lt;ditavalref&gt;</code> elements. Processing
+        examples use either before and after sample markup or expanded syntax that shows the
+        equivalent markup without the <code class="xmlelement">&lt;ditavalref&gt;</code> elements.</p>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-single-ditavalref-on-branch.html">2.4.4.6.1 Example: Single ditavalref on a branch</a></strong><br/>
+A single <code class="xmlelement">&lt;ditavalref&gt;</code> element can be used to supply filtering     conditions for a branch.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-multiple-ditavalref.html">2.4.4.6.2 Example: Multiple ditavalref elements on a branch</a></strong><br/>
+Multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements can be used on a single map     branch to create multiple distinct copies of the branch.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-ditavalref-as-child-of-map.html">2.4.4.6.3 Example: Single ditavalref as a child of map</a></strong><br/>
+Using a <code class="xmlelement">&lt;ditavalref&gt;</code> element as a direct child of the       <code class="xmlelement">&lt;map&gt;</code> element is equivalent to setting global filtering conditions for     the map.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-ditavalref-with-mapref.html">2.4.4.6.4 Example: Single ditavalref in a reference to a map</a></strong><br/>
+Using a <code class="xmlelement">&lt;ditavalref&gt;</code> element in a reference to a map is     equivalent to setting filtering conditions for the referenced map.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-multiple-ditavalref-as-child-of-map.html">2.4.4.6.5 Example: Multiple ditavalref elements as children of map in a root map</a></strong><br/>
+Using multiple instances of the <code class="xmlelement">&lt;ditavalref&gt;</code> element as direct     children of the <code class="xmlelement">&lt;map&gt;</code> element in a root map is equivalent to setting     multiple sets of global filtering conditions for the root map.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-multiple-ditavalref-with-mapref.html">2.4.4.6.6 Example: Multiple ditavalref elements in a reference to a map</a></strong><br/>
+Using multiple instances of the <code class="xmlelement">&lt;ditavalref&gt;</code> element in a     reference to a map is equivalent to referencing that map multiple times, with each reference     nesting one of the <code class="xmlelement">&lt;ditavalref&gt;</code> elements.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-ditavalref-in-filtered-branch.html">2.4.4.6.7 Example: ditavalref within a branch that already uses ditavalref</a></strong><br/>
+When a branch is filtered because a <code class="xmlelement">&lt;ditavalref&gt;</code> element is     present, another <code class="xmlelement">&lt;ditavalref&gt;</code> deeper within that branch can supply     additional conditions for a subset of the branch.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-ditavalref-error-conditions.html">2.4.4.6.8 Example: ditavalref error conditions</a></strong><br/>
+It is an error condition when multiple, non-equivalent copies of the same file are     created with the same resource name.</li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering.html" title="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication.">2.4.4 Branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-implications-of-processing-order.html" title="Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure.">2.4.4.5 Branch filtering: Implications of processing order</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-single-ditavalref-on-branch.html" title="A single ditavalref element can be used to supply filtering conditions for a branch.">2.4.4.6.1 Example: Single ditavalref on a branch</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#examples-of-branch-filter">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Addressing keys across scopes"/>
+<meta name="abstract" content="When referencing key definitions that are defined in a different key scope, key names might need to be qualified with key scope names."/>
+<meta name="description" content="When referencing key definitions that are defined in a different key scope, key names might need to be qualified with key scope names."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/using-keys-for-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/links-between-maps.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_art_5ps_sr"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Addressing keys across scopes</title>
+</head>
+<body id="concept_art_5ps_sr">
+
+ 
+  <h1 class="title topictitle1">2.3.4.4 Addressing keys across scopes</h1>
+ 
+   
+  <div class="body conbody"><p class="shortdesc"><span class="ph">When referencing key definitions that are defined in a
+		different key scope</span>, key names might need to be qualified with key scope
+	 names. 
+  </p>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A root map might contain any number of key scopes; relationships between
+		key scopes are discussed using the following terms: 
+	 </p>
+ 
+	 <dl class="dl"> 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">child scope 
+		  </dt> 
+		  <dd class="dd">A key scope that occurs directly within another key scope. For
+			 example, in the figure below, key scopes "A-1" and "A-2" are child scopes of
+			 key scope "A". 
+		  </dd>
+ 
+		 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">parent scope 
+		  </dt> 
+		  <dd class="dd">A key scope that occurs one level above another key scope. For
+			 example, in the figure below, key scope "A" is a parent scope of key scopes
+			 "A-1" and "A-2". 
+		  </dd>
+ 
+		 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">ancestor scope 
+		  </dt> 
+		  <dd class="dd">A key scope that occurs any level above another key scope. For
+			 example, in the figure below, key scopes "A" and "Root" are both ancestor
+			 scopes of key scopes "A-1" and "A-2" 
+		  </dd>
+ 
+		 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">descendant scope 
+		  </dt> 
+		  <dd class="dd">A key scope that occurs any level below another key scope. For
+			 example, in the figure below, key scopes "A", "A-1", and "A-2" are all
+			 descendant scopes of the implicit, root key scope 
+		  </dd>
+ 
+		 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">sibling scope 
+		  </dt> 
+		  <dd class="dd">A key scope that shares a common parent with another key scope. For
+			 example, in the figure below, key scopes "A" and "B" are sibling scopes; they
+			 both are children of the implicit, root key scope. 
+		  </dd>
+ 
+		 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">key scope hierarchy 
+		  </dt> 
+		  <dd class="dd">A key scope and all of its descendant scopes. 
+		  </dd>
+ 
+		 
+	 </dl>
+ 
+	 <div class="fig fignone" id="concept_art_5ps_sr__fig_DE65294F6EF64C129F38A19C66C40E3E"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. A key scope hierarchy</span></div> 
+		 
+		<br/><img class="image" id="concept_art_5ps_sr__image_3BFFE5D941FD4EB6BD976801585C893A" src="../../images/key-scope-hierarchy.png" alt="Tree structure diagram showing a key scope hierarchy. The leftmost node is labeled 'Root'. There are two child nodes of Root labeled 'A' and 'B'. Node A has two children labeled 'A-1' and 'A-2'. Node B has two children labeled 'B-1' and 'B-2'."/><br/> 
+	 </div>
+ 
+	 <div class="section" id="concept_art_5ps_sr__keys-in-parent-key-scope"><h2 class="title sectiontitle">Keys that are defined in parent key scopes</h2> 
+		 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The key space that is associated with a key scope also includes all
+		  key definitions from its parent key scope. If a key name is defined in both a
+		  key scope and its parent scope, the key definition in the parent scope takes
+		  precedence. This means that a key definition in a parent scope overrides all
+		  definitions for the same key name in all descendant scopes. This enables map
+		  authors to override the keys that are defined in submaps, regardless of whether
+		  the submaps define key scopes. 
+		</p>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In certain complex cases, a scope-qualified key name (such as
+		  "scope.key") can override an unqualified key name from the parent scope. See 
+		  <a class="xref" href="example-keys-scope-defining-precedence.html" title="For purposes of key definition precedence, the scope-qualified key definitions from a child scope are considered to occur at the location of the scope-defining element within the parent scope.">Example: How key scopes affect key precedence</a>. 
+		</p>
+ 
+	 </div>
+ 
+	 <div class="section" id="concept_art_5ps_sr__keys-in-child-key-scope"><h2 class="title sectiontitle">Keys that are defined in child key scopes</h2> 
+		 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The key space associated with a key scope does not include the 
+		  <em class="ph i">unqualified</em> key definitions from the child scopes. However, it
+		  does include scope-qualified keys from the child scopes. This enables sibling
+		  key scopes to have different key definitions for the same key name. 
+		</p>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A 
+		  <dfn class="term">scope-qualified key name</dfn> is a key name, prepended by one
+		  or more key scope names 
+		  <span class="ph">and separated by periods</span>. For example, to reference a key
+		  "keyName" defined in a child scope named "keyScope", specify 
+		  <samp class="ph codeph">keyref="keyScope.keyName"</samp>. 
+		</p>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If a key scope has multiple names, its keys can be addressed from its
+		  parent scope using any of the scope names. For example, if a key scope is
+		  defined with 
+		  <samp class="ph codeph">keyscope="a b c"</samp>, and it contains a key name of
+		  "product", that key can be referenced from the parent scope by 
+		  <samp class="ph codeph">keyref="a.product"</samp>, 
+		  <samp class="ph codeph">keyref="b.product"</samp>, or 
+		  <samp class="ph codeph">keyref="c.product"</samp> 
+		</p>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because a child scope contributes its scope-qualified keys to its
+		  parent scope, and that parent scope contributes 
+		  <em class="ph i">its</em> scope-qualified keys to 
+		  <em class="ph i">its</em> parent scope, it is possible to address the keys in any
+		  descendant scope by using the scope-qualified key name. For example, consider a
+		  key scope named "ancestorScope" that has a child scope named "parentScope"
+		  which in turn has a child scope named "childScope". The scope "childScope"
+		  defines a key named "keyName". To reference the key "keyName" from scope
+		  "ancestorScope", specify the scope-qualified key name: 
+		  <samp class="ph codeph">keyref="parentScope.childScope.keyName"</samp>. 
+		</p>
+ 
+	 </div>
+ 
+	 <div class="section" id="concept_art_5ps_sr__keys-in-sibling-key-scope"><h2 class="title sectiontitle">Keys that are defined in sibling key scopes</h2> 
+		 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because a parent key scope contains scope-qualified keys from all of
+		  its child scopes, and a child scope inherits all of the key definitions
+		  (including scope-qualified keys) from its parent scope, it is possible for a
+		  child scope to reference its own scope-qualified keys, as well as those defined
+		  by its sibling scopes. 
+		</p>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, consider two sibling scopes, "scope1" and "scope2". Each
+		  scope defines the key "productName". References to "productName" in each scope
+		  resolve to the local definition. However, since each scope inherits the
+		  scope-qualified keys that are available in their parent scope, either scope can
+		  reference "scope1.productName" and "scope2.productName" to refer to the
+		  scope-specific definitions for that key. 
+		</p>
+ 
+	 </div>
+ 
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/using-keys-for-addressing.html" title="For topic references, image references, and other link relationships, resources can be indirectly addressed by using the keyref attribute. For content reference relationships, resources can be indirectly addressed by using the conkeyref attribute.">2.3.4.3 Using keys for addressing</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/links-between-maps.html" title="A map can use scoped keys to reference keys that are defined in a different root map. This cross-deliverable addressing can support the production of deliverables that contain working links to other deliverables.">2.3.4.5 Cross-deliverable addressing and linking</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_art_5ps_sr">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

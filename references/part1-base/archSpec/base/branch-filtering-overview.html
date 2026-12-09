@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Overview of branch filtering"/>
+<meta name="abstract" content="Maps or map branches can be filtered by adding a ditavalref element that specifies the DITAVAL document to use for that map or map branch."/>
+<meta name="description" content="Maps or map branches can be filtered by adding a ditavalref element that specifies the DITAVAL document to use for that map or map branch."/>
+<meta name="DC.subject" content="branch filtering"/>
+<meta name="keywords" content="branch filtering"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-single-set.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="branch-filter-overview"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Overview of branch filtering</title>
+</head>
+<body id="branch-filter-overview">
+
+
+    <h1 class="title topictitle1">2.4.4.1 Overview of branch filtering</h1>
+
+    
+    
+    <div class="body conbody"><p class="shortdesc">Maps or map branches can be filtered by adding a
+            <code class="xmlelement">&lt;ditavalref&gt;</code> element that specifies the DITAVAL document to use
+        for that map or map branch.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;ditavalref&gt;</code> element <span class="ph">is designed to manage</span> conditional processing for the
+            following use cases.</p>
+
+        <ol class="ol">
+            <li class="li">A map branch needs to be filtered using conditions that do
+                not apply to the rest of the publication. <span class="ph">For example, a
+                    root map might contain content that is written for both novice and expert users.
+                    However, the authors want to add a section that targets only novice users. Using
+                    branch filtering, a map branch can be filtered so that it only includes content
+                    germane to a novice audience, while the content of the rest of the map remains
+                    appropriate for multiple audiences.</span></li>
+
+            <li class="li">A map branch needs to be presented differently for different audiences. <span class="ph">For example, a set of software documentation might contain
+                    installation instructions that differ between operating systems. In that case,
+                    the map branch with the installation instructions needs to be filtered multiple
+                    times with distinct sets of conditions, while the rest of the map remains common
+                    to all operating systems.</span></li>
+
+        </ol>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Filtering rules often are specified globally, outside of the content. When global
+            conditions set a property value to "exclude", that setting overrides any other settings
+            for the same property that are specified at a branch level. Global conditions that set a
+            conditional property to "include" or "flag" do not override branch-level conditions that
+            set the same property to "exclude".</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Using <code class="xmlelement">&lt;ditavalref&gt;</code> elements, it is possible to specify one set of
+            conditions for a branch and another set of conditions for a subset of the branch. As
+            with global conditions, properties set to "exclude" for a map branch override any other
+            settings for the same property specified for a subset of the branch. Branch conditions
+            that set a conditional property to "include" or "flag" do not override conditions on a
+            subset of the branch that explicitly set the same property to "exclude".</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In addition to filtering, applications <dfn class="term RFC-2119">MAY</dfn> support flagging at the branch level based on
+            conditions that are specified in referenced DITAVAL documents.</p>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering.html" title="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication.">2.4.4 Branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering.html" title="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication.">2.4.4 Branch filtering</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-single-set.html" title="Using a single ditavalref element as a child of a map or map branch indicates that the map or map branch must be conditionally processed using the rules specified in the referenced DITAVAL document.">2.4.4.2 Branch filtering: Single condition set for a branch</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#branch-filter-overview">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

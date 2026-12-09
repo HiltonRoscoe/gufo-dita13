@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Complex attribute definitions"/>
+<meta name="abstract" content="Several DITA attributes require more explanation than can fit in a single table cell. Those attributes are collected here."/>
+<meta name="description" content="Several DITA attributes require more explanation than can fit in a single table cell. Those attributes are collected here."/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/topicrefElementAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/thehrefattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/thehrefattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/thekeysattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/thekeyrefattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/the-key-scope-attribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theconrefattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theconactionattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theconrefendattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theconkeyrefattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/thetypeattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theformatattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/thescopeattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theroleattribute.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="complexattributedefinitions"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Complex attribute definitions</title>
+</head>
+<body id="complexattributedefinitions">
+
+
+<h1 class="title topictitle1">3.10.13 Complex attribute definitions</h1>
+
+<p class="shortdesc">Several DITA attributes require more explanation than can fit in
+a single table cell. Those attributes are collected here.</p>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/thehrefattribute.html">3.10.13.1 The href attribute</a></strong><br/>
+The <code class="xmlatt">@href</code> attribute is used to reference another DITA topic or map,  a   specific element inside a DITA topic or map, an external Web page, or another non-DITA   resource.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/thekeysattribute.html">3.10.13.2 The keys attribute</a></strong><br/>
+A <code class="xmlatt">@keys</code> attribute consists of one or more space-separated keys. Map   authors define keys using a <code class="xmlelement">&lt;topicref&gt;</code> or <code class="xmlelement">&lt;topicref&gt;</code>   specialization that contains the <code class="xmlatt">@keys</code> attribute. Each key definition introduces   an identifier for a resource referenced from a map. Keys resolve to the resources given as the    <code class="xmlatt">@href</code> value on the key definition <code class="xmlelement">&lt;topicref&gt;</code> element, to   content contained within the key definition <code class="xmlelement">&lt;topicref&gt;</code> element, or   both.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/thekeyrefattribute.html">3.10.13.3 The keyref attribute</a></strong><br/>
+The <code class="xmlatt">@keyref</code> attribute provides an indirect, late-bound reference to   topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to   non-DITA documents, to external URIs, or to XML content contained within a key definition topic   reference. When the DITA content is processed, the key references are resolved using key   definitions from DITA maps.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/the-key-scope-attribute.html">3.10.13.4 The keyscope attribute</a></strong><br/>
+The <code class="xmlatt">@keyscope</code> attribute consists of one or more space-separated key     scope names. Map authors define the boundaries for key scopes by specifying the       <code class="xmlatt">@keyscope</code> attribute on <code class="xmlelement">&lt;map&gt;</code> elements,       <code class="xmlelement">&lt;topicref&gt;</code> elements, or elements that are specializations of       <code class="xmlelement">&lt;map&gt;</code> or <code class="xmlelement">&lt;topicref&gt;</code>. Such elements, their     contents, and any locally-scoped content referenced from within the element, are considered to     be part of the scope. Keys defined within a scope are only directly referenceable from within     the same scope. They can be referenced from the parent scope using the scope's name, followed by     a period, followed by the key name.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/theconrefattribute.html">3.10.13.5 The conref attribute</a></strong><br/>
+The <code class="xmlatt">@conref</code> attribute is used to reference content that can be reused. It     allows reuse of DITA elements, including topic or map level elements.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/theconactionattribute.html">3.10.13.6 The conaction attribute</a></strong><br/>
+The <code class="xmlatt">@conaction</code> attribute allows users to push content from one topic into     another. It causes the <code class="xmlatt">@conref</code> attribute to work in reverse, so that the content     is pushed from the current topic into another, rather than pulled from another topic into the     current one. Allowable values for <code class="xmlatt">@conaction</code> are: pushafter, pushbefore,     pushreplace, mark, and -dita-use-conref-target.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/theconrefendattribute.html">3.10.13.7 The conrefend attribute</a></strong><br/>
+The <code class="xmlatt">@conrefend</code> attribute is used when referencing a range of elements     with the conref mechanism. The <code class="xmlatt">@conref</code> or <code class="xmlatt">@conkeyref</code> attribute     references the first element in the range, while <code class="xmlatt">@conrefend</code> references the last     element in the range. </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/theconkeyrefattribute.html">3.10.13.8 The conkeyref attribute</a></strong><br/>
+The <code class="xmlatt">@conkeyref</code> attribute provides an indirect content reference to     topic elements, map elements, or elements within maps or topics. When the DITA content is     processed, the key references are resolved using key definitions from DITA maps.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/thetypeattribute.html">3.10.13.9 The type attribute</a></strong><br/>
+The <code class="xmlatt">@type</code> attribute is used on linking elements to describe the target of     a cross-reference. It also is used on the <code class="xmlelement">&lt;note&gt;</code> element to describe the     note type, as well as on several other elements for varying purposes.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/theformatattribute.html">3.10.13.10 The format attribute</a></strong><br/>
+<span class="ph">The <code class="xmlatt">@format</code> attribute identifies the format of    the resource that is referenced.</span>   <span class="ph">If no value is                                         specified, but the attribute is specified on an ancestor                                         within a map or within the related-links section, the value                                         will cascade from the closest ancestor.</span></li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/thescopeattribute.html">3.10.13.11 The scope attribute</a></strong><br/>
+The <code class="xmlatt">@scope</code> attribute identifies the closeness of the relationship between         the current document and the target resource.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/attributes/theroleattribute.html">3.10.13.12 The role and otherrole attributes</a></strong><br/>
+The <code class="xmlatt">@role</code> attribute defines the role the target topic plays in         relationship with the current topic. For example, in a parent/child relationship, the role         would be "parent" when the target is the parent of the current topic, and "child" when the         target is the child of the current topic. This structure could be used to sort and classify         links at display time. </li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/attributes/attributes.html" title="This section collects commonly used attributes, with common definitions. If an element uses a different definition, or narrows the scope of, an otherwise common attribute, it will be called out in the topic that defines the element.">3.10 Attributes</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/attributes/topicrefElementAttributes.html" title="The topicref element attributes group includes attributes that are defined for the topicref element, and are reused on most or all specializations of the topicref element.">3.10.12 Topicref element attributes group</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">3.10.13.1 The href attribute</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#complexattributedefinitions">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="domains attribute rules and syntax"/>
+<meta name="abstract" content="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences."/>
+<meta name="description" content="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-class-attribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-including-non-dita-content.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/module-compatibility.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/conref-processing.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="domainsatt"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>domains attribute rules and syntax</title>
+</head>
+<body id="domainsatt">
+
+
+<h1 class="title topictitle1">2.5.3.7 <code class="xmlatt">@domains</code> attribute rules and syntax</h1>
+
+
+<div class="body conbody"><p class="shortdesc">The <code class="xmlatt">@domains</code> attribute enables processors to
+    determine whether two elements or two documents use compatible domains. The attribute is
+    declared on the root element for each topic or map type. Each structural, domain, and constraint
+    module defines its ancestry as a parenthesized sequence of space-separated module names; the
+    effective value of the <code class="xmlatt">@domains</code> attribute is composed of these parenthesized
+    sequences.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Document type shells collect the values that are provided by each module to construct the
+      effective value of the <code class="xmlatt">@domains</code> attribute. Processors can examine the
+      collected values when content from one document is used in another, in order to determine
+      whether the content is compatible.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, when an author pastes content from one topic into another
+      topic within an XML editor, the application can use the <code class="xmlatt">@domains</code> attribute to
+      determine if the two topics use compatible domains. If not, copied content from the first
+      topic might need to be generalized before it can be placed in the other topic. </p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@domains</code> attribute serves the same function when an
+      element uses the <code class="xmlatt">@conref</code> attribute to reference a more specialized version of
+      the element. For example, a <code class="xmlelement">&lt;note&gt;</code> element in a concept topic conrefs a
+        <code class="xmlelement">&lt;hazardstatement&gt;</code> element in a reference document. If the hazard
+      statement domain is not available in the concept topic, the
+        <code class="xmlelement">&lt;hazardstatement&gt;</code> element is generalized to a
+        <code class="xmlelement">&lt;note&gt;</code> element when the content reference is resolved.</p>
+
+    <div class="section" id="domainsatt__syntax"><h2 class="title sectiontitle">Syntax and rules</h2>
+      
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each domain and constraint module <dfn class="term RFC-2119">MUST</dfn> provide a value for use by the <code class="xmlatt">@domains</code> attribute. Each
+        structural vocabulary module <dfn class="term RFC-2119">SHOULD</dfn>
+        provide a value for use by the <code class="xmlatt">@domains</code> attribute, and it <dfn class="term RFC-2119">MUST</dfn> do so when it has a dependency on
+        elements from any module that is not part of its specialization ancestry.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Values provided for the <code class="xmlatt">@domains</code> attribute values are
+        specified from root module (map or topic) to the provided module.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="domainsatt__structural-modules"><!-- --></a>structural modules</dt>
+          <dd class="dd">
+            The value of the <code class="xmlatt">@domains</code> attribute includes each module in the
+              specialization ancestry:
+
+            <pre class="pre codeblock"> '(', <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">topic-or-map</span>, (' ', <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">module</span>)+, ')'</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, consider the <code class="xmlelement">&lt;glossentry&gt;</code>
+              specialization, in which the topic type is specialized to the concept type, and the
+              concept type is specialized to glossentry. The structural module contribution to the
+              value of the <code class="xmlatt">@domains</code> attribute for the glossentry structural module
+              is <samp class="ph codeph">(topic concept glossentry)</samp>.</p>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="domainsatt__structural-modules-with-dependencies"><!-- --></a>structural modules with dependencies</dt>
+          <dd class="dd">
+            Structural modules can directly reference or specialize elements from modules that
+              are outside of their specialization ancestry. They also can define specialized
+              elements that reference specialized attributes. In these cases the structural module
+              has a dependency on the non-ancestor module, and the structural module contribution to
+              the value of the <code class="xmlatt">@domains</code> attribute <dfn class="term RFC-2119">MUST</dfn> include the names of each dependent, non-ancestor
+              module.
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Dependencies are included in the value of the <code class="xmlatt">@domains</code> attribute
+              following the name of the structural module with the dependency on the non-ancestor
+              module. Domain or attribute modules are appended to the name of the structural module
+              with the dependency on the non-ancestor module, or to previous dependencies, separated
+              by "+". Dependencies on structural specialization modules are appended to the name of
+              the structural module with the dependency on the non-ancestor module, or to previous
+              dependencies, separated by "++". The syntax is the same as for other structural
+              modules, except that added modules can include these
+              dependencies:<pre class="pre codeblock"> '(', <span class="keyword varname">topic-or-map</span>, (' ', <span class="keyword varname">module-plus-optional-dependency-list</span>)+, ')'</pre>
+</div>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the structural module is included in a document-type shell, all dependency
+              modules also are included along with their own <code class="xmlatt">@domains</code> values.</p>
+
+            
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"> For example, the cppAPIRef structural module is specialized
+              from reference, which is specialized from topic. The cppAPIRef module has a dependency
+              on the cpp-d element domain and on the compilerTypeAtt-d attribute domain. The
+              dependencies are listed after the name of <samp class="ph codeph">cppApiref</samp>:
+              <pre class="pre codeblock">(topic reference cppApiRef+cpp-d+compilerTypeAtt-d)</pre>
+</div>
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Similarly, a codeChecklist structural module is specialized
+              from reference, which is specialized from topic. The codeChecklist module has a
+              dependency on the pr-d domain and on the task structural specialization. Again, the
+              dependencies are listed after the name of <samp class="ph codeph">codeChecklist</samp>. The pr-d
+              domain and the task module each contribute their own values, so taken together these
+              modules contribute the following values:
+              <pre class="pre codeblock">(topic reference codeChecklist+pr-d++task) (topic pr-d) (topic task)</pre>
+</div>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="domainsatt__element-domains"><!-- --></a>element domains</dt>
+          <dd class="dd">
+            The value includes the structural type ancestry and, if applicable, the domain module
+              ancestry from which the domain is specialized:
+
+            <pre class="pre codeblock"> '(', <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">topic-or-map</span>, (' ', <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">domain-module</span>)+, ')'</pre>
+
+          </dd>
+
+          <dd class="dd">For example, the highlighting domain (specialized from topic)
+            supplies the following value: <samp class="ph codeph">(topic hi-d)</samp>. A CPP domain that is
+            specialized from the programming domain, which in turn is specialized from topic,
+            supplies the following value: <samp class="ph codeph">(topic pr-d cpp-d)</samp>.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="domainsatt__structural-constraint-modules"><!-- --></a>structural constraint modules</dt>
+          <dd class="dd">
+            The value includes the structural type ancestry followed by the name of the
+              constraint domain:
+
+            <pre class="pre codeblock"> '(', <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">inheritance-hierarchy</span> <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">qualifier</span><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">Tagname</span>-c, ')'</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">where:</p>
+
+            <ul class="ul">
+              <li class="li" id="domainsatt__inheritance-hierarchy-li"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">inheritance-hierarchy</span> is the
+                specialization hierarchy, for example, <samp class="ph codeph">topic task</samp>.</li>
+
+              <li class="li" id="domainsatt__qualifier-li"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">qualifier</span> is a string that is specific to the
+                constraints module and characterizes it, for example, "strict" or "requiredTitle" or
+                "myCompany-".</li>
+
+              <li class="li" id="domainsatt__Tagname-li"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">Tagname</span> is the element type name with an
+                initial capital, for example, "Taskbody"<span class="ph"> or
+                "Topic"</span>.</li>
+
+              <li class="li" id="domainsatt__literal-c-li">The literal "-c" indicates that the name is the name of a
+                constraint.</li>
+
+            </ul>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the strictTaskbody constraint applies to the task
+              module, which is specialized from topic, resulting in the following value:
+                <samp class="ph codeph">(topic task strictTaskbody-c)</samp>. </p>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p" id="domainsatt__indicating-strong-constraint">Optionally, a domains
+              contribution can indicate a strong constraint by preceding the domains contribution
+              with the letter "s". For example, <samp class="ph codeph">s(topic task strictTaskbody-c)</samp>
+              indicates a strong constraint.</p>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="domainsatt__domain-constraint-modules"><!-- --></a>domain constraint modules</dt>
+          <dd class="dd">
+            The value includes the specialization ancestry followed by the name of the constraint
+              domain:
+
+            <pre class="pre codeblock"> '(', <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">inheritance-hierachy</span> <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">qualifier</span><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">domain</span>Domain-c ')'</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">where:</p>
+
+            <ul class="ul">
+              <li class="li"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">inheritance-hierarchy</span> is the specialization hierarchy, for
+                example, <samp class="ph codeph">topic hi-d</samp>.</li>
+
+              <li class="li"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">qualifier</span> is a string that is specific to the constraints
+                module and characterizes it, for example, "noSyntaxDiagram" or "myCompany-".</li>
+
+              <li class="li"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">domain</span> is the name of the domain to which the constraints
+                apply, for example, "Highlighting" or "Programming".</li>
+
+              <li class="li">The literal "-c" indicates that the name is the name of a constraint.</li>
+
+            </ul>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, a domain constraint module that
+              restricts the highlighting domain includes a value like the following: <samp class="ph codeph">(topic
+                hi-d basic-HighlightingDomain-c)</samp></p>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="domainsatt__attribute-domains"><!-- --></a>attribute domains</dt>
+          <dd class="dd">
+            The value uses an "a" before the initial parenthesis to indicate an attribute domain.
+              Within the parenthesis, the value includes the attribute specialization hierarchy,
+              starting with <code class="xmlatt">@props</code> or <code class="xmlatt">@base</code>:
+
+            <pre class="pre codeblock"> 'a(', <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">props-or-base</span>, (' ', <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">attname</span>)+, ')'</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the <code class="xmlatt">@mySelectAttribute</code> specialized
+              from <code class="xmlatt">@props</code> results in the following value: <samp class="ph codeph">a(props
+                mySelectAttribute)</samp></p>
+
+          </dd>
+
+        
+      </dl>
+
+    </div>
+
+<div class="example" id="domainsatt__example"><h2 class="title sectiontitle">Example: Task with multiple domains</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, a document-type shell integrates the task structural module and the
+        following domain modules:</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d29909e382" class="stentry" width="50%">Domain</th>
+
+          <th valign="bottom" align="left" id="d29909e385" class="stentry" width="50%">Domain short name</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d29909e382" class="stentry">User interface</td>
+
+          <td valign="top" headers="d29909e385" class="stentry">ui-d</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d29909e382" class="stentry">Software</td>
+
+          <td valign="top" headers="d29909e385" class="stentry">sw-d</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d29909e382" class="stentry">Programming</td>
+
+          <td valign="top" headers="d29909e385" class="stentry">pr-d</td>
+
+        </tr>
+</table>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The value of the <code class="xmlatt">@domains</code> attribute includes one value from each module;
+        the effective value is the following:</p>
+
+      <pre class="pre codeblock">domains="(topic task) (topic ui-d) (topic sw-d) (topic pr-d)"</pre>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If the document-type shell also used a specialization of the programming domain that
+        describes C++ programming (with a short name of "cpp-d"), the new C++ programming domain
+        would add an additional value to the <code class="xmlatt">@domains</code> attribute:</p>
+
+      <pre class="pre codeblock">domains="(topic task) (topic ui-d) (topic sw-d) (topic pr-d) <strong class="ph b">(topic pr-d cpp-d)</strong>"</pre>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that the value for the <code class="xmlatt">@domains</code> attribute is not authored; Instead,
+        the value is defaulted based on the modules that are included in the document type
+        shell.</p>
+
+    </div>
+
+    
+    
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/specialization.html" title="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing.">2.5.3 Specialization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/specialization-class-attribute.html" title="The specialization hierarchy of each DITA element is declared as the value of the class attribute. The class attribute provides a mapping from the current name of the element to its more general equivalents, but it also can provide a mapping from the current name to more specialized equivalents. All specialization-aware processing can be defined in terms of class attribute values.">2.5.3.6 class attribute rules and syntax</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/specialization-including-non-dita-content.html" title="You can extend DITA to incorporate standard vocabularies for non-textual content, such as MathML and SVG, as markup within DITA documents. This is done by specializing the foreign or unknown elements.">2.5.3.8 Specializing to include non-DITA content</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/module-compatibility.html" title="When DITA elements are copied from one document to another, processors need to determine the validity of the copied elements. This copying might occur as the result of a content reference (conref) or key reference (keyref), or it might occur in the context of an author editing a DITA document.">2.4.7 Processing documents with different values of the domains attribute</a></div>
+<div><a class="link" href="../../archSpec/base/conref-processing.html" title="When processing content references, DITA processors compare the restrictions of each context to ensure that the conrefed content is valid in its new context.">2.4.2.2 Processing conrefs</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#domainsatt">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

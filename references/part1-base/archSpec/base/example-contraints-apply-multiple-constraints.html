@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Apply multiple constraints to a single document-type shell"/>
+<meta name="abstract" content="You can apply multiple constraints to a single document-type shell. However, there can be only one constraint for a given element or domain."/>
+<meta name="description" content="You can apply multiple constraints to a single document-type shell. However, there can be only one constraint for a given element or domain."/>
+<meta name="DC.subject" content="constraints, examples, applying multiple constraints, attribute, domains, constraint contribution to"/>
+<meta name="keywords" content="constraints, examples, applying multiple constraints, attribute, domains, constraint contribution to"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-replace-base-element-w-domain-extensions.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/coding-requirements.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="reference_cfb_ck4_5p"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Apply multiple constraints to a single document-type shell</title>
+</head>
+<body id="reference_cfb_ck4_5p">
+
+
+  <h1 class="title topictitle1">2.5.5.6.5 Example: Apply multiple constraints to a single document-type shell</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">You can apply multiple constraints to a single document-type shell. However, there can
+    be only one constraint for a given element or domain. </p>
+
+    <div class="example" id="reference_cfb_ck4_5p__example">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Here is a list of constraint modules and what they do:</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d12417e53" class="stentry" width="25%">File name</th>
+
+          <th valign="bottom" align="left" id="d12417e56" class="stentry" width="25%">What it constrains</th>
+
+          <th valign="bottom" align="left" id="d12417e59" class="stentry" width="25%">Details</th>
+
+          <th valign="bottom" align="left" id="d12417e62" class="stentry" width="25%">Contribution to the <code class="xmlatt">@domains</code> attribute</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d12417e53" class="stentry"><span class="ph filepath">example-TopicConstraint.mod</span></td>
+
+          <td valign="top" headers="d12417e56" class="stentry"><code class="xmlelement">&lt;topic&gt;</code></td>
+
+          <td valign="top" headers="d12417e59" class="stentry">
+            <ul class="ul">
+              <li class="li">Removes <code class="xmlelement">&lt;abstract&gt;</code></li>
+
+              <li class="li">Makes <code class="xmlelement">&lt;shortdesc&gt;</code> required</li>
+
+              <li class="li">Removes <code class="xmlelement">&lt;related-links&gt;</code></li>
+
+              <li class="li">Disallows topic nesting</li>
+
+            </ul>
+
+          </td>
+
+          <td valign="top" headers="d12417e62" class="stentry"><samp class="ph codeph">(topic basic-Topic-c)</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d12417e53" class="stentry"><span class="ph filepath">example-SectionConstraint.mod</span></td>
+
+          <td valign="top" headers="d12417e56" class="stentry"><code class="xmlelement">&lt;section&gt;</code></td>
+
+          <td valign="top" headers="d12417e59" class="stentry">
+            <ul class="ul">
+              <li class="li">Makes <code class="xmlatt">@id</code> required</li>
+
+              <li class="li">Removes <code class="xmlatt">@spectitle</code> attribute</li>
+
+            </ul>
+
+          </td>
+
+          <td valign="top" headers="d12417e62" class="stentry"><samp class="ph codeph">(topic idRequired-section-c)</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d12417e53" class="stentry"><span class="ph filepath">example-HighlightingDomainConstraint.mod</span></td>
+
+          <td valign="top" headers="d12417e56" class="stentry">Highlighting domain</td>
+
+          <td valign="top" headers="d12417e59" class="stentry">Reduces the highlighting domain elements to <code class="xmlelement">&lt;b&gt;</code> and
+              <code class="xmlelement">&lt;i&gt;</code></td>
+
+          <td valign="top" headers="d12417e62" class="stentry"><samp class="ph codeph">(topic hi-d basic-HighlightingDomain-c)</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d12417e53" class="stentry"><span class="ph filepath">example-PhConstraint.ent</span></td>
+
+          <td valign="top" headers="d12417e56" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d12417e59" class="stentry">Removes the <code class="xmlelement">&lt;ph&gt;</code> element</td>
+
+          <td valign="top" headers="d12417e62" class="stentry">(topic noPh-ph-c)</td>
+
+        </tr>
+</table>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">All of these constraints can be integrated into a single document-type shell for
+          <code class="xmlelement">&lt;topic&gt;</code>, since they constrain distinct element types and domains.
+        The constraint for the highlighting domain must be integrated before the "DOMAIN ENTITIES"
+        section, but the order in which the other three constraints are listed does not matter.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each constraint module provides a unique contribution to the <code class="xmlatt">@domains</code>
+        attribute. When integrated into the document-type shell for <code class="xmlelement">&lt;topic&gt;</code>,
+        the effective value of the domains attribute will include the following values, as well as
+        values for any other modules that are integrated into the document-type shell:</p>
+
+      <pre class="pre codeblock">(topic basic-Topic-c) (topic idRequired-section-c) (topic hi-d basic-HighlightingDomain-c) (topic noPh-ph-c)</pre>
+
+    </div>
+
+  </div>
+
+  
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-constraints.html" title="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells.">2.5.5.6 Examples: Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-replace-base-element-w-domain-extensions.html" title="In this scenario, an information architect wants to remove the ph element but allow the extensions of ph that exist in the highlighting, programming, software, and user interface domains.">2.5.5.6.4 Example: Replace a base element with the domain extensions</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/coding-requirements.html" title="This section collects all of the rules for creating modular DTD, RELAX NG, or XML Schema grammar files to represent DITA document types, specializations, and constraints.">2.6 Coding practices for DITA grammar files</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#reference_cfb_ck4_5p">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

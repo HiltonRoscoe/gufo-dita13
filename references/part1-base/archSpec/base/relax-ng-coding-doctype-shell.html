@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="RELAX NG: Coding requirements for document-type shells"/>
+<meta name="abstract" content="A document-type shell integrates one or more topic type or map type modules, zero or more domain modules, and zero or more constraint modules."/>
+<meta name="description" content="A document-type shell integrates one or more topic type or map type modules, zero or more domain modules, and zero or more constraint modules."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-coding-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-coding-element-types.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_rrq_p45_dn"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>RELAX NG: Coding requirements for document-type shells</title>
+</head>
+<body id="concept_rrq_p45_dn">
+
+
+  <h1 class="title topictitle1">2.6.4.2 RELAX NG: Coding requirements for document-type shells</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">A document-type shell integrates one or more topic type or map type modules, zero or
+    more domain modules, and zero or more constraint modules.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because RELAX NG modules are self-integrating, document-type shells only need to include
+      vocabulary modules. Unlike DTDs, there is no separate specification required in order to
+      integrate domain and nested topic elements into the base content models.
+      </p>
+
+    
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Root element declaration</dt>
+        <dd class="dd">
+          Document type shells use the RELAX NG start declaration to specify the root element of
+            the document type. The <code class="xmlelement">&lt;start&gt;</code> element defines one root element,
+            using a reference to a <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.element</samp> pattern.
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+            example:<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;ROOT ELEMENT DECLARATION&lt;/a:documentation&gt;
+  &lt;start combine="choice"&gt;
+    &lt;ref name="topic.element"/&gt;
+  &lt;/start&gt;
+&lt;/div&gt;</pre>
+</div>
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">DITA domains attribute</dt>
+        <dd class="dd">
+          The document-type shell must list the domain or structural modules that are named as
+            dependencies in the <code class="xmlatt">@domains</code> attribute value. Unlike DTDs, a default
+            value for <code class="xmlatt">@domains</code> cannot automatically be constructed using RELAX NG
+            facilities. Instead, the values used to construct <code class="xmlatt">@domains</code> are taken
+            from each vocabulary and constraint module, in addition to any domains contributions
+            based on constraints implemented within the shell. 
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+            example:<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;DOMAINS ATTRIBUTE&lt;/a:documentation&gt;
+  &lt;define name="domains-att"&gt;
+    &lt;optional&gt;
+      &lt;attribute name="domains"
+                 a:defaultValue="(topic hazard-d)
+                                 (topic hi-d)
+                                 (topic indexing-d)
+                                 (topic ut-d)
+                                 a(props deliveryTarget)"
+      /&gt;
+    &lt;/optional&gt;
+  &lt;/define&gt;
+&lt;/div&gt;</pre>
+</div>
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="concept_rrq_p45_dn__content-constraint"><!-- --></a>Content constraint integration</dt>
+        <dd class="dd">
+          The document-type shell must include any constraint modules. Constraint modules include
+            the module they override and override the patterns that they constrain directly in the
+            constraint module itself. Any module that is constrained in this section (including the
+            base topic or map modules) will be left out of the following section.
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, when the following constraint
+            is included for the task module, the task module itself will <em class="ph i">not</em> be included in
+            the shell; the task module itself is included within
+              <span class="ph filepath">strictTaskbodyConstraintMod.rng</span>:<pre class="pre codeblock">&lt;div&gt;
+&lt;a:documentation&gt;CONTENT CONSTRAINT INTEGRATION&lt;/a:documentation&gt;
+  &lt;include href="strictTaskbodyConstraintMod.rng"&gt;
+    &lt;define name="task-info-types"&gt;
+      &lt;ref name="task.element"/&gt;
+    &lt;/define&gt;            
+  &lt;/include&gt;
+&lt;/div&gt;</pre>
+</div>
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="concept_rrq_p45_dn__module-inclusion"><!-- --></a>Module inclusions</dt>
+        <dd class="dd">
+          The document-type shell must include any unconstrained domain or structural module. If
+            the top-level map or topic type is unconstrained, it is also included in this
+            section.
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+            example:<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;MODULE INCLUSIONS&lt;/a:documentation&gt;
+  &lt;include href="topicMod.rng"/&gt;
+  &lt;include href="highlightDomainMod.rng"/&gt;
+  &lt;include href="utilitiesDomainMod.rng"/&gt;
+  &lt;include href="indexingDomainMod.rng"/&gt;
+  &lt;include href="hazardstatementDomainMod.rng"/&gt;
+&lt;/div&gt;</pre>
+</div>
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="concept_rrq_p45_dn__constrain-domains-in-shell"><!-- --></a>Constraining domains in the shell</dt>
+        <dd class="dd">
+          Domains can be constrained to disallow some extension elements without the use of a
+            separate module file. This is done by overriding the base type pattern within the
+            reference to the domain module. In this case, the constraint represented by the pattern
+            redefinition still must be declared in the <code class="xmlatt">@domains</code> attribute; the
+              <code class="xmlatt">@domains</code> contribution should be documented in the document-type shell
+            with the constraint. There is not a designated section of the document-type shell for
+            this type of constraint; it can be placed either in <a class="xref" href="#concept_rrq_p45_dn__content-constraint">Content constraint integration</a> or <a class="xref" href="#concept_rrq_p45_dn__module-inclusion">Module inclusions</a>.
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example demonstrates the portion of a document type
+            shell that includes the highlight domain module while directly constraining that module
+            to remove the <code class="xmlelement">&lt;u&gt;</code> element. The
+              <code class="xmlelement">&lt;ditaarch:domainsContribution&gt;</code> element is used to document the
+              <code class="xmlatt">@domains</code> contribution for this constraint. </p>
+
+          <pre class="pre codeblock">
+  &lt;div&gt;
+    &lt;a:documentation&gt;MODULE INCLUSIONS&lt;/a:documentation&gt;
+    &lt;include href="topicMod.rng"/&gt;
+    &lt;include href="hazardstatementDomainMod.rng"/&gt;
+    &lt;include href="highlightDomainMod.rng"&gt;
+      &lt;ditaarch:domainsContribution
+        &gt;(topic hi-d-noUnderline-c)&lt;/ditaarch:domainsContribution&gt;
+      &lt;define name="u"&gt;
+        &lt;notAllowed&gt;&lt;/notAllowed&gt;
+      &lt;/define&gt;
+    &lt;/include&gt;
+    &lt;include href="indexingDomainMod.rng"/&gt;
+    &lt;include href="utilitiesDomainMod.rng"/&gt;
+  &lt;/div&gt;
+</pre>
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">ID-defining element overrides</dt>
+        <dd class="dd">
+          This section must declare any element in the document type that uses an
+              <code class="xmlatt">@id</code> attribute with an XML data type of "ID". This declaration is
+            required in order to avoid errors from RELAX NG parsers that would otherwise complain
+            about different uses of the <code class="xmlatt">@id</code> attribute. 
+
+          <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Typically, this section lists only a few elements, such as topic types or the
+              <code class="xmlelement">&lt;anchor&gt;</code> element, but it could include specializations that
+            constrain <code class="xmlatt">@id</code>. In addition, foreign vocabularies require you to include
+            exclusions for the namespaces used by those domains.</p>
+
+          <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, this section declares that
+              <code class="xmlelement">&lt;topic&gt;</code> and <code class="xmlelement">&lt;task&gt;</code> use an
+              <code class="xmlatt">@id</code> attribute with an XML data type of ID, along with any elements in
+            the SVG or MathML namespaces. Each of these is excluded from the "any" pattern by
+            placing them within the <code class="xmlelement">&lt;except&gt;</code> rule as shown
+            below:<pre class="pre codeblock">  &lt;div&gt;
+      &lt;a:documentation&gt; ID-DEFINING-ELEMENT OVERRIDES &lt;/a:documentation&gt;
+      &lt;define name="any"&gt;
+         &lt;zeroOrMore&gt;
+            &lt;choice&gt;
+               &lt;ref name="idElements"/&gt;
+               &lt;element&gt;
+                  &lt;anyName&gt;
+                     &lt;except&gt;
+                        &lt;name&gt;topic&lt;/name&gt;
+                        &lt;name&gt;task&lt;/name&gt;
+                        &lt;nsName ns="http://www.w3.org/2000/svg"/&gt;
+                        &lt;nsName ns="http://www.w3.org/1998/Math/MathML"/&gt;
+                     &lt;/except&gt;
+                  &lt;/anyName&gt;
+                  &lt;zeroOrMore&gt;
+                     &lt;attribute&gt;
+                        &lt;anyName/&gt;
+                     &lt;/attribute&gt;
+                  &lt;/zeroOrMore&gt;
+                  &lt;ref name="any"/&gt;
+               &lt;/element&gt;
+               &lt;text/&gt;
+            &lt;/choice&gt;
+         &lt;/zeroOrMore&gt;
+      &lt;/define&gt;
+  &lt;/div&gt;
+</pre>
+</div>
+
+        </dd>
+
+      
+    </dl>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-requirements.html" title="This section explains how to implement RELAX NG based document-type shells, specializations, and constraints.">2.6.4 RELAX NG coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-coding-overview.html" title="RELAX NG modules are self-integrating, which means that they automatically add to the content models and attribute sets they extend. This means that information architects do not have much work to do when assembling vocabulary modules and constraints into document type shells.">2.6.4.1 RELAX NG: Overview of coding requirements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-coding-element-types.html" title="Structural and domain vocabulary modules have the same coding requirements for element type declarations. Each RELAX NG vocabulary module consists of a single module file.">2.6.4.3 RELAX NG: Coding requirements for element type declarations</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_rrq_p45_dn">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

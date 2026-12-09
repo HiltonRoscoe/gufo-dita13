@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="map"/>
+<meta name="abstract" content="The map element describes the relationships among a set of resources, such as DITA topics. Maps consist of references to topics, maps, and other resources organized into hierarchies, groups, and tables. Maps express these relationships in a single common format that can be used for different outputs."/>
+<meta name="description" content="The map element describes the relationships among a set of resources, such as DITA topics. Maps consist of references to topics, maps, and other resources organized into hierarchies, groups, and tables. Maps express these relationships in a single common format that can be used for different outputs."/>
+<meta name="DC.subject" content="elements, basic map, map, maps, examples, overview"/>
+<meta name="keywords" content="elements, basic map, map, maps, examples, overview"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/basic-map-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/basic-map-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topicref.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="map"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>map</title>
+</head>
+<body id="map">
+
+
+<h1 class="title topictitle1">3.3.1.1 <code class="xmlelement">&lt;map&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;map&gt;</code> element describes the
+relationships among a set of resources, such as DITA topics. Maps
+consist of references to topics, maps, and other resources organized
+into hierarchies, groups, and tables. Maps express these relationships
+in a single common format that can be used for different outputs. </p>
+
+<div class="section" id="map__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The containing element for a map is the <code class="xmlelement">&lt;map&gt;</code>
+element. Within the map, use the <code class="xmlelement">&lt;topicref&gt;</code>
+element to add and organize references to the topics, and the <code class="xmlelement">&lt;topicgroup&gt;</code>
+and <code class="xmlelement">&lt;reltable&gt;</code> elements to provide non-hierarchical relationships.
+You can use the <code class="xmlelement">&lt;map&gt;</code> element to set default attribute values
+for all <code class="xmlelement">&lt;topicref&gt;</code> elements in the map.</p>
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A map describes
+the relationships among a set of DITA topics. The following are some
+examples of relationships that can be described in a map:<ul class="ul">
+<li class="li">Hierarchical (Parent/Child). Nested topics create a hierarchical
+relationship. The topic that does the nesting is the parent, and the
+topics that are nested are the children.</li>
+
+<li class="li">Ordered. Child topics can be labeled as having an ordered relationship,
+which means they are referenced in a definite sequence.</li>
+
+<li class="li">Family. Child topics can be labeled as having a family relationship,
+which means they all refer to each other.</li>
+
+</ul>
+</div>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When rendering a map, processors <span class="ph">might</span> make use of these
+        relationships, such as to create a Table of Contents (TOC), aggregate topics into a PDF
+        document, or create links between topics in output.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;title&gt;</code> element <span class="ph">can</span> optionally be used
+        to provide a title for the map (the <code class="xmlelement">&lt;title&gt;</code> element is preferred over
+        the <code class="xmlatt">@title</code> attribute). In some scenarios the title is purely informational,
+        and is present as an aid to the author. In other scenarios it <span class="ph">might</span> be useful or even required. For example, if a map is converted to Eclipse
+        Help, the Eclipse system will require a title for the resulting table of contents. In the
+          <code class="xmlelement">&lt;bookmap&gt;</code> specialization of <code class="xmlelement">&lt;map&gt;</code>, the
+          <code class="xmlelement">&lt;title&gt;</code> element provides a title for the book represented by that
+        map. In a map referenced by another map, the <code class="xmlelement">&lt;title&gt;</code> might be
+        discarded as topics from the submap are aggregated into a larger publication.</p>
+</div>
+
+<div class="section" id="map__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasem.html#cmbasem__map">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="map__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+map/map </p>
+</div>
+
+<div class="example" id="map__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, there are six <code class="xmlelement">&lt;topicref&gt;</code> elements. They are nested and
+        have a hierarchical relationship. The file <span class="ph filepath">bats.dita</span> is the parent
+        topic and the other topics are its children. The hierarchy could be used to generate a PDF,
+        a navigation pane in an information center, a summary of the topics, or related links
+        between the parent topic and its children.</p>
+<pre class="pre codeblock">&lt;map id="mybats"&gt;
+  &lt;title&gt;Bats&lt;/title&gt;
+  &lt;topicref href="bats.dita" type="topic"&gt;
+    &lt;topicref href="batcaring.dita" type="task"&gt;&lt;/topicref&gt;
+    &lt;topicref href="batfeeding.dita" type="task"&gt;&lt;/topicref&gt;
+    &lt;topicref href="batsonar.dita" type="concept"&gt;&lt;/topicref&gt;
+    &lt;topicref href="batguano.dita" type="reference"&gt;&lt;/topicref&gt;
+    &lt;topicref href="bathistory.dita" type="reference"&gt;&lt;/topicref&gt;
+  &lt;/topicref&gt;
+&lt;/map&gt;</pre>
+</div>
+
+<div class="section" id="map__attributes"><h2 class="title sectiontitle">Attributes</h2><div class="sectiondiv">
+                                        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p" id="map__d2978e1668">The following attributes are
+                                        available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a> (with a narrowed definition of <code class="xmlatt">@id</code>, given
+                                        below), <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a>, <a class="xref" href="../attributes/architecturalAttributes.html#arch-atts" title="The architectural attributes group includes a set of attributes defined for document level elements such as topic and map. These attributes are intended to provide information about the DITA namespace, what level of DITA is in use, and what vocabulary modules are in use.">Architectural attribute group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and the attributes defined below. This element also uses
+                                                <code class="xmlatt">@type</code>, <code class="xmlatt">@scope</code>, and
+                                                <code class="xmlatt">@format</code> from <a class="xref" href="../attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">Link relationship attribute group</a>.</p>
+
+                                        <dl class="dl">
+                                                
+                                                  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="map__d2978e1696"><!-- --></a><code class="xmlatt">@id</code></dt>
+                                                  <dd class="dd">Allows an ID to be specified for the map. Note
+                                                  that maps do not require IDs (unlike topics), and
+                                                  the map ID is not included in references to
+                                                  elements within a map. <span class="ph">This attribute is defined
+                                        with the XML Data Type ID.</span></dd>
+
+                                                
+                                                
+                                                  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="map__d2978e1707"><!-- --></a><code class="xmlatt">@anchorref</code></dt>
+                                                  <dd class="dd">Identifies a location within another map
+                                                  document where this map will be anchored.
+                                                  Resolution of the map is deferred until the final
+                                                  step in the delivery of any rendered content. For
+                                                  example,
+                                                  <samp class="ph codeph">anchorref="map1.ditamap#a1"</samp>
+                                                  allows the map with <code class="xmlatt">@anchorref</code> to
+                                                  be pulled into the location of the anchor point
+                                                  "a1" inside <span class="ph filepath">map1.ditamap</span> when
+                                                  <span class="ph filepath">map1.ditamap</span> is rendered for
+                                                  delivery.</dd>
+
+                                                
+                                                
+                                                  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="map__d2978e1729"><!-- --></a><code class="xmlatt">@title</code></dt>
+                                                  <dd class="dd">An identifying title for the map. May be used
+                                                  or ignored, depending on the capabilities of the
+                                                  display mechanism. Note that beginning with DITA
+                                                  1.1, the map can include a
+                                                  <code class="xmlelement">&lt;title&gt;</code> element, which is
+                                                  preferred over the <code class="xmlatt">@title</code>
+                                                  attribute.</dd>
+
+                                                
+                                        </dl>
+
+                                </div></div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/basic-map-elements.html" title="DITA maps are built from a few core elements that are used for referencing and organizing topics. The topicmeta element is also available to specify metadata for the map, for individual topics, or for groups of topics. Many elements inside topicmeta are also available inside the topic prolog.">3.3.1 Basic map elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/containers/basic-map-elements.html" title="DITA maps are built from a few core elements that are used for referencing and organizing topics. The topicmeta element is also available to specify metadata for the map, for individual topics, or for groups of topics. Many elements inside topicmeta are also available inside the topic prolog.">3.3.1 Basic map elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/topicref.html" title="The topicref element identifies a topic (such as a concept, task, or reference) or other resource. A topicref can contain other topicref elements, allowing you to express navigation or table-of-contents hierarchies, as well as implying relationships between a containing (parent) topicref and its children. You can set the collection type of a parent topicref to determine how its children are related to each other. You can also express relationships among topicref elements by using group and table structures (such as topicgroup and reltable). Relationships are expressed as links in the output; by default, each participant in a relationship has links to the other participants in that relationship.">3.3.1.2 topicref</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#map">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

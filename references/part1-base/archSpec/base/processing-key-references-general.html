@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Processing key references"/>
+<meta name="abstract" content="Key references can resolve as links, as text, or as both. Within a map, they also can be used to create or supplement information on a topic reference. This topic covers information that is common to all key processing, regardless of how the key is used."/>
+<meta name="description" content="Key references can resolve as links, as text, or as both. Within a map, they also can be used to create or supplement information on a topic reference. This topic covers information that is common to all key processing, regardless of how the key is used."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/links-between-maps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/processing-keyref-for-links.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="processing_key_references"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Processing key references</title>
+</head>
+<body id="processing_key_references">
+
+
+    <h1 class="title topictitle1">2.3.4.6 Processing key references</h1>
+
+    
+    <div class="body conbody"><p class="shortdesc">Key references can resolve as links, as text, or as both. Within a map, they also can
+        be used to create or supplement information on a topic reference. This topic covers
+        information that is common to all key processing, regardless of how the key is
+        used.</p>
+
+        <div class="section" id="processing_key_references__processing-undefined-keys"><h2 class="title sectiontitle">Processing of undefined keys</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If both <code class="xmlatt">@keyref</code> and <code class="xmlatt">@href</code> attributes are specified on
+                an element, the <code class="xmlatt">@href</code> value <dfn class="term RFC-2119">MUST</dfn> be used as a fallback address when the key name is
+                undefined. If both <code class="xmlatt">@conkeyref</code> and <code class="xmlatt">@conref</code> attributes
+                are specified on an element, the <code class="xmlatt">@conref</code> value <dfn class="term RFC-2119">MUST</dfn> be used as a fallback
+                address when the key name is undefined.</p>
+
+        </div>
+
+        <div class="section" id="processing_key_references__combining-attributes"><h2 class="title sectiontitle">Determining effective attributes on the key-referencing element</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The attributes that are common to the key-defining element and the key-referencing
+                element, other than the <code class="xmlatt">@keys</code>,<span class="ph">
+                    <code class="xmlatt">@processing-role</code>,</span> and <code class="xmlatt">@id</code> attributes, are
+                combined as for content references, including the special processing for the
+                    <code class="xmlatt">@xml:lang</code>, <code class="xmlatt">@dir</code>, and <code class="xmlatt">@translate</code>
+                attributes. There is no special processing associated with either the
+                    <code class="xmlatt">@locktitle</code> or the <code class="xmlatt">@lockmeta</code> attributes when
+                attributes are combined.</p>
+
+        </div>
+
+        <div class="section" id="processing_key_references__keys-and-condproc"><h2 class="title sectiontitle">Keys and conditional processing</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The effective key definitions for a key space might be affected by
+                conditional processing (filtering). Processors <dfn class="term RFC-2119">SHOULD</dfn> perform conditional processing before
+                determining the effective key definitions. However, processors might determine
+                effective key definitions before filtering. Consequently, different processors might
+                produce different effective bindings for the same map when there are key definitions
+                that might be filtered out based on their filtering attributes.</p>
+
+            <div class="note note"><span class="notetitle">Note:</span> In order to retain backwards compatibility with DITA 1.0 and 1.1,
+                the specification does not mandate a processing order for different DITA features.
+                This makes it technically possible to determine an effective key definition, resolve
+                references to that key definition, and then filter out the definition. However, the
+                preferred approach is to take conditional processing into account when resolving
+                keys, so that key definitions which are excluded by processing are not used in
+                resolving key references.</div>
+
+        </div>
+
+        <div class="section" id="processing_key_references__reusing-topic-across-scopes"><h2 class="title sectiontitle">Reusing a topic in multiple key scopes</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If a topic that contains key references is reused in multiple key scopes within a
+                given root map such that its references resolve differently <span class="ph">in</span> each use context, processors <dfn class="term RFC-2119">MUST</dfn> produce multiple copies of the source topic in
+                resolved output for each distinct set of effective key definitions that are
+                referenced by the topic. In such cases, authors can use the <code class="xmlatt">@copy-to</code>
+                attribute <span class="ph">to specify different source URIs for each reference to
+                    a topic.</span></p>
+
+        </div>
+
+        <div class="section" id="processing_key_references__error-conditions"><h2 class="title sectiontitle">Error conditions</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If a referencing element contains a key reference with an undefined
+                key, it is processed as if there were no key reference, and the value of the
+                    <code class="xmlatt">@href</code> attribute is used as the reference. If the
+                    <code class="xmlatt">@href</code> attribute is not specified, the element is not treated as
+                a navigation link. If it is an error for the element to be empty, an implementation
+                    <dfn class="term RFC-2119">MAY</dfn> give an error message;
+                it also <dfn class="term RFC-2119">MAY</dfn> recover from this
+                error condition by leaving the key reference element empty.</p>
+
+        </div>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/links-between-maps.html" title="A map can use scoped keys to reference keys that are defined in a different root map. This cross-deliverable addressing can support the production of deliverables that contain working links to other deliverables.">2.3.4.5 Cross-deliverable addressing and linking</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/processing-keyref-for-links.html" title="Keys can be used to create or redirect links and cross references. Keys also can be used to address resources such as images or videos. This topic explains how to evaluate key references on links and cross references to determine a link target.">2.3.4.7 Processing key references for navigation links and images</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#processing_key_references">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

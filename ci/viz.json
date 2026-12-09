@@ -1,0 +1,10 @@
+{
+  "title": "DITA 1.3",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "elements": "elements.ttl",
+    "attributes": "attributes.ttl",
+    "conformance": "conformance.ttl",
+    "alignment": "alignment.ttl"
+  }
+}

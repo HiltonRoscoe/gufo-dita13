@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="keyword"/>
+<meta name="abstract" content="The keyword element identifies a keyword or token, such as a single value from an enumerated list, the name of a command or parameter, product name, or a lookup key for a message."/>
+<meta name="description" content="The keyword element identifies a keyword or token, such as a single value from an enumerated list, the name of a command or parameter, product name, or a lookup key for a message."/>
+<meta name="DC.subject" content="elements, body, keyword"/>
+<meta name="keywords" content="elements, body, keyword"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/body-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/image.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/li.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="keyword"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>keyword</title>
+</head>
+<body id="keyword">
+
+
+<h1 class="title topictitle1">3.2.2.18 <code class="xmlelement">&lt;keyword&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;keyword&gt;</code> element identifies
+a keyword or token, such as a single value from an enumerated list,
+the name of a command or parameter, product name, or a lookup key
+for a message.</p>
+
+<div class="section" id="keyword__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A keyword contains any text that has a unique or key-like value, such as a product name. Where
+there is an element that has a better meaning for what you are describing, use that element. The
+<code class="xmlelement">&lt;keyword&gt;</code> element is a generic element; use it when no other element applies.
+The <code class="xmlelement">&lt;keyword&gt;</code> element can also be used to contain reusable text.</p>
+
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specific markup recommendations:<ul class="ul">
+<li class="li">Use <code class="xmlelement">&lt;apiname&gt;</code> for API names and <code class="xmlelement">&lt;cmdname&gt;</code> for
+command names.</li>
+
+<li class="li">Use <a class="xref" href="term.html" title="The term element identifies words that might have or require extended definitions or explanations."><code class="xmlelement">&lt;term&gt;</code></a> to indicate what you are
+defining with inline paragraph definitions.</li>
+
+<li class="li">Use <a class="xref" href="ph.html" title="The ph element is used to enclose a phrase for reuse or conditional processing (for example, when part of a paragraph applies to a particular audience). It can be used by specializations of DITA to create semantic markup for content at the phrase level, which then allows (but does not require) specific processing or formatting."><code class="xmlelement">&lt;ph&gt;</code></a> for general phrases when
+<code class="xmlelement">&lt;keyword&gt;</code> is not appropriate.</li>
+
+<li class="li">Use <code class="xmlelement">&lt;kwd&gt;</code> to indicate programming keywords in syntax diagrams and syntax
+phrases.</li>
+
+</ul>
+</div>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specialized elements derived from <code class="xmlelement">&lt;keyword&gt;</code>
+            <span class="ph">might</span> also have extended processing, such as different
+            formatting or automatic indexing. </p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">All <code class="xmlelement">&lt;keyword&gt;</code> or <code class="xmlelement">&lt;indexterm&gt;</code> elements in the
+               <code class="xmlelement">&lt;keywords&gt;</code> metadata element are considered part of the topic's
+            metadata and should be processed as appropriate for the given output medium.</p>
+
+         <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">While the <code class="xmlelement">&lt;keyword&gt;</code> element can be used inline, the <a class="xref" href="keywords.html" title="The keywords element contains a list of terms from a controlled or uncontrolled subject vocabulary that applies to the topic or map. The keywords can be used by a search engine. The keywords are marked up using the indexterm and/or keyword elements."><code class="xmlelement">&lt;keywords&gt;</code></a> element is not an
+            inline element. The <code class="xmlelement">&lt;keywords&gt;</code> element only appears in the
+               <code class="xmlelement">&lt;topicmeta&gt;</code> or <code class="xmlelement">&lt;prolog&gt;</code> elements; it is
+            used to specify keywords that apply to the topic.</p>
+</div>
+
+<div class="section" id="keyword__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasek.html#cmbasek__keyword">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="keyword__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/keyword </p>
+</div>
+
+<div class="example" id="keyword__example"><pre class="pre codeblock">&lt;p&gt;The &lt;keyword&gt;assert&lt;/keyword&gt; pragma statement allows messages to be passed
+to the emulator, pre-compiler, etc..&lt;/p&gt;
+&lt;p&gt;The &lt;keyword id="myProduct"&gt;AmazingProduct&lt;/keyword&gt; can make use of
+this feature to do really neat stuff.&lt;/p&gt;</pre>
+</div>
+
+<div class="section" id="keyword__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes
+                                are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>,
+                                        <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and <a class="xref" href="../attributes/thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."><code class="xmlatt">@keyref</code></a>.</p>
+
+   </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/body-elements.html" title="The body elements support the most common types of content authoring for topics: paragraphs, lists, phrases, figures, and other common types of exhibits in a document.">3.2.2 Body elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/image.html" title="Use the image element to include artwork or images in a DITA topic.">3.2.2.17 image</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/li.html" title="A li element is a single item in an ordered (ol) or unordered (ul) list. When a DITA topic is rendered, numbers and alpha characters are typically displayed with list items in ordered lists, while bullets and dashes are typically displayed with list items in unordered lists.">3.2.2.19 li</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#keyword">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

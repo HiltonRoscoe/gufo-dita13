@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Key scopes"/>
+<meta name="abstract" content="Key scopes enable map authors to specify different sets of key definitions for different map branches."/>
+<meta name="description" content="Key scopes enable map authors to specify different sets of key definitions for different map branches."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/keys-core-concepts.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/using-keys-for-addressing.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_nsb_nv4_3q"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Key scopes</title>
+</head>
+<body id="concept_nsb_nv4_3q">
+
+
+ <h1 class="title topictitle1">2.3.4.2 Key scopes</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Key scopes enable map authors to specify different sets of key definitions for different
+    map branches.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A key scope is defined by a <code class="xmlelement">&lt;map&gt;</code> or <code class="xmlelement">&lt;topicref&gt;</code>
+      element that specifies the <code class="xmlatt">@keyscope</code> attribute. The <code class="xmlatt">@keyscope</code>
+      attribute specifies the names of the scope, separated by spaces.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A key scope includes the following components:</p>
+
+    <ul class="ul">
+      <li class="li">The scope-defining element</li>
+
+      <li class="li">The elements that are contained by the scope-defining element, minus the elements that are
+        contained by child key scopes</li>
+
+      <li class="li">The elements that are referenced by the scope-defining element or its descendants, minus
+        the elements that are contained by child key scopes</li>
+
+    </ul>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If the <code class="xmlatt">@keyscope</code> attribute is specified on both a
+      reference to a DITA map and the root element of the referenced map, only one scope is created;
+      the submap does not create another level of scope hierarchy. The single key scope that results
+      from this scenario has multiple names; its names are the union of the values of the
+        <code class="xmlatt">@keyscope</code> attribute on the map reference and the root element of the submap.
+      This means that processors can resolve references to both the key scopes specified on the map
+      reference and the key scopes specified on the root element of the submap.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The root element of a root map always defines a key scope, regardless of whether a
+        <code class="xmlatt">@keyscope</code> attribute is present. All key definitions and key references exist
+      within a key scope, even if it is an unnamed, implicit key scope that is defined by the root
+      element in the root map.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each key scope has its own key space that is used to resolve the key references that occur
+      within the scope. The key space that is associated with a key scope includes all of the key
+      definitions within the key scope. This means that different key scopes can have different
+      effective key definitions:</p>
+
+    <ul class="ul">
+      <li class="li">A given key can be defined in one scope, but not another.</li>
+
+      <li class="li"> A given key also can be defined differently in different key scopes.</li>
+
+    </ul>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"> Key references in each key scope are resolved using the effective key definition that is
+      specified within its own key scope.</p>
+
+    
+    <div class="example" id="concept_nsb_nv4_3q__example-1"><h2 class="title sectiontitle">Example: Key scopes specified on both the map reference and the root element of the
+        submap</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the following scenario:</p>
+
+      <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Root map</span></div>
+        
+        <pre class="pre codeblock">&lt;map&gt;
+  &lt;mapref keyscope="A" href="installation.ditamap"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+      </div>
+
+      <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. <span class="ph filepath">installation.ditamap</span></span></div>
+        
+        <pre class="pre codeblock">&lt;map keyscope="B"&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+      </div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Only one key scope is created; it has key scope names of "A" and "B".</p>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/keys-core-concepts.html" title="The concepts described below are critical for a full understanding of keys and key processing.">2.3.4.1 Core concepts for working with keys</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/using-keys-for-addressing.html" title="For topic references, image references, and other link relationships, resources can be indirectly addressed by using the keyref attribute. For content reference relationships, resources can be indirectly addressed by using the conkeyref attribute.">2.3.4.3 Using keys for addressing</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_nsb_nv4_3q">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

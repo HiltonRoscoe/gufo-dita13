@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Extending a subject scheme"/>
+<meta name="abstract" content="You can extend a subject scheme by creating another subject scheme map and referencing the original map using a schemeref element. This enables information architects to add new relationships to existing subjects and extend enumerations of controlled values."/>
+<meta name="description" content="You can extend a subject scheme by creating another subject scheme map and referencing the original map using a schemeref element. This enables information architects to add new relationships to existing subjects and extend enumerations of controlled values."/>
+<meta name="DC.subject" content="examples, subjectScheme, extending a subject scheme"/>
+<meta name="keywords" content="examples, subjectScheme, extending a subject scheme"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-subjectScheme-maps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-subjectScheme-filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-subjectScheme-extension-upwards.dita.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_mgb_f5n_wp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Extending a subject scheme</title>
+</head>
+<body id="concept_mgb_f5n_wp">
+
+
+  <h1 class="title topictitle1">2.2.3.8.2 Example: Extending a subject scheme</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">You can extend a subject scheme by creating another subject scheme map and referencing
+    the original map using a <code class="xmlelement">&lt;schemeref&gt;</code> element. This enables information
+    architects to add new relationships to existing subjects and extend enumerations of controlled
+    values.</p>
+
+    <div class="example" id="concept_mgb_f5n_wp__example">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A company uses a common subject scheme map (<span class="ph filepath">baseOS.ditamap</span>) to set the
+        values for the <code class="xmlatt">@platform</code> attribute.</p>
+
+      <pre class="pre codeblock">&lt;subjectScheme&gt;
+  &lt;subjectdef keys="os" navtitle="Operating system"&gt;
+    &lt;subjectdef keys="linux" navtitle="Linux"&gt;
+      &lt;subjectdef keys="redhat" navtitle="RedHat Linux"/&gt;
+      &lt;subjectdef keys="suse" navtitle="SuSE Linux"/&gt;
+    &lt;/subjectdef&gt;
+    &lt;subjectdef keys="windows" navtitle="Windows"/&gt;
+    &lt;subjectdef keys="zos" navtitle="z/OS"/&gt;
+  &lt;/subjectdef&gt;
+  &lt;enumerationdef&gt;
+    &lt;attributedef name="platform"/&gt;
+    &lt;subjectdef keyref="os"/&gt;
+  &lt;/enumerationdef&gt;
+&lt;/subjectScheme&gt;</pre>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following subject scheme map extends the enumeration defined in
+          <span class="ph filepath">baseOS.ditamap</span>. It adds "macos" as a child of the existing "os"
+        subject; it also adds special versions of Windows as children of the existing "windows"
+        subject:</p>
+
+      <pre class="pre codeblock">&lt;subjectScheme&gt;
+  &lt;schemeref href="baseOS.ditamap"/&gt;
+  &lt;subjectdef keyref="os"&gt;
+    &lt;subjectdef keys="macos" navtitle="Macintosh"/&gt;
+    &lt;subjectdef keyref="windows"&gt;
+      &lt;subjectdef keys="winxp" navtitle="Windows XP"/&gt;
+      &lt;subjectdef keys="winvis" navtitle="Windows Vista"/&gt;
+    &lt;/subjectdef&gt;
+  &lt;/subjectdef&gt;
+&lt;/subjectScheme&gt;</pre>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that the references to the subjects that are defined in
+          <span class="ph filepath">baseOS.ditamap</span> use the <code class="xmlatt">@keyref</code> attribute. This avoids
+        duplicate definitions of the keys and ensures that the new subjects are added to the base
+        enumeration. </p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The effective result is the same as the following subject scheme map:</p>
+
+      <pre class="pre codeblock">&lt;subjectScheme&gt;
+  &lt;subjectdef keys="os" navtitle="Operating system"&gt;
+    &lt;subjectdef keys="linux" navtitle="Linux"&gt;
+      &lt;subjectdef keys="redhat" navtitle="RedHat Linux"/&gt;
+      &lt;subjectdef keys="suse" navtitle="SuSE Linux"/&gt;
+    &lt;/subjectdef&gt;
+    &lt;subjectdef keys="macos" navtitle="Macintosh"/&gt;
+    &lt;subjectdef keys="windows" navtitle="Windows"&gt;
+      &lt;subjectdef keys="winxp" navtitle="Windows XP"/&gt;
+      &lt;subjectdef keys="win98" navtitle="Windows Vista"/&gt;
+    &lt;/subjectdef&gt;
+    &lt;subjectdef keys="zos" navtitle="z/OS"/&gt;
+  &lt;/subjectdef&gt;
+  &lt;enumerationdef&gt;
+    &lt;attributedef name="platform"/&gt;
+    &lt;subjectdef keyref="os"/&gt;
+  &lt;/enumerationdef&gt;
+&lt;/subjectScheme&gt;</pre>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-subjectScheme-maps.html" title="This section contains examples and scenarios that illustrate the use of subject scheme maps.">2.2.3.8 Examples of subject scheme maps</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-subjectScheme-filtering.html" title="This scenario demonstrates how a processor evaluates attribute values when it performs conditional processing for an attribute that is bound to a set of controlled values.">2.2.3.8.1 Example: How hierarchies defined in a subject scheme map affect filtering</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-subjectScheme-extension-upwards.dita.html" title="You can broaden the scope of a subject category by creating a new subject scheme map that defines the original subject category as a child of a broader category.">2.2.3.8.3 Example: Extending a subject scheme upwards</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_mgb_f5n_wp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

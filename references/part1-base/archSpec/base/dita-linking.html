@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DITA linking"/>
+<meta name="abstract" content="DITA supports many different linking elements, but they all use the same set of attributes to describe relationships between content."/>
+<meta name="description" content="DITA supports many different linking elements, but they all use the same set of attributes to describe relationships between content."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditaaddressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/id.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/uri-based-addressing.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="dita-linking"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DITA linking</title>
+</head>
+<body id="dita-linking">
+
+
+  <h1 class="title topictitle1">2.3.2 DITA linking</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">DITA supports many different linking elements,
+    but they all use the same set of attributes to describe
+    relationships between content.</p>
+
+    <div class="section" id="dita-linking__uri"><h2 class="title sectiontitle">URI-based addressing</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">URI-based links are described by the following attributes.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@href</code></dt>
+          <dd class="dd">The <code class="xmlatt">@href</code> attribute specifies the URI of the resource that is being
+            addressed.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@format</code></dt>
+          <dd class="dd">The <code class="xmlatt">@format</code> attribute identifies the format of the resource being
+            addressed. For example, references to DITA topics are identified with
+              <samp class="ph codeph">format="dita"</samp>, whereas references to DITA maps use
+              <samp class="ph codeph">format="ditamap"</samp>. References to other types of content should use
+            other values for this attribute. By default, references to non-XML content use the
+            extension of the URI in the <code class="xmlatt">@href</code> attribute as the effective
+            format.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@scope</code></dt>
+          <dd class="dd">The <code class="xmlatt">@scope</code> attribute describes the closeness of the relationship
+            between the current document and the target resource. Resources in the same information
+            unit are considered <samp class="ph codeph">"local"</samp>; resources in the same system as the
+            referencing content but not part of the same information unit are considered
+              <samp class="ph codeph">"peer"</samp>; and resources outside the system, such as Web pages, are
+            considered <samp class="ph codeph">"external"</samp>.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@type</code></dt>
+          <dd class="dd">The <code class="xmlatt">@type</code> attribute is used on cross-references to describe the target
+            of the reference. Most commonly, the <code class="xmlatt">@type</code> attribute names the element
+            type being referenced when <samp class="ph codeph">format="dita"</samp>.</dd>
+
+        
+      </dl>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">These four attributes act as a unit, describing whatever link is established by the element
+        that carries them.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@format</code> and <code class="xmlatt">@scope</code> attributes are assigned default
+        values based on the URI that is specified in the <code class="xmlatt">@href</code> attribute. Thus they
+        rarely need to be explicitly specified in most cases. However, they can be useful in many
+        non-traditional linking scenarios or environments.</p>
+
+    </div>
+
+    <div class="section" id="dita-linking__keys"><h2 class="title sectiontitle">Indirect key-based addressing</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">DITA also supports indirect links and cross-references in which a DITA map assigns unique
+        names, or keys, to the resources being referenced by the publication. This is done using
+          <code class="xmlelement">&lt;topicref&gt;</code> elements that specify the <code class="xmlatt">@keys</code>
+        attribute. Using the <code class="xmlatt">@keyref</code> attribute, individual links, cross-references,
+        and images then reference resources by their keys instead of their URIs . Links defined
+        using <code class="xmlatt">@keyref</code> thus allow context-specific linking behavior. That is, the
+        links in a topic or map might resolve to one set of resources in one context, and a
+        completely different set of resources in another, without the need for any modifications to
+        the link markup.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When links are defined using <code class="xmlatt">@keyref</code>, values for the four linking
+        attributes described above are typically all specified (or given default values) on the key
+        defining element.</p>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/ditaaddressing.html" title="DITA provides two addressing mechanisms. DITA addresses either are direct URI-based addresses, or they are indirect key-based addresses. Within DITA documents, individual elements are addressed by unique identifiers specified on the id attribute. DITA defines two fragment-identifier syntaxes; one is the full fragment-identifier syntax, and the other is an abbreviated fragment-identifier syntax that can be used when addressing non-topic elements from within the same topic.">2.3 DITA addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/id.html" title="The id attribute assigns an identifier to DITA elements so that the elements can be referenced.">2.3.1 ID attribute</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/uri-based-addressing.html" title="Content reference and link relationships can be established from DITA elements by using URI references. DITA uses URI references in href, conref, and other attributes for all direct addressing of resources.">2.3.3 URI-based (direct) addressing</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#dita-linking">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

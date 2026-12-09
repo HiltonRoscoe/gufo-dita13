@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Link modification or removal"/>
+<meta name="abstract" content="This scenario outlines how different authors can effectively remove or modify a link element in a shared topic."/>
+<meta name="description" content="This scenario outlines how different authors can effectively remove or modify a link element in a shared topic."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-use-for-link-redirection.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-links-to-terms.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_gtj_df1_mp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Link modification or removal</title>
+</head>
+<body id="concept_gtj_df1_mp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.10 Example: Link modification or removal</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">This scenario outlines how different authors can <span class="ph">effectively</span>
+    remove or modify a <code class="xmlelement">&lt;link&gt;</code> element in a shared topic.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A company wants to use a shared topic for information about customer support. For most
+   products, the shared topic should include a link to a topic about extended warranties. But a
+   small number of products do not offer extended warranties.</p>
+
+  <ol class="ol">
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Team one creates the shared topic: <span class="ph filepath">customer-support.dita</span>. The topic
+     contains the following mark-up:</p>
+
+    <pre class="pre codeblock"> &lt;related-links&gt;
+  &lt;link keyref="extended-warranties" href="common/extended-warranties.dita"/&gt;
+ &lt;/related-links&gt;</pre>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The teams that need the link to the topic about extended warranties can reference the
+      <span class="ph filepath">customer-support.dita</span> topic in their DITA maps. When processed, the
+     related link in the topic resolves to the <span class="ph filepath">common/extended-warranties.dita</span>
+     topic.</p>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The teams that do not want the related link to the topic about extended warranties can
+          include a key definition in their DITA map that does not include an <code class="xmlatt">@href</code>
+          attribute, for example: </p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- ... --&gt;
+  &lt;keydef keys="extended-warranties"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When processed, the related link in the topic is not rendered.</p>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Yet another team wants to simply have a paragraph about extended warranties printed. They
+     define the key definition for "extended-warranties" as follows:</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- ... --&gt;
+  &lt;keydef keys="extended-warranties"/&gt;
+    &lt;topicmeta&gt;
+      &lt;linktext&gt;This product does not offer extended warranties.&lt;/linktext&gt;
+    &lt;/topicmeta&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When this team renders their content, there is no hyperlink in the output, just the text "<span class="ph">This</span> product does not offer extended warranties"
+          statement.</p>
+
+   </li>
+
+  </ol>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-key-use-for-link-redirection.html" title="This scenario outlines how different authors can redirect links to a common topic by using key definitions. This could apply to xref, link, or any elements (such as keyword or term) that become navigation links.">2.3.4.10.9 Example: Link redirection</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-keys-links-to-terms.html" title="The keyref attribute enables authors to specify that references to keywords or terms in a DITA topic can be rendered as a link to an associated resource.">2.3.4.10.11 Example: Links from term or keyword elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_gtj_df1_mp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Scoped key definitions for variable text"/>
+<meta name="abstract" content="Scoped key definitions can be used for variable text. This enables you to use the same DITA topic multiple times in a DITA map, and in each instance the variable text can resolve differently."/>
+<meta name="description" content="Scoped key definitions can be used for variable text. This enables you to use the same DITA topic multiple times in a DITA map, and in each instance the variable text can resolve differently."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-definition-for-variable-text.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-resolution-of-duplicate-key-definitions.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_b1c_mn1_mp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Scoped key definitions for variable text</title>
+</head>
+<body id="concept_b1c_mn1_mp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.3 Example: Scoped key definitions for variable text</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Scoped key definitions can be used for variable text. This enables you to use the same
+    DITA topic multiple times in a DITA map, and in each instance the variable text can resolve
+    differently.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The Acme Tractor Company produces two models of tractor: X and Y. Their product manual contains
+      sets of instructions for each model. While most maintenance procedures are different for each
+      model, the instructions for changing the oil are identical for both model X and model Y. The
+      company policies call for including the specific model number in each topic, so a generic
+      topic that could be used for both models is not permitted.</p>
+
+  <ol class="ol">
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The authoring team references the model information in the
+      <span class="ph filepath">changing-the-oil.dita</span> topic by using the following mark-up:</p>
+
+    <pre class="pre codeblock">&lt;keyword keyref="model"/&gt;</pre>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The information architect examines the root map for the manual, and decides how to define key
+          scopes. Originally, the map looked like the following:</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- Model X: Maintenance procedures --&gt;
+  &lt;topicref href="model-x-procedures.dita"&gt;
+    &lt;topicref href="model-x/replacing-a-tire.dita"/&gt;
+    &lt;topicref href="model-x/adding-fluid.dita"/&gt;
+  &lt;/topicref&gt;
+
+&lt;!-- Model Y: Maintenance procedures --&gt;
+  &lt;topicref href="model-y-procedures.dita"&gt;
+    &lt;topicref href="model-y/replacing-a-tire.dita"/&gt;
+    &lt;topicref href="model-y/adding-fluid.dita"/&gt;
+  &lt;/topicref&gt;
+&lt;/map&gt;</pre>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The information architect wraps each set of procedures in a
+      <code class="xmlelement">&lt;topicgroup&gt;</code> element and sets the <code class="xmlatt">@keyscope</code>
+     attribute.</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- Model X: Maintenance procedures --&gt;
+  &lt;topicgroup <strong class="ph b">keyscope="model-x"</strong>&gt;
+    &lt;topicref href="model-x-procedures.dita"&gt;
+      &lt;topicref href="model-x/replacing-a-tire.dita"/&gt;
+      &lt;topicref href="model-x/adding-fluid.dita"/&gt;
+    &lt;/topicref&gt;
+  &lt;/topicgroup&gt;
+
+&lt;!-- Model Y: Maintenance procedures --&gt;
+  &lt;topicgroup <strong class="ph b">keyscope="model-y"</strong>&gt;
+    &lt;topicref href="model-y-procedures.dita"&gt;
+      &lt;topicref href="model-y/replacing-a-tire.dita"/&gt;
+      &lt;topicref href="model-y/adding-fluid.dita"/&gt;
+    &lt;/topicref&gt;
+  &lt;/topicgroup&gt;
+&lt;/map&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This defines the key scopes for each set of procedures.</p>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The information architect then adds key definitions to each set of procedures, as well as a
+     reference to the <span class="ph filepath">changing-the-oil.dita</span> topic.</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- Model X: Maintenance procedures --&gt;
+  &lt;topicgroup keyscope="model-x"&gt;
+    <strong class="ph b">&lt;keydef keys="model"&gt;
+      &lt;topicmeta&gt;
+        &lt;linktext&gt;X&lt;/linktext&gt;
+      &lt;/topicmeta&gt;
+    &lt;/keydef&gt;</strong>
+    &lt;topicref href="model-x-procedures.dita"&gt;
+      &lt;topicref href="model-x/replacing-a-tire.dita"/&gt;
+      &lt;topicref href="model-x/adding-fluid.dita"/&gt;
+      <strong class="ph b">&lt;topicref href="common/changing-the-oil.dita"/&gt;</strong>
+    &lt;/topicref&gt;
+  &lt;/topicgroup&gt;
+
+&lt;!-- Model Y: Maintenance procedures --&gt;
+  &lt;topicgroup keyscope="model-y"&gt;
+    <strong class="ph b">&lt;keydef keys="model"&gt;
+      &lt;topicmeta&gt;
+        &lt;linktext&gt;Y&lt;/linktext&gt;
+      &lt;/topicmeta&gt;
+    &lt;/keydef&gt;</strong>
+    &lt;topicref href="model-y-procedures.dita"&gt;
+      &lt;topicref href="model-y/replacing-a-tire.dita"/&gt;
+      &lt;topicref href="model-y/adding-fluid.dita"/&gt;
+      <strong class="ph b">&lt;topicref href="common/changing-the-oil.dita"/&gt;</strong>
+    &lt;/topicref&gt;
+  &lt;/topicgroup&gt;
+&lt;/map&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the DITA map is processed, the <span class="ph filepath">changing-the-oil.dita</span> topic is
+          rendered twice. The model variable is rendered differently in each instance, using the
+          text as specified in the scoped key definition. <span class="ph">Without key scopes, the first key
+            definition would win, and "model "X" would be used in all topics.</span></p>
+
+   </li>
+
+  </ol>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-key-definition-for-variable-text.html" title="Key definitions can be used to store variable text, such as product names and user-interface labels. Depending on the key definition, the rendered output might have a link to a related resource.">2.3.4.10.2 Examples: Key definitions for variable text</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-resolution-of-duplicate-key-definitions.html" title="In this scenario, a DITA map contains duplicate key definitions. How a processor finds the effective key definition depends on document order and the effect of filtering applied to the key definitions.">2.3.4.10.4 Example: Duplicate key definitions within a single map</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_b1c_mn1_mp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

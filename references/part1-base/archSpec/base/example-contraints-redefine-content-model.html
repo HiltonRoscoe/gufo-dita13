@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Redefine the content model for the topic element"/>
+<meta name="abstract" content="In this scenario, an information architect for Acme, Incorporated wants to redefine the content model for the topic document type. She wants to omit the abstract element and make the shortdesc element required; she also wants to omit the related-links element and disallow topic nesting."/>
+<meta name="description" content="In this scenario, an information architect for Acme, Incorporated wants to redefine the content model for the topic document type. She wants to omit the abstract element and make the shortdesc element required; she also wants to omit the related-links element and disallow topic nesting."/>
+<meta name="DC.subject" content="constraints, examples, redefining the content model"/>
+<meta name="keywords" content="constraints, examples, redefining the content model"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-redefine-content-model-attributes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="reference_cfb_ck4_5p"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Redefine the content model for the topic element</title>
+</head>
+<body id="reference_cfb_ck4_5p">
+
+
+  <h1 class="title topictitle1">2.5.5.6.1 Example: Redefine the content model for the <code class="xmlelement">&lt;topic&gt;</code> element</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">In this scenario, an information architect for Acme, Incorporated wants to redefine the
+    content model for the topic document type. She wants to omit the
+      <code class="xmlelement">&lt;abstract&gt;</code> element and make the <code class="xmlelement">&lt;shortdesc&gt;</code>
+    element required; she also wants to omit the <code class="xmlelement">&lt;related-links&gt;</code> element and
+    disallow topic nesting.</p>
+
+    <div class="example" id="reference_cfb_ck4_5p__example">
+      <ol class="ol">
+        <li class="li">She creates a .mod file using the following naming conventions:
+              <span class="ph filepath"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">qualifer</span><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">Tagname</span>Constraint.mod</span>,
+          where <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">qualifer</span> is a string the describes the constraint, and
+            <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">Tagname</span> is the element type name with an initial capital. Her
+          contraint module is named <span class="ph filepath">acme-TopicConstraint.mod</span>.</li>
+
+        <li class="li">She adds the following content to
+          <span class="ph filepath">acme-TopicConstraint.mod</span>:<pre class="pre codeblock">
+&lt;!-- ============================================================= --&gt;
+&lt;!--                    CONSTRAINED TOPIC ENTITIES                 --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!-- Declares the entity for the constraint module and defines     --&gt;
+&lt;!-- its contribution to the @domains attribute.                   --&gt;
+
+&lt;!ENTITY topic-constraints     
+  "(topic basic-Topic-c)"
+&gt;
+
+&lt;!-- Declares the entities referenced in the constrained content  --&gt;
+&lt;!-- model.                                                       --&gt;
+
+&lt;!ENTITY % title            "title"&gt;
+&lt;!ENTITY % titlealts        "titlealts"&gt;
+&lt;!ENTITY % shortdesc        "shortdesc"&gt;
+&lt;!ENTITY % prolog           "prolog"&gt;
+&lt;!ENTITY % body             "body"&gt;
+
+&lt;!-- Defines the constrained content model for &lt;topic&gt;.            --&gt;
+
+&lt;!ENTITY % topic.content
+                       "((%title;), 
+                         (%titlealts;)?,
+                         (%shortdesc;), 
+                         (%prolog;)?, 
+                         (%body;)?)"
+&gt;</pre>
+</li>
+
+        <li class="li">She then integrates the constraint module into her document-type shell for topic by
+          adding the following section above the "TOPIC ELEMENT INTEGRATION"
+          comment:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                    CONTENT CONSTRAINT INTEGRATION             --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY % topic-constraints-c-def  
+  PUBLIC "-//ACME//ELEMENTS DITA Topic Constraint//EN" 
+  "acme-TopicConstraint.mod"&gt;
+%topic-constraints-c-def;</pre>
+</li>
+
+        <li class="li">She then adds the constraint to the list of domains and constraints that need to be
+          included in the value of the <code class="xmlatt">@domains</code> attribute for
+            <code class="xmlelement">&lt;topic&gt;</code>:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY included-domains 
+                          "&amp;hi-d-att; 
+                           &amp;ut-d-att; 
+                           &amp;indexing-d-att;
+                           <strong class="ph b">&amp;topic-constraints;</strong>
+  "
+&gt;</pre>
+</li>
+
+        <li class="li">After updating the <span class="ph filepath">catalog.xml</span> file to include the new constraints
+          file, her work is done.</li>
+
+      </ol>
+
+    </div>
+
+  </div>
+
+  
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-constraints.html" title="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells.">2.5.5.6 Examples: Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/examples-constraints.html" title="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells.">2.5.5.6 Examples: Constraints</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-redefine-content-model-attributes.html" title="In this scenario, an information architect wants to redefine the attributes for the section element. He wants to make the id attribute required and omit the spectitle attribute.">2.5.5.6.2 Example: Constrain attributes for the section element</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#reference_cfb_ck4_5p">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

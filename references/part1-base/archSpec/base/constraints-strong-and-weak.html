@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Weak and strong constraints"/>
+<meta name="abstract" content="Constraints can be classified into two categories: Weak and strong. This classification determines whether processors enforce strict compatibility during conref or conkeyref resolution."/>
+<meta name="description" content="Constraints can be classified into two categories: Weak and strong. This classification determines whether processors enforce strict compatibility during conref or conkeyref resolution."/>
+<meta name="DC.subject" content="constraints, compatibility checking, compatibility enforcement, weak and strong, attribute, domains, constraint compatibility, processing expectations, checking of constraint compatibility, enforcing constraint compatibility, strong constraints, weak constraints"/>
+<meta name="keywords" content="constraints, compatibility checking, compatibility enforcement, weak and strong, attribute, domains, constraint compatibility, processing expectations, checking of constraint compatibility, enforcing constraint compatibility, strong constraints, weak constraints"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-processing-interoperability.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-conref-compatibility.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_ofy_pmz_vq"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Weak and strong constraints</title>
+</head>
+<body id="concept_ofy_pmz_vq">
+
+
+ <h1 class="title topictitle1">2.5.5.4 Weak and strong constraints</h1>
+
+ 
+ 
+  <div class="body conbody"><p class="shortdesc">Constraints can be classified into two categories: Weak and strong. This classification
+    determines whether processors enforce strict compatibility during <code class="xmlatt">@conref</code> or
+      <code class="xmlatt">@conkeyref</code> resolution.</p>
+
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Strong constraints</dt>
+        <dd class="dd">Constraints for which processors enforce strict compatibility during
+            <code class="xmlatt">@conref</code> or <code class="xmlatt">@conkeyref</code> resolution.</dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Weak constraints</dt>
+        <dd class="dd">Constraints for which a processor does not enforce strict compatibility during
+            <code class="xmlatt">@conref</code> or <code class="xmlatt">@conkeyref</code> resolution.</dd>
+
+      
+    </dl>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">By default, constraints are weak unless they are explicitly designated as strong. </p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Any constraint declaration can designate a constraint as strong. A constraint can be
+      designated as strong by prefixing the letter "s" to the domains attribute contribution, for
+      example, <samp class="ph codeph">"s(topic task strictTaskbody-c)"</samp>. Processors also can be configured
+      to treat all constraints as strong.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following behavior is expected of processors:</p>
+
+    <ul class="ul">
+      <li class="li">Processors <dfn class="term RFC-2119">MAY</dfn> perform constraint
+        compatibility checking.</li>
+
+      <li class="li">If processors perform constraint compatibility checking, they <dfn class="term RFC-2119">SHOULD</dfn> enforce strict compatibility for strong constraints.</li>
+
+      <li class="li">Processors <dfn class="term RFC-2119">MAY</dfn> have an option for
+        configuring whether all constraints are treated as strong constraints.</li>
+
+    </ul>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/constraints.html" title="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types.">2.5.5 Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/constraints-processing-interoperability.html" title="Because constraints can make optional elements required, documents that use the same vocabulary modules might have incompatible constraints. Thus the use of constraints can affect the ability for content from one topic or map to be used in another topic or map.">2.5.5.3 Constraints, processing, and interoperability</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/constraints-conref-compatibility.html" title="To determine compatibility between two document instances, a conref processor checks the domains attribute to confirm whether the referencing document has a superset of the vocabulary modules in the referenced document. If one or both of the document instances are constrained, the conref processor checks to confirm the compatibility of the constraints.">2.5.5.5 Conref compatibility with constraints</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_ofy_pmz_vq">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

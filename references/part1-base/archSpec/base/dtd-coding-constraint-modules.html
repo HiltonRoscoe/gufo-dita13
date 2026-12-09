@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DTD: Coding requirements for constraint modules"/>
+<meta name="abstract" content="A structural constraint module defines the constraints for a map or topic element type. A domain constraint module defines the constraints for an element or attribute domain."/>
+<meta name="description" content="A structural constraint module defines the constraints for a map or topic element type. A domain constraint module defines the constraints for an element or attribute domain."/>
+<meta name="DC.subject" content="coding requirements, DTD, constraints, coding requirements, integrating into document type shells, domain constraint modules, coding requirements, file names, domain constraint modules, structural constraint modules, structural constraint modules"/>
+<meta name="keywords" content="coding requirements, DTD, constraints, coding requirements, integrating into document type shells, domain constraint modules, coding requirements, file names, domain constraint modules, structural constraint modules, structural constraint modules"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-attribute-domains.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-requirements.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="constraintsDomainDesignPattern-dtd"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DTD: Coding requirements for constraint modules</title>
+</head>
+<body id="constraintsDomainDesignPattern-dtd">
+
+
+  <h1 class="title topictitle1">2.6.3.7 DTD: Coding requirements for constraint modules</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">A structural constraint module defines the constraints for a map or topic element type.
+    A domain constraint module defines the constraints for an element or attribute
+    domain.</p>
+
+    <div class="section" id="constraintsDomainDesignPattern-dtd__structural"><h2 class="title sectiontitle">Structural constraint modules</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Structural constraint modules have the following requirements:</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@domains</code> contribution entity name and value</dt>
+          <dd class="dd">The constraint module should contain a declaration for a text entity with the name
+                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>-constraints</samp>, where
+              <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span> is the name of the element type to which the constraints
+            apply. The value of the text entity is the <code class="xmlatt">@domains</code> attribute
+            contribution for the module; see <a class="xref" href="specialization-domains-attribute.html" title="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences.">domains attribute rules and syntax</a>
+            for details on how to construct this value. <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the
+              following text entity provides the declaration for the strict task constraint that is
+              shipped with the DITA
+              standard.<pre class="pre codeblock">&lt;!ENTITY taskbody-constraints     
+  "(topic task strictTaskbody-c)"
+&gt;</pre>
+</div>
+</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">The <samp class="ph codeph"><span class="keyword varname">tagname</span>.attributes</samp> parameter entity</dt>
+          <dd class="dd">
+            When the attribute set for an element is constrained, there <span class="ph">must</span> be a declaration of the
+                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attributes</samp> parameter entity that defines
+              the constrained attributes.
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following parameter
+              entity defines a constrained set of attributes for the <code class="xmlelement">&lt;note&gt;</code>
+              element that removes most of the values defined for <code class="xmlatt">@type</code>, and also
+              removes <code class="xmlatt">@spectitle</code> and <code class="xmlatt">@othertype</code>:</p>
+
+            <pre class="pre codeblock">&lt;!ENTITY % note.attributes  
+       "type  (attention | caution | note ) #IMPLIED
+        %univ-atts;
+        outputclass  CDATA  #IMPLIED"&gt;</pre>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">The <samp class="ph codeph"><span class="keyword varname">tagname</span>.content</samp> parameter entity</dt>
+          <dd class="dd">
+            <span class="ph">When the content model for an element is constrained,</span>
+              there <span class="ph">must</span> be a declaration of the
+                  <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.content</samp> parameter entity that defines
+              the constrained content model.
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following parameter entity defines a more
+              restricted content model for <code class="xmlelement">&lt;topic&gt;</code>, in which the
+                <code class="xmlelement">&lt;shortdesc&gt;</code> element is
+              required.<pre class="pre codeblock">&lt;!ENTITY % topic.content 
+
+  "((%title;), 
+    (%titlealts;)?, 
+    (%shortdesc;), 
+    (%prolog;)?, 
+    (%body;)?, 
+    (%topic-info-types;)*)"
+&gt;</pre>
+</div>
+
+          </dd>
+
+        
+      </dl>
+
+    </div>
+
+    <div class="section" id="constraintsDomainDesignPattern-dtd__domain"><h2 class="title sectiontitle">Domain constraint modules</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Domain constraint modules have the following requirements:</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@domains</code> contribution entity name and value</dt>
+          <dd class="dd">
+            The constraint module should contain a declaration for a text entity with the name
+                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">domain</span>Domain-constraints</samp>, where
+                <span class="ph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">domain</span> is the name of the domain to which
+            the constraints apply, for example, "Highlighting" or "Programming".</span> The value
+              of the text entity is the <code class="xmlatt">@domains</code> attribute contribution for the
+              module; see <a class="xref" href="specialization-domains-attribute.html" title="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences.">domains attribute rules and syntax</a> for details on how to
+              construct this value. 
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following text entity provides
+              the declaration for a constraint module that restricts the highlighting domain:</p>
+
+            <pre class="pre codeblock">&lt;!ENTITY HighlightingDomain-constraints     
+  "(topic hi-d basic-HighlightingDomain-c)"
+&gt;</pre>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Parameter entity</dt>
+          <dd class="dd">
+            <span class="ph">When the set of extension elements are restricted, there
+                must</span> be a parameter entity that defines the constrained content model.
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following
+              parameter entity restricts the highlighting domain to <code class="xmlelement">&lt;b&gt;</code> and
+                <code class="xmlelement">&lt;i&gt;</code>:</p>
+
+            <pre class="pre codeblock">
+&lt;!ENTITY % HighlightingDomain-c-ph     "b | i"  &gt;</pre>
+
+          </dd>
+
+        
+      </dl>
+
+    </div>
+
+    <div class="section" id="constraintsDomainDesignPattern-dtd__remove-base-element"><h2 class="title sectiontitle">Constraining to replace a base element with domain extensions</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When element domains are used to extend a base element, those extensions can be used to
+        replace the base element. This form of constraint is done inside the document-type
+        shell.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Within a document-type shell, <a class="xref" href="dtd-coding-doctype-shell.html#shell-dtd-coding-reqs__domain-extensions">domain
+          extensions</a> are implemented by declaring an entity for a base element. The value of
+        the entity can omit any base element types from which the other element types that are
+        listed are specialized. Omitting a base type constitutes a form of constraint; as with any
+        other constraint, this form of constraint must contribute a token to the
+          <code class="xmlatt">@domains</code> attribute. That token can be defined in a module file (which does
+        not define any other entities or values), or the token can be placed directly into the
+        document-type shell definition for the <samp class="ph codeph">included-domains</samp> entity.</p>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the <code class="xmlelement">&lt;pre&gt;</code> base type
+        is removed from the entity declaration, effectively allowing only specializations of
+          <code class="xmlelement">&lt;pre&gt;</code> but not <code class="xmlelement">&lt;pre&gt;</code> itself. This omission
+        would require the use of a <code class="xmlatt">@domains</code> contribution token within the
+          <samp class="ph codeph">included-domains</samp> entity.<pre class="pre codeblock">&lt;!ENTITY % pre
+    "%pr-d-pre; | 
+     %sw-d-pre; | 
+     %ui-d-pre;"&gt;</pre>
+</div>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-attribute-domains.html" title="The vocabulary modules that define attribute domains have additional coding requirements. The module must include a parameter entity for the new attribute, which can be referenced in document-type shells, as well as a text entity that specifies the contribution to the domains attribute for the attribute domain.">2.6.3.6 DTD: Coding requirements for attribute domain modules</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-requirements.html" title="This section explains how to implement RELAX NG based document-type shells, specializations, and constraints.">2.6.4 RELAX NG coding requirements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#constraintsDomainDesignPattern-dtd">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="anchorkey"/>
+<meta name="abstract" content="The anchorkey element allows an author to define a conref target that will be resolved dynamically when rendered for an end user of the content. This element is useful when doing an initial process of the DITA content prior to final rendering of the content; it allows specified keys to be preserved after that process, and conref relationships which use that key will not be resolved during that initial process."/>
+<meta name="description" content="The anchorkey element allows an author to define a conref target that will be resolved dynamically when rendered for an end user of the content. This element is useful when doing an initial process of the DITA content prior to final rendering of the content; it allows specified keys to be preserved after that process, and conref relationships which use that key will not be resolved during that initial process."/>
+<meta name="DC.subject" content="anchorkey, delayed conref domain"/>
+<meta name="keywords" content="anchorkey, delayed conref domain"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/delayconref-d.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/anchorid.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/domain-elements.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="anchorkey"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>anchorkey</title>
+</head>
+<body id="anchorkey">
+
+
+<h1 class="title topictitle1">3.4.3.3 <code class="xmlelement">&lt;anchorkey&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;anchorkey&gt;</code> element allows an author to define a
+      <code class="xmlatt">@conref</code> target that will be resolved dynamically when rendered for an end user
+    of the content. This element is useful when doing an initial process of the DITA content prior
+    to final rendering of the content; it allows specified keys to be preserved after that process,
+    and conref relationships which use that key will not be resolved during that initial
+    process.</p>
+
+<div class="section" id="anchorkey__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a <code class="xmlatt">@keyref</code> attribute is specified on an <code class="xmlelement">&lt;anchorkey&gt;</code>
+        element, it indicates that any conref relationships using that key will not be resolved.
+        Applications that support run-time resolution of <code class="xmlatt">@conref</code> with keys will then
+        be able to dynamically resolve this <code class="xmlatt">@conref</code> at display time.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">There is no difference between specifying <code class="xmlelement">&lt;anchorkey&gt;</code> within a map (in
+          <code class="xmlelement">&lt;topicmeta&gt;</code>) and specifying <code class="xmlelement">&lt;anchorkey&gt;</code>
+        within a topic. In both cases, processors are instructed to delay resolution of that key for
+        the current set of information. However, the best practice is to only use
+          <code class="xmlelement">&lt;anchorkey&gt;</code> within a map. If it is specified in a topic, that topic
+        will define a usage for the key for every user of that topic. This makes the topic less
+        portable, because users that do not want to delay resolution of that specific key will not
+        be able to include the topic in their information.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Many publishing systems for which DITA is
+        used as a source format do not have a way to dynamically resolve content references; those
+        systems will not see any benefit from this element. When DITA is used for those systems,
+        behaviors related to this element <span class="ph">are</span> ignored.</p>
+</div>
+
+<div class="section" id="anchorkey__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasea.html#cmbasea__anchorkey">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="anchorkey__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">+
+topic/keyword delay-d/anchorkey </p>
+</div>
+
+<div class="example" id="anchorkey__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, a set of information contains multiple components. Some references to component
+        A use keys rather than a direct reference, so that <code class="xmlatt">@conref</code> can be redirected
+        to a different component when component A is not installed. The keys <span class="ph">might</span> be exported, in addition to the IDs, so that some
+        references become bound to the actual component while other references <span class="ph">might</span> be redirected.</p>
+<pre class="pre codeblock">&lt;map&gt;
+  &lt;topicref keys="componentAconfig commonconfig" 
+            href="componentA/configA.dita#configA"&gt;
+    &lt;topicmeta&gt;
+      &lt;exportanchors&gt;
+        &lt;anchorkey keyref="commonconfig"/&gt;
+        &lt;anchorid id="step1"/&gt;
+        &lt;anchorid id="step2"/&gt;
+      &lt;/exportanchors&gt;
+    &lt;/topicmeta&gt;
+  &lt;/topicref&gt;
+&lt;/map&gt;</pre>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@keys</code> attributes declares two distinct keys that <span class="ph">can</span> be used to refer to this topic (componentAconfig and commonconfig). Only the
+        second is preserved using <code class="xmlelement">&lt;anchorkey&gt;</code>. A task topic from another
+        component <span class="ph">might</span> reuse steps within this topic in a variety of
+        ways.</p>
+<pre class="pre codeblock">&lt;steps&gt;
+  &lt;step conkeyref="componentAconfig/step1"&gt;&lt;cmd/&gt;&lt;/step&gt;
+  &lt;step conkeyref="componentAconfig/step1.5"&gt;&lt;cmd/&gt;&lt;/step&gt;
+  &lt;step conkeyref="commonconfig/step2"&gt;&lt;cmd/&gt;&lt;/step&gt;
+  &lt;step conkeyref="commonconfig/step2.5"&gt;&lt;cmd/&gt;&lt;/step&gt;
+  &lt;step&gt;&lt;cmd&gt;And that is the end of that&lt;/cmd&gt;&lt;/step&gt;
+&lt;/steps&gt;</pre>
+<ul class="ul">
+<li class="li">The componentAconfig key is not preserved, so the first <code class="xmlelement">&lt;step&gt;</code> becomes
+            <samp class="ph codeph">&lt;step
+            conref="componentA/configA.dita#configA/step1"&gt;&lt;cmd/&gt;&lt;/step&gt;</samp>. At that
+          point the <code class="xmlelement">&lt;anchorid&gt;</code> element instructs the step1 ID to be
+          preserved; for runtime applications which support it, this relationship will be preserved
+          in the processed DITA output.</li>
+
+<li class="li">The second <code class="xmlelement">&lt;step&gt;</code> with the same key becomes <samp class="ph codeph">&lt;step
+            conref="componentA/configA.dita#configA/step1.5"&gt;&lt;cmd/&gt;&lt;/step&gt;</samp>. However,
+          conref relationships to step1.5 are not preserved, so this conref should be resolved into
+          static content.</li>
+
+<li class="li">For <code class="xmlelement">&lt;step&gt;</code> three, the map instructs that both the key commonconfig and
+          the ID step2 should be preserved in any content generated for this DITA topic. For formats
+          that support runtime resolution through keys, a process must convert the
+            <code class="xmlatt">@conkeyref</code> value into an equivalent value for that format.</li>
+
+<li class="li">Although resolution for the key used in <code class="xmlelement">&lt;step&gt;</code> four is delayed, the
+          specific element that is referenced should not be delayed. Thus the fourth step becomes
+            <samp class="ph codeph">&lt;step
+            conref="componentA/configA.dita#configA/step2.5"&gt;&lt;cmd/&gt;&lt;/step&gt;</samp>. This
+          value is then processed as an ordinary <code class="xmlatt">@conref</code> value.</li>
+
+</ul>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This allows the information assembler to resolve references
+that must be to componentA while deferring references that can be
+fulfilled by alternative component content.</p>
+<div class="note note"><span class="notetitle">Note:</span> This example demonstrates why the <code class="xmlelement">&lt;anchorid&gt;</code> element cannot reference
+        an element with the usual topicid/elementid format. If the two
+          <code class="xmlelement">&lt;anchorid&gt;</code> elements in the example had been set to config/step1 and
+        config/step2, then they would only ever apply in a topic with id="config". It would not be
+        possible to redirect the key to another topic, but still preserve conref behaviors as
+        desired.</div>
+<div class="note note"><span class="notetitle">Note:</span> Although it is not specifically called out in this example, it is possible to delay
+          <code class="xmlatt">@conref</code> resolution for an entire topic using the key. If
+          <code class="xmlatt">@conkeyref</code> on a task topic element is set to "componentAconfig", which
+          <em class="ph i">is not</em> delayed, the <code class="xmlatt">@conref</code> will be evaluated as usual. However, if
+          <code class="xmlatt">@conkeyref</code> on the task is set to "commonconfig", which <em class="ph i">is</em> delayed,
+        resolution of <code class="xmlatt">@conref</code> on that element should be delayed by a
+        processor.</div>
+</div>
+
+<div class="section" id="anchorkey__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and the attribute
+        defined below.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@keyref</code>
+            <span class="ph">(REQUIRED)</span></dt>
+          <dd class="dd">Defines a key that, when possible, <span class="ph">is</span> preserved in
+            content generated from the DITA source material. Conref relationships that use this key
+              <span class="ph">are</span> not resolved when generating that material, so that
+              <code class="xmlatt">@conref</code>
+            <span class="ph">might</span> be resolved at run-time when an end user is reading
+            the content. </dd>
+
+        
+      </dl>
+
+      </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/delayconref-d.html" title="The delayed conref resolution domain provides several elements for use when using DITA in situations that enable delayed or delivery time resolution of conref. The elements allow users to resolve some conref values statically, while delaying others for later resolution.">3.4.3 Delayed conref resolution elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/anchorid.html" title="The anchorid element allows an author to define a conref target that will be resolved dynamically when rendered for an end user of the content. This element is useful when doing an initial process of the DITA content prior to final rendering of the content; it causes specified IDs to be preserved after that process, and conref relationships that reuse the element will not be resolved during the initial process.">3.4.3.2 anchorid</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/containers/domain-elements.html" title="General purpose domains are not specific to any type of information, such as the hazard statement domain that provides elements for describing hazardous situations.">3.5 Domain elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#anchorkey">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

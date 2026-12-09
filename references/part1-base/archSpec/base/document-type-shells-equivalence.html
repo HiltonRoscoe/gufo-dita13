@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Equivalence of document-type shells"/>
+<meta name="abstract" content="Two distinct DITA document types that are taken from different tools or environments might be functionally equivalent."/>
+<meta name="description" content="Two distinct DITA document types that are taken from different tools or environments might be functionally equivalent."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/rules-document-type-shells.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/document-type-shells-conformance.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="document-type-shells-equivalence"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Equivalence of document-type shells</title>
+</head>
+<body id="document-type-shells-equivalence">
+
+
+  <h1 class="title topictitle1">2.5.2.3 Equivalence of document-type shells</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Two distinct DITA document types that are taken from different tools or environments
+    might be functionally equivalent.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A DITA document type is defined by the following:</p>
+
+    <ul class="ul">
+      <li class="li">The set of modules that are declared in the <code class="xmlatt">@domains</code> attribute on the root
+        element of the document</li>
+
+      <li class="li">The values of the <code class="xmlatt">@class</code> attributes of all the elements in the
+        document</li>
+
+      <li class="li">Rules for topic nesting</li>
+
+    </ul>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Two document-type shells define the same DITA document type if they integrate identical
+      vocabulary modules, constraint modules, and rules for topic nesting. For example, a document
+      type shell that is an unmodified copy of the OASIS-provided  document-type shell for topic
+      defines the same DITA document type as the original document-type shell. However, the new
+      document-type shell has the following differences:</p>
+
+    <ul class="ul">
+      <li class="li">It is a distinct file that is stored in a different location.</li>
+
+      <li class="li">It has a distinct system identifier.</li>
+
+      <li class="li">If it has a public identifier, the public identifier is unique.</li>
+
+    </ul>
+
+    <div class="note note"><span class="notetitle">Note:</span> The public or system identifier that is associated with a given document-type shell is
+      not, by itself, necessarily distinguishing. <span class="ph">This is because two different
+        people or groups might use the same modules and constraints to assemble equivalent document
+        type shells, while giving them different names or public identifiers.</span>
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/configuration.html" title="Configuration enables the definition of DITA document types that include only the vocabulary modules that are required for a given set of documents. There is no need to modify the vocabulary modules. Configurations are implemented as document-type shells.">2.5.2 Configuration</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/rules-document-type-shells.html" title="This topic collects the rules that concern DITA document-type shells.">2.5.2.2 Rules for document-type shells</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/document-type-shells-conformance.html" title="DITA documents typically are governed by a conforming DITA document-type shell. However, the conformance of a DITA document is a function of the document instance, not its governing grammar. Conforming DITA documents are not required to use a conforming document-type shell.">2.5.2.4 Conformance of document-type shells</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#document-type-shells-equivalence">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Overview of constraints"/>
+<meta name="abstract" content="Constraint modules enable information architects to restrict the content models or attributes of OASIS-defined DITA grammars. A constraint is a simplification of an XML grammar such that any instance that conforms to the constrained grammar also will conform to the original grammar."/>
+<meta name="description" content="Constraint modules enable information architects to restrict the content models or attributes of OASIS-defined DITA grammars. A constraint is a simplification of an XML grammar such that any instance that conforms to the constrained grammar also will conform to the original grammar."/>
+<meta name="DC.subject" content="constraints, overview"/>
+<meta name="keywords" content="constraints, overview"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraint-rules.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_sv4_2gm_vp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Overview of constraints</title>
+</head>
+<body id="concept_sv4_2gm_vp">
+
+
+ <h1 class="title topictitle1">2.5.5.1 Overview of constraints</h1>
+
+ 
+ 
+ <div class="body conbody"><p class="shortdesc">Constraint modules enable information architects to restrict the
+  content models or attributes of OASIS-defined DITA grammars. A constraint is a simplification of
+  an XML grammar such that any instance that conforms to the constrained grammar also will conform
+  to the original grammar.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A constraint module can perform the following functions:</p>
+
+  <dl class="dl">
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Restrict the content model for an element</dt>
+    <dd class="dd">Constraint modules can modify content models by removing optional elements, making optional
+     elements required, or requiring unordered elements to occur in a specific sequence. Constraint
+     modules cannot make required elements optional or change the order of element occurrence for
+     ordered elements.For example, a constraint for
+       <code class="xmlelement">&lt;topic&gt;</code> can require <code class="xmlelement">&lt;shortdesc&gt;</code>, can remove
+       <code class="xmlelement">&lt;abstract&gt;</code>, and can require that the first child of
+       <code class="xmlelement">&lt;body&gt;</code> be <code class="xmlelement">&lt;p&gt;</code>. A constraint cannot allow
+       <code class="xmlelement">&lt;shortdesc&gt;</code> to follow <code class="xmlelement">&lt;prolog&gt;</code>, because the
+      content model for <code class="xmlelement">&lt;topic&gt;</code>
+      <span class="ph">requires that <code class="xmlelement">&lt;shortdesc&gt;</code> precedes
+        <code class="xmlelement">&lt;prolog&gt;</code>.</span>
+</dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Restrict the attributes that are available on an element</dt>
+    <dd class="dd">
+     Constraint modules can restrict the attributes that are available on an element. They also
+      can limit the set of permissible values for an attribute.
+
+     <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, a constraint for <code class="xmlelement">&lt;note&gt;</code> can limit
+      the set of allowed values for the <code class="xmlatt">@type</code> attribute to "note" and "tip". It also
+      can omit the <code class="xmlatt">@othertype</code> attribute, since it is needed only when the value of
+      the <code class="xmlatt">@type</code> attribute is "other".</p>
+
+    </dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Restrict the elements that are available in a domain</dt>
+    <dd class="dd">
+     Constraint modules can restrict the set of extension elements that are provided in a domain.
+       <span class="ph">They also can restrict the content models for the extension
+       elements.</span>
+
+     <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, a constraint on the programming domain can reduce the
+      list of included extension elements to <code class="xmlelement">&lt;codeph&gt;</code> and
+       <code class="xmlelement">&lt;codeblock&gt;</code>.</p>
+
+    </dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Replace base elements with  domain extensions</dt>
+    <dd class="dd">Constraint modules can replace base element types with the domain-provided extension
+      elements.For example, a constraint module can replace the <code class="xmlelement">&lt;ph&gt;</code>
+      element with the domain-provided elements, making <code class="xmlelement">&lt;ph&gt;</code>
+     unavailable.
+</dd>
+
+   
+  </dl>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/constraints.html" title="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types.">2.5.5 Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/constraints.html" title="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types.">2.5.5 Constraints</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/constraint-rules.html" title="There are certain rules that apply to the design and implementation of constraints.">2.5.5.2 Constraint rules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_sv4_2gm_vp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

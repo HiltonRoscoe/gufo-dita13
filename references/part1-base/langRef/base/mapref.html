@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="mapref"/>
+<meta name="abstract" content="The mapref element is a convenience element that is equivalent to a topicref element with the format attribute set to &#34;ditamap&#34;. The hierarchy of the referenced map is merged into the container map at the position of the reference, and the relationship tables of the child map are added to the parent map."/>
+<meta name="description" content="The mapref element is a convenience element that is equivalent to a topicref element with the format attribute set to &#34;ditamap&#34;. The hierarchy of the referenced map is merged into the container map at the position of the reference, and the relationship tables of the child map are added to the parent map."/>
+<meta name="DC.subject" content="convenience elements, mapref, elements, mapgroup"/>
+<meta name="keywords" content="convenience elements, mapref, elements, mapgroup"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/mapgroup-d.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/keydef.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topicgroup.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="mapref"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>mapref</title>
+</head>
+<body id="mapref">
+
+
+<h1 class="title topictitle1">3.3.2.3 <code class="xmlelement">&lt;mapref&gt;</code></h1>
+
+
+  
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;mapref&gt;</code> element is a convenience element that is equivalent
+    to a <code class="xmlelement">&lt;topicref&gt;</code> element with the <code class="xmlatt">@format</code> attribute set to
+    "ditamap". The hierarchy of the referenced map is merged into the container map at the position
+    of the reference, and the relationship tables of the child map are added to the parent
+    map.</p>
+
+<div class="section" id="mapref__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasem.html#cmbasem__mapref">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="mapref__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">+
+map/topicref mapgroup-d/mapref </p>
+</div>
+
+<div class="example" id="mapref__example"><h2 class="title sectiontitle">Example</h2><div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Sample document <span class="ph filepath">lib.ditamap</span> that is reusable in other
+          locations</span></div>
+        
+        <pre class="pre codeblock">&lt;map id="lib"&gt;
+  &lt;topicref href="netlib.dita"/&gt;
+  &lt;topicref href="dblib.dita"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+      </div>
+<div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. Map that reuses <span class="ph filepath">lib.ditamap</span></span></div>
+        
+        <pre class="pre codeblock">&lt;map id="standardlib"&gt;
+  &lt;topichead navtitle="Developing with standard libraries"&gt;
+    &lt;mapref href="lib.ditamap"/&gt;
+  &lt;/topichead&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+      </div>
+<div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 3. Rendered result</span></div>
+<pre class="pre codeblock">&lt;map id="standardlib"&gt;
+  &lt;topichead navtitle="Developing with standard libraries"&gt;
+    &lt;topicref href="netlib.dita"/&gt;
+    &lt;topicref href="dblib.dita"/&gt;
+    &lt;!-- ... --&gt;
+  &lt;/topichead&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+</div>
+</div>
+
+<div class="section" id="mapref__attributes"><h2 class="title sectiontitle">Attributes</h2><div class="sectiondiv">
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">Link relationship attribute group</a> (with narrowed definitions of
+            <code class="xmlatt">@href</code> and <code class="xmlatt">@format</code>, given below), <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a>, <a class="xref" href="../attributes/topicrefElementAttributes.html" title="The topicref element attributes group includes attributes that are defined for the topicref element, and are reused on most or all specializations of the topicref element.">Topicref element attributes group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, <a class="xref" href="../attributes/thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."><code class="xmlatt">@keyref</code></a>, and <a class="xref" href="../attributes/thekeysattribute.html" title="A keys attribute consists of one or more space-separated keys. Map authors define keys using a topicref or topicref specialization that contains the keys attribute. Each key definition introduces an identifier for a resource referenced from a map. Keys resolve to the resources given as the href value on the key definition topicref element, to content contained within the key definition topicref element, or both."><code class="xmlatt">@keys</code></a>.</p>
+
+        <dl class="dl">
+          
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@format</code></dt>
+                                                <dd class="dd">On this element the <code class="xmlatt">@format</code>
+                                                  attribute sets a default value of "ditamap",
+                                                  because the purpose of the element is to reference
+                                                  a ditamap document. Otherwise, the attribute is
+                                                  the same as described in <a class="xref" href="../attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">Link relationship attribute group</a>.</dd>
+
+                                        
+          
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@href</code></dt>
+                                                <dd class="dd">A pointer to the resource represented by the
+                                                  <code class="xmlelement">&lt;topicref&gt;</code>. See <a class="xref" href="../attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">The href attribute</a> for detailed information on supported values
+                                                  and processing implications. References to DITA
+                                                  content cannot be below the topic level: that is,
+                                                  you cannot reference individual elements inside a
+                                                  topic. References to content other than DITA
+                                                  topics should use the <code class="xmlatt">@format</code>
+                                                  attribute to identify the kind of resource being
+                                                  referenced.</dd>
+
+                                        
+        </dl>
+
+      </div></div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/mapgroup-d.html" title="The map group domain elements define, group, or reference content. Many of the map group elements are convenience elements, which means that they simply make it easier for an author to make use of existing functions.">3.3.2 Map group elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/keydef.html" title="The keydef element is a convenience element that is used to define keys without any of the other effects that occur when using a topicref element: no content is included in output, no title is included in the table of contents, and no linking or other relationships are defined. The keydef element is not the only way to define keys; its purpose is to simplify the process by defaulting several attributes to achieve the described behaviors.">3.3.2.2 keydef</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/topicgroup.html" title="The topicgroup element groups topicref elements for common treatment without affecting the structural hierarchy of the map, as opposed to nesting topicref elements, which does imply a structural hierarchy. The topicgroup element can provide linking relationships and shared, inherited attributes to the set of elements that it contains without affecting the resulting table of contents or navigation.">3.3.2.4 topicgroup</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#mapref">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

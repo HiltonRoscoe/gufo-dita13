@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Example: Defining values for deliveryTarget"/>
+<meta name="abstract" content="You can use a subject scheme map to define the values for the deliveryTarget attribute. This filtering attribute, which is new in DITA 1.3, is intended for use with a set of hierarchical, controlled values."/>
+<meta name="description" content="You can use a subject scheme map to define the values for the deliveryTarget attribute. This filtering attribute, which is new in DITA 1.3, is intended for use with a set of hierarchical, controlled values."/>
+<meta name="DC.subject" content="examples, subjectScheme, defining values for, deliveryTarget"/>
+<meta name="keywords" content="examples, subjectScheme, defining values for, deliveryTarget"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-subjectScheme-maps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-subjectScheme-extension-upwards.dita.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dita-metadata.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-deliveryTarget"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Defining values for deliveryTarget</title>
+</head>
+<body id="example-deliveryTarget">
+
+
+  <h1 class="title topictitle1">2.2.3.8.4 <span class="ph">Example: Defining values for
+    <code class="xmlatt">@deliveryTarget</code></span></h1>
+
+  
+  
+  <div class="body refbody"><p class="shortdesc">You can use a subject scheme map to define the values for the
+      <code class="xmlatt">@deliveryTarget</code> attribute. This filtering attribute, which is new in DITA 1.3,
+    is intended for use with a set of hierarchical, controlled values.</p>
+
+    <div class="example" id="example-deliveryTarget__example">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this scenario, one department produces electronic publications
+        (EPUB, EPUB2, EPUB3, Kindle, etc.) while another department produces traditional,
+        print-focused output. Each department needs to exclude a certain category of content when
+        they build documentation deliverables.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following subject scheme map provides a set of values for the
+          <code class="xmlatt">@deliveryTarget</code> attribute that accommodates the needs of both
+        departments.</p>
+
+      <pre class="pre codeblock">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE subjectScheme PUBLIC "-//OASIS//DTD DITA Subject Scheme Map//EN" "subjectScheme.dtd"&gt; 
+&lt;subjectScheme&gt;
+  &lt;subjectHead&gt;
+    &lt;subjectHeadMeta&gt;
+      &lt;navtitle&gt;Example of values for the @deliveryTarget attribute&lt;/navtitle&gt;
+      &lt;shortdesc&gt;Provides a set of values for use with the
+        @deliveryTarget conditional-processing attribute. This set of values is
+        illustrative only; you can use any values with the @deliveryTarget 
+        attribute.&lt;/shortdesc&gt;      
+    &lt;/subjectHeadMeta&gt;
+  &lt;/subjectHead&gt;
+  &lt;subjectdef keys="deliveryTargetValues"&gt;
+    &lt;topicmeta&gt;&lt;navtitle&gt;Values for @deliveryTarget attributes&lt;/navtitle&gt;&lt;/topicmeta&gt;
+    &lt;!-- A tree of related values --&gt;
+    &lt;subjectdef keys="print"&gt;
+      &lt;topicmeta&gt;&lt;navtitle&gt;Print-primary deliverables&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;subjectdef keys="pdf"&gt;
+        &lt;topicmeta&gt;&lt;navtitle&gt;PDF&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;/subjectdef&gt;
+      &lt;subjectdef keys="css-print"&gt;
+        &lt;topicmeta&gt;&lt;navtitle&gt;CSS for print&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;/subjectdef&gt;
+      &lt;subjectdef keys="xsl-fo"&gt;
+        &lt;topicmeta&gt;&lt;navtitle&gt;XSL-FO&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;/subjectdef&gt;
+      &lt;subjectdef keys="afp"&gt;
+        &lt;topicmeta&gt;&lt;navtitle&gt;Advanced Function Printing&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;/subjectdef&gt;
+      &lt;subjectdef keys="ms-word"&gt;
+        &lt;topicmeta&gt;&lt;navtitle&gt;Microsoft Word&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;/subjectdef&gt;
+      &lt;subjectdef keys="indesign"&gt;
+        &lt;topicmeta&gt;&lt;navtitle&gt;Adobe InDesign&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;/subjectdef&gt;
+      &lt;subjectdef keys="open-office"&gt;
+        &lt;topicmeta&gt;&lt;navtitle&gt;Open Office&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;/subjectdef&gt;
+    &lt;/subjectdef&gt;
+    &lt;subjectdef keys="online"&gt;
+      &lt;topicmeta&gt;&lt;navtitle&gt;Online deliverables&lt;/navtitle&gt;&lt;/topicmeta&gt;
+      &lt;subjectdef keys="html-based"&gt;
+        &lt;topicmeta&gt;&lt;navtitle&gt;HTML-based deliverables&lt;/navtitle&gt;&lt;/topicmeta&gt;
+        &lt;subjectdef keys="html"&gt;
+          &lt;topicmeta&gt;&lt;navtitle&gt;HTML&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;subjectdef keys="html5"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;HTML5&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+        &lt;/subjectdef&gt;
+        &lt;subjectdef keys="help"&gt;
+          &lt;topicmeta&gt;&lt;navtitle&gt;Contextual help&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;subjectdef keys="htmlhelp"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;HTML Help&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+          &lt;subjectdef keys="webhelp"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;Web help&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+          &lt;subjectdef keys="javahelp"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;Java Help&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+          &lt;subjectdef keys="eclipseinfocenter"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;Eclipse InfoCenter&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+        &lt;/subjectdef&gt;
+        &lt;subjectdef keys="epub"&gt;
+          &lt;topicmeta&gt;&lt;navtitle&gt;EPUB&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;subjectdef keys="epub2"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;EPUB2&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+          &lt;subjectdef keys="epub3"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;EPUB3&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+          &lt;subjectdef keys="ibooks"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;iBooks&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+          &lt;subjectdef keys="nook"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;nook&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+        &lt;/subjectdef&gt;
+        &lt;subjectdef keys="kindle"&gt;
+          &lt;topicmeta&gt;&lt;navtitle&gt;Amazon Kindle&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;subjectdef keys="kindle8"&gt;
+            &lt;topicmeta&gt;&lt;navtitle&gt;Kindle Version 8&lt;/navtitle&gt;&lt;/topicmeta&gt;
+          &lt;/subjectdef&gt;
+        &lt;/subjectdef&gt;
+      &lt;/subjectdef&gt;
+    &lt;/subjectdef&gt;
+  &lt;/subjectdef&gt;
+  &lt;enumerationdef&gt;
+    &lt;attributedef name="deliveryTarget"/&gt;
+    &lt;subjectdef   keyref="deliveryTargetValues"/&gt;
+  &lt;/enumerationdef&gt;
+&lt;/subjectScheme&gt;</pre>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-subjectScheme-maps.html" title="This section contains examples and scenarios that illustrate the use of subject scheme maps.">2.2.3.8 Examples of subject scheme maps</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-subjectScheme-extension-upwards.dita.html" title="You can broaden the scope of a subject category by creating a new subject scheme map that defines the original subject category as a child of a broader category.">2.2.3.8.3 Example: Extending a subject scheme upwards</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dita-metadata.html" title="Metadata can be applied in both DITA topics and DITA maps. Metadata that is assigned in DITA topics can be supplemented or overridden by metadata that is assigned in a DITA map; this design facilitates the reuse of DITA topics in different DITA maps and use-specific contexts.">2.2.4 DITA metadata</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-deliveryTarget">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

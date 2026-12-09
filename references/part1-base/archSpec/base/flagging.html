@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Flagging"/>
+<meta name="abstract" content="Flagging is the application of text, images, or styling during rendering. This can highlight the fact that content applies to a specific audience or operating system, for example; it also can draw a reader's attention to content that has been marked as being revised."/>
+<meta name="description" content="Flagging is the application of text, images, or styling during rendering. This can highlight the fact that content applies to a specific audience or operating system, for example; it also can draw a reader's attention to content that has been marked as being revised."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/condproc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/conditional-processing-for-specific-output-types.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-val.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-revprop.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="flagging"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Flagging</title>
+</head>
+<body id="flagging">
+
+
+ <h1 class="title topictitle1">2.4.3.3 Flagging</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Flagging is the application of text, images, or styling during rendering. This can
+  highlight the fact that content applies to a specific audience or operating system, for example;
+  it also can draw a reader's attention to content that has been marked as being
+  revised.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">At processing time, a conditional processing profile can be used to specify profiling attribute
+   values that determine whether an element with those values is flagged.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When deciding whether to flag a particular element, a processor should evaluate each value.
+   Wherever an attribute value that has been set as flagged appears (for example,
+    <samp class="ph codeph">audience="administrator"</samp>), the processor should add the flag. When multiple
+   flags apply to a single element, multiple flags should be rendered, typically in the order that
+   they are encountered.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the same element evaluates as both flagged and included, the element should be flagged and
+   included. When the same element evaluates as both flagged and filtered (for example, flagged
+   because of a value for the <code class="xmlatt">@audience</code> attribute and filtered because of a value
+   for the <code class="xmlatt">@product</code> attribute value), the element should be filtered.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/condproc.html" title="Conditional processing, also known as profiling, is the filtering or flagging of information based on processing-time criteria.">2.4.3 Conditional processing (profiling)</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/filtering.html" title="At processing time, a conditional processing profile can be used to specify profiling attribute values that determine whether an element with those values is included or excluded.">2.4.3.2 Filtering</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/conditional-processing-for-specific-output-types.html" title="By default, the content of most elements is included in all output media. Within maps and topics, elements can specify the delivery targets to which they apply.">2.4.3.4 Conditional processing to generate multiple deliverable types</a></div>
+</div>
+<div class="relinfo relref"><strong>Related reference</strong><br/>
+<div><a class="link" href="../../langRef/ditaval/ditaval-val.html" title="The val element is the root element of a DITAVAL file.">DITAVAL markup with extended flagging example</a></div>
+<div><a class="link" href="../../langRef/ditaval/ditaval-revprop.html" title="Identifies a value in the rev attribute that should be flagged in some manner. Unlike the other conditional processing attributes, which can be used for both filtering and flagging, the rev attribute can only be used for flagging.">DITAVAL markup for flagging revisions</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#flagging">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

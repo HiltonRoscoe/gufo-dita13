@@ -1,0 +1,36 @@
+@prefix dita: <https://hiltonroscoe.com/ns/gufo/dita13#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before the alignment axioms.
+# T2. dita:Element and xml1:Element name the same idea. Fifth Edition character
+# rules are false of an XML 1.1 DITA document, and XML 1.1 character rules are
+# false of an XML 1.0 DITA document. This module does not import
+# https://hiltonroscoe.com/ns/gufo/xml# or https://hiltonroscoe.com/ns/gufo/xml11#
+# and dita:Element is not a subclass of either element class.
+# T2. dita:Address and uri:URI name the same idea. A DITA address may be a
+# relative reference or a key reference, so the generic-URI syntax axiom is
+# false. This module does not import https://hiltonroscoe.com/ns/gufo/uri# .
+# T2. dita:LanguageTag and bcp47:LanguageTag name the same idea. The modeled
+# edition also includes RFC 4647. This module does not import
+# https://hiltonroscoe.com/ns/gufo/bcp47# .
+# alignsWith is markup:alignsWith. This module does not declare it.
+
+<https://hiltonroscoe.com/ns/gufo/dita13#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-DITA 1.3 alignment"@en ;
+    rdfs:comment "Same-idea links whose owner axioms or edition strings do not allow a subclass. This module imports markup so markup:alignsWith parses as that property. It does not import XML, URI, or BCP 47, and it does not declare alignsWith."@en .
+
+dita:Element markup:alignsWith xml1:Element .
+dita:Element markup:alignsWith xml11:Element .
+dita:DitaDocument markup:alignsWith xml1:Document .
+dita:DitaDocument markup:alignsWith xml11:Document .
+dita:Attribute markup:alignsWith xml1:Attribute .
+dita:Address markup:alignsWith uri:URI .
+dita:LanguageTag markup:alignsWith bcp47:LanguageTag .

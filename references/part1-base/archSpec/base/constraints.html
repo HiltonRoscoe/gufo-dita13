@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Constraints"/>
+<meta name="abstract" content="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types."/>
+<meta name="description" content="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration-specialization-and-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-w-cross-specialization-dependencies.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraint-rules.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-processing-interoperability.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-strong-and-weak.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-conref-compatibility.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-constraints.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_sv4_2gm_vp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Constraints</title>
+</head>
+<body id="concept_sv4_2gm_vp">
+
+
+ <h1 class="title topictitle1">2.5.5 Constraints</h1>
+
+ <p class="shortdesc"><span class="ph">Constraint modules define additional
+                                        constraints for vocabulary modules in order to restrict
+                                        content models or attribute lists for specific element
+                                        types, remove certain extension elements from an integrated
+                                        domain module, or replace base element types with
+                                        domain-provided, extension element types.</span></p>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/constraints-overview.html">2.5.5.1 Overview of constraints</a></strong><br/>
+Constraint modules enable information architects to restrict the   content models or attributes of OASIS-defined DITA grammars. A constraint is a simplification of   an XML grammar such that any instance that conforms to the constrained grammar also will conform   to the original grammar.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/constraint-rules.html">2.5.5.2 Constraint rules</a></strong><br/>
+There are certain rules that apply to the design and implementation of   constraints.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/constraints-processing-interoperability.html">2.5.5.3 Constraints, processing, and interoperability</a></strong><br/>
+Because constraints can make optional elements required, documents that use the same   vocabulary modules might have incompatible constraints. Thus the use of constraints can affect the   ability for content from one topic or map to be used in another topic or map.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/constraints-strong-and-weak.html">2.5.5.4 Weak and strong constraints</a></strong><br/>
+Constraints can be classified into two categories: Weak and strong. This classification     determines whether processors enforce strict compatibility during <code class="xmlatt">@conref</code> or       <code class="xmlatt">@conkeyref</code> resolution.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/constraints-conref-compatibility.html">2.5.5.5 Conref compatibility with constraints</a></strong><br/>
+To determine compatibility between two document instances, a conref processor checks     the <code class="xmlatt">@domains</code> attribute to confirm whether the referencing document has a     superset of the vocabulary modules in the referenced document. If one or both of the document     instances are constrained, the conref processor checks to confirm the compatibility of the     constraints.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/examples-constraints.html">2.5.5.6 Examples: Constraints</a></strong><br/>
+This section of the specification contains examples and scenarios. They illustrate a   variety of ways that constraints can be used; they also provide examples of the DTD coding   requirements for constraints and how constraints are integrated into document-type   shells.</li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/configuration-specialization-and-constraints.html" title="The extension facilities of DITA allow existing vocabulary and constraint modules to be combined to create specific DITA document types. Vocabulary modules also can be specialized to meet requirements that are not satisfied by existing markup.">2.5 Configuration, specialization, generalization, and constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/generalization-w-cross-specialization-dependencies.html" title="Dependencies across specializations limit generalization targets to those that either preserve the dependency or eliminate them. Some generalization targets will not be valid and should be detected before generalization occurs.">2.5.4.5 Generalization with cross-specialization dependencies</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/constraints-overview.html" title="Constraint modules enable information architects to restrict the content models or attributes of OASIS-defined DITA grammars. A constraint is a simplification of an XML grammar such that any instance that conforms to the constrained grammar also will conform to the original grammar.">2.5.5.1 Overview of constraints</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_sv4_2gm_vp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

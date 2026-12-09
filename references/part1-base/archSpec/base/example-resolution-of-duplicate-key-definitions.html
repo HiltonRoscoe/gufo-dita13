@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Duplicate key definitions within a single map"/>
+<meta name="abstract" content="In this scenario, a DITA map contains duplicate key definitions. How a processor finds the effective key definition depends on document order and the effect of filtering applied to the key definitions."/>
+<meta name="description" content="In this scenario, a DITA map contains duplicate key definitions. How a processor finds the effective key definition depends on document order and the effect of filtering applied to the key definitions."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-scoped-keys-for-variable-text.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-resolution-of-duplicate-key-definitions-multiple-maps.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_cmm_rwy_lp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Duplicate key definitions within a single map</title>
+</head>
+<body id="concept_cmm_rwy_lp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.4 Example: Duplicate key definitions within a single map</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc"><span class="ph">In this scenario, a DITA map contains duplicate key
+      definitions.</span> How a processor finds the effective key definition depends on document order
+      <span class="ph">and the effect of filtering applied to the key
+    definitions.</span></p>
+
+    
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, a map contains two definitions for the key "load-toner":</p>
+
+  <pre class="pre codeblock">&lt;map&gt;
+  &lt;!--... --&gt;
+  &lt;keydef keys="load-toner" href="model-1235-load-toner-proc.dita"/&gt;
+  &lt;keydef keys="load-toner" href="model-4545-load-toner-proc.dita"
+  /&gt;
+  &lt;!--... --&gt;
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, only the first key definition (in document order) of the "load-toner" key is
+      effective. All references to the key within the scope of the map resolve to the topic
+        <span class="ph filepath">model-1235-load-toner-proc.dita</span>.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, a map contains two definitions for the "file-chooser-dialog" key;
+   each key definition specifies a different value for the <code class="xmlatt">@platform</code> attribute.</p>
+
+  <pre class="pre codeblock">&lt;map&gt;
+  &lt;!--... --&gt;
+  &lt;keydef keys="file-chooser-dialog" href="file-chooser-osx.dita" <strong class="ph b">platform="osx"</strong>/&gt;
+  &lt;keydef keys="file-chooser-dialog" href="file-chooser-win7.dita" <strong class="ph b">platform="windows7"</strong>/&gt;
+  &lt;!--... --&gt;
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this case, the effective key definition is determined not only by the order in which the
+      definitions occur, but also by whether the active value of the platform <span class="ph">condition</span> is "osx" or "windows7". Both key definitions are
+        <em class="ph i">potentially</em> effective because they have distinct values for the conditional
+      attribute. Note that if no active value is specified for the <code class="xmlatt">@platform</code>
+      attribute at processing time, then both of the key definitions are present and so the first
+      one in document order is the effective definition. </p>
+
+  <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If the DITAVAL settings are defined so that both "osx" and "windows" values for the
+        <code class="xmlatt">@platform</code> attribute are excluded, then neither definition is effective and
+      the key is undefined. That case can be avoided by specifying an unconditional key definition
+      after any conditional key definitions, for
+      example:<pre class="pre codeblock">&lt;map&gt;
+  &lt;!--... --&gt;
+  &lt;keydef keys="file-chooser-dialog" href="file-chooser-osx.dita" platform="osx"/&gt;
+  &lt;keydef keys="file-chooser-dialog" href="file-chooser-win7.dita" platform="windows7"/&gt;
+  <strong class="ph b">&lt;keydef keys="file-chooser-dialog" href="file-chooser-generic.dita"/&gt;</strong>
+  &lt;!--... --&gt;
+&lt;/map&gt;</pre>
+</div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If the above map is processed with both "osx" and "windows" values for the
+        <code class="xmlatt">@platform</code> attribute excluded, then the effective key definition for
+      "file-chooser-dialog" is the <span class="ph filepath">file-chooser-generic.dita</span> resource.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-scoped-keys-for-variable-text.html" title="Scoped key definitions can be used for variable text. This enables you to use the same DITA topic multiple times in a DITA map, and in each instance the variable text can resolve differently.">2.3.4.10.3 Example: Scoped key definitions for variable text</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-resolution-of-duplicate-key-definitions-multiple-maps.html" title="In this scenario, the root map contains references to two submaps, each of which defines the same key. The effective key definition depends upon the document order of the direct URI references to the maps.">2.3.4.10.5 Example: Duplicate key definitions across multiple maps</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_cmm_rwy_lp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

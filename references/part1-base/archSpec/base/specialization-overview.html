@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Overview of specialization"/>
+<meta name="abstract" content="Specialization allows information architects to define new kinds of information (new structural types or new domains of information), while reusing as much of existing design and code as possible, and minimizing or eliminating the costs of interchange, migration, and maintenance."/>
+<meta name="description" content="Specialization allows information architects to define new kinds of information (new structural types or new domains of information), while reusing as much of existing design and code as possible, and minimizing or eliminating the costs of interchange, migration, and maintenance."/>
+<meta name="DC.subject" content="specialization, overview"/>
+<meta name="keywords" content="specialization, overview"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-modularization.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="specialization-overview"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Overview of specialization</title>
+</head>
+<body id="specialization-overview">
+
+
+ <h1 class="title topictitle1">2.5.3.1 Overview of specialization</h1>
+
+ 
+ 
+ <div class="body conbody"><p class="shortdesc">Specialization allows information architects to define new kinds of information (new
+  structural types or new domains of information), while reusing as much of existing design and code
+  as possible, and minimizing or eliminating the costs of interchange, migration, and
+  maintenance.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specialization modules enable information architects to create new element types and
+   attributes. These new element types and attributes are derived from existing element types and
+   attributes.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In traditional XML applications, all semantics for a given element instance are bound to the
+   element type, such as <code class="xmlelement">&lt;para&gt;</code> for a paragraph or
+    <code class="xmlelement">&lt;title&gt;</code> for a title. The XML specification provides no built-in mechanism
+   for relating two element types to say "element type B is a subtype of element type A".
+   </p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In contrast, the DITA specialization mechanism provides a standard mechanism for defining that
+   an element type or attribute is derived from an ancestor type. <span class="ph">This
+    means that a specialized type inherits the semantics and default processing behavior from its
+    ancestor type.</span> Additional processing behavior optionally can be associated with the
+   specialized descendant type.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the <code class="xmlelement">&lt;section&gt;</code> element type is part of
+   the DITA base or core. It represents an organizational division in a topic. Within the task
+   information type (itself a specialization of <code class="xmlelement">&lt;topic&gt;</code>), the
+    <code class="xmlelement">&lt;section&gt;</code> element type is further specialized to other element types
+   (such as <code class="xmlelement">&lt;prereq&gt;</code> and <code class="xmlelement">&lt;context&gt;</code>) that provide more
+   precise semantics about the type of organizational division that they represent. The specialized
+   element types inherit both semantic meaning and default processing from the ancestor
+   elements.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">There are two types of DITA specializations:</p>
+
+  <dl class="dl">
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Structural specialization</dt>
+    <dd class="dd">
+     Structural specializations are developed from either topic or map
+      types. Structural specializations enable information architect to add new document types to
+      DITA.  The structures defined in the new document types either directly use or inherit from
+      elements found in other document types. For example; concept, task, and reference are
+      specialized from topic, whereas bookmap is specialized from map.
+
+    </dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Domain specialization</dt>
+    <dd class="dd">Domain specializations are developed from elements defined with topic or map, or from the
+      <code class="xmlatt">@props</code> or <code class="xmlatt">@base</code> attributes. They define markup for a specific
+     information domain or subject area. Domain specialization can be added to document-type
+     shells.</dd>
+
+   
+  </dl>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each type of specialization module represents an “is a” hierarchy, in object-oriented terms,
+   with each structural type or domain being a subclass of its parent. For example, a specialization
+   of task is still a task, and a specialization of the user interface domain is still part of the
+   user interface domain. A given domain can be used with any map or topic type. In addition,
+   specific structural types might require the use of specific domains.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><span class="ph">Use specialization when you need a new structural type or
+    domain.</span> Specialization is appropriate in the following circumstances:</p>
+
+  <ul class="ul">
+   <li class="li">You need to create markup to represent new semantics (meaningful categories of information).
+    This might enable you to have increased consistency or descriptiveness in your content
+    model.</li>
+
+   <li class="li">You have specific needs for output processing and formatting that cannot be addressed using
+    the current content model.</li>
+
+  </ul>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Do not use specialization to simply eliminate element types from specific content models. Use
+    <span class="ph">constraint modules</span> to <span class="ph">restrict</span> content
+   models and attribute lists without changing semantics.</p>
+
+  
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/specialization.html" title="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing.">2.5.3 Specialization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/specialization.html" title="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing.">2.5.3 Specialization</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/specialization-modularization.html" title="Modularization is at the core of DITA design and implementation. It enables reuse and extension of the DITA specialization hierarchy.">2.5.3.2 Modularization</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#specialization-overview">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

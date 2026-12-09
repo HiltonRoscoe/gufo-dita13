@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="DITAVAL elements"/>
+<meta name="abstract" content="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval."/>
+<meta name="description" content="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval."/>
+<meta name="DC.subject" content="element groups, DITAVAL elements, filtering, flagging, revisions"/>
+<meta name="keywords" content="element groups, DITAVAL elements, filtering, flagging, revisions"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/langRef-base.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/required-cleanup.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-val.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-val.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-style-conflict.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-prop.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-revprop.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-startflag.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-endflag.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-alt-text.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/conditional-processing-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/condproc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/usage-of-conditional-processing-attributes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="ditaval"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DITAVAL elements</title>
+</head>
+<body id="ditaval">
+
+
+<h1 class="title topictitle1">3.9 DITAVAL elements</h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">A conditional processing profile (DITAVAL file) is used to identify which values are to
+        be used for conditional processing during a particular output, build, or some other purpose.
+        The profile should have an extension of <span class="ph filepath">.ditaval</span>.</p>
+
+    <div class="section" id="ditaval__section-1">
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DITAVAL format has several elements: <code class="xmlelement">&lt;val&gt;</code>, the root element, can
+                contain a <code class="xmlelement">&lt;style-conflict&gt;</code> element followed by
+                    <code class="xmlelement">&lt;prop&gt;</code> or <code class="xmlelement">&lt;revprop&gt;</code> elements; the
+                    <code class="xmlelement">&lt;prop&gt;</code> and <code class="xmlelement">&lt;revprop&gt;</code> elements can
+                contain <code class="xmlelement">&lt;startflag&gt;</code> and <code class="xmlelement">&lt;endflag&gt;</code>
+                elements; and the <code class="xmlelement">&lt;startflag&gt;</code> and
+                    <code class="xmlelement">&lt;endflag&gt;</code> elements can contain
+                    <code class="xmlelement">&lt;alt-text&gt;</code>
+                elements.</p>
+
+    </div>
+
+<div class="section" id="ditaval__section-2"><h2 class="title sectiontitle">Notes on ditaval messages</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Conditional processing code should provide a report of any attribute values encountered in
+                content that do not have an action associated with them.</p>
+</div>
+
+        
+<div class="section" id="ditaval__section-3"><h2 class="title sectiontitle">Note on ditaval flagging of images</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If an
+image in DITA content becomes flagged using a background color, the
+color should be represented as a thick border.  If a foreground color
+is expressed, it should be represented as a  thin border.</p>
+
+</div>
+
+        
+</div>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../langRef/ditaval/ditaval-val.html">3.9.1 val</a></strong><br/>
+The <code class="xmlelement">&lt;val&gt;</code> element is the root element of a DITAVAL       file.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/ditaval/ditaval-style-conflict.html">3.9.2 style-conflict</a></strong><br/>
+The <code class="xmlelement">&lt;style-conflict&gt;</code> element declares behavior to be used when one   or more flagging methods collide on a single content element. </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/ditaval/ditaval-prop.html">3.9.3 prop</a></strong><br/>
+The <code class="xmlelement">&lt;prop&gt;</code> element identifies an attribute, and usually values in     the attribute, to take an action on. The attribute either must be a conditional-processing     attribute (<code class="xmlatt">@platform</code>, <code class="xmlatt">@product</code>, <code class="xmlatt">@audience</code>,       <code class="xmlatt">@deliveryTarget</code>, <code class="xmlatt">@props</code>, and       <code class="xmlatt">@otherprops</code>) or a specialization of the <code class="xmlatt">@props</code> attribute. </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/ditaval/ditaval-revprop.html">3.9.4 revprop</a></strong><br/>
+Identifies a value in the <code class="xmlatt">@rev</code> attribute that should be flagged in some         manner. Unlike the other conditional processing attributes, which <span class="ph">can</span> be used for both filtering and flagging, the <code class="xmlatt">@rev</code> attribute             <span class="ph">can</span> only be used for flagging. </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/ditaval/ditaval-startflag.html">3.9.5 startflag</a></strong><br/>
+The <code class="xmlelement">&lt;startflag&gt;</code> takes an optional image reference and an optional    <code class="xmlelement">&lt;alt-text&gt;</code> element for identifying the beginning of flagged content. If an   image is specified, the specified image will be used to flag the beginning of the content, with   the <code class="xmlelement">&lt;alt-text&gt;</code> contents as alternative text. If    <code class="xmlelement">&lt;alt-text&gt;</code> is specified without an image, that text will be used to flag   the content instead of an image. If no image and no <code class="xmlelement">&lt;alt-text&gt;</code> are   specified, then this element has no defined purpose. The <code class="xmlelement">&lt;startflag&gt;</code>   element is allowed inside either <code class="xmlelement">&lt;prop&gt;</code> or   <code class="xmlelement">&lt;revprop&gt;</code>.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/ditaval/ditaval-endflag.html">3.9.6 endflag</a></strong><br/>
+The <code class="xmlelement">&lt;endflag&gt;</code> element takes an optional image reference and an   optional <code class="xmlelement">&lt;alt-text&gt;</code> element for identifying the end of flagged content. If   an image is specified, the specified image will be used to flag the end of the content, with the    <code class="xmlelement">&lt;alt-text&gt;</code> contents as alternative text. If    <code class="xmlelement">&lt;alt-text&gt;</code> is specified without an image, that text will be used to flag   the content instead of an image. If no image and no <code class="xmlelement">&lt;alt-text&gt;</code> are   specified, then this element has no defined purpose. The <code class="xmlelement">&lt;endflag&gt;</code> element   is allowed inside either <code class="xmlelement">&lt;prop&gt;</code> or   <code class="xmlelement">&lt;revprop&gt;</code>.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/ditaval/ditaval-alt-text.html">3.9.7 alt-text</a></strong><br/>
+The <code class="xmlelement">&lt;alt-text&gt;</code> element is allowed inside either    <code class="xmlelement">&lt;startflag&gt;</code> or <code class="xmlelement">&lt;endflag&gt;</code> to provide alternate text   for an image when the <code class="xmlatt">@imageref</code> attribute sets an image to be used for flagging.    <span class="ph">When no alternate text is specified for a revision flag, the default                 alternate text for <code class="xmlelement">&lt;revprop&gt;</code> start of change is a localized                 translation of "Start of change", and the default alternate text for                     <code class="xmlelement">&lt;revprop&gt;</code> end of change is a localized translation of                 "End of change". </span></li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/langRef-base.html" title="The language reference portion of the DITA specification contains a topic for each DITA element. The topic defines the element, its inheritance hierarchy, and provides examples of usage. This portion of the DITA specification also includes information about DITA attributes.">3 Language Reference: Base edition</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/required-cleanup.html" title="A required-cleanup element is used as a placeholder for migrated elements that cannot be appropriately tagged without manual intervention. As the element name implies, the intent for authors is to clean up the contained material and eventually remove the required-cleanup element. Authors should not insert this element into documents.">3.8.1 required-cleanup</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/ditaval/ditaval-val.html" title="The val element is the root element of a DITAVAL file.">3.9.1 val</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/conditional-processing-attributes.html" title="The metadata attributes specify properties of the content that can be used to determine how the content should be processed. Specialized metadata attributes can be defined to enable specific business-processing needs, such as semantic processing and data mining.">2.2.4.2.1 Conditional processing attributes</a></div>
+<div><a class="link" href="../../archSpec/base/condproc.html" title="Conditional processing, also known as profiling, is the filtering or flagging of information based on processing-time criteria.">2.4.3 Conditional processing (profiling)</a></div>
+<div><a class="link" href="../../archSpec/base/usage-of-conditional-processing-attributes.html" title="Conditional processing attributes classify elements with metadata. The metadata is specified using space-delimited string values or grouped values.">2.4.3.1 Conditional processing values and groups</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#ditaval">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

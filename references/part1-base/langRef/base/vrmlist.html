@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="vrmlist"/>
+<meta name="abstract" content="The vrmlist element contains a set of vrm elements for logging the version, release, and modification information for multiple products or versions of products to which the topic applies."/>
+<meta name="description" content="The vrmlist element contains a set of vrm elements for logging the version, release, and modification information for multiple products or versions of products to which the topic applies."/>
+<meta name="DC.subject" content="vrmlist, prolog elements"/>
+<meta name="keywords" content="vrmlist, prolog elements"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/prolog-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/source.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/vrm.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="vrmlist"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>vrmlist</title>
+</head>
+<body id="vrmlist">
+
+
+<h1 class="title topictitle1">3.4.1.26 <code class="xmlelement">&lt;vrmlist&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;vrmlist&gt;</code> element contains
+a set of <code class="xmlelement">&lt;vrm&gt;</code> elements for logging the version,
+release, and modification information for multiple products or versions
+of products to which the topic applies.</p>
+
+<div class="section" id="vrmlist__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasev.html#cmbasev__vrmlist">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="vrmlist__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/vrmlist </p>
+</div>
+
+<div class="example" id="vrmlist__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The recent versions of a hypothetical product might be logged thus using the
+          <code class="xmlelement">&lt;vrmlist&gt;</code> markup:</p>
+<pre class="pre codeblock">&lt;prolog&gt;
+ &lt;metadata&gt;
+  &lt;prodinfo&gt;
+   &lt;prodname&gt;Widge-o-matic&lt;/prodname&gt;
+   &lt;vrmlist&gt;
+     &lt;vrm version="1" release="2" modification="0"/&gt;
+     &lt;vrm version="1" release="2" modification="1"/&gt;
+   &lt;/vrmlist&gt;
+  &lt;/prodinfo&gt;
+ &lt;/metadata&gt;
+&lt;/prolog&gt;
+</pre>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This indicates that the topic covers
+Version 1, release 2, modification levels 0 and 1 (often expressed
+as version 1.2.0 and 1.2.1).</p>
+</div>
+
+<div class="section" id="vrmlist__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>.</p>
+
+      </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/prolog-elements.html" title="The prolog elements represent the metadata associated with a document. Most of the metadata in a topic prolog can also be authored in a DITA map, in the map's topicmeta element.">3.4.1 Prolog (metadata) elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/source.html" title="The source element identifies a resource from which the present topic is derived, either completely or in part.">3.4.1.25 source</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/vrm.html" title="The vrm element contains information about a single product's version, modification, and release, to which the current topic applies.">3.4.1.27 vrm</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#vrmlist">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="The keyref attribute"/>
+<meta name="abstract" content="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."/>
+<meta name="description" content="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."/>
+<meta name="DC.subject" content="keyref attribute"/>
+<meta name="keywords" content="keyref attribute"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/complexattributedefinitions.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/thekeysattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/the-key-scope-attribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="thekeyrefattribute"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>The keyref attribute</title>
+</head>
+<body id="thekeyrefattribute">
+
+
+ <h1 class="title topictitle1">3.10.13.3 The <code class="xmlatt">@keyref</code> attribute</h1>
+
+ 
+ 
+ <div class="body refbody"><p class="shortdesc">The <code class="xmlatt">@keyref</code> attribute provides an indirect, late-bound reference to
+  topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to
+  non-DITA documents, to external URIs, or to XML content contained within a key definition topic
+  reference. When the DITA content is processed, the key references are resolved using key
+  definitions from DITA maps.</p>
+
+  <div class="section" id="thekeyrefattribute__section-1">
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For elements that only refer to topics or non-DITA resources, the value of the
+     <code class="xmlatt">@keyref</code> attribute is a key name. For elements that <span class="ph">can</span> refer to elements within maps or topics, the value of the <code class="xmlatt">@keyref</code>
+    attribute is a key name, a <span class="ph">slash</span> ("/"), and the ID of the target element, where the key
+    name must be bound to either the map or topic that contains the target element. </p>
+
+  </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/attributes/complexattributedefinitions.html" title="Several DITA attributes require more explanation than can fit in a single table cell. Those attributes are collected here.">3.10.13 Complex attribute definitions</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/attributes/thekeysattribute.html" title="A keys attribute consists of one or more space-separated keys. Map authors define keys using a topicref or topicref specialization that contains the keys attribute. Each key definition introduces an identifier for a resource referenced from a map. Keys resolve to the resources given as the href value on the key definition topicref element, to content contained within the key definition topicref element, or both.">3.10.13.2 The keys attribute</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/attributes/the-key-scope-attribute.html" title="The keyscope attribute consists of one or more space-separated key scope names. Map authors define the boundaries for key scopes by specifying the keyscope attribute on map elements, topicref elements, or elements that are specializations of map or topicref. Such elements, their contents, and any locally-scoped content referenced from within the element, are considered to be part of the scope. Keys defined within a scope are only directly referenceable from within the same scope. They can be referenced from the parent scope using the scope's name, followed by a period, followed by the key name.">3.10.13.4 The keyscope attribute</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#thekeyrefattribute">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

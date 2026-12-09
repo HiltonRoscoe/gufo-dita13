@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="topichead"/>
+<meta name="abstract" content="The topichead element provides a title-only entry in a navigation map, which should appear as a heading when the map is rendered as a table of contents. In print contexts it should also appear as a heading in the rendered content."/>
+<meta name="description" content="The topichead element provides a title-only entry in a navigation map, which should appear as a heading when the map is rendered as a table of contents. In print contexts it should also appear as a heading in the rendered content."/>
+<meta name="DC.subject" content="elements, mapgroup, topichead, formatting expectations, topicgroup, messages issued by processors, with no navigation title"/>
+<meta name="keywords" content="elements, mapgroup, topichead, formatting expectations, topicgroup, messages issued by processors, with no navigation title"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/mapgroup-d.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topicgroup.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topicset.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="topichead"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>topichead</title>
+</head>
+<body id="topichead">
+
+
+<h1 class="title topictitle1">3.3.2.5 <code class="xmlelement">&lt;topichead&gt;</code></h1>
+
+
+  
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;topichead&gt;</code> element provides a title-only entry in a
+    navigation map, which should appear as a heading when the map is rendered as a table of
+    contents. In print contexts it should also appear as a heading in the rendered
+    content.</p>
+
+<div class="section" id="topichead__section-1">Beginning with DITA 1.2, the navtitle can be specified by using a
+        <code class="xmlelement">&lt;navtitle&gt;</code> element within the <code class="xmlelement">&lt;topicmeta&gt;</code>
+      element, so the <code class="xmlelement">&lt;topichead&gt;</code> element no longer requires the
+        <code class="xmlatt">@navtitle</code> attribute. In order to ensure backward compatibility with earlier
+      versions of DITA, the new <code class="xmlelement">&lt;navtitle&gt;</code> element is not required. However,
+      a <code class="xmlelement">&lt;topichead&gt;</code> element must contain either a <code class="xmlatt">@navtitle</code>
+      attribute or a <code class="xmlelement">&lt;topicmeta&gt;</code> element that contains a
+        <code class="xmlelement">&lt;navtitle&gt;</code> element. DITA processors <dfn class="term RFC-2119">SHOULD</dfn> generate a warning if a navigation title is not
+      specified.</div>
+
+<div class="section" id="topichead__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbaset.html#cmbaset__topichead">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="topichead__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">+
+map/topicref mapgroup-d/topichead </p>
+</div>
+
+<div class="example" id="topichead__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that in the following example, the first <code class="xmlelement">&lt;topichead&gt;</code> element uses a
+          <code class="xmlelement">&lt;navtitle&gt;</code> element to provide the title, while the second
+          <code class="xmlelement">&lt;topichead&gt;</code> element uses a <code class="xmlatt">@navtitle</code> attribute.
+        This is only to illustrate that both uses are valid; in general, the element is preferred
+        over the attribute.</p>
+<pre class="pre codeblock">&lt;map&gt;
+  <strong class="ph b">&lt;topichead&gt;</strong>
+    <strong class="ph b">&lt;topicmeta&gt;&lt;navtitle&gt;Computers&lt;/navtitle&gt;&lt;/topicmeta&gt;</strong>
+    &lt;topicref href="eniac.dita"/&gt;
+    &lt;topicref href="system360.dita"/&gt;
+    &lt;topicref href="pdp8.dita"/&gt;
+  <strong class="ph b">&lt;/topichead&gt;</strong>
+  <strong class="ph b">&lt;topichead navtitle="Books"&gt;</strong>
+    &lt;topicref href="hardback.dita"/&gt;
+    &lt;topicref href="paperback.dita"/&gt;
+  <strong class="ph b">&lt;/topichead&gt;</strong>
+&lt;/map&gt;</pre>
+</div>
+
+<div class="section" id="topichead__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a>, <code class="xmlatt">@navtitle</code> and
+          <code class="xmlatt">@copy-to</code> from <a class="xref" href="../attributes/topicrefElementAttributes.html#topicref-element-atts" title="The topicref element attributes group includes attributes that are defined for the topicref element, and are reused on most or all specializations of the topicref element.">Topicref element attributes group</a>, and <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>. <span class="ph">Although
+                                                <code class="xmlatt">@locktitle</code> is available as part of
+                                                <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a>, it has no defined purpose for this element.</span></p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@scope</code>, <code class="xmlatt">@format</code>, and <code class="xmlatt">@type</code> attributes
+        from <a class="xref" href="../attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">Link relationship attribute group</a> are also available.</p>
+
+      </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/mapgroup-d.html" title="The map group domain elements define, group, or reference content. Many of the map group elements are convenience elements, which means that they simply make it easier for an author to make use of existing functions.">3.3.2 Map group elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/topicgroup.html" title="The topicgroup element groups topicref elements for common treatment without affecting the structural hierarchy of the map, as opposed to nesting topicref elements, which does imply a structural hierarchy. The topicgroup element can provide linking relationships and shared, inherited attributes to the set of elements that it contains without affecting the resulting table of contents or navigation.">3.3.2.4 topicgroup</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/topicset.html" title="The topicset element defines a complete unit of content that can be reused in other DITA maps or other topicset elements. Unlike the base topicref element, the topicset is explicitly intended to define a set of topics that are often or always used as a unit; it can be especially useful for task composition in which larger tasks are composed of smaller tasks. The id attribute on a topicset is required, which ensures that the complete unit is available for reuse in other contexts.">3.3.2.6 topicset</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#topichead">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

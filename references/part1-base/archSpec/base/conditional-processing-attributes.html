@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Conditional processing attributes"/>
+<meta name="abstract" content="The metadata attributes specify properties of the content that can be used to determine how the content should be processed. Specialized metadata attributes can be defined to enable specific business-processing needs, such as semantic processing and data mining."/>
+<meta name="description" content="The metadata attributes specify properties of the content that can be used to determine how the content should be processed. Specialized metadata attributes can be defined to enable specific business-processing needs, such as semantic processing and data mining."/>
+<meta name="DC.subject" content="attributes, conditional processing, filtering, flagging, metadata, conditional processing attributes, outputclass attribute, example, overview"/>
+<meta name="keywords" content="attributes, conditional processing, filtering, flagging, metadata, conditional processing attributes, outputclass attribute, example, overview"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/metadata-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/metadata-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/translation-and-localization-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/metadataAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ditaval-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/condproc.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="conditional-processing-attributes"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Conditional processing attributes</title>
+</head>
+<body id="conditional-processing-attributes">
+
+
+   <h1 class="title topictitle1">2.2.4.2.1 Conditional processing attributes</h1>
+
+   
+   
+   <div class="body conbody"><p class="shortdesc">The metadata attributes specify properties of the content that can be used to
+      determine how the content should be processed. Specialized metadata attributes can be defined
+      to enable specific business-processing needs, such as semantic processing and data
+      mining.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Metadata attributes typically are used for the following purposes:</p>
+
+      <ul class="ul">
+         <li class="li">Filtering content based on the attribute values, for example, to suppress or publish
+            profiled content</li>
+
+         <li class="li">Flagging content based on the attribute values, for example, to highlight specific
+            content on output</li>
+
+         <li class="li">Performing custom processing, for example, to extract business-critical data and store
+            it in a database</li>
+
+      </ul>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Typically <code class="xmlatt">@audience</code>, <code class="xmlatt">@platform</code>, <code class="xmlatt">@product</code>,
+            <code class="xmlatt">@otherprops</code>, <code class="xmlatt">@props</code>, <code class="xmlatt">@deliveryTarget</code>, and
+         specializations of the <code class="xmlatt">@props</code> attributes are used for filtering; the same
+         attributes plus the <code class="xmlatt">@rev</code> attribute are used for flagging. The
+            <code class="xmlatt">@status</code> and <code class="xmlatt">@importance</code> attributes, as well as custom
+         attributes specialized from <code class="xmlatt">@base</code>, are used for application-specific
+         behavior, such as identifying metadata to aid in search and retrieval.</p>
+
+      <div class="section" id="conditional-processing-attributes__filtering-and-flagging-attributes"><h2 class="title sectiontitle">Filtering and flagging attributes</h2>
+         
+         <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following conditional-processing attributes are available on most elements:</p>
+
+         <dl class="dl">
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@product</code></dt>
+               <dd class="dd">The product that is the subject of the discussion. </dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@platform</code></dt>
+               <dd class="dd">The platform on which the product is deployed.</dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@audience</code></dt>
+               <dd class="dd">The intended audience of the content.</dd>
+
+            
+            
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@deliveryTarget</code></dt>
+                                        <dd class="dd">The intended delivery target of the content, for example
+            "html", "pdf", or "epub". This attribute is a replacement for the now deprecated
+              <code class="xmlatt">@print</code> attribute.<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@deliveryTarget</code> attribute is
+              specialized from the <code class="xmlatt">@props</code> attribute. It is defined in the
+              deliveryTargetAttDomain, which is integrated into all OASIS-provided document-type
+              shells. If this domain is not integrated into a given document-type shell, the
+                <code class="xmlatt">@deliveryTarget</code> attribute will not be available.</p>
+</dd>
+
+                                
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@rev</code></dt>
+               <dd class="dd">The revision or draft number of the current document. (This is used only for
+                  flagging.)</dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@otherprops</code></dt>
+               <dd class="dd">Other properties that do not require semantic identification.</dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@props</code></dt>
+               <dd class="dd">A generic conditional processing attribute that can be specialized to create new
+                  semantic conditional-processing attributes.</dd>
+
+            
+         </dl>
+
+         
+      </div>
+
+      <div class="section" id="conditional-processing-attributes__other-metadata-attributes"><h2 class="title sectiontitle">Other metadata attributes</h2>
+         
+         <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Other attributes are still considered metadata on an element, but they are not designed
+            for filtering or flagging.</p>
+
+         <dl class="dl">
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@importance</code></dt>
+               <dd class="dd">The degree of priority of the content. This attribute takes a single value from
+                  an enumeration. </dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@status</code></dt>
+               <dd class="dd">The current state of the content. This attribute takes a single value from an
+                  enumeration.</dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@base</code></dt>
+               <dd class="dd">A generic attribute that has no specific purpose, but is intended to act as the
+                  basis for specialized attributes that have a simple value syntax like the
+                  conditional processing attributes (one or more alphanumeric values separated by
+                  whitespace or parenthesized groups of values).</dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@outputclass</code></dt>
+               <dd class="dd">Provides a label on one or more element instances, typically to specify a role or
+                  other semantic distinction. As the <code class="xmlatt">@outputclass</code> attribute does not
+                  provide a formal type declaration or the structural consistency of specialization,
+                  it should be used sparingly, usually only as a temporary measure while a
+                  specialization is developed. For example, <code class="xmlelement">&lt;uicontrol&gt;</code>
+                  elements that define button labels could be distinguished by adding an
+                     <code class="xmlatt">@outputclass</code> attribute:
+                  <pre class="pre codeblock">&lt;uicontrol outputclass="button"&gt;Cancel&lt;/uicontrol&gt;</pre>
+The
+                  value of the <code class="xmlatt">@outputclass</code> attribute can be used to trigger XSLT or
+                  CSS rules, while providing a mapping to be used for future migration to a more
+                  specialized set of user interface elements.</dd>
+
+            
+         </dl>
+
+      </div>
+
+   </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/metadata-attributes.html" title="Certain attributes are common across most DITA elements. These attributes support content referencing, conditional processing, application of metadata, and globalization and localization.">2.2.4.2 Metadata attributes</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/metadata-attributes.html" title="Certain attributes are common across most DITA elements. These attributes support content referencing, conditional processing, application of metadata, and globalization and localization.">2.2.4.2 Metadata attributes</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/translation-and-localization-attributes.html" title="DITA elements have several attributes that support localization and translation.">2.2.4.2.2 Translation and localization attributes</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/condproc.html" title="Conditional processing, also known as profiling, is the filtering or flagging of information based on processing-time criteria.">2.4.3 Conditional processing (profiling)</a></div>
+</div>
+<div class="relinfo relref"><strong>Related reference</strong><br/>
+<div><a class="link" href="../../langRef/attributes/metadataAttributes.html" title="The metadata attribute group includes common metadata attributes, several of which support conditional processing (filtering and flagging) or the creation of new attribute domain specializations.">3.10.1.2 Metadata attribute group</a></div>
+<div><a class="link" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">3.9 DITAVAL elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#conditional-processing-attributes">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

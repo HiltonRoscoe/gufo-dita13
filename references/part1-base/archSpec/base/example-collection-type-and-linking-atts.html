@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: How the collection-type and linking attributes determine links"/>
+<meta name="abstract" content="In this scenario, a simple map establishes basic hierarchical and relationship table links. The collection-type and linking attributes are then added to modify how links are generated."/>
+<meta name="description" content="In this scenario, a simple map establishes basic hierarchical and relationship table links. The collection-type and linking attributes are then added to modify how links are generated."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditamaps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-simple-map-w-reltable.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-how-cascade-att-functions.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_czm_brv_vr"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: How the collection-type and linking attributes determine links</title>
+</head>
+<body id="concept_czm_brv_vr">
+
+
+ <h1 class="title topictitle1">2.2.2.5.3 Example: How the <code class="xmlatt">@collection-type</code> and <code class="xmlatt">@linking</code> attributes
+    determine links</h1>
+
+  
+ <div class="body conbody"><p class="shortdesc">In this scenario, a simple map establishes basic hierarchical and relationship table
+    links. The <code class="xmlatt">@collection-type</code> and <code class="xmlatt">@linking</code> attributes are then
+    added to modify how links are generated.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example illustrates how linkage is defined in a DITA map: </p>
+
+  <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Simple linking example</span></div>
+   
+   <pre class="pre codeblock">&lt;topicref href="A.dita" collection-type="sequence"&gt;
+  &lt;topicref href="A1.dita"/&gt;
+  &lt;topicref href="A2.dita"/&gt;
+&lt;/topicref&gt;
+&lt;reltable&gt;
+  &lt;relrow&gt;
+    <span class="ph">&lt;relcell&gt;&lt;topicref href="A.dita"/&gt;&lt;/relcell&gt;
+    &lt;relcell&gt;&lt;topicref href="B.dita"/&gt;&lt;/relcell&gt;</span>
+  &lt;/relrow&gt;
+&lt;/reltable&gt;</pre>
+
+  </div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the output is generated, the topics contain the following linkage. Sequential
+      (next/previous) links between A1 and A2 are present because of the
+        <code class="xmlatt">@collection-type</code> attribute on the parent:</p>
+
+  <dl class="dl">
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">A </dt>
+    <dd class="dd">Links to A1, A2 as children</dd>
+
+    <dd class="dd">Links to B as related</dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">A1 </dt>
+    <dd class="dd">Links to A as a parent</dd>
+
+    <dd class="dd">Links to A2 as next in the sequence </dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">A2 </dt>
+    <dd class="dd">Links to A as a parent </dd>
+
+    <dd class="dd">Links to A1 as previous in the sequence </dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">B </dt>
+    <dd class="dd">Links to A as related </dd>
+
+   
+  </dl>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example illustrates how setting the <code class="xmlatt">@linking</code> attribute can change
+   the default behavior: </p>
+
+  <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. Linking example with the <code class="xmlatt">@linking</code> attribute</span></div>
+   
+   <pre class="pre codeblock">&lt;topicref href="A.dita" collection-type="sequence"&gt;
+  &lt;topicref href="B.dita" linking="none"/&gt;
+  &lt;topicref href="A1.dita"/&gt;
+  &lt;topicref href="A2.dita"/&gt;
+&lt;/topicref&gt;
+&lt;reltable&gt;
+  &lt;relrow&gt;
+    <span class="ph">&lt;relcell&gt;&lt;topicref href="A.dita"/&gt;&lt;/relcell&gt;
+    &lt;relcell linking="sourceonly"&gt;&lt;topicref href="B.dita"/&gt;&lt;/relcell&gt;</span>
+  &lt;/relrow&gt;
+&lt;/reltable&gt;</pre>
+
+  </div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the output is generated, the topics contain the following linkage: </p>
+
+  <dl class="dl">
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">A </dt>
+    <dd class="dd">Links to A1, A2 as children </dd>
+
+    <dd class="dd">Does not link to B as a child or related topic </dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">A1 </dt>
+    <dd class="dd">Links to A as a parent </dd>
+
+    <dd class="dd">Links to A2 as next in the sequence </dd>
+
+    <dd class="dd">Does not link to B as previous in the sequence </dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">A2 </dt>
+    <dd class="dd">Links to A as a parent </dd>
+
+    <dd class="dd">Links to A1 as previous in the sequence </dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">B </dt>
+    <dd class="dd">Links to A as a related topic </dd>
+
+   
+  </dl>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/example-ditamaps.html" title="This section of the specification contains simple examples of DITA maps. The examples illustrate a few of the ways that DITA maps are used.">2.2.2.5 Examples of DITA maps</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-simple-map-w-reltable.html" title="This example illustrates how to interpret a basic three-column relationship table used to maintain links between concept, task, and reference material.">2.2.2.5.2 Example: DITA map with a simple relationship table</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-how-cascade-att-functions.html" title="The following example illustrates how the cascade attribute can be used to fine tune how the values for the platform attribute apply to topics referenced in a DITA map.">2.2.2.5.4 Example: How the cascade attribute functions</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_czm_brv_vr">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

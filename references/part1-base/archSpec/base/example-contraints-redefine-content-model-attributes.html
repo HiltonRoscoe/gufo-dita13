@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Constrain attributes for the section element"/>
+<meta name="abstract" content="In this scenario, an information architect wants to redefine the attributes for the section element. He wants to make the id attribute required and omit the spectitle attribute."/>
+<meta name="description" content="In this scenario, an information architect wants to redefine the attributes for the section element. He wants to make the id attribute required and omit the spectitle attribute."/>
+<meta name="DC.subject" content="constraints, examples, restricting attributes for an element"/>
+<meta name="keywords" content="constraints, examples, restricting attributes for an element"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-redefine-content-model.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-subset-domain.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="reference_cfb_ck4_5p"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Constrain attributes for the section element</title>
+</head>
+<body id="reference_cfb_ck4_5p">
+
+
+  <h1 class="title topictitle1">2.5.5.6.2 Example: Constrain attributes for the <code class="xmlelement">&lt;section&gt;</code> element</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">In this scenario, an information architect wants to <span class="ph">redefine
+      the attributes</span> for the <code class="xmlelement">&lt;section&gt;</code> element. He wants to make the
+      <code class="xmlatt">@id</code> attribute required and omit the <code class="xmlatt">@spectitle</code>
+    attribute.</p>
+
+    <div class="example" id="reference_cfb_ck4_5p__example">
+      <ol class="ol">
+        <li class="li">He creates a .mod file named
+            <span class="ph filepath">idRequiredSectionContraint.mod</span>, where "idRequired" is a string that
+          characterizes the constraint.</li>
+
+        <li class="li">He adds the following content to <span class="ph filepath">idRequiredSectionContraint.mod</span>:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                    CONSTRAINED TOPIC ENTITIES                 --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY section-constraints     
+  "(topic idRequired-section-c)"
+&gt;
+
+&lt;!-- Declares the entities referenced in the constrained content  --&gt;
+&lt;!-- model.                                                       --&gt;
+&lt;!ENTITY % conref-atts 
+             'conref    CDATA #IMPLIED
+              conrefend CDATA #IMPLIED
+              conaction (mark|pushafter|pushbefore|pushreplace|-dita-use-conref-target) #IMPLIED
+              conkeyref CDATA #IMPLIED' &gt;
+&lt;!ENTITY % filter-atts
+             'props      CDATA #IMPLIED
+              platform   CDATA #IMPLIED
+              product    CDATA #IMPLIED
+              audience   CDATA #IMPLIED
+              otherprops CDATA #IMPLIED
+              %props-attribute-extensions;' &gt;
+&lt;!ENTITY % select-atts 
+             '%filter-atts;
+              base      CDATA #IMPLIED
+              %base-attribute-extensions;
+              importance (default|deprecated|high|low|normal|obsolete|optional| 
+                          recommended|required|urgent|-dita-use-conref-target) #IMPLIED
+              rev       CDATA #IMPLIED
+              status     (changed|deleted|unchanged|-dita-use-conref-target) #IMPLIED' &gt;
+&lt;!ENTITY % localization-atts 
+             'translate (no|yes|-dita-use-conref-target) #IMPLIED
+              xml:lang CDATA #IMPLIED
+              dir      (lro|ltr|rlo|rtl|-dita-use-conref-target) #IMPLIED' &gt;
+
+&lt;!-- Declares the constrained content model. Original definition   --&gt;
+&lt;!-- included %univ-atts;, spectitle, and outputclass; now includes--&gt;
+&lt;!-- individual pieces of univ-atts, to make ID required.          --&gt;
+
+&lt;!ENTITY % section.attributes 
+          "id          CDATA   #REQUIRED
+           %conref-atts;
+           %select-atts;
+           %localization-atts;
+           outputclass CDATA   #IMPLIED"&gt;</pre>
+<div class="note note"><span class="notetitle">Note:</span> The
+            information architect had to declare all the parameter entities that are referenced in
+              <span class="ph">the redefined attributes</span> for
+              <code class="xmlelement">&lt;section&gt;</code>. If he did not do so, none of the attributes that are
+            declared in the <code class="parameterentity">%conref-atts;</code>,
+              <code class="parameterentity">%select-atts;</code>, or
+              <code class="parameterentity">%localization-atts;</code> parameter entities would be
+            available on the <code class="xmlelement">&lt;section&gt;</code> element. Furthermore, since the
+              <code class="parameterentity">%select-atts;</code> parameter entity references the
+              <code class="parameterentity">%filter-atts;</code> parameter entity, the
+              <code class="parameterentity">%filter-atts;</code> must be declared and it must precede
+            the declaration for the <code class="parameterentity">%select-atts;</code> parameter entity.
+              <span class="ph">The
+                <code class="parameterentity">%props-attribute-extensions;</code> and
+                <code class="parameterentity">%base-attribute-extensions;</code> parameter entities do
+              not need to be declared in the constraint module, because they are declared in the
+              document-type shells before the inclusion of the constraint module.</span></div>
+</li>
+
+        <li class="li">He then integrates the constraint module into the applicable document-type shells and
+          adds it to his <span class="ph filepath">catalog.xml</span> file.</li>
+
+      </ol>
+
+    </div>
+
+  </div>
+
+  
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-constraints.html" title="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells.">2.5.5.6 Examples: Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-redefine-content-model.html" title="In this scenario, an information architect for Acme, Incorporated wants to redefine the content model for the topic document type. She wants to omit the abstract element and make the shortdesc element required; she also wants to omit the related-links element and disallow topic nesting.">2.5.5.6.1 Example: Redefine the content model for the topic element</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-subset-domain.html" title="In this scenario, an information architect wants to use only a subset of the elements defined in the highlighting domain. She wants to use b and i, but not line-through, overline, sup, sup, tt, or u. She wants to integrate this constraint into the document-type shell for task.">2.5.5.6.3 Example: Constrain a domain module</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#reference_cfb_ck4_5p">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

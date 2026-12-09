@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DITA map attributes"/>
+<meta name="abstract" content="DITA maps have unique attributes that are designed to control the way that relationships are interpreted for different output purposes. In addition, DITA maps share many metadata and linking attributes with DITA topics."/>
+<meta name="description" content="DITA maps have unique attributes that are designed to control the way that relationships are interpreted for different output purposes. In addition, DITA maps share many metadata and linking attributes with DITA topics."/>
+<meta name="DC.subject" content="attribute, cascade, example, examples, maps, and, collection-type, linking, relationship tables, use of, attributes, shared with topics, unique to maps, relationship tables"/>
+<meta name="keywords" content="attribute, cascade, example, examples, maps, and, collection-type, linking, relationship tables, use of, attributes, shared with topics, unique to maps, relationship tables"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditamaps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditamap-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditamaps.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="ditamap-attributes"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DITA map attributes</title>
+</head>
+<body id="ditamap-attributes">
+
+ 
+  <h1 class="title topictitle1">2.2.2.4 <span class="ph">DITA map attributes</span></h1>
+ 
+  
+	 
+  <div class="body conbody"><p class="shortdesc">DITA maps have unique attributes that are designed to control the
+	 way that relationships are interpreted for different output purposes. In
+	 addition, DITA maps share many metadata and linking attributes with DITA
+	 topics. 
+  </p>
+ 
+	 <div class="section" id="ditamap-attributes__mostly-map">
+			<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">DITA maps often encode structures that are specific to a particular medium or output,
+				for example, Web pages or a PDF document. Attributes, such as
+					<code class="xmlatt">@deliveryTarget</code> and <code class="xmlatt">@toc</code>, are designed to help
+				processors interpret the DITA map for each kind of output. Many of these attributes
+				are not available in DITA topics; individual topics, once separated from the
+				high-level structures and dependencies associated with a particular kind of output,
+				should be entirely reusable regardless of the intended output format.</p>
+
+			<dl class="dl">
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@collection-type</code>
+					</dt>
+					<dd class="dd">The <code class="xmlatt">@collection-type</code> attribute specifies how the children of
+						a <code class="xmlelement">&lt;topicref&gt;</code> element relate to their parent and to
+						each other. This attribute, which is set on the parent element, typically is
+						used by processors to determine how to generate navigation links in the
+						rendered topics. For example, a <code class="xmlatt">@collection-type</code> value of
+						"sequence" indicates that children of the specifying
+							<code class="xmlelement">&lt;topicref&gt;</code> element represent an ordered sequence
+						of topics; processors might add numbers to the list of child topics or
+						generate next/previous links for online presentation. This attribute is
+						available in topics on the <code class="xmlelement">&lt;linklist&gt;</code> and
+							<code class="xmlelement">&lt;linkpool&gt;</code> elements, where it has the same
+						behavior. Where the <code class="xmlatt">@collection-type</code> attribute is available
+						on elements that cannot directly contain elements (such as
+							<code class="xmlelement">&lt;reltable&gt;</code> or <code class="xmlelement">&lt;topicref&gt;</code>),
+						the behavior of the attribute is reserved for future use. </dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@linking</code></dt>
+					<dd class="dd">
+						By default, the relationships between the topics that are referenced in a
+							map are reciprocal:
+
+						<ul class="ul">
+							<li class="li">Child topics link to parent topics and vice versa. </li>
+
+							<li class="li">Next and previous topics in a sequence link to each other. </li>
+
+							<li class="li">Topics in a family link to their sibling topics. </li>
+
+							<li class="li">Topics referenced in the table cells of the same row in a
+								relationship table link to each other. A topic referenced within a
+								table cell does not (by default) link to other topics referenced in
+								the same table cell. </li>
+
+						</ul>
+
+						<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This behavior can be modified by using the <code class="xmlatt">@linking</code>
+							attribute, which enables an author or information architect to specify
+							how a topic should participate in a relationship. The following values
+							are valid:</p>
+
+						<dl class="dl">
+							
+								<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">linking="none" </dt>
+								<dd class="dd">Specifies that the topic does not exist in the map for the
+									purposes of calculating links. </dd>
+
+							
+							
+								<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">linking="sourceonly" </dt>
+								<dd class="dd">Specifies that the topic will link to its related topics but not
+									vice versa. </dd>
+
+							
+							
+								<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">linking="targetonly" </dt>
+								<dd class="dd">Specifies that the related topics will link to it but not vice
+									versa. </dd>
+
+							
+							
+								<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">linking="normal" </dt>
+								<dd class="dd">Default value. It specifies that linking will be reciprocal (the
+									topic will link to related topics, and they will link back to
+									it). </dd>
+
+							
+						</dl>
+
+						<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Authors also can create links directly in a topic by using the
+								<code class="xmlelement">&lt;xref&gt;</code> or <code class="xmlelement">&lt;link&gt;</code>
+							elements, but in most cases map-based linking is preferable, because
+							links in topics create dependencies between topics that can hinder
+							reuse. </p>
+
+						<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that while the relationships between the topics that are referenced
+							in a map are reciprocal, the relationships merely <em class="ph i">imply</em>
+							reciprocal links in generated output that includes links. The rendered
+							navigation links are a function of the presentation style that is
+							determined by the processor. </p>
+
+					</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@toc</code></dt>
+					<dd class="dd">Specifies whether topics are excluded from navigation output, such as a Web
+						site map or an online table of contents. By default,
+							<code class="xmlelement">&lt;topicref&gt;</code> hierarchies are included in navigation
+						output; relationship tables are excluded. </dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@navtitle</code></dt>
+					<dd class="dd">Specifies a navigation title. This is a shorter version of the title that is
+						used in the navigation only. By default, the <code class="xmlatt">@navtitle</code>
+						attribute is ignored; it serves only to help the DITA map author keep track
+						of the title of the topic. <div class="note note"><span class="notetitle">Note:</span> The <code class="xmlatt">@navtitle</code>
+                                attribute is deprecated in favor of the
+                                        <code class="xmlelement">&lt;navtitle&gt;</code> element. When both a
+                                        <code class="xmlelement">&lt;navtitle&gt;</code> element and a
+                                        <code class="xmlatt">@navtitle</code> attribute are specified, the
+                                        <code class="xmlelement">&lt;navtitle&gt;</code> element should be used. </div>
+
+					</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@locktitle</code></dt>
+					<dd class="dd">
+						 If <code class="xmlatt">@locktitle</code> is set to "yes", the
+								<code class="xmlelement">&lt;navtitle&gt;</code> element or
+								<code class="xmlatt">@navtitle</code> attribute is used if it is present.
+							Otherwise, the <code class="xmlelement">&lt;navtitle&gt;</code> element or
+								<code class="xmlatt">@navtitle</code> attribute is ignored and the navigation
+							title is retrieved from the referenced file. 
+
+						<div class="note note"><span class="notetitle">Note:</span> The <code class="xmlatt">@navtitle</code>
+                                attribute is deprecated in favor of the
+                                        <code class="xmlelement">&lt;navtitle&gt;</code> element. When both a
+                                        <code class="xmlelement">&lt;navtitle&gt;</code> element and a
+                                        <code class="xmlatt">@navtitle</code> attribute are specified, the
+                                        <code class="xmlelement">&lt;navtitle&gt;</code> element should be used. </div>
+
+					</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@print</code></dt>
+					<dd class="dd">Specifies whether the topic should be included in printed output.</dd>
+
+					<dd class="dd">
+						<div class="note note"><span class="notetitle">Note:</span> Beginning with DITA 1.3, the <code class="xmlatt">@print</code> attribute is
+                                deprecated. It is replaced with a conditional processing attribute:
+                                        <code class="xmlatt">@deliveryTarget</code>. See <a class="xref" href="../../langRef/attributes/metadataAttributes.html#select-atts__deliveryTarget"><code class="xmlatt">@deliveryTarget</code></a> for more
+                                details.</div>
+
+					</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@search</code>
+					</dt>
+					<dd class="dd"> Specifies whether the topic should be included in search indexes. </dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@chunk</code>
+					</dt>
+					<dd class="dd">Specifies that the processor generates an interim set of DITA topics that
+						are used as the input for the final processing. This can produce the
+						following output results: <ul class="ul">
+							<li class="li">Multi-topic files are transformed into smaller files, for example,
+								individual HTML files for each DITA topic. </li>
+
+							<li class="li">Individual DITA topics are combined into a single file. </li>
+
+						</ul>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specifying a value for the <code class="xmlatt">@chunk</code> attribute on a
+								<code class="xmlelement">&lt;map&gt;</code> element establishes chunking behavior
+							that applies to the entire map, unless overridden by
+								<code class="xmlatt">@chunk</code> attributes that are set on more specific
+							elements in the DITA map. For a detailed description of the
+								<code class="xmlatt">@chunk</code> attribute and its usage, see <a class="xref" href="chunking.html" title="Content can be chunked (divided or merged into new output documents) in different ways for the purposes of delivering content and navigation. For example, content best authored as a set of separate topics might need to be delivered as a single Web page. A map author can use the chunk attribute to split up multi-topic documents into component topics or to combine multiple topics into a single document as part of output processing.">Chunking</a>. </p>
+</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@copy-to</code>
+					</dt>
+					<dd class="dd">
+						In most situations, specifies whether a duplicate version of the topic is
+							created when it is transformed. This duplicate version can be either
+							literal or virtual. The value of the <code class="xmlatt">@copy-to</code> attribute
+							specifies the uniform resource identifier (URI) by which the topic can
+							be referenced by a <code class="xmlatt">@conref</code> attribute,
+								<code class="xmlelement">&lt;topicref&gt;</code> element, or
+								<code class="xmlelement">&lt;xref&gt;</code> element. <span class="ph">The duplication is a
+								convenience for output processors that use the URI of the topic to
+								generate the base address of the output. The <code class="xmlatt">@keys</code>
+								and <code class="xmlatt">@keyref</code> attributes provide an alternative
+								mechanism; they enable references to topics in specific-use
+								contexts.</span>
+						
+
+						<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@copy-to</code> attribute also can be used to specify the
+							name of a new chunk when topics are being chunked; it also can be used
+							to determine the name of the stub topic that is generated from a
+								<code class="xmlelement">&lt;topicref&gt;</code> element that contains a title but
+							does not specify a target. In both of those cases, no duplicate version
+							of the topic is generated. </p>
+
+						<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For information on how the <code class="xmlatt">@copy-to</code> attribute can be used
+							with the <code class="xmlatt">@chunk</code> attribute, see <a class="xref" href="chunking.html" title="Content can be chunked (divided or merged into new output documents) in different ways for the purposes of delivering content and navigation. For example, content best authored as a set of separate topics might need to be delivered as a single Web page. A map author can use the chunk attribute to split up multi-topic documents into component topics or to combine multiple topics into a single document as part of output processing.">Chunking</a>. </p>
+
+						
+					</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@processing-role</code>
+					</dt>
+					<dd class="dd">Specifies whether the topic or map referenced should be processed normally
+						or treated as a resource that is only included in order to resolve key or
+						content references. <dl class="dl">
+							
+								<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">processing-role="normal" </dt>
+								<dd class="dd">The topic is a readable part of the information set. It is
+									included in navigation and search results. This is the default
+									value for the <code class="xmlelement">&lt;topicref&gt;</code> element.</dd>
+
+							
+							
+								<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">processing-role="resource-only" </dt>
+								<dd class="dd">The topic should be used only as a resource for processing. It
+									is not included in navigation or search results, nor is it
+									rendered as a topic. This is the default value for the
+										<code class="xmlelement">&lt;keydef&gt;</code> element. </dd>
+
+							
+						</dl>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If the <code class="xmlatt">@processing-role</code> attribute is not specified
+							locally, the value cascades from the closest element in the containment
+							hierarchy. </p>
+</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@cascade</code></dt>
+					<dd class="dd">Specifies whether the default rules for the cascading of metadata attributes in a DITA map
+						apply. In addition to the following specified values, processors also <dfn class="term RFC-2119">MAY</dfn> define additional
+							values.<dl class="dl">
+                                
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">cascade="merge"</dt>
+                                        <dd class="dd">The metadata attributes cascade; the values of the
+                                                metadata attributes are additive. This is the
+                                                processing default for the <code class="xmlatt">@cascade</code>
+                                                attribute and was the only defined behavior for DITA
+                                                1.2 and earlier.</dd>
+
+                                
+                                
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">cascade="nomerge"</dt>
+                                        <dd class="dd">The metadata attributes cascade; however, they are not
+            additive for <code class="xmlelement">&lt;topicref&gt;</code> elements that specify a different value
+            for a specific metadata attribute. If the cascading value for an attribute is already
+            merged based on multiple ancestor elements, that merged value continues to cascade until
+            a new value is encountered (that is, setting <samp class="ph codeph">cascade="nomerge"</samp> does not
+            undo merging that took place on ancestors).</dd>
+
+                                
+                        </dl>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For more information, see <a class="xref" href="example-how-cascade-att-functions.html" title="The following example illustrates how the cascade attribute can be used to fine tune how the values for the platform attribute apply to topics referenced in a DITA map.">Example: How the cascade attribute functions</a>.</p>
+</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@keys</code></dt>
+					<dd class="dd">Specifies one or more key names.</dd>
+
+				
+				
+					<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@keyscope</code></dt>
+					<dd class="dd">Defines a new scope for key definition and resolution, and gives the scope one or more
+						names. For more information about key scopes, see <a class="xref" href="key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">Indirect key-based addressing</a>.</dd>
+
+				
+			</dl>
+
+		</div>
+ 
+	 <div class="section" id="ditamap-attributes__sharedatt"> 
+		<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Attributes in the list above are used exclusively or primarily in maps, but many important map
+				attributes are shared with elements in topics. DITA maps also use many of the
+				following attributes that are used with linking elements in DITA topics, such as
+					<code class="xmlelement">&lt;link&gt;</code> and <code class="xmlelement">&lt;xref&gt;</code>:<ul class="ul" id="ditamap-attributes__ul_8EC90A51600A4EA388FCB3BCF0490924">
+					<li class="li" id="ditamap-attributes__li_5893ECBE9D1943CA8F67AFAF1A33AACA"><code class="xmlatt">@format</code></li>
+
+					<li class="li" id="ditamap-attributes__li_324682CF250345F7B2DDC8692BC00C81"><code class="xmlatt">@href</code></li>
+
+					<li class="li" id="ditamap-attributes__li_178E6EB1985D464A867DDB89066927F5"><code class="xmlatt">@keyref</code></li>
+
+					<li class="li" id="ditamap-attributes__li_393B3EADBBBF45029DD13F74FCB01383"><code class="xmlatt">@scope</code>
+					</li>
+
+					<li class="li" id="ditamap-attributes__li_C214A132BF374DD681F79EA9C91DFFF2"><code class="xmlatt">@type</code>
+					</li>
+
+					
+					
+				</ul>
+</div>
+
+			<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following metadata and reuse attributes are used by both DITA maps and DITA
+				topics: <ul class="ul">
+					<li class="li"><code class="xmlatt">@product</code>, <code class="xmlatt">@platform</code>,
+							<code class="xmlatt">@audience</code>, <code class="xmlatt">@otherprops</code>,
+							<code class="xmlatt">@rev</code>, <code class="xmlatt">@status</code>,
+							<code class="xmlatt">@importance</code></li>
+
+					<li class="li"><code class="xmlatt">@dir</code>, <code class="xmlatt">@xml:lang</code>, <code class="xmlatt">@translate</code>
+					</li>
+
+					<li class="li"><code class="xmlatt">@id</code>, <code class="xmlatt">@conref</code>, <code class="xmlatt">@conrefend</code>,
+							<code class="xmlatt">@conkeyref</code>, <code class="xmlatt">@conaction</code>
+					</li>
+
+					<li class="li"><code class="xmlatt">@props</code> and any attribute specialized from
+							<code class="xmlatt">@props</code> (such as <code class="xmlatt">@deliveryTarget</code>)</li>
+
+					<li class="li"><code class="xmlatt">@search</code>
+					</li>
+
+				</ul>
+</div>
+ 
+		<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When new attributes are specialized from
+				<code class="xmlatt">@props</code> or <code class="xmlatt">@base</code> as a domain, they can be
+				incorporated into both map and topic structural types. </p>
+ 
+	 </div>
+ 
+  </div>
+ 
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/ditamaps.html" title="This topic collection contains information about DITA maps and the purposes that they serve. It also includes high-level information about DITA map elements, attributes, and metadata.">2.2.2 DITA maps</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/ditamap-elements.html" title="A DITA map describes the relationships among a set of DITA topics. The DITA map and map-group domain elements organize topics into hierarchies, groups, and relationships; they also define keys.">2.2.2.3 DITA map elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-ditamaps.html" title="This section of the specification contains simple examples of DITA maps. The examples illustrate a few of the ways that DITA maps are used.">2.2.2.5 Examples of DITA maps</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#ditamap-attributes">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

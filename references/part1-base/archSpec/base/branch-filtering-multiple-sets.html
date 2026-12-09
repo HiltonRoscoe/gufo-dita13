@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Branch filtering: Multiple condition sets for a branch"/>
+<meta name="abstract" content="Using multiple ditavalref elements as the children of a map or map branch indicates that the map or map branch must be conditionally processed using the rules that are specified in the referenced DITAVAL documents."/>
+<meta name="description" content="Using multiple ditavalref elements as the children of a map or map branch indicates that the map or map branch must be conditionally processed using the rules that are specified in the referenced DITAVAL documents."/>
+<meta name="DC.subject" content="branch filtering"/>
+<meta name="keywords" content="branch filtering"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-single-set.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-resource-names.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="branch-filter-multiple-sets"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Branch filtering: Multiple condition sets for a branch</title>
+</head>
+<body id="branch-filter-multiple-sets">
+
+
+    <h1 class="title topictitle1">2.4.4.3 Branch filtering: Multiple condition sets for a branch</h1>
+
+    
+    
+    <div class="body conbody"><p class="shortdesc">Using multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements as the children of a map
+        or map branch indicates that the map or map branch must be conditionally processed using the
+        rules that are specified in the referenced DITAVAL documents.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements occur as children of the same
+            element, the rules in the referenced DITAVAL documents are processed independently. This
+            effectively requires a processor to maintain one copy of the branch for each
+                <code class="xmlelement">&lt;ditavalref&gt;</code>, so that each copy can be filtered using
+            different conditions.</p>
+
+        <div class="note note"><span class="notetitle">Note:</span> In most cases, it is possible to create a valid, fully-resolved view of
+            a map with branches copied to reflect the different <code class="xmlelement">&lt;ditavalref&gt;</code>
+            conditions. However, this might not be the case when multiple
+                <code class="xmlelement">&lt;ditavalref&gt;</code> elements occur as direct children of a root map.
+            In this case, it is possible that the map could be filtered in a manner that results in
+            two or more distinct versions of the <code class="xmlelement">&lt;title&gt;</code> or metadata. How
+            this is handled is processor dependent. <span class="ph">For example, when a
+                root map has three <code class="xmlelement">&lt;ditavalref&gt;</code> elements as children of
+                    <code class="xmlelement">&lt;map&gt;</code>, a conversion to EPUB could produce an EPUB with
+                three versions of the content, or it could produce three distinct EPUB
+                documents.</span></div>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a processor maintains multiple copies of a branch for different condition sets, it
+            has to manage situations where a single resource with a single key name results in two
+            distinct resources. Key names must be modified in order to allow references to a
+            specific filtered copy of the resource; without renaming, key references could only be
+            used to refer to a single filtered copy of the resource, chosen by the processor. See
+                <a class="xref" href="branch-filtering-resource-names.html" title="When map branches are cloned by a processor in order to support multiple condition sets, processors must manage conflicting resource and key names. The ditavalref domain includes metadata elements that authors can use to specify how resource and key names are renamed.">Branch filtering: Impact on resource and key names</a> for details on how to manage
+            resource names and key names.</p>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering.html" title="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication.">2.4.4 Branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-single-set.html" title="Using a single ditavalref element as a child of a map or map branch indicates that the map or map branch must be conditionally processed using the rules specified in the referenced DITAVAL document.">2.4.4.2 Branch filtering: Single condition set for a branch</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-resource-names.html" title="When map branches are cloned by a processor in order to support multiple condition sets, processors must manage conflicting resource and key names. The ditavalref domain includes metadata elements that authors can use to specify how resource and key names are renamed.">2.4.4.4 Branch filtering: Impact on resource and key names</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#branch-filter-multiple-sets">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

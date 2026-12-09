@@ -1,0 +1,131 @@
+@prefix dita: <https://hiltonroscoe.com/ns/gufo/dita13#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/dita13#attributes> a owl:Ontology ;
+    dc:title "gUFO-DITA 1.3 attributes"@en ;
+    rdfs:comment "Attribute modes of the base edition. Each is a subkind of dita:Attribute. This module does not import the spine. The gate unions the files. Definitions are original wording."@en .
+
+skos:definition a owl:AnnotationProperty .
+
+dita:CascadeAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "cascade"@en ;
+    skos:definition "The DITA attribute cascade, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:ChunkAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "chunk"@en ;
+    skos:definition "The DITA attribute chunk, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:ClassAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "class"@en ;
+    skos:definition "The DITA attribute class, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:ConactionAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "conaction"@en ;
+    skos:definition "The DITA attribute conaction, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:ConkeyrefAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "conkeyref"@en ;
+    skos:definition "The DITA attribute conkeyref, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:ConrefAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "conref"@en ;
+    skos:definition "The DITA attribute conref, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:ConrefendAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "conrefend"@en ;
+    skos:definition "The DITA attribute conrefend, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:DitaArchVersionAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "DITAArchVersion"@en ;
+    skos:definition "The DITA attribute DITAArchVersion, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:DomainsAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "domains"@en ;
+    skos:definition "The DITA attribute domains, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:FormatAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "format"@en ;
+    skos:definition "The DITA attribute format, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:HrefAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "href"@en ;
+    skos:definition "The DITA attribute href, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:IdAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "id"@en ;
+    skos:definition "The DITA attribute id, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:KeyrefAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "keyref"@en ;
+    skos:definition "The DITA attribute keyref, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:KeysAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "keys"@en ;
+    skos:definition "The DITA attribute keys, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:KeyscopeAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "keyscope"@en ;
+    skos:definition "The DITA attribute keyscope, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:RoleAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "role"@en ;
+    skos:definition "The DITA attribute role, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:ScopeAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "scope"@en ;
+    skos:definition "The DITA attribute scope, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:TypeAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "type"@en ;
+    skos:definition "The DITA attribute type, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+
+dita:XmlLangAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Attribute ;
+    rdfs:label "xml:lang"@en ;
+    skos:definition "The DITA attribute xml:lang, an intrinsic mode that inheres in an element."@en ;
+    rdfs:comment "Particular: intrinsic mode, through dita:Attribute. Stereotype: gufo:SubKind."@en .
+

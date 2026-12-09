@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="searchtitle"/>
+<meta name="abstract" content="The searchtitle element is used to specify a title that is displayed by search tools that locate the topic. This is most useful when the topic has a title that makes sense in the context of a single information set, but might be too general in a list of search results; for example, a topic title of &#34;Markup example&#34; might make sense as part of a guide to DITA, but when found among thousands of unrelated topics, a search title of &#34;DITA markup example&#34; is more useful."/>
+<meta name="description" content="The searchtitle element is used to specify a title that is displayed by search tools that locate the topic. This is most useful when the topic has a title that makes sense in the context of a single information set, but might be too general in a list of search results; for example, a topic title of &#34;Markup example&#34; might make sense as part of a guide to DITA, but when found among thousands of unrelated topics, a search title of &#34;DITA markup example&#34; is more useful."/>
+<meta name="DC.subject" content="processing expectations, searchtitle"/>
+<meta name="keywords" content="processing expectations, searchtitle"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/basic-topic-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/titlealts.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/navtitle.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="searchtitle"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>searchtitle</title>
+</head>
+<body id="searchtitle">
+
+
+<h1 class="title topictitle1">3.2.1.4 <code class="xmlelement">&lt;searchtitle&gt;</code></h1>
+
+
+  
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;searchtitle&gt;</code> element is used to specify a title that <span class="ph">is</span> displayed by search tools that locate the topic. This is most
+    useful when the topic has a title that makes sense in the context of a single information set,
+    but <span class="ph">might</span> be too general in a list of search results; for
+    example, a topic title of "Markup example" <span class="ph">might</span> make sense as
+    part of a guide to DITA, but when found among thousands of unrelated topics, a search title of
+    "DITA markup example" is more useful.</p>
+
+<div class="section" id="searchtitle__section-1">When a topic is rendered as XHTML, the contents of the
+        <code class="xmlelement">&lt;searchtitle&gt;</code> will typically appear in the XHTML's title
+      element, which used in the result summary for many search engines. This element <span class="ph">might</span> not be supported for output formats that do not support
+      distinct search titles for topics.</div>
+
+<div class="section" id="searchtitle__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbases.html#cmbases__searchtitle">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="searchtitle__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">"-
+topic/searchtitle " when used in topics, and "- map/searchtitle "
+when used in maps.</p>
+</div>
+
+<div class="example" id="searchtitle__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the
+following example, the general title "Programming Example" is likely
+very useful in a set of information about XSLT basics; however, the
+same title is not helpful among a set of search results from the entire
+internet. In that case, "Example of basic programming in XSLT" will
+be much more helpful.</p>
+<pre class="pre codeblock">&lt;task id="progexample"&gt;
+ &lt;title&gt;Programming Example&lt;/title&gt;
+  &lt;titlealts&gt;&lt;searchtitle&gt;Example of basic
+             programming in XSLT&lt;/searchtitle&gt;&lt;/titlealts&gt;
+ &lt;taskbody&gt; . . . &lt;/taskbody&gt;
+&lt;/task&gt;</pre>
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When <code class="xmlelement">&lt;searchtitle&gt;</code> is used in maps, the element provides a new search
+        title for the topic when used in a specific context. For example, the if the following map
+        includes information about programming in many languages, searches among that information
+        set will be most useful when they return "Example of programming in
+        XSLT":<pre class="pre codeblock">&lt;topicref href="progexample.dita"&gt;
+  &lt;topicmeta&gt;
+    &lt;navtitle&gt;Programming example&lt;/navtitle&gt;
+    &lt;searchtitle&gt;Example of programming in XSLT&lt;/searchtitle&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;</pre>
+</div>
+</div>
+
+<div class="section" id="searchtitle__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a> and <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>.</p>
+
+      
+    </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/basic-topic-elements.html" title="The generic topic structure is used for untyped topics.">3.2.1 Basic topic elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/titlealts.html" title="The titlealts element allows the insertion of alternate titles, such as titles that should be used in creating a table of contents for navigation or a title specific to search results. When the titlealts element is absent, the title element is used for all title purposes.">3.2.1.3 titlealts</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/navtitle.html" title="The navigation title (navtitle) element is one of a set of alternate titles that can be included inside the titlealts element. This navigation title might differ from the first level heading that shows in the main browser window. Use navtitle when the actual title of the topic isn't appropriate for use in a table of contents, navigation pane, or online content (for example, because the actual title is too long). Beginning with DITA 1.2, the navtitle element is also available in the topicmeta element in a topicref in a map, and its use is preferred over the topicref element's navtitle attribute.">3.2.1.5 navtitle</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#searchtitle">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

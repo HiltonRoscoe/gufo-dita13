@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Purpose of DITA maps"/>
+<meta name="abstract" content="DITA maps enable the scalable reuse of content across multiple contexts. They can be used by information architects, writers, and publishers to plan, develop, and deliver content."/>
+<meta name="description" content="DITA maps enable the scalable reuse of content across multiple contexts. They can be used by information architects, writers, and publishers to plan, develop, and deliver content."/>
+<meta name="DC.subject" content="maps, purposes"/>
+<meta name="keywords" content="maps, purposes"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditamaps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/definition-of-ditamaps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditamap-elements.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="purpose-of-ditamaps"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Purpose of DITA maps</title>
+</head>
+<body id="purpose-of-ditamaps">
+
+
+ <h1 class="title topictitle1">2.2.2.2 <span class="ph">Purpose of DITA maps</span></h1>
+
+ 
+ 
+ <div class="body conbody"><p class="shortdesc">DITA maps enable the scalable reuse of content across multiple contexts. They can be
+  used by information architects, writers, and publishers to plan, develop, and deliver
+  content.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">DITA maps support the following uses:</p>
+
+  <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">
+   <dl class="dl">
+    
+     <dt class="dt dlterm">Defining an information architecture</dt>
+     <dd class="dd">Maps can be used to define the topics that are required for a particular audience, even
+      before the topics themselves exist. DITA maps can aggregate multiple topics for a single
+      deliverable.</dd>
+
+    
+    
+     <dt class="dt dlterm">Defining what topics to build for a particular output</dt>
+     <dd class="dd">Maps reference topics that are included in output processing. Information architects,
+      authors, and publishers can use maps to specify a set of topics that are processed at the same
+      time, instead of processing each topic individually. In this way, a DITA map can serve as a
+      manifest or bill of materials.</dd>
+
+    
+    
+     <dt class="dt dlterm">Defining navigation</dt>
+     <dd class="dd">Maps can define the online navigation or table of contents for a deliverable.</dd>
+
+    
+    
+     <dt class="dt dlterm">Defining related links</dt>
+     <dd class="dd">Maps define relationships among the topics they reference. These relationships are defined
+      by the nesting of elements in the DITA map, relationship tables, and the use of elements on
+      which the <code class="xmlatt">@collection-type</code> attribute is set. On output, these relationships
+      might be expressed as related links or the hierarchy of a table of contents (TOC).</dd>
+
+    
+    
+     <dt class="dt dlterm"><span class="ph">Defining an authoring context</span></dt>
+     <dd class="dd">The DITA map can define the authoring framework, providing a starting point for
+      authoring new topics and integrating existing ones.</dd>
+
+    
+    
+     <dt class="dt dlterm">Defining keys and key scopes</dt>
+     <dd class="dd">Maps can define keys, which provide an indirect addressing mechanism that enhances
+      portability of content. The keys are defined by <code class="xmlelement">&lt;topicref&gt;</code> elements or
+      specializations of <code class="xmlelement">&lt;topicref&gt;</code> elements, such as
+       <code class="xmlelement">&lt;keydef&gt;</code>. The <code class="xmlelement">&lt;keydef&gt;</code> element is a convenience
+      element; it is a specialized type of a <code class="xmlelement">&lt;topicref&gt;</code> element with the
+      following attributes:<ul class="ul" id="purpose-of-ditamaps__ul_m24_jbq_sk">
+       <li class="li">A required <code class="xmlatt">@keys</code> attribute</li>
+
+       <li class="li">A <code class="xmlatt">@processing-role</code> attribute with a default value of
+        "resource-only".</li>
+
+      </ul>
+</dd>
+
+     <dd class="dd">Maps also define the context <span class="ph">or contexts</span> for
+      resolving key-based references, such as elements that specify the <code class="xmlatt">@keyref</code> or
+       <code class="xmlatt">@conkeyref</code> attribute. <span class="ph">Elements within a map
+       structure that specify a <code class="xmlatt">@keyscope</code> attribute create a new context for key
+       reference resolution. Key references within such elements are resolved against the set of
+       effective key definitions for that scope.</span></dd>
+
+    
+   </dl>
+
+  </div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specialized maps can provide additional semantics beyond those of organization,
+   linking, and indirection. For example, the subjectScheme map specialization adds the semantics of
+   taxonomy and ontology definition.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/ditamaps.html" title="This topic collection contains information about DITA maps and the purposes that they serve. It also includes high-level information about DITA map elements, attributes, and metadata.">2.2.2 DITA maps</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/definition-of-ditamaps.html" title="DITA maps are documents that organize topics and other resources into structured collections of information. DITA maps specify hierarchy and the relationships among the topics; they also provide the contexts in which keys are defined and resolved. DITA maps SHOULD have .ditamap as the file extension.">2.2.2.1 Definition of DITA maps</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/ditamap-elements.html" title="A DITA map describes the relationships among a set of DITA topics. The DITA map and map-group domain elements organize topics into hierarchies, groups, and relationships; they also define keys.">2.2.2.3 DITA map elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#purpose-of-ditamaps">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

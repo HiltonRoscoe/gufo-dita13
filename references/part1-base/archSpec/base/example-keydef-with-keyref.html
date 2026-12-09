@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Key definition with key reference"/>
+<meta name="abstract" content="When a key definition also specifies a key reference, the key reference must also be resolved in order to determine the effective resources bound to that key definition."/>
+<meta name="description" content="When a key definition also specifies a key reference, the key reference must also be resolved in order to determine the effective resources bound to that key definition."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-resolution-of-duplicate-key-definitions-multiple-maps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-scoped-key-references.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_zpw_51z_lp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Key definition with key reference</title>
+</head>
+<body id="concept_zpw_51z_lp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.6 Example: Key definition with key reference</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">When a key definition also specifies a key reference, the key reference must also be
+    resolved in order to determine the effective resources bound to that key definition.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, a <code class="xmlelement">&lt;topicref&gt;</code> element references the key
+      "widget". The definition for "widget" in turn references the key "mainProduct".</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;topicref keyref="widget" id="example"/&gt;
+  &lt;keydef keys="widget" href="widgetInfo.dita" scope="local" format="dita" rev="v1r2"
+          keyref="mainProduct"&gt;
+    &lt;topicmeta&gt;&lt;navtitle&gt;Information about Widget&lt;/navtitle&gt;&lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+  &lt;keydef keys="mainProduct" href="http://example.com/productPage" scope="external" format="html"
+          product="prodCode" audience="sysadmin"&gt;
+    &lt;topicmeta&gt;&lt;navtitle&gt;Generic product page&lt;/navtitle&gt;&lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+&lt;/map&gt;
+  </pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For this example, the key reference to "widget" pulls resources from that key definition,
+      which in turn pulls resources from "mainProduct". The metadata resources from "mainProduct"
+      are combined with the resources already specified on the "widget" key definition, resulting in
+      the addition of <code class="xmlatt">@product</code> and <code class="xmlatt">@audience</code> values. Along with the
+      navigation title, the <code class="xmlatt">@href</code>, <code class="xmlatt">@scope</code>, and
+        <code class="xmlatt">@format</code> attributes on the "widget" key definition override those on
+      "mainProduct". Thus after key references are resolved, the original reference from
+        <code class="xmlelement">&lt;topicref&gt;</code> is equivalent to:</p>
+
+    <pre class="pre codeblock">&lt;topicref id="example"
+          href="widgetInfo.dita" scope="local" format="dita" rev="v1r2"
+          product="prodCode" audience="sysadmin"&gt;
+   &lt;topicmeta&gt;&lt;navtitle&gt;Information about Widget&lt;/navtitle&gt;&lt;/topicmeta&gt;
+&lt;/topicref&gt;</pre>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-resolution-of-duplicate-key-definitions-multiple-maps.html" title="In this scenario, the root map contains references to two submaps, each of which defines the same key. The effective key definition depends upon the document order of the direct URI references to the maps.">2.3.4.10.5 Example: Duplicate key definitions across multiple maps</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-scoped-key-references.html" title="You can address scoped keys from outside the key scope in which the keys are defined.">2.3.4.10.7 Example: References to scoped keys</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_zpw_51z_lp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Topic content"/>
+<meta name="abstract" content="The content of all topics, regardless of topic type, is built on the same common structures."/>
+<meta name="description" content="The content of all topics, regardless of topic type, is built on the same common structures."/>
+<meta name="DC.subject" content="topics, content"/>
+<meta name="keywords" content="topics, content"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/topicover.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/topicstructure.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditamaps.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="topiccontent"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Topic content</title>
+</head>
+<body id="topiccontent">
+
+
+<h1 class="title topictitle1">2.2.1.7 Topic content</h1>
+
+
+  
+<div class="body conbody"><p class="shortdesc">The content of all topics, regardless of topic type, is
+built on the same common structures.</p>
+
+<dl class="dl">
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Topic body</dt>
+<dd class="dd">The topic body contains all content except for that contained in the title or the short
+          description/abstract. The topic body can be constrained to remove specific elements from
+          the content model; it also can be specialized to add additional specialized elements to
+          the content model. The topic body can be generic while the topic title and prolog are
+          specialized.</dd>
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Sections and examples</dt>
+<dd class="dd">The body of a topic might contain divisions, such as sections and examples. They might contain
+          block-level elements like titles and paragraphs and phrase-level elements like API names
+          or text. It is recommend that sections have titles, whether they are entered directly into
+          the <code class="xmlelement">&lt;title&gt;</code> element or rendered using a fixed or default title.</dd>
+
+<dd class="dd">Either body divisions or untitled sections or examples <span class="ph">can</span> be
+          used to delimit arbitrary structures within a topic body. However, body divisions <span class="ph">can</span> nest, but sections and examples cannot contain sections. </dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;sectiondiv&gt;</code></dt>
+<dd class="dd">The <code class="xmlelement">&lt;sectiondiv&gt;</code> element enables the arbitrary grouping of content within
+          a section for the purpose of content reuse. The <code class="xmlelement">&lt;sectiondiv&gt;</code>
+          element does not include a title. Content that requires a title should use
+            <code class="xmlelement">&lt;section&gt;</code> or <code class="xmlelement">&lt;example&gt;</code>.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;bodydiv&gt;</code></dt>
+<dd class="dd">The <code class="xmlelement">&lt;bodydiv&gt;</code> element enables the arbitrary grouping of content within
+          the body of a topic for the purpose of content reuse. The <code class="xmlelement">&lt;bodydiv&gt;</code> element does not include a title. Content that requires a title
+          should use <code class="xmlelement">&lt;section&gt;</code> or <code class="xmlelement">&lt;example&gt;</code>.</dd>
+
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;div&gt;</code></dt>
+        <dd class="dd">The <code class="xmlelement">&lt;div&gt;</code> element enables the arbitrary grouping of content
+          within a topic. The <code class="xmlelement">&lt;div&gt;</code> element does not include a title. Content
+          that requires a title should use <code class="xmlelement">&lt;section&gt;</code> or
+            <code class="xmlelement">&lt;example&gt;</code> or, possibly, <code class="xmlelement">&lt;fig&gt;</code>. </dd>
+
+      
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Block-level elements</dt>
+<dd class="dd">Paragraphs, lists, figures, and tables are types of "block" elements. As a class of content,
+          they can contain other blocks, phrases, or text, though the rules vary for each
+          structure.</dd>
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Phrases and keywords</dt>
+<dd class="dd">Phrase level elements can contain markup to label parts of a paragraph or parts of a sentence as
+          having special semantic meaning or presentation characteristics, such as
+            <code class="xmlelement">&lt;uicontrol&gt;</code> or <code class="xmlelement">&lt;b&gt;</code>. Phrases can usually
+          contain other phrases and keywords as well as text. Keywords can only contain text.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Images</dt>
+<dd class="dd">Images can be inserted to display photographs, illustrations, screen captures, diagrams, and
+          more. At the phrase level, they can display trademark characters, icons, toolbar buttons,
+          and so forth.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Multimedia</dt>
+<dd class="dd">The <code class="xmlelement">&lt;object&gt;</code> element enables authors to include multimedia, such as
+          diagrams that can be rotated and expanded. The <code class="xmlelement">&lt;foreign&gt;</code> element
+          enables authors to include media within topic content, for example, SVG graphics, MathML
+          equations, and so on.</dd>
+
+</dl>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/topicover.html" title="DITA topics are the basic units of DITA content and the basic units of reuse. Each topic contains a single subject.">2.2.1 DITA topics</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/topicstructure.html" title="All topics have the same basic structure, regardless of topic type: title, description or abstract, prolog, body, related links, and nested topics.">2.2.1.6 Topic structure</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/ditamaps.html" title="This topic collection contains information about DITA maps and the purposes that they serve. It also includes high-level information about DITA map elements, attributes, and metadata.">2.2.2 DITA maps</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#topiccontent">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

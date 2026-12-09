@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Generalization with cross-specialization dependencies"/>
+<meta name="abstract" content="Dependencies across specializations limit generalization targets to those that either preserve the dependency or eliminate them. Some generalization targets will not be valid and should be detected before generalization occurs."/>
+<meta name="description" content="Dependencies across specializations limit generalization targets to those that either preserve the dependency or eliminate them. Some generalization targets will not be valid and should be detected before generalization occurs."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="generalization-w-cross-specialization-dependencies"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Generalization with cross-specialization dependencies</title>
+</head>
+<body id="generalization-w-cross-specialization-dependencies">
+
+
+ <h1 class="title topictitle1">2.5.4.5 Generalization with cross-specialization dependencies</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Dependencies across specializations limit generalization targets to those that either
+  preserve the dependency or eliminate them. Some generalization targets will not be valid and
+  should be detected before generalization occurs.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a structural specialization has a dependency on a domain specialization, then the domain
+   cannot be generalized without also generalizing the reusing structural specialization.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, a structural specialization codeConcept might incorporate and
+   require the <code class="xmlelement">&lt;codeblock&gt;</code> element from the programming domain. A
+   generalization process that turns programming domain elements back into topic elements would
+   convert <code class="xmlelement">&lt;codeblock&gt;</code> to <code class="xmlelement">&lt;pre&gt;</code>, making a document
+   that uses codeConcept invalid. However, codeConcept could be generalized to concept or topic,
+   without generalizing programming domain elements, as long as the target document type includes
+   the programming domain.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a structural specialization has a dependency on another structural specialization, then
+   both must be generalized together to a common ancestor. </p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, if the task elements in checklist were generalized without also generalizing
+   checklist elements, then the checklist content models that referenced task elements would be
+   broken. And if the checklist elements were generalized to topic without also generalizing the
+   task elements, then the task elements would be out of place, since they cannot be validly present
+   in topic. However, checklist and task can be generalized together to any ancestor they have in
+   common: in this case topic. </p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When possible, generalizing processes <dfn class="term RFC-2119">SHOULD</dfn> detect invalid generalization target combinations and report them as errors.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/generalization.html" title="Generalization is the process of reversing a specialization. It converts specialized elements or attributes into the original types from which they were derived.">2.5.4 Generalization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/generalization-attributes.html" title="DITA provides a syntax to generalize attributes that have been specialized from the props or base attribute. Specialization-aware processors SHOULD process both the specialized and generalized forms of an attribute as equivalent in their values.">2.5.4.4 Attribute generalization</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/constraints.html" title="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types.">2.5.5 Constraints</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#generalization-w-cross-specialization-dependencies">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Using keys for addressing"/>
+<meta name="abstract" content="For topic references, image references, and other link relationships, resources can be indirectly addressed by using the keyref attribute. For content reference relationships, resources can be indirectly addressed by using the conkeyref attribute."/>
+<meta name="description" content="For topic references, image references, and other link relationships, resources can be indirectly addressed by using the keyref attribute. For content reference relationships, resources can be indirectly addressed by using the conkeyref attribute."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/keyScopes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/using-keys-to-address-keys-across-scopes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="using-keys-for-addressing"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Using keys for addressing</title>
+</head>
+<body id="using-keys-for-addressing">
+
+
+    <h1 class="title topictitle1">2.3.4.3 <span class="ph">Using keys for addressing</span></h1>
+
+    
+    <div class="body conbody"><p class="shortdesc">For topic references, image references, and other link relationships, resources can
+        be indirectly addressed by using the <code class="xmlatt">@keyref</code> attribute. For content
+        reference relationships, resources can be indirectly addressed by using the
+            <code class="xmlatt">@conkeyref</code> attribute.</p>
+
+        <div class="section" id="using-keys-for-addressing__syntax"><h2 class="title sectiontitle">Syntax</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For references to topics, maps, and non-DITA resources, the value of the
+                    <code class="xmlatt">@keyref</code> attribute is simply a key name (for example,
+                    <samp class="ph codeph">keyref="topic-key"</samp>). </p>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><span class="ph">For references to non-topic elements within topics,</span>
+                the value of the <code class="xmlatt">@keyref</code> attribute is a key name, a <span class="ph">slash</span> ("/"), and the ID of the target element (for
+                example, <samp class="ph codeph">keyref="topic-key/some-element-id"</samp>.)</p>
+
+            
+        </div>
+
+        <div class="example" id="using-keys-for-addressing__example"><h2 class="title sectiontitle">Example</h2>
+            
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, consider this topic in the document <span class="ph filepath">file.dita</span>:
+                <pre class="pre codeblock">&lt;topic id="topicid"&gt;
+ &lt;title&gt;Example referenced topic&lt;/title&gt;
+ &lt;body&gt;
+  &lt;section id="section-01"&gt;Some content.&lt;/section&gt;
+ &lt;/body&gt;
+&lt;/topic&gt;</pre>
+and
+                this key
+                definition:<pre class="pre codeblock">&lt;map&gt;
+  &lt;topicref keys="myexample"
+    href="file.dita"
+  /&gt;
+&lt;/map&gt;</pre>
+</div>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A cross reference of the form <samp class="ph codeph">keyref="myexample/section-01"</samp> resolves
+                to the <code class="xmlelement">&lt;section&gt;</code> element in the topic. The key reference is
+                equivalent to the URI reference
+                <samp class="ph codeph">xref="file.dita#topicid/section-01"</samp>.</p>
+
+        </div>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/keyScopes.html" title="Key scopes enable map authors to specify different sets of key definitions for different map branches.">2.3.4.2 Key scopes</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/using-keys-to-address-keys-across-scopes.html" title="When referencing key definitions that are defined in a different key scope, key names might need to be qualified with key scope names.">2.3.4.4 Addressing keys across scopes</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#using-keys-for-addressing">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

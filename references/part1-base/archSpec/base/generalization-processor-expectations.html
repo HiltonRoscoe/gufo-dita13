@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Processor expectations when generalizing elements"/>
+<meta name="abstract" content="Generalization processors convert elements from one or more modules into their less specialized form. The list of modules can be supplied to a generalization processor, or it can be inferred based on knowledge of a target document-type shell."/>
+<meta name="description" content="Generalization processors convert elements from one or more modules into their less specialized form. The list of modules can be supplied to a generalization processor, or it can be inferred based on knowledge of a target document-type shell."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-attributes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="generalization-processor-expectations"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Processor expectations when generalizing elements</title>
+</head>
+<body id="generalization-processor-expectations">
+
+
+ <h1 class="title topictitle1">2.5.4.3 Processor expectations when generalizing elements</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Generalization processors convert elements from one or more modules into their less
+  specialized form. The list of modules <span class="ph">can be supplied to a
+   generalization processor</span>, or it can be inferred based on knowledge of a target document-type
+  shell.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The person or application initiating a generalization process can supply the source and target
+   modules for each generalization, for example, "generalize from reference to topic". Multiple
+   target modules can be specified, for example, "generalize from reference to topic and from ui-d
+   to topic". When the source and target modules are not supplied, the generalization process is
+   assumed to be from all structural types to the base (topic or map), and no generalization is
+   performed for domains. </p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The person or application initiating a generalization process also can supply the target
+   document-type shell. When the target document-type shell is not supplied, the generalized
+   document will not contain a reference to a document-type shell.</p>
+
+  
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A generalization processor <dfn class="term RFC-2119">SHOULD</dfn> be able
+   to handle cases where it is given:</p>
+
+  <ul class="ul">
+   <li class="li">Only source modules for generalization (in which case the designated source types are
+    generalized to topic or map)</li>
+
+   <li class="li">Only target modules for generalization (in which case all descendants of each target are
+    generalized to that target)</li>
+
+   <li class="li">Both (in which case only the specified descendants of each target are generalized to that
+    target)</li>
+
+  </ul>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For each structural type instance, the generalization processor checks whether the structural
+   type instance is a candidate for generalization, or whether it has domains that are candidates
+   for generalization. It is important to be selective about which structural type instances to
+   process; if the process simply generalizes every element based on its <code class="xmlatt">@class</code>
+   attribute values, an instruction to generalize "reference" to "topic" could leave a
+   specialization of reference with an invalid content model, since any elements it reuses from
+   "reference" would have been renamed to topic-level equivalents.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@class</code> attribute for the root element of the structural type is checked
+   before generalizing structural types:</p>
+
+  <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+    <th valign="bottom" align="left" id="d21572e59" class="stentry"> </th>
+
+    <th valign="bottom" align="left" id="d21572e61" class="stentry">Source module unspecified</th>
+
+    <th valign="bottom" align="left" id="d21572e64" class="stentry">Source module specified</th>
+
+   </tr>
+<tr class="strow">
+    <td valign="top" id="d21572e70" headers="d21572e59" class="stentry"><strong>Target module unspecified</strong></td>
+
+    <td valign="top" headers="d21572e61 d21572e70" class="stentry">Generalize this structural type to its base ancestor</td>
+
+    <td valign="top" headers="d21572e64 d21572e70" class="stentry">Check whether the root element of the topic type matches a specified source module;
+     generalize to its base ancestor if it does, otherwise ignore the structural type instance
+     unless it has domains to generalize.</td>
+
+   </tr>
+<tr class="strow">
+    <td valign="top" id="d21572e82" headers="d21572e59" class="stentry"><strong>Target module specified</strong></td>
+
+    <td valign="top" headers="d21572e61 d21572e82" class="stentry">Check whether the <code class="xmlatt">@class</code> attribute contains the target module. If it
+     does contain the target, rename the element to the value associated with the target module.
+     Otherwise, ignore the element.</td>
+
+    <td valign="top" headers="d21572e64 d21572e82" class="stentry">It is an error if the root element matches a specified source but its
+      <code class="xmlatt">@class</code> attribute does not contain the target. If the root element matches a
+     specified source module and its <code class="xmlatt">@class</code> attribute does contain the target
+     module, generalize to the target module. Otherwise, ignore the structural type instance unless
+     it has domains to generalize.</td>
+
+   </tr>
+</table>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@domains</code> attribute for the root element of the structural type is checked
+   before generalizing domains:</p>
+
+  <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+    <th valign="bottom" align="left" id="d21572e112" class="stentry"> </th>
+
+    <th valign="bottom" align="left" id="d21572e114" class="stentry">Source module unspecified</th>
+
+    <th valign="bottom" align="left" id="d21572e117" class="stentry">Source module specified</th>
+
+   </tr>
+<tr class="strow">
+    <td valign="top" id="d21572e123" headers="d21572e112" class="stentry"><strong>Target module unspecified</strong></td>
+
+    <td valign="top" headers="d21572e114 d21572e123" class="stentry">Do not generalize domain specializations in this structural type.</td>
+
+    <td valign="top" headers="d21572e117 d21572e123" class="stentry">Check whether the <code class="xmlatt">@domains</code> attribute lists the specified domain;
+     proceed with generalization if it does, otherwise ignore the structural type instance unless it
+     is itself a candidate for generalization.</td>
+
+   </tr>
+<tr class="strow">
+    <td valign="top" id="d21572e138" headers="d21572e112" class="stentry"><strong>Target module specified</strong></td>
+
+    <td valign="top" headers="d21572e114 d21572e138" class="stentry">Check whether the <code class="xmlatt">@domains</code> attribute contains the target module. If it
+     does, generalize to the target module. Otherwise, skip the structural type instance unless it
+     is itself a candidate for generalization.</td>
+
+    <td valign="top" headers="d21572e117 d21572e138" class="stentry">It is an error if the <code class="xmlatt">@domains</code> attribute matches a specified source but
+     the domain value string does not contain the target. If the <code class="xmlatt">@domains</code> attribute
+     matches a specified source module and the domain value string does contain the target module,
+     generalize to the target module. Otherwise, ignore the structural type instance unless it is
+     itself a candidate for generalization.</td>
+
+   </tr>
+</table>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For each element in a candidate structural type instance:</p>
+
+  <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+    <th valign="bottom" align="left" id="d21572e165" class="stentry"> </th>
+
+    <th valign="bottom" align="left" id="d21572e167" class="stentry">Source module unspecified</th>
+
+    <th valign="bottom" align="left" id="d21572e170" class="stentry">Source module specified</th>
+
+   </tr>
+<tr class="strow">
+    <td valign="top" id="d21572e176" headers="d21572e165" class="stentry"><strong>Target module unspecified</strong></td>
+
+    <td valign="top" headers="d21572e167 d21572e176" class="stentry">If the <code class="xmlatt">@class</code> attribute starts with "-" (part of a structural type),
+     rename the element to its base ancestor equivalent. Otherwise ignore it.</td>
+
+    <td valign="top" headers="d21572e170 d21572e176" class="stentry">Check whether the last value of the <code class="xmlatt">@class</code> attribute matches a
+     specified source; generalize to its base ancestor if it does, otherwise ignore the
+     element.</td>
+
+   </tr>
+<tr class="strow">
+    <td valign="top" id="d21572e194" headers="d21572e165" class="stentry"><strong>Target module specified</strong></td>
+
+    <td valign="top" headers="d21572e167 d21572e194" class="stentry">Check whether the <code class="xmlatt">@class</code> attribute contains the target module; rename
+     the element to the value associated with the target module if it does contain the target,
+     otherwise ignore the element.</td>
+
+    <td valign="top" headers="d21572e170 d21572e194" class="stentry">It is an error if the last value in the <code class="xmlatt">@class</code> attribute matches a
+     specified source but the previous values do not include the target. If the last value in the
+      <code class="xmlatt">@class</code> attribute matches a specified source module and the previous values do
+     include the target module, rename the element to the value associated with the target module.
+     Otherwise, ignore the element.</td>
+
+   </tr>
+</table>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When renaming elements during round-trip generalization, the generalization processor <dfn class="term RFC-2119">SHOULD</dfn> preserve the values of all attributes.
+   When renaming elements during one-way or migration generalization, the process <dfn class="term RFC-2119">SHOULD</dfn> preserve the values of all attributes
+   except the <code class="xmlatt">@class</code> and <code class="xmlatt">@domains</code> attribute, both of which should be
+   supplied by the target document type.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/generalization.html" title="Generalization is the process of reversing a specialization. It converts specialized elements or attributes into the original types from which they were derived.">2.5.4 Generalization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/generalization-elements.html" title="Elements are generalized by examining the class attribute. When a generalization process detects that an element belongs to one of the modules that is being generalized, the element is renamed to a more general form.">2.5.4.2 Element generalization</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/generalization-attributes.html" title="DITA provides a syntax to generalize attributes that have been specialized from the props or base attribute. Specialization-aware processors SHOULD process both the specialized and generalized forms of an attribute as equivalent in their values.">2.5.4.4 Attribute generalization</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#generalization-processor-expectations">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

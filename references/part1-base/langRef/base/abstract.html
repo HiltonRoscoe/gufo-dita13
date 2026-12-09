@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="abstract"/>
+<meta name="abstract" content="The abstract element occurs between the topic title and the topic body. It is presented as the initial content of a topic. The abstract can contain paragraph-level content as well as one or more shortdesc elements which can be used for providing link previews or summaries."/>
+<meta name="description" content="The abstract element occurs between the topic title and the topic body. It is presented as the initial content of a topic. The abstract can contain paragraph-level content as well as one or more shortdesc elements which can be used for providing link previews or summaries."/>
+<meta name="DC.subject" content="maps, short descriptions in, processing expectations, abstract, link previews, multiple, shortdesc, short descriptions"/>
+<meta name="keywords" content="maps, short descriptions in, processing expectations, abstract, link previews, multiple, shortdesc, short descriptions"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/basic-topic-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/shortdesc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/body.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="abstract"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>abstract</title>
+</head>
+<body id="abstract">
+
+
+<h1 class="title topictitle1">3.2.1.7 <code class="xmlelement">&lt;abstract&gt;</code></h1>
+
+
+	
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;abstract&gt;</code> element occurs between the topic title and the
+		topic body. It is presented as the initial content of a topic. The
+			<code class="xmlelement">&lt;abstract&gt;</code> can contain paragraph-level content as well as one or
+		more <code class="xmlelement">&lt;shortdesc&gt;</code> elements which can be used for providing link
+		previews or summaries.</p>
+
+<div class="section" id="abstract__section-1">
+			<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;abstract&gt;</code> element cannot be overridden by maps, but its
+				contained <code class="xmlelement">&lt;shortdesc&gt;</code> elements can be, for the purpose of
+				creating link summaries or previews.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Use the <code class="xmlelement">&lt;abstract&gt;</code> element when the initial paragraph of a topic is
+				unsuitable for use as a link preview or for summaries, because, for example, it
+				contains lists or tables, or because only a portion of the paragraph is suitable.
+				Note that when the initial paragraph is suitable as a summary, that content should
+				be placed in a <code class="xmlelement">&lt;shortdesc&gt;</code> element rather than in an
+					<code class="xmlelement">&lt;abstract&gt;</code> element. The <code class="xmlelement">&lt;abstract&gt;</code>
+				element allows for a wider range of content in your initial paragraph, such as lists
+				and tables, and allows you to identify portions of the
+					<code class="xmlelement">&lt;abstract&gt;</code> content as useful for previews or summaries by
+				embedding the <code class="xmlelement">&lt;shortdesc&gt;</code> element within
+					<code class="xmlelement">&lt;abstract&gt;</code>.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the contained <code class="xmlelement">&lt;shortdesc&gt;</code> occurs within phrase-level content, it is
+				treated as phrase-level content and should not create a separate paragraph on output
+				of the topic. When the contained <code class="xmlelement">&lt;shortdesc&gt;</code> occurs as a peer
+				to paragraph-level content, it is treated as block-level content and should create a
+				separate paragraph on output of the topic. When multiple
+					<code class="xmlelement">&lt;shortdesc&gt;</code> elements are included in an
+					<code class="xmlelement">&lt;abstract&gt;</code>, they are concatenated in output of link
+				previews or summaries (separated by spaces).</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p" id="abstract__1.2.1">When a <code class="xmlelement">&lt;shortdesc&gt;</code> element occurs in a DITA map, it overrides
+				the short description provided in the topic for the purpose of generating link
+				previews, but does not replace the <code class="xmlelement">&lt;shortdesc&gt;</code> in the
+				rendered topic itself. This means that generated links to this topic will use the
+				short description from the map for purposes any link previews provided with the
+				link, while the rendered topic continues to use the short description inside the
+				topic. If the <code class="xmlelement">&lt;topicref&gt;</code> element in the DITA map also
+				specifies the <code class="xmlatt">@copy-to</code> attribute, the content of the
+					<code class="xmlelement">&lt;shortdesc&gt;</code> element in the DITA map also overrides the
+				short description provided in the topic. In this case, the rendered topic itself
+				will display the <code class="xmlelement">&lt;shortdesc&gt;</code> contents from the map in place
+				of the <code class="xmlelement">&lt;shortdesc&gt;</code> originally specified in the topic.
+				Processors <span class="ph">might</span> not implement this behavior.</p>
+</div>
+
+<div class="section" id="abstract__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasea.html#cmbasea__abstract">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="abstract__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/abstract </p>
+</div>
+
+<div class="example" id="abstract__example"><h2 class="title sectiontitle">Example: <code class="xmlelement">&lt;abstract&gt;</code> with phrase-level short description</h2><pre class="pre codeblock" id="abstract__example-code">&lt;abstract&gt;The abstract is being used to provide more complex content. 
+	&lt;shortdesc&gt;The shortdesc must be directly contained by the abstract.&lt;/shortdesc&gt;
+The abstract can put text around the shortdesc.
+&lt;/abstract&gt;</pre>
+<dl class="dl">
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Topic output</dt>
+<dd class="dd">The abstract is being used to provide more complex content. The shortdesc must be directly
+						contained by the abstract. The abstract can put text around the
+						shortdesc.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Preview/summary output</dt>
+<dd class="dd">The shortdesc must be directly contained by the abstract.</dd>
+
+</dl>
+</div>
+
+<div class="example" id="abstract__example2"><h2 class="title sectiontitle">Example: <code class="xmlelement">&lt;abstract&gt;</code> with block-level short description</h2><pre class="pre codeblock">&lt;abstract&gt;&lt;p&gt;The abstract is being used to provide more complex content.&lt;/p&gt; 
+	&lt;shortdesc&gt;The shortdesc must be directly contained by the abstract.&lt;/shortdesc&gt;
+&lt;p&gt;The abstract can put text around the shortdesc.&lt;/p&gt;
+&lt;/abstract&gt;</pre>
+<dl class="dl">
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Topic output</dt>
+<dd class="dd">The abstract is being used to provide more complex content.
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The
+shortdesc must be directly contained by the abstract. </p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The abstract
+can put text around the shortdesc.</p>
+  	</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Preview/summary output</dt>
+<dd class="dd">The shortdesc must be directly contained by the abstract.</dd>
+
+</dl>
+</div>
+
+<div class="example" id="abstract__example3"><h2 class="title sectiontitle">Example: <code class="xmlelement">&lt;abstract&gt;</code> with multiple short descriptions</h2><pre class="pre codeblock">&lt;abstract&gt;The abstract is being used to provide more complex content. 
+	&lt;shortdesc&gt;The shortdesc must be directly contained by the abstract.&lt;/shortdesc&gt;
+	&lt;p&gt;The abstract can put text around the shortdesc.&lt;/p&gt;
+	&lt;shortdesc&gt;There can be more than one shortdesc.&lt;/shortdesc&gt;
+&lt;/abstract&gt;</pre>
+<dl class="dl">
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Topic output</dt>
+<dd class="dd">The abstract is being used to provide more complex content.
+The shortdesc must be directly contained by the abstract.
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The
+abstract can put text around the shortdesc.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"> There can be more
+than one shortdesc.</p>
+ 	</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Preview/summary output</dt>
+<dd class="dd">The shortdesc must be directly contained by the abstract. There
+can be more than one shortdesc.</dd>
+
+</dl>
+</div>
+
+<div class="section" id="abstract__attributes"><h2 class="title sectiontitle">Attributes</h2>
+			<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a> and <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>.</p>
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/basic-topic-elements.html" title="The generic topic structure is used for untyped topics.">3.2.1 Basic topic elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/shortdesc.html" title="The shortdesc element provides a short description of the topic. The short description, which represents the purpose or theme of the topic, is also intended to be used as a link preview and for search results. The element can occur both in topics and maps.">3.2.1.6 shortdesc</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/body.html" title="The body element is the container for the main content of a topic.">3.2.1.8 body</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#abstract">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

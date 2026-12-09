@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="RELAX NG: Coding requirements for structural modules"/>
+<meta name="abstract" content="A structural vocabulary module defines a new topic or map type as a specialization of a topic or map type."/>
+<meta name="description" content="A structural vocabulary module defines a new topic or map type as a specialization of a topic or map type."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-coding-element-types.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-coding-element-domains.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="relax-ng-structural-module-coding-requirements"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>RELAX NG: Coding requirements for structural modules</title>
+</head>
+<body id="relax-ng-structural-module-coding-requirements">
+
+
+ <h1 class="title topictitle1">2.6.4.4 RELAX NG: Coding requirements for structural modules</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">A structural vocabulary module defines a new topic or map type as a specialization of a
+    topic or map type.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">All vocabulary and constraint modules must document their
+          <code class="xmlatt">@domains</code> attribute contribution. The value of the contribution is
+        constructed according to the rules found in <a class="xref" href="specialization-domains-attribute.html" title="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences.">domains attribute rules and syntax</a>. The OASIS grammar files
+        use a <code class="xmlelement">&lt;domainsContribution&gt;</code> element to document the contribution;
+        this element is used to help enable generation of DTD and XSD grammar files. An XML comment
+        or <code class="xmlelement">&lt;a:documentation&gt;</code> element can also be used.</p>
+
+  <div class="section" id="relax-ng-structural-module-coding-requirements__architectural-attributes"><h2 class="title sectiontitle">Required topic and map element attributes</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The topic or map element type must reference the <samp class="ph codeph">arch-atts</samp> pattern, which
+        defines the <code class="xmlatt">@DITAArchVersion</code> attribute in the DITA architecture namespace
+        and sets the attribute to the version of DITA in use. In addition, the topic or map element
+        type must reference the <samp class="ph codeph">domains-att</samp> pattern, which will pull in a
+        definition for the <code class="xmlatt">@domains</code> attribute. These attributes give processors a
+        reliable way to check the architecture version and list of available domains.</p>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following definition
+        references the <samp class="ph codeph">arch-atts</samp> and <samp class="ph codeph">domains-att</samp> patterns as part
+        of the definition for the <code class="xmlelement">&lt;concept&gt;</code>
+        element.<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt; LONG NAME: Concept &lt;/a:documentation&gt;
+  &lt;!-- ... --&gt;
+  &lt;define name="concept.attlist" combine="interleave"&gt;
+    &lt;ref name="concept.attributes"/&gt;
+    &lt;ref name="arch-atts"/&gt;
+    &lt;ref name="domains-att"/&gt;
+  &lt;/define&gt;
+  &lt;!-- ... --&gt;
+&lt;/div&gt;
+</pre>
+</div>
+
+    </div>
+
+    <div class="section" id="relax-ng-structural-module-coding-requirements__topic-nesting"><h2 class="title sectiontitle">Controlling nesting in topic types</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specialized topics typically define an <samp class="ph codeph">info-types</samp> style pattern to specify
+        default topic nesting. Document type shells can then control  how topics are allowed to nest
+        by redefining the pattern. While there are known exceptions described below, the following
+        rules apply when using a pattern to control topic nesting.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Pattern name</dt>
+          <dd class="dd">The pattern name is the topic element name plus the suffix
+              <samp class="ph codeph">-info-types</samp>. <span class="ph">For example, the info-types
+              pattern for the concept topic type is <samp class="ph codeph">concept-info-types</samp>.</span>
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Pattern value</dt>
+          <dd class="dd">To set up default topic nesting rules, set the pattern to the desired topic elements.
+            The default topic nesting will be used when a document-type shell does not set up
+            different rules. For example:
+              <pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;INFO TYPES PATTERNS&lt;/a:documentation&gt;
+  &lt;define name="mytopic-info-types"&gt;
+    &lt;ref name="subtopictype-01.element"/&gt;
+    &lt;ref name="subtopictype-02.element"/&gt;
+  &lt;/define&gt;
+  &lt;!-- ... --&gt;
+&lt;/div&gt;</pre>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If
+              the topic does not permit nested topics by default, this pattern uses the
+                <code class="xmlelement">&lt;empty&gt;</code> element. For example:
+              </p>
+<pre class="pre codeblock">&lt;define name="learningAssessment-info-types"&gt;
+  &lt;empty/&gt;
+&lt;/define&gt;</pre>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The
+                <samp class="ph codeph">info-types</samp> pattern can also be used to refer to common nesting
+              rules across the document-type shell. For
+            example:</p>
+<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;INFO TYPES PATTERNS&lt;/a:documentation&gt;
+  &lt;define name="mytopic-info-types"&gt;
+    &lt;ref name="info-types"/&gt;
+  &lt;/define&gt;
+  &lt;!-- ... --&gt;
+&lt;/div&gt;</pre>
+</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Content model of the root element</dt>
+          <dd class="dd">In the declaration of the root element of a topic type, the last position in the
+            content model <dfn class="term RFC-2119">SHOULD</dfn> be the
+                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">topictype</span>-info-types</samp> pattern. For example, the
+              <code class="xmlelement">&lt;concept&gt;</code> element places the pattern after
+              <code class="xmlelement">&lt;related-links&gt;</code>:<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;LONG NAME: Concept&lt;/a:documentation&gt;
+  &lt;define name="concept.content"&gt;
+    &lt;!-- ... --&gt;
+    &lt;optional&gt;
+      &lt;ref name="related-links"/&gt;
+    &lt;/optional&gt;
+    &lt;zeroOrMore&gt;
+      &lt;ref name="concept-info-types"/&gt;
+    &lt;/zeroOrMore&gt;
+  &lt;/define&gt;
+&lt;/div&gt;</pre>
+</dd>
+
+        
+      </dl>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In rare cases, it <span class="ph">might</span> not be desirable to control topic
+        nesting with the <samp class="ph codeph">info-types</samp> pattern. For example:</p>
+
+      <ul class="ul">
+        <li class="li">If a specialized topic type should never allow any nested topics, regardless of context,
+          it can be defined without any pattern or any nested topics.</li>
+
+        <li class="li">If a specialized topic type should only ever allow specific nesting patterns, such as
+          allowing only other topic types that are defined in the same module, it can nest those
+          topics directly in the same way that other nested elements are defined.</li>
+
+      </ul>
+
+    </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-requirements.html" title="This section explains how to implement RELAX NG based document-type shells, specializations, and constraints.">2.6.4 RELAX NG coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-coding-element-types.html" title="Structural and domain vocabulary modules have the same coding requirements for element type declarations. Each RELAX NG vocabulary module consists of a single module file.">2.6.4.3 RELAX NG: Coding requirements for element type declarations</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-coding-element-domains.html" title="Vocabulary modules that define element domains must define an extension pattern for each element that is extended by the domain. These patterns are used when including the domain module in a document-type shell.">2.6.4.5 RELAX NG: Coding requirements for element domain modules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#relax-ng-structural-module-coding-requirements">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

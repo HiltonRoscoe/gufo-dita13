@@ -1,0 +1,284 @@
+@prefix dita: <https://hiltonroscoe.com/ns/gufo/dita13#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# Reference rows, written before any axiom. The full table is docs/clause-map.md.
+# Edition: Darwin Information Typing Architecture (DITA) Version 1.3,
+# OASIS Standard, 17 December 2015. The tracked pins are Part 0 Overview and
+# Part 1 Base Edition. Part 2 Technical Content and Part 3 All-Inclusive are
+# other editions, not corrigenda, and markup:amends is not used. Errata 01
+# and 02 are not in the pin list and are not axiomatized.
+#
+# Spine imports, in order:
+#   1. http://purl.org/nemo/gufo#
+#   2. https://hiltonroscoe.com/ns/gufo/markup#
+# This spine does not import the citation vocabulary. Bibliographic
+# individuals are ontology/references.ttl. This spine does not import
+# requirement-levels, URI, BCP 47, XML 1.0, or XML 1.1.
+#
+# T2. RFC 2119, March 1997. The requirement-levels module models
+# BCP 14 (RFC 2119 as clarified by RFC 8174). The strings differ.
+# Not an import. Keyword classes are not redeclared.
+#
+# T2. RFC 3986, STD 66, January 2005 is the same edition string as
+# https://hiltonroscoe.com/ns/gufo/uri# . A false owner axiom: uri:URI is a
+# character sequence that matches the generic URI syntax. A DITA address may
+# be a relative reference or a key reference, and those do not match that
+# syntax. Not an import. Not a subclass. dita:Address aligns with uri:URI.
+#
+# T2. Cited edition RFC 5646, September 2009. Modeled edition of
+# https://hiltonroscoe.com/ns/gufo/bcp47# is RFC 5646 (September 2009) and
+# RFC 4647 (September 2006). The strings differ. Not an import. Not a
+# subclass. dita:LanguageTag aligns with bcp47:LanguageTag.
+#
+# T2. XML 1.0 (Fifth Edition), 26 November 2008, and XML 1.1 (Second Edition),
+# 16 August 2006, are both normative. A false owner axiom of xml1:Element:
+# Fifth Edition forbids NEL as a line ending and forbids C0 controls that
+# XML 1.1 allows. The base edition calls a conforming document a well-formed
+# XML document and does not say that Fifth Edition character rules hold for
+# every DITA document. A false owner axiom of xml11:Element: XML 1.1 name
+# and NEL rules are not true of a DITA document that is XML 1.0. Not an
+# import. Not a subclass. Alignment is ontology/alignment.ttl.
+#
+# T4. Namespaces in XML 1.0 and 1.1 are non-normative. DITA elements are not
+# in a namespace. Only the architecture-version attribute uses the DITA
+# architecture namespace. Those namespace recommendations are not imported.
+#
+# T4. XSD 1.0, ISO 8601 (3rd edition, 12 December 2004), MathML 3.0,
+# Schematron, CIQ, RELAX NG, SVG, XHTML, XPointer, XSL, XSLT, and the other
+# non-normative references are citations. No classes of those documents.
+#
+# T4. Grove, XDM, XPath functions, and serialization are not dependencies.
+# This module does not import them and does not say they are missing.
+#
+# gUFO and markup are not reference-table rows. Publication, formal language,
+# constraint, violation, and alignsWith stay in markup. alignsWith is not
+# redeclared. No second publication kind is declared. The OASIS standard is
+# an individual of markup:NormativePublication and markup:HostSpecification.
+
+<https://hiltonroscoe.com/ns/gufo/dita13#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-DITA 1.3 spine"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:rights "The ontology is licensed under CC BY 4.0. Java and scripts in this repository are MIT."@en ;
+    rdfs:comment """
+        Spine of DITA Version 1.3, OASIS Standard, 17 December 2015,
+        overview and base edition. Reference rows are the comment above this
+        header and docs/clause-map.md, and they precede the class axioms.
+        Definitions are original wording. dita:specQuote is unused.
+    """@en .
+
+dct:license a owl:AnnotationProperty .
+dc:rights a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+dita:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# ---------------------------------------------------------------------------
+# Publication and language
+# ---------------------------------------------------------------------------
+
+dita:DitaLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "DITA language"@en ;
+    skos:definition "The rule-set of the DITA base edition: documents, elements, attributes, keys, and content references."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:FormalLanguage. Stereotype: gufo:AbstractIndividualType. Not a second formal-language kind."@en .
+
+dita:baseEditionLanguage a dita:DitaLanguage ;
+    rdfs:label "DITA 1.3 base-edition language"@en .
+
+dita:Dita13Standard a markup:NormativePublication , markup:HostSpecification ;
+    markup:defines dita:baseEditionLanguage ;
+    rdfs:label "DITA Version 1.3 OASIS Standard"@en ;
+    skos:definition "The OASIS Standard of 17 December 2015 named Darwin Information Typing Architecture (DITA) Version 1.3. This ontology tracks the overview and the base edition."@en ;
+    rdfs:comment "An individual of the one publication kind and of the host role. Not a new publication class. Part 2 and Part 3 are other editions and do not amend this individual."@en .
+
+# ---------------------------------------------------------------------------
+# Documents, elements, attributes
+# ---------------------------------------------------------------------------
+
+dita:DitaDocument a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "DITA document"@en ;
+    skos:definition "A document whose root is a map, a topic, a specialization of one of those, or the ditabase element, and whose content follows the base-edition rules."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A document is a functional complex. It is not a publication."@en .
+
+dita:TopicDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:DitaDocument ;
+    rdfs:label "topic document"@en ;
+    skos:definition "A DITA document whose root is a topic or a specialization of topic."@en ;
+    rdfs:comment "Particular: object, through dita:DitaDocument. Stereotype: gufo:SubKind."@en .
+
+dita:MapDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:DitaDocument ;
+    rdfs:label "map document"@en ;
+    skos:definition "A DITA document whose root is a map or a specialization of map."@en ;
+    rdfs:comment "Particular: object, through dita:DitaDocument. Stereotype: gufo:SubKind."@en .
+
+dita:DitabaseDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:DitaDocument ;
+    rdfs:label "ditabase document"@en ;
+    skos:definition "A DITA document whose root is the ditabase element, which holds one or more sibling topics."@en ;
+    rdfs:comment "Particular: object, through dita:DitaDocument. Stereotype: gufo:SubKind. The ditabase root is not itself a specialization of topic or map."@en .
+
+dita:TopicDocument owl:disjointWith dita:MapDocument , dita:DitabaseDocument .
+dita:MapDocument owl:disjointWith dita:DitabaseDocument .
+
+dita:ConformingDitaDocument a owl:Class , gufo:Role ;
+    rdfs:subClassOf dita:DitaDocument ;
+    rdfs:label "conforming DITA document"@en ;
+    skos:definition "A DITA document in its role of meeting the base-edition document rules, including well-formed XML and DITA content rules."@en ;
+    rdfs:comment "Particular: object, through dita:DitaDocument. Stereotype: gufo:Role. The same document remains a DITA document when conformance is not being judged."@en .
+
+dita:Element a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "DITA element"@en ;
+    skos:definition "A functional complex named by a DITA element type and placed in a DITA document. DITA elements are not in an XML namespace."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Not a subclass of xml1:Element or xml11:Element: the base edition cites both XML editions, and each edition's character rules fail for documents of the other edition. Alignment is separate."@en .
+
+dita:ElementType a owl:Class , gufo:Type ;
+    gufo:categorizes dita:Element ;
+    rdfs:label "DITA element type"@en ;
+    skos:definition "The powertype of DITA elements. Each instance is one element class and specializes dita:Element."@en ;
+    rdfs:comment "Powertype answer: gufo:Type only. Instances are the element classes in ontology/elements.ttl."@en .
+
+dita:Attribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "DITA attribute"@en ;
+    skos:definition "An intrinsic mode that inheres in a DITA element, such as an identifier, a class token, a key reference, or a resource address."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. Not a quality and not an element."@en .
+
+dita:Element owl:disjointWith dita:Attribute .
+
+dita:Address a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "DITA address"@en ;
+    skos:definition "An address written on a DITA element. It may be a same-topic fragment, a relative reference, an absolute URI, or a key reference."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of uri:URI. A relative reference or a key reference does not match the generic URI syntax that uri:URI requires. Alignment uses markup:alignsWith."@en .
+
+dita:LanguageTag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "DITA language tag"@en ;
+    skos:definition "A tag that identifies the language of a DITA document or element. The base edition cites RFC 5646, September 2009."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of bcp47:LanguageTag. The modeled edition also includes RFC 4647. Alignment uses markup:alignsWith."@en .
+
+dita:Key a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "DITA key"@en ;
+    skos:definition "A name that a map binds to an address."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The binding is a relator, not this name."@en .
+
+dita:KeyBinding a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:label "key binding"@en ;
+    skos:definition "A relationship that binds a key name to an address."@en ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind."@en .
+
+dita:ContentReference a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:label "content reference"@en ;
+    skos:definition "A relationship in which one element reuses content from another element."@en ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. The referencing element and the referenced element are functional complexes, not this relationship."@en .
+
+dita:ArchitectureNamespaceName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "architecture namespace name"@en ;
+    skos:definition "A namespace name used by the DITA architecture-version attribute. DITA elements do not use it."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Namespaces in XML are non-normative references and are not imported."@en .
+
+dita:ditaArchitectureNamespace a dita:ArchitectureNamespaceName ;
+    rdfs:label "DITA architecture namespace"@en ;
+    rdfs:comment "The namespace name used by the architecture-version attribute is http://dita.oasis-open.org/architecture/2005/ ."@en .
+
+# ---------------------------------------------------------------------------
+# Processors and runs
+# ---------------------------------------------------------------------------
+
+dita:Processor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "DITA processor"@en ;
+    skos:definition "Software assembled to read DITA documents and apply the processing claimed by the modules it supports."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A processor is a combination of components. It is not a run."@en .
+
+dita:DitaAwareProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:Processor ;
+    rdfs:label "DITA-aware processor"@en ;
+    skos:definition "A processor that implements the required processing for every vocabulary module it claims, and that supports at least one map type or one topic type."@en ;
+    rdfs:comment "Particular: object, through dita:Processor. Stereotype: gufo:SubKind."@en .
+
+dita:SpecializationAwareProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:DitaAwareProcessor ;
+    rdfs:label "specialization-aware processor"@en ;
+    skos:definition "A DITA-aware processor that can process a document specialized from the vocabulary modules it claims."@en ;
+    rdfs:comment "Particular: object, through dita:Processor. Stereotype: gufo:SubKind."@en .
+
+dita:FullyAwareProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dita:SpecializationAwareProcessor ;
+    rdfs:label "fully aware processor"@en ;
+    skos:definition "A DITA-aware processor that supports every base vocabulary module, including content references and key references, and that selects processing from the class and domains attributes."@en ;
+    rdfs:comment "Particular: object, through dita:Processor. Stereotype: gufo:SubKind."@en .
+
+dita:FinalFormProcessor a owl:Class , gufo:Role ;
+    rdfs:subClassOf dita:DitaAwareProcessor ;
+    rdfs:label "final-form processor"@en ;
+    skos:definition "A DITA-aware processor in its role of producing a rendered result. In that role it resolves addresses and content references."@en ;
+    rdfs:comment "Particular: object, through dita:Processor. Stereotype: gufo:Role. The same product can also edit documents."@en .
+
+dita:EditingProcessor a owl:Class , gufo:Role ;
+    rdfs:subClassOf dita:DitaAwareProcessor ;
+    rdfs:label "editing processor"@en ;
+    skos:definition "A DITA-aware processor in its role of creating or storing DITA documents. In that role it can store every DITA feature."@en ;
+    rdfs:comment "Particular: object, through dita:Processor. Stereotype: gufo:Role."@en .
+
+dita:ProcessingRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "processing run"@en ;
+    skos:definition "A run of a DITA-aware processor over one or more DITA documents."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The processor that runs is not this event."@en .
+
+dita:hasRoot a owl:ObjectProperty ;
+    rdfs:label "has root"@en ;
+    skos:definition "Relates a DITA document to the element that is its root."@en ;
+    rdfs:domain dita:DitaDocument ;
+    rdfs:range dita:Element .
+
+dita:carries a owl:ObjectProperty ;
+    rdfs:label "carries"@en ;
+    skos:definition "Relates an element to an attribute that inheres in it."@en ;
+    rdfs:domain dita:Element ;
+    rdfs:range dita:Attribute .
+
+dita:pullsFrom a owl:ObjectProperty ;
+    rdfs:label "pulls from"@en ;
+    skos:definition "Relates a content reference to the element whose content is reused."@en ;
+    rdfs:domain dita:ContentReference ;
+    rdfs:range dita:Element .
+
+dita:placesInto a owl:ObjectProperty ;
+    rdfs:label "places into"@en ;
+    skos:definition "Relates a content reference to the element that reuses the content."@en ;
+    rdfs:domain dita:ContentReference ;
+    rdfs:range dita:Element .
+
+dita:bindsKey a owl:ObjectProperty ;
+    rdfs:label "binds key"@en ;
+    skos:definition "Relates a key binding to the key name it binds."@en ;
+    rdfs:domain dita:KeyBinding ;
+    rdfs:range dita:Key .
+
+dita:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates a processing run to the processor that performs it."@en ;
+    rdfs:domain dita:ProcessingRun ;
+    rdfs:range dita:Processor .
+

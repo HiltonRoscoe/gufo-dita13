@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Specialization design, customization, and the limits of specialization"/>
+<meta name="abstract" content="DITA specialization imposes certain restrictions. An inherent challenge in designing DITA vocabulary modules and document types is understanding how to satisfy markup requirements within those restrictions and, when the requirements cannot be met by a design that fully conforms to the DITA architecture, how to create customized document types that diverge from the DITA standard as little as possible."/>
+<meta name="description" content="DITA specialization imposes certain restrictions. An inherent challenge in designing DITA vocabulary modules and document types is understanding how to satisfy markup requirements within those restrictions and, when the requirements cannot be met by a design that fully conforms to the DITA architecture, how to create customized document types that diverge from the DITA standard as little as possible."/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/non-normative-information.html"/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/interoperability-considerations.html"/>
+<meta name="DC.Relation" scheme="URI" content="../contentmodels/cmbase.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="speclimits"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../oasis.css"/>
+<title>Specialization design, customization, and the limits of specialization</title>
+</head>
+<body id="speclimits">
+
+
+  <h1 class="title topictitle1">B.11 Specialization design, customization, and the limits of specialization</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">DITA specialization imposes certain restrictions. An inherent challenge in designing
+    DITA vocabulary modules and document types is understanding how to satisfy markup requirements
+    within those restrictions and, when the requirements cannot be met by a design that fully
+    conforms to the DITA architecture, how to create customized document types that diverge from the
+    DITA standard as little as possible.</p>
+
+    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">DITA imposes the following structural restrictions:<ul class="ul">
+        <li class="li">All topics must have titles.</li>
+
+        <li class="li">Topic body content must be contained within a body element.</li>
+
+        <li class="li">Section elements cannot nest.</li>
+
+        <li class="li">Metadata specific to an element type must be represented using elements, not
+          attributes.</li>
+
+      </ul>
+
+    </div>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When markup requirements cannot be met within the DITA architecture, there still might be an
+      interest in using DITA features and technology, or a business need for interoperability with
+      conforming DITA documents and processors. In this case, the solution is to create
+        <dfn class="term">customized document types</dfn>. Customized document types are document types that do
+      not conform to the DITA standard. To reduce the cost of producing conforming documents from
+      non-conforming documents, custom document types should minimize the extent to which they
+      diverge from the DITA standard.</p>
+
+    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Typical reasons for considering custom document types include the following:<ul class="ul">
+        <li class="li">Optimizing markup for authoring</li>
+
+        <li class="li">Supporting legacy markup structures that are not consistent with DITA structural rules,
+          for example, footnotes within titles</li>
+
+        <li class="li">Defining different forms of existing structures, such as lists, where the DITA-defined
+          structures are too constrained</li>
+
+        <li class="li">Providing attributes required by specific processors, such as CMS-defined attributes for
+          maintaining management metadata</li>
+
+        <li class="li">Embedding tool-imposed markup in places that do not allow the
+            <code class="xmlelement">&lt;foreign&gt;</code> or <code class="xmlelement">&lt;unknown&gt;</code> elements</li>
+
+      </ul>
+</div>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Remember that customized document types do not conform to the DITA standard, and thus are not
+      considered DITA. In many of the cases above, it is possible to define document types that
+      conform to the DITA standard. Explore this fully before developing customized document
+      types.</p>
+
+    <div class="section" id="speclimits__section-1"><h2 class="title sectiontitle">Optimizing document types</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Conforming DITA grammar files are modular, which facilitates exchange of vocabulary modules
+        and constraints and simplifies the process of assembling document type shells. In some cases
+        there might be a reason to avoid the modular approach and use an optimized document type
+        composed of a single file (or a smaller number of files). For example, this could be
+        advantageous in situations where validation occurs over a network.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In an optimized DTD, entities might also be resolved to further optimize processing or
+        validation. This could speed up processing for environments that process and validate large
+        numbers of DITA maps and topics.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">An optimized document type will still allow for the creation of conforming DITA content
+        that follows all other rules in the DITA specification. In these cases it is still possible
+        to create a document type that conforms completely to standard DITA coding practices.
+        Maintaining a conforming copy ensures that the optimized document type is still conforming
+        to the standard, and might also ease interchange with tools that expect conforming document
+        types.</p>
+
+    </div>
+
+    <div class="section" id="speclimits__creating-custom-doctypes"><h2 class="title sectiontitle">Creating custom document types for non-standard markup</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the relaxed content models for DITA elements are inappropriately open for authoring
+        purposes, document type shells can remove undesireable domains or use constraint modules to
+        restrict content models. If content models are not relaxed enough, and markup requirements
+        include content models that are <em class="ph i">less</em> constrained than those defined by DITA, custom
+        document types <span class="ph">might</span> be the only option.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Customized document types do not conform to the DITA standard. Preprocessing can ensure
+        compatibility with existing publishing processes, but it does not ensure compatibility with
+        DITA-supporting authoring tools or content management systems. However, when an
+        implementation is being heavily customized, a customized document type can help isolate and
+        control the consequences of non-standard design.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, if an authoring group requires the <code class="xmlelement">&lt;p&gt;</code> element to be
+        spelled out as <code class="xmlelement">&lt;paragraph&gt;</code>, the document type could be customized to
+        change <code class="xmlelement">&lt;p&gt;</code> to <code class="xmlelement">&lt;paragraph&gt;</code> for authoring
+        purposes. Such documents then could be preprocessed to rename
+          <code class="xmlelement">&lt;paragraph&gt;</code> back to <code class="xmlelement">&lt;p&gt;</code> before they are fed
+        into a standard DITA publishing process.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because DITA document types are designed to enable constraints, such customized documents
+        can still take advantage of existing override schemes. While still not valid DITA, a
+        document type shell could be set up that implements local requirements (such as adding
+        global CMS-defined attributes), and then imports an otherwise valid document type shell.
+        This helps isolate non-compliant portions of the document type, while reusing as much as
+        possible of the original DITA grammar.</p>
+
+    </div>
+
+    <div class="section" id="speclimits__specialization-considerations"><h2 class="title sectiontitle">Specialization design considerations</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Requirements for new markup often appear to be incompatible with DITA architectural rules
+        or existing markup, especially when mapping existing non-DITA markup practice to DITA, where
+        the existing markup <span class="ph">might</span> have used structures that cannot be
+        directly expressed in DITA. For example, you might need markup for a specialized form of
+        list where the details are not consistent with the base model for DITA lists.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this case you have two alternatives, one that conforms to DITA and one that does
+        not.</p>
+
+      <ul class="ul">
+        <li class="li">Specialize from more generic base elements or attributes.</li>
+
+        <li class="li">Define non-conforming structures and map them to conforming DITA structures as necessary
+          for processing by DITA-aware processors or for interchange as conforming DITA
+          documents.</li>
+
+      </ul>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specializing from more generic base elements, such as defining a list using specializations
+        of <code class="xmlelement">&lt;ph&gt;</code> or <code class="xmlelement">&lt;div&gt;</code>, while technically
+        conforming, might still impede interchange of such documents. Generic DITA processors will
+        have no way of knowing that what they see as a sequence of phrases or divisions is really a
+        list and should be rendered in a manner similar to standard DITA lists. However, your
+        documents will be reliably interchangeable with conforming DITA systems.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Defining non-conforming markup structures means that the resulting documents are not
+        conforming DITA documents. They cannot be reliably processed by generic DITA-aware
+        processors or interchanged with other DITA systems. However, as long as the documents can be
+        transformed into conforming DITA documents without undue effort, interchange and
+        interoperation requirements can be satisfied as needed. For example, a content management
+        system could add its own required markup for management metadata, but strip the metadata
+        when delivering content to conforming DITA processors.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that even if one uses the DITA-defined types as a starting point, any change to those
+        base types not accomplished through specialization or the constraint feature defines a
+        completely new document type that has no normative relationship to the DITA document types,
+        and cannot be considered in any way to be a conforming DITA application. In particular, the
+        use of DITA specialization from non-DITA base types does not produce DITA-conforming
+        vocabularies.</p>
+
+    </div>
+
+    <div class="section" id="speclimits__specialization-from-generic"><h2 class="title sectiontitle">Specialize from generic elements or attributes</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Most DITA element types have relaxed content models that are specifically designed to allow
+        a wide set of options when specializing from them. However, some DITA element types do
+        impose limits that might not be acceptable or appropriate for a specific markup application.
+        In this case, consider specializing from a more generic base element or attribute. </p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Generic elements are available in DITA at every level of detail, from whole topics down to
+        individual keywords, and the generic <code class="xmlatt">@base</code> attribute is available for
+        attribute domain specialization.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, if you want to create a new kind of list but cannot usefully do so
+        specializing from <code class="xmlelement">&lt;ul&gt;</code>, <code class="xmlelement">&lt;ol&gt;</code>,
+          <code class="xmlelement">&lt;sl&gt;</code>, or <code class="xmlelement">&lt;dl&gt;</code>, you can create a new set of
+        list elements by specializing nested <code class="xmlelement">&lt;div&gt;</code> elements. This new list
+        structure will require specialized processing to generate appropriate output styling,
+        because it is not semantically tied to the other lists by ancestry. Nevertheless, it will
+        remain a valid DITA specialization, with the standard support for generalization, content
+        referencing, conditional processing, and more.</p>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following base elements in <code class="xmlelement">&lt;topic&gt;</code> are generic enough to support
+        almost any structurally-valid DITA specialization:<dl class="dl">
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;topic&gt;</code></dt>
+            <dd class="dd">Any content unit that has a title and associated content</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;section&gt;</code></dt>
+            <dd class="dd">Any non-nesting division of content within a topic, titled or not</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;p&gt;</code></dt>
+            <dd class="dd">Any non-nesting non-titled block of content below the section level</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;fig&gt;</code></dt>
+            <dd class="dd">Any titled block of content below the section level</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;ul&gt;</code>, <code class="xmlelement">&lt;ol&gt;</code>,
+                <code class="xmlelement">&lt;dl&gt;</code>, <code class="xmlelement">&lt;sl&gt;</code>,
+                <code class="xmlelement">&lt;simpletable&gt;</code></dt>
+            <dd class="dd">Any structured block of content that consists of listed items in one or more
+              columns</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;ph&gt;</code></dt>
+            <dd class="dd">Any division of content below the paragraph level</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;text&gt;</code></dt>
+            <dd class="dd">Text within a phrase</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;keyword&gt;</code></dt>
+            <dd class="dd">Any non-nesting division of content below the paragraph level</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;data&gt;</code></dt>
+            <dd class="dd"><span class="ph">Any content that acts as metadata rather than core topic or map
+              content</span></dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;foreign&gt;</code></dt>
+            <dd class="dd">Any content that already has a non-DITA markup standard, but still needs to be
+              authored as part of the DITA document. Processors should attempt to render this
+              element, if at all possible. </dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;unknown&gt;</code></dt>
+            <dd class="dd">Any non-standard markup that does not fit the DITA model, but needs to be managed as
+              part of a DITA document. Processors should not attempt to render this element.</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;bodydiv&gt;</code></dt>
+            <dd class="dd">A generic, untitled, nestable container for content within topic bodies</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;sectiondiv&gt;</code></dt>
+            <dd class="dd">A generic, untitled, nestable container for content within sections</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlelement">&lt;div&gt;</code></dt>
+            <dd class="dd">A generic, untitled, nestable container for content within topic bodies or sections
+            </dd>
+
+          
+        </dl>
+</div>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes in topic are suitable for domain specialization to provide new
+        attributes that are required throughout a document type:<dl class="dl">
+          
+            <dt class="dt dlterm"><code class="xmlatt">@props</code></dt>
+            <dd class="dd">Any new conditional processing attribute</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlatt">@base</code></dt>
+            <dd class="dd">Any new attribute that is universally available, has a simple syntax
+              (space-delimited alphanumeric values), and does not already have a semantic
+              equivalent</dd>
+
+          
+        </dl>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Whenever possible, specialize from the element or attribute that is the closest semantic
+        match.</p>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../non-normative/non-normative-information.html" title="This section contains non-normative information, including topics about new features in DITA 1.3 and migrating from DITA 1.2 to DITA 1.3.">Appendix B Non-normative information</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../non-normative/interoperability-considerations.html" title="The DITA specification does not require processors to perform filtering, content reference resolution, key space construction, and other processing related to base DITA semantics in any particular order. This means that different conforming DITA processors might produce different results for the same initial data set and filtering conditions. DITA users and DITA implementers need to be aware of these potential differences in behavior when DITA content will be processed by different processors.">B.10 Processing interoperability considerations</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../contentmodels/cmbase.html" title="For each element in the base edition, this section presents the content model and a list of parent elements that can contain that element.">Appendix C Content models: Base edition</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../dita-v1.3-os-part1-base.html#speclimits">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

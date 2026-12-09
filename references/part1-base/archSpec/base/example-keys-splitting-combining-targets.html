@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Keys and collaboration"/>
+<meta name="abstract" content="Keys enable authors to collaborate and work with evolving content with a minimum of time spent reworking topic references."/>
+<meta name="description" content="Keys enable authors to collaborate and work with evolving content with a minimum of time spent reworking topic references."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-scope-defining-precedence.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/behaviors.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_yj5_d4f_mp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Keys and collaboration</title>
+</head>
+<body id="concept_yj5_d4f_mp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.15 Example: Keys and collaboration</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Keys enable authors to collaborate and work with evolving content with a minimum of time
+    spent reworking topic references.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this scenario, authors collaborate on a publication that includes content for a product that
+   is in the early stages of development. The company documentation is highly-structured and uses
+   the same organization for all publications: "Introduction," "Example," and "Reference."</p>
+
+  <ol class="ol">
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Author one creates a submap for the new product information. She knows the structure that the
+     final content will have, but she does not want to create empty topics for information that is
+     not yet available. She decides to initially author what content is available in a single topic.
+     When more content is available, she'll create additional topics. Her DITA map looks like the
+     following:</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;New product content&lt;/title&gt;
+  &lt;topicref keys="1-overview 1-intro 1-example 1-reference" href="1-overview.dita"/&gt;
+&lt;/map&gt;</pre>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Author two knows that he needs to add a <code class="xmlelement">&lt;topicref&gt;</code> to the "Example"
+          topic that will eventually be authored by author one. He references the not-yet-authored
+          topic by key reference:</p>
+
+    <pre class="pre codeblock">&lt;topicref keyref="1-example"/&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">His topic reference initially resolves to the <span class="ph filepath">1-overview.dita</span> topic.</p>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Author one finally gets the information that she was waiting on. She creates additional
+     topics and modifies her DITA map as follows:</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;New product content&lt;/title&gt;
+  &lt;topicref keys="1-overview" href="1-overview.dita"&gt;
+    &lt;topicref keys="1-intro" href="1-intro.dita"/&gt;
+    &lt;topicref keys="1-example" href="1-example.dita"/&gt;
+    &lt;topicref keys="1-reference" href="1-reference.dita"/&gt;
+  &lt;/topicref&gt;
+&lt;/map&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Without needing to make any changes to the content, author two's topic reference now resolves
+     to the <span class="ph filepath">1-example.dita</span> topic.</p>
+
+   </li>
+
+  </ol>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-keys-scope-defining-precedence.html" title="For purposes of key definition precedence, the scope-qualified key definitions from a child scope are considered to occur at the location of the scope-defining element within the parent scope.">2.3.4.10.14 Example: How key scopes affect key precedence</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/behaviors.html" title="DITA processing is affected by a number of factors, including attributes that indicate the set of vocabulary and constraint modules on which a DITA document depends; navigation; linking; content reuse (using direct or indirect addressing); conditional processing; branch filtering; chunking; and more. In addition, translation of DITA content is expedited through the use of the dir, translate, and xml:lang attributes, and the index-sort-as element.">2.4 DITA processing</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_yj5_d4f_mp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

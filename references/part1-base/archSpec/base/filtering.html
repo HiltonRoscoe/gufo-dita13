@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Filtering"/>
+<meta name="abstract" content="At processing time, a conditional processing profile can be used to specify profiling attribute values that determine whether an element with those values is included or excluded."/>
+<meta name="description" content="At processing time, a conditional processing profile can be used to specify profiling attribute values that determine whether an element with those values is included or excluded."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/condproc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/usage-of-conditional-processing-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/flagging.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/metadataAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-val.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="filtering"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Filtering</title>
+</head>
+<body id="filtering">
+
+
+ <h1 class="title topictitle1">2.4.3.2 Filtering</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">At processing time, a conditional processing profile can be used to specify profiling
+  attribute values that determine whether an element with those values is included or
+  excluded.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">By default, values in conditional processing attributes that are not defined in a DITAVAL
+   profile evaluate to "include". For example, if the value audience="novice" is used on a
+   paragraph, but this value is not defined in a DITAVAL profile, the attribute evaluates to
+   "include".</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">However, the DITAVAL profile can change this default to "exclude", so that any value not
+   explicitly defined in the DITAVAL profile will evaluate to "exclude". The DITAVAL profile also
+   can be used to change the default for a single attribute; for example, it can declare that values
+   in the <code class="xmlatt">@platform</code> attribute default to "exclude", while those in the
+    <code class="xmlatt">@product</code> attribute default to include. See <a class="xref" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">DITAVAL elements</a> for information on how to set up a
+   DITAVAL profile and how to change default behaviors.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When deciding whether to include or exclude a particular element, a processor should evaluate
+   each attribute independently:</p>
+
+  <ol class="ol">
+   <li class="li">For each attribute:<ul class="ul">
+<li class="li">If the attribute is empty, or contains only empty groups, it is equivalent
+to omitting the attribute from the element. If evaluated for the purposes of filtering, the
+attribute is treated as "include", because an omitted attribute cannot evaluate to "exclude".</li>
+
+     <li class="li">If the attribute value does not contain any groups, then if any token in the attribute
+      value evaluates to "include", the element evaluates to "include"; otherwise it evaluates to
+      "exclude". In other words, the attribute evaluates to "exclude" only when <strong class="ph b">all</strong> the
+      values in that attribute evaluate to "exclude".</li>
+
+     <li class="li">If the attribute value does include groups, evaluate as
+      follows, treating ungrouped tokens together as a group: <ol class="ol" type="a">
+       <li class="li">For each group (including the group of ungrouped tokens), if any token inside the group
+        evaluates to "include", the group evaluates to "include"; otherwise it evaluates to
+        "exclude". In other words, a group evaluates to "exclude" only when every token in that
+        group evaluates to "exclude".</li>
+
+       <li class="li">If any group within an attribute evaluates to "exclude", that attribute evaluates to
+        "exclude"; otherwise it evaluates to "include".</li>
+
+      </ol>
+</li>
+
+    </ul>
+</li>
+
+   <li class="li">If <strong class="ph b">any single attribute</strong> evaluates to exclude, the element is excluded.</li>
+
+  </ol>
+
+  
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, if a paragraph applies to three products and the publisher has chosen to exclude
+   all of them, the processor should exclude the paragraph. This is true even if the paragraph
+   applies to an audience or platform that is not excluded. But if the paragraph applies to an
+   additional product that has not been excluded, then its content is still relevant for the
+   intended output and should be preserved.</p>
+
+  <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Similarly, with groups, a step might apply to one application
+   server and two database applications:
+   <pre class="pre codeblock" id="filtering__groupcodesample">&lt;steps&gt;
+  &lt;step&gt;&lt;cmd&gt;Common step&lt;/cmd&gt;&lt;/step&gt;
+  &lt;step product="appserver(mySERVER) database(ABC dbOtherName)"&gt;
+    &lt;cmd&gt;Do something special for databases ABC or OtherName when installing on mySERVER&lt;/cmd&gt;
+  &lt;/step&gt;
+  &lt;!-- additional steps --&gt;
+&lt;/steps&gt;</pre>
+</div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If a publisher decides to exclude the application server mySERVER,
+   then the appserver() group evaluates to exclude. This can be done by setting
+    <samp class="ph codeph">product="mySERVER"</samp> to exclude <em class="ph i">or</em> by setting
+    <samp class="ph codeph">appserver="mySERVER"</samp> to exclude. This means the step should be excluded,
+   regardless of how the values "ABC" or "dbOtherName" evaluate. If a rule is specified for both
+    <samp class="ph codeph">product="mySERVER"</samp> and <samp class="ph codeph">appserver="mySERVER"</samp>, the rule for the
+   more specific group name "appserver" takes precedence.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Similarly, if both "ABC" and "dbOtherName" evaluate to exclude,
+   then the database() group evaluates to exclude and the element should be excluded regardless of
+   how the "mySERVER" value is set.</p>
+
+  <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In more advanced usage, a DITAVAL can be used to specify a rule
+   for a group name. For example, an author could create a DITAVAL rule that sets
+    <samp class="ph codeph">product="database"</samp> to "exclude". This is equivalent to setting a default of
+   "exclude" for any individual value in a database() group; it also excludes the more common usage
+   of "database" as a single value within the <code class="xmlatt">@product</code> attribute. Thus when "myDB"
+   appears in a database() group within the <code class="xmlatt">@product</code> attribute, the full precedence
+   for determining whether to include or exclude the value is as follows: <ol class="ol">
+    <li class="li">Check for a DITAVAL rule for <samp class="ph codeph">database="myDB"</samp></li>
+
+    <li class="li">Check for a DITAVAL rule for <samp class="ph codeph">product="myDB"</samp></li>
+
+    <li class="li">Check for a DITAVAL rule for <samp class="ph codeph">product="database"</samp> (default for the database
+     group)</li>
+
+    <li class="li">Check for a DITAVAL rule for "product" (default for the <code class="xmlatt">@product</code>
+     attribute)</li>
+
+    <li class="li">Check for a default rule for all conditions (default of include or exclude for all
+     attributes)</li>
+
+    <li class="li">Otherwise, evaluate to "include"</li>
+
+   </ol>
+</div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/condproc.html" title="Conditional processing, also known as profiling, is the filtering or flagging of information based on processing-time criteria.">2.4.3 Conditional processing (profiling)</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/usage-of-conditional-processing-attributes.html" title="Conditional processing attributes classify elements with metadata. The metadata is specified using space-delimited string values or grouped values.">2.4.3.1 Conditional processing values and groups</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/flagging.html" title="Flagging is the application of text, images, or styling during rendering. This can highlight the fact that content applies to a specific audience or operating system, for example; it also can draw a reader's attention to content that has been marked as being revised.">2.4.3.3 Flagging</a></div>
+</div>
+<div class="relinfo relref"><strong>Related reference</strong><br/>
+<div><a class="link" href="../../langRef/attributes/metadataAttributes.html" title="The metadata attribute group includes common metadata attributes, several of which support conditional processing (filtering and flagging) or the creation of new attribute domain specializations.">3.10.1.2 Metadata attribute group</a></div>
+<div><a class="link" href="../../langRef/ditaval/ditaval-val.html" title="The val element is the root element of a DITAVAL file.">DITAVAL markup with extended filtering example</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#filtering">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>
