@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Examples: Key definitions for variable text"/>
+<meta name="abstract" content="Key definitions can be used to store variable text, such as product names and user-interface labels. Depending on the key definition, the rendered output might have a link to a related resource."/>
+<meta name="description" content="Key definitions can be used to store variable text, such as product names and user-interface labels. Depending on the key definition, the rendered output might have a link to a related resource."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-definition.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-scoped-keys-for-variable-text.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_g5x_y2z_lp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Examples: Key definitions for variable text</title>
+</head>
+<body id="concept_g5x_y2z_lp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.2 Examples: Key definitions for variable text</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Key definitions can be used to store variable text, such as product names and
+  user-interface labels. Depending on the key definition, the rendered output might have a link to a
+  related resource.</p>
+
+    
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, a "product-name" key is defined. The key definition contains a child
+        <code class="xmlelement">&lt;keyword&gt;</code> element nested within a
+      <code class="xmlelement">&lt;keydef&gt;</code>element.</p>
+
+  <pre class="pre codeblock">&lt;map&gt;
+  &lt;keydef keys="product-name"&gt;
+    &lt;topicmeta&gt;
+     &lt;keywords&gt;
+       <strong class="ph b">&lt;keyword&gt;Thing-O-Matic&lt;/keyword&gt;</strong>
+     &lt;/keywords&gt;
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+&lt;/map&gt;</pre>
+
+  <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A topic can reference the "product-name" key by using the following markup:
+      <pre class="pre codeblock">&lt;topic id="topicid"&gt;
+  &lt;p&gt;&lt;keyword keyref="product-name"/&gt; is a product designed to ...&lt;/p&gt;
+&lt;/topic&gt;</pre>
+</div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When processed, the output contains the text "Thing-O-Matic is a product designed to ... ".</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the key definition contains both a reference to a resource and
+   variable text.</p>
+
+  <pre class="pre codeblock">&lt;map&gt;
+  &lt;keydef keys="product-name" href="thing-o-matic.dita"&gt;
+    &lt;topicmeta&gt;
+     &lt;keywords&gt;
+       <strong class="ph b">&lt;keyword&gt;Thing-O-Matic&lt;/keyword&gt;</strong>
+     &lt;/keywords&gt;
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When processed using the key reference from the first example, the output contains the
+      "Thing-O-Matic is a product designed to ... " text. The phrase "Thing-O-Matic" also is a link
+      to the <span class="ph filepath">thing-o-matic.dita</span> topic.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-key-definition.html" title="The topicref element, and any specialization of topicref that allows the keys attribute, can be used to define keys.">2.3.4.10.1 Examples: Key definition</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-scoped-keys-for-variable-text.html" title="Scoped key definitions can be used for variable text. This enables you to use the same DITA topic multiple times in a DITA map, and in each instance the variable text can resolve differently.">2.3.4.10.3 Example: Scoped key definitions for variable text</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_g5x_y2z_lp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

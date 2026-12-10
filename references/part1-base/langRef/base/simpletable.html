@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="simpletable"/>
+<meta name="abstract" content="The simpletable element is used for tables that are regular in structure and do not need a caption. Choose the simpletable element when you want to show information in regular rows and columns. For example, multi-column tabular data such as phone directory listings or parts lists are good candidates for simpletable. Another good use of simpletable is for information that seems to beg for a three-part definition list; the keycol attribute can be used to indicate which column represents the &#34;key&#34; or term-like column of your structure."/>
+<meta name="description" content="The simpletable element is used for tables that are regular in structure and do not need a caption. Choose the simpletable element when you want to show information in regular rows and columns. For example, multi-column tabular data such as phone directory listings or parts lists are good candidates for simpletable. Another good use of simpletable is for information that seems to beg for a three-part definition list; the keycol attribute can be used to indicate which column represents the &#34;key&#34; or term-like column of your structure."/>
+<meta name="DC.subject" content="simpletable, table elements"/>
+<meta name="keywords" content="simpletable, table elements"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/table-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/entry.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/sthead.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="simpletable"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>simpletable</title>
+</head>
+<body id="simpletable">
+
+
+<h1 class="title topictitle1">3.2.3.8 <code class="xmlelement">&lt;simpletable&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;simpletable&gt;</code> element is used for tables that are regular in
+  structure and do not need a caption. Choose the <code class="xmlelement">&lt;simpletable&gt;</code> element when
+  you want to show information in regular rows and columns. For example, multi-column tabular data
+  such as phone directory listings or parts lists are good candidates for
+   <code class="xmlelement">&lt;simpletable&gt;</code>. Another good use of <code class="xmlelement">&lt;simpletable&gt;</code> is
+  for information that seems to beg for a three-part definition list; the <code class="xmlatt">@keycol</code>
+  attribute <span class="ph">can</span> be used to indicate which column represents the "key"
+  or term-like column of your structure.</p>
+
+<div class="section" id="simpletable__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This close match of <code class="xmlelement">&lt;simpletable&gt;</code> to tabular, regular data makes
+<code class="xmlelement">&lt;simpletable&gt;</code> suitable as the basis for specialized structures such as
+<code class="xmlelement">&lt;properties&gt;</code> (for programming information) and choice tables (for tasks).</p>
+</div>
+
+<div class="section" id="simpletable__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbases.html#cmbases__simpletable">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="simpletable__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/simpletable </p>
+</div>
+
+<div class="example" id="simpletable__example"><h2 class="title sectiontitle">Example</h2><dl class="dl">
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Source: </dt>
+<dd class="dd"><pre class="pre codeblock">&lt;simpletable&gt;
+ &lt;sthead&gt;
+  &lt;stentry&gt;Type style&lt;/stentry&gt;
+  &lt;stentry&gt;Elements used&lt;/stentry&gt;
+ &lt;/sthead&gt;
+ &lt;strow&gt;
+  &lt;stentry&gt;Bold&lt;/stentry&gt;
+  &lt;stentry&gt;b&lt;/stentry&gt;
+ &lt;/strow&gt;
+ &lt;strow&gt;
+  &lt;stentry&gt;Italic&lt;/stentry&gt;
+  &lt;stentry&gt;i&lt;/stentry&gt;
+ &lt;/strow&gt;
+ &lt;strow&gt;
+  &lt;stentry&gt;Underlined&lt;/stentry&gt;
+  &lt;stentry&gt;u&lt;/stentry&gt;
+ &lt;/strow&gt;
+&lt;/simpletable&gt;</pre>
+</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Formatted output:</dt>
+<dd class="dd"><table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+<th valign="bottom" align="left" id="d122249e101" class="stentry" width="50%">Type style</th>
+
+<th valign="bottom" align="left" id="d122249e104" class="stentry" width="50%">Elements used</th>
+
+</tr>
+<tr class="strow">
+<td valign="top" headers="d122249e101" class="stentry">Bold</td>
+
+<td valign="top" headers="d122249e104" class="stentry">b</td>
+
+</tr>
+<tr class="strow">
+<td valign="top" headers="d122249e101" class="stentry">Italic</td>
+
+<td valign="top" headers="d122249e104" class="stentry">i</td>
+
+</tr>
+<tr class="strow">
+<td valign="top" headers="d122249e101" class="stentry">Underlined</td>
+
+<td valign="top" headers="d122249e104" class="stentry">u</td>
+
+</tr>
+</table>
+</dd>
+
+</dl>
+</div>
+
+<div class="example" id="simpletable__example2"><h2 class="title sectiontitle">Example using
+<code class="xmlatt">@keycol</code></h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this sample, the first column is identified as a header column through the use of
+<samp class="ph codeph">keycol="1"</samp> on the <code class="xmlelement">&lt;simpletable&gt;</code> element. This indicates that
+items in the first column should be treated as headers for the row that follows. Rendering of the
+header column is left up to the implementation.</p>
+<dl class="dl">
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Source:</dt>
+<dd class="dd"><pre class="pre codeblock">&lt;simpletable keycol="1"&gt;
+ &lt;sthead&gt;
+  &lt;stentry&gt;Term&lt;/stentry&gt;
+  &lt;stentry&gt;Categorization&lt;/stentry&gt;
+  &lt;stentry&gt;Definition&lt;/stentry&gt;
+ &lt;/sthead&gt;
+ &lt;strow&gt;
+  &lt;stentry&gt;Widget&lt;/stentry&gt;
+  &lt;stentry&gt;noun&lt;/stentry&gt;
+  &lt;stentry&gt;Thing that is used for something&lt;/stentry&gt;
+ &lt;/strow&gt;
+ &lt;strow&gt;
+  &lt;stentry&gt;Frustration&lt;/stentry&gt;
+  &lt;stentry&gt;noun&lt;/stentry&gt;
+  &lt;stentry&gt;What you feel when you drop the widget&lt;/stentry&gt;
+ &lt;/strow&gt;
+&lt;/simpletable&gt;</pre>
+</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Formatted output:</dt>
+<dd class="dd"><table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+<th valign="bottom" align="left" id="d122249e170" class="stentry">Term</th>
+
+<th valign="bottom" align="left" id="d122249e173" class="stentry">Categorization</th>
+
+<th valign="bottom" align="left" id="d122249e176" class="stentry">Definition</th>
+
+</tr>
+<tr class="strow">
+<td valign="top" id="d122249e182" headers="d122249e170" class="stentry"><strong>Widget</strong></td>
+
+<td valign="top" headers="d122249e173 d122249e182" class="stentry">noun</td>
+
+<td valign="top" headers="d122249e176 d122249e182" class="stentry">Thing that is used for something</td>
+
+</tr>
+<tr class="strow">
+<td valign="top" id="d122249e194" headers="d122249e170" class="stentry"><strong>Frustration</strong></td>
+
+<td valign="top" headers="d122249e173 d122249e194" class="stentry">noun</td>
+
+<td valign="top" headers="d122249e176 d122249e194" class="stentry">What you feel when you drop the widget</td>
+
+</tr>
+</table>
+</dd>
+
+</dl>
+</div>
+
+<div class="section" id="simpletable__attributes"><h2 class="title sectiontitle">Attributes</h2>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this
+                                element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>,
+                                        <a class="xref" href="../attributes/displayAttributes.html" title="The display attribute group includes attributes whose values can be used for affecting the display of many elements.">Display attribute group</a>, <a class="xref" href="../attributes/simpletableAttributes.html" title="The simpletable attribute group includes several attributes that are defined on the simpletable element and simpletable specializations. These attributes are not defined for the OASIS exchange table (table).">Simpletable attribute group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and <a class="xref" href="../attributes/specializationAttributes.html#specialization-atts__spectitle">spectitle</a>.</p>
+
+   </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/table-elements.html" title="DITA topics support two types of tables. The table element uses the OASIS Exchange Table Model (formerly known as the CALS table model). The OASIS table supports the spanning of multiple rows or columns for special layout or organizational needs, and provides a wide variety of controls over the display properties of the data and even the table structure itself.">3.2.3 Table elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/entry.html" title="The entry element defines a single cell in a table.">3.2.3.7 entry</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/sthead.html" title="The sthead element contains an optional header row for a simpletable element.">3.2.3.9 sthead</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#simpletable">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

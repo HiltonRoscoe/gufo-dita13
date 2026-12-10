@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Link redirection"/>
+<meta name="abstract" content="This scenario outlines how different authors can redirect links to a common topic by using key definitions. This could apply to xref, link, or any elements (such as keyword or term) that become navigation links."/>
+<meta name="description" content="This scenario outlines how different authors can redirect links to a common topic by using key definitions. This could apply to xref, link, or any elements (such as keyword or term) that become navigation links."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-nested-key-scopes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-removing-link.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_qz4_35z_lp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Link redirection</title>
+</head>
+<body id="concept_qz4_35z_lp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.9 Example: Link redirection</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">This scenario outlines how different authors can redirect links to a common topic by
+    using key definitions. <span class="ph">This could apply to
+        <code class="xmlelement">&lt;xref&gt;</code>, <code class="xmlelement">&lt;link&gt;</code>, or any elements (such as
+        <code class="xmlelement">&lt;keyword&gt;</code> or <code class="xmlelement">&lt;term&gt;</code>) that become navigation
+      links.</span></p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A company wants to use a common DITA topic for information about recycling:
+    <span class="ph filepath">recycling.dita</span>. However, the topic contains a cross-reference to a topic
+   that needs to be unique for each product line; each such topic contains product-specific
+   URLs.</p>
+
+  <ol class="ol">
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The editing team creates a <span class="ph filepath">recycling.dita</span> topic that includes a
+     cross-reference to the product-specific topic. The cross reference is implemented using a key
+     reference:</p>
+
+    <pre class="pre codeblock">&lt;xref keyref="product-recycling-info" href="generic-recycling-info.dita"/&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The value of the <code class="xmlatt">@href</code> attribute provides a fallback in the event that a
+     product team forgets to include a key definition for "product-recycling-info".</p>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each product documentation group creates a unique key definition for
+     "product-recycling-info". Each group authors the key definition in a DITA map, for example:</p>
+
+    <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- ... --&gt;
+  &lt;keydef keys="product-recycling-info" href="acme-server-recycling.dita"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each team can use the <span class="ph filepath">recycling.dita</span> topic, and the cross reference in
+     the topic resolves differently for each team.</p>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A year later, there is an acquisition. The newly-acquired team wants to reuse Acme's common
+     material, but it needs to direct its users to an external Web site that lists the URLs, rather
+     than a topic in the product documentation. Their key definition looks like the following:</p>
+
+    <pre class="pre codeblock">&lt;topicref  keys="product-recycling-info" 
+                  href="http://acme.example.com/server/recycling" 
+                  scope="external" format="html"/&gt;
+ </pre>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When newly-acquired team uses the <span class="ph filepath">recycling.dita</span> topic, it resolves to
+     the external Web site; however for all other teams, the cross reference in the topic continues
+     to resolves to their product-specific topic.</p>
+
+   </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A new product team is formed, and the team forgets to include a key definition for
+     "product-recycling-info" in one of their root maps. Because the cross reference in the
+      <span class="ph filepath">recycling.dita</span> topic contains a value for the <code class="xmlatt">@href</code>
+     attribute, the link falls back to <span class="ph filepath">generic-recycling-info.dita</span>, thus
+     avoiding a broken cross reference in the output.</p>
+
+   </li>
+
+  </ol>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-nested-key-scopes.html" title="In this scenario, the root map contains nested key scopes, each of which contain duplicate key definitions. The effective key definition depends on key-scope precedence rules.">2.3.4.10.8 Example: Key definitions in nested key scopes</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-keys-removing-link.html" title="This scenario outlines how different authors can effectively remove or modify a link element in a shared topic.">2.3.4.10.10 Example: Link modification or removal</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_qz4_35z_lp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

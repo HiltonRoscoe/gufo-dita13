@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Using the chunk attribute"/>
+<meta name="abstract" content="The specification defines tokens for the chunk attribute that cover the most common chunking scenarios. These tokens can be used to override whatever default chunking behavior is set by a processor. Chunking is necessarily format specific, with chunked output required for some and not supported for other rendered formats. Chunking is also implementation specific with some implementations supporting some, but not all, chunking methods, or adding new methods to the standard ones described in this specification."/>
+<meta name="description" content="The specification defines tokens for the chunk attribute that cover the most common chunking scenarios. These tokens can be used to override whatever default chunking behavior is set by a processor. Chunking is necessarily format specific, with chunked output required for some and not supported for other rendered formats. Chunking is also implementation specific with some implementations supporting some, but not all, chunking methods, or adding new methods to the standard ones described in this specification."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/chunking.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/chunking.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/chunkingexamples.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="chunkingdetails"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Using the chunk attribute</title>
+</head>
+<body id="chunkingdetails">
+
+
+   <h1 class="title topictitle1">2.4.5.1 Using the <code class="xmlatt">@chunk</code> attribute</h1>
+
+   
+   <div class="body conbody"><p class="shortdesc">The specification defines tokens for the <code class="xmlatt">@chunk</code> attribute that cover
+      the most common chunking scenarios. These tokens <span class="ph">can</span> be used to
+      override whatever default chunking behavior is set by a processor. Chunking is necessarily
+      format specific, with chunked output required for some and not supported for other rendered
+      formats. Chunking is also implementation specific with some implementations supporting some,
+      but not all, chunking methods, or adding new methods to the standard ones described in this
+      specification. </p>
+
+      <div class="section" id="chunkingdetails__section1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The value of the <code class="xmlatt">@chunk</code> attribute consists of one or
+            more space delimited tokens. Tokens are defined in three categories: for selecting
+            topics, for setting chunking policies, and for defining how the chunk values impact
+            rendering. It is an error to use two tokens from the same category on a single
+               <code class="xmlelement">&lt;topicref&gt;</code> element.</p>
+<dl class="dl">
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm" id="chunkingdetails__chunking-select-topic">Selecting topics</dt>
+               <dd class="dd">When addressing a document that contains multiple topics, these values determine
+                  which topics are selected. These values are ignored when the element on which they
+                  are specified does not reference a topic. The defined values are:<ul class="ul" id="chunkingdetails__ul_a54387c0-37ce-4321-9214-89228cacbf2e">
+                     <li class="li"><strong class="ph b"><samp class="ph codeph">select-topic</samp></strong>: Selects an individual topic without
+                        any ancestors, descendents, or peers from within the same document.</li>
+
+                     <li class="li"><strong class="ph b"><samp class="ph codeph">select-document</samp></strong>: Selects all topics in the target
+                        document.</li>
+
+                     <li class="li"><strong class="ph b"><samp class="ph codeph">select-branch</samp></strong>: Selects the target topic together
+                        with its descendent topics.</li>
+
+                  </ul>
+</dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm" id="chunkingdetails__chunking-policy">Policies for splitting or combining documents</dt>
+               <dd class="dd">The chunking policy tokens determine how source topics are chunked to produce
+                  different output chunks, for output formats where that makes sense. When specified
+                  on a <code class="xmlelement">&lt;map&gt;</code> element, the policy becomes the default policy
+                  for all topic references. When specified on a topic reference, the policy applies
+                  only to that <code class="xmlelement">&lt;topicref&gt;</code> and not to any descendant
+                     <code class="xmlelement">&lt;topicref&gt;</code> elements.<ul class="ul" id="chunkingdetails__ul_32c4e9a4-a3ed-4338-9ffb-d3a2d52fa563">
+                     <li class="li"><strong class="ph b"><samp class="ph codeph">by-topic</samp></strong>: A separate output chunk is produced for
+                        each of the selected topics. In particular, topics that are part of
+                        multi-topic documents are processed as though they are the root topics
+                        within a separate XML document.</li>
+
+                     <li class="li"><strong class="ph b"><samp class="ph codeph">by-document</samp></strong>: A single output chunk is produced for
+                        the referenced topic or topics, as though the selected topics were all
+                        children of the same document.</li>
+
+                  </ul>
+</dd>
+
+            
+            
+               <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm" id="chunkingdetails__chunking-rendering">Rendering the selection</dt>
+               <dd class="dd">The following tokens affect how the chunk values impact rendering of the map or
+                     topics.<ul class="ul" id="chunkingdetails__ul_5fc069d4-ac12-4ab1-9d55-bedca81b8daf">
+                     <li class="li"><strong class="ph b"><samp class="ph codeph">to-content</samp></strong>: The selection should be rendered as a
+                        new chunk of content. <ul class="ul" id="chunkingdetails__ul_9308eb24-c3e3-4add-9f54-5f0aefd08b6e">
+                           <li class="li">When specified on a <code class="xmlelement">&lt;topicref&gt;</code>, this means
+                              that the topics selected by this <code class="xmlelement">&lt;topicref&gt;</code> and
+                              its children will be rendered as a single chunk of content.</li>
+
+                           <li class="li">When specified on the <code class="xmlelement">&lt;map&gt;</code> element, this
+                              indicates that the contents of all topics referenced by the map are to
+                              be rendered as a single document.</li>
+
+                           <li class="li">When specified on a <code class="xmlelement">&lt;topicref&gt;</code> that contains a
+                              title but no target, this indicates that processors <dfn class="term RFC-2119">MUST</dfn> generate a title-only topic in
+                              the rendered result, along with any topics referenced by child
+                                 <code class="xmlelement">&lt;topicref&gt;</code> elements of this
+                                 <code class="xmlelement">&lt;topicref&gt;</code>. The rendition address of the
+                              generated topic is determined as defined for the
+                                 <code class="xmlatt">@copy-to</code> attribute. If the <code class="xmlatt">@copy-to</code>
+                              attribute is not specified and the <code class="xmlelement">&lt;topicref&gt;</code>
+                              has no <code class="xmlatt">@id</code> attribute, the address of the generated
+                              topic is not required to be predictable or consistent across rendition
+                              instances.</li>
+
+                        </ul>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For cross references to <code class="xmlelement">&lt;topicref&gt;</code> elements,
+                           if the value of the <code class="xmlatt">@chunk</code> attribute is "to-content" or
+                           is unspecified, the cross reference is treated as a reference to the
+                           target topic. If the reference is to a <code class="xmlelement">&lt;topicref&gt;</code>
+                           with no target, it is treated as a reference to the generated title-only
+                           topic.</p>
+</li>
+
+                     <li class="li"><strong class="ph b"><samp class="ph codeph">to-navigation</samp>
+                           <span class="ph">(DEPRECATED)</span></strong>: The "to-navigation" token is deprecated in DITA 1.3. In earlier
+                        releases, the "to-navigation" token indicates that a new chunk of navigation
+                        should be used to render the current selection (such as an individual Table
+                        of Contents or related links). When specified on the
+                           <code class="xmlelement">&lt;map&gt;</code> element, this token indicates that the map
+                        should be presented as a single navigation chunk. If a cross reference is
+                        made to a <code class="xmlelement">&lt;topicref&gt;</code> that has a title but no target,
+                        and the <code class="xmlatt">@chunk</code> value of that
+                           <code class="xmlelement">&lt;topicref&gt;</code> is set to "to-navigation", the
+                        resulting cross reference is treated as a reference to the rendered
+                        navigation document (such as an entry in the table of contents).</li>
+
+                  </ul>
+</dd>
+
+            
+         </dl>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Some tokens or combinations of tokens might not be appropriate for all output
+            types. When unsupported or conflicting tokens are encountered during output processing,
+            processors <dfn class="term RFC-2119">SHOULD</dfn> produce warning or error messages.
+            Recovery from such conflicts or other errors is implementation dependent. </p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">There
+            is no default value for the <code class="xmlatt">@chunk</code> attribute on most elements and the
+               <code class="xmlatt">@chunk</code> attribute does not cascade from container elements, meaning
+            that the <code class="xmlatt">@chunk</code> value on one <code class="xmlelement">&lt;topicref&gt;</code> is not
+            passed to its children. A default by-xxx policy for an entire map <span class="ph">can</span> be established by setting the <code class="xmlatt">@chunk</code>
+            attribute on the <code class="xmlelement">&lt;map&gt;</code> element, which will apply to any
+               <code class="xmlelement">&lt;topicref&gt;</code> that does not specify its own by-xxx
+            policy.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When no <code class="xmlatt">@chunk</code> attribute values are specified or
+            defaulted, chunking behavior is implementation dependent. When variations of this sort
+            are not desired, a default for a specific map can be established by including a
+               <code class="xmlatt">@chunk</code> attribute value on the <code class="xmlelement">&lt;map&gt;</code> element.
+            </p>
+<div class="sectiondiv">
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When chunk processing results in new documents, the resource name or identifier for
+               the new document (if relevant) is determined as follows:</p>
+
+            <ol class="ol" id="chunkingdetails__chunk-resource-naming-steps">
+               <li class="li">If an entire map is used to generate a single chunk (by placing to-content on the
+                     <code class="xmlelement">&lt;map&gt;</code> element), the resource name <dfn class="term RFC-2119">SHOULD</dfn> be taken from the resource name of the
+                  map.</li>
+
+               <li class="li">If the <code class="xmlatt">@copy-to</code> attribute is specified, the resource name <dfn class="term RFC-2119">MUST</dfn> taken from the <code class="xmlatt">@copy-to</code>
+                  attribute.</li>
+
+               <li class="li">If the <code class="xmlatt">@copy-to</code> attribute is not specified and one or more keys
+                  are specified on the <code class="xmlelement">&lt;topicref&gt;</code>, the resource name <dfn class="term RFC-2119">SHOULD</dfn> be constructed using one of the keys.</li>
+
+               <li class="li">If <code class="xmlatt">@copy-to</code> and <code class="xmlatt">@keys</code> are not specified and the
+                  by-topic policy is in effect, the resource name <dfn class="term RFC-2119">SHOULD</dfn> be taken from the <code class="xmlatt">@id</code> attribute of the
+                  topic.</li>
+
+               <li class="li">If <code class="xmlatt">@copy-to</code> and <code class="xmlatt">@keys</code> are not specified and the
+                  by-document policy is in effect, the resource name <dfn class="term RFC-2119">SHOULD</dfn> be taken from the resource name of the referenced document.</li>
+
+            </ol>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When following these steps results in resource name clashes, processors <dfn class="term RFC-2119">MAY</dfn> recover by generating alternate resource
+               identifiers. For example, when two chunked topics use the same <code class="xmlatt">@id</code>
+               attribute, a processor could recover by combining the original resource name with the
+                  <code class="xmlatt">@id</code> value instead of using only the <code class="xmlatt">@id</code> value.</p>
+
+         </div></div>
+
+      <div class="section" id="chunkingdetails__implementation-tokens"><h2 class="title sectiontitle">Implementation-specific tokens and future considerations </h2>
+         
+         <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Implementers <dfn class="term RFC-2119">MAY</dfn> define
+                                their own custom, implementation-specific tokens. To avoid name
+                                conflicts between implementations or with future additions to the
+                                standard, implementation-specific tokens <dfn class="term RFC-2119">SHOULD</dfn>
+                                consist of a prefix that gives the name or an abbreviation for the
+                                implementation followed by a colon followed by the token or method
+                                name.</p>
+
+         <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example: “acme:level2” could be a token for the Acme DITA Toolkit that requests the
+            “level2” chunking method.</p>
+
+      </div>
+
+   </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/chunking.html" title="Content can be chunked (divided or merged into new output documents) in different ways for the purposes of delivering content and navigation. For example, content best authored as a set of separate topics might need to be delivered as a single Web page. A map author can use the chunk attribute to split up multi-topic documents into component topics or to combine multiple topics into a single document as part of output processing.">2.4.5 Chunking</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/chunking.html" title="Content can be chunked (divided or merged into new output documents) in different ways for the purposes of delivering content and navigation. For example, content best authored as a set of separate topics might need to be delivered as a single Web page. A map author can use the chunk attribute to split up multi-topic documents into component topics or to combine multiple topics into a single document as part of output processing.">2.4.5 Chunking</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/chunkingexamples.html" title="The following examples cover many common chunking scenarios, such as splitting one document into many rendered objects or merging many documents into one rendered object.">2.4.5.2 Chunking examples</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#chunkingdetails">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

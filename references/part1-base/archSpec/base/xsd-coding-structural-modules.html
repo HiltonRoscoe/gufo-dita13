@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="XML Schema: Coding requirements for structural modules"/>
+<meta name="abstract" content="An XSD structural module declares a top-level map or topic type. It is implemented as a pair of XSD documents, one that defines groups used to integrate and override the type and one that defines the element types specific to the type."/>
+<meta name="description" content="An XSD structural module declares a top-level map or topic type. It is implemented as a pair of XSD documents, one that defines groups used to integrate and override the type and one that defines the element types specific to the type."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-element-types.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-attribute-domains.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="xsdStructuralSpecializationReqs"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>XML Schema: Coding requirements for structural modules</title>
+</head>
+<body id="xsdStructuralSpecializationReqs">
+
+
+  <h1 class="title topictitle1">2.6.5.4 XML Schema: Coding requirements for structural modules</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">An XSD structural module declares a top-level map or topic type. It is implemented as a
+    pair of XSD documents, one that defines groups used to integrate and override the type and one
+    that defines the element types specific to the type.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">All vocabulary and constraint modules must document their
+          <code class="xmlatt">@domains</code> attribute contribution. The OASIS grammar files use a
+          <code class="xmlelement">&lt;dita:domainsModule&gt;</code> element to document the contribution; this
+        element is used consistently to make it easy to find values when creating a document type
+        shell. An XML comment or <code class="xmlelement">&lt;xs:appinfo&gt;</code> element can also be used.</p>
+
+    <div class="section" id="xsdStructuralSpecializationReqs__module-files"><h2 class="title sectiontitle">Module files</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A structural vocabulary module has two files:</p>
+
+      <ul class="ul">
+        <li class="li">A module schema document.</li>
+
+        <li class="li">A module group definition schema document.</li>
+
+      </ul>
+
+    </div>
+
+    <div class="section" id="xsdStructuralSpecializationReqs__requried-atts"><h2 class="title sectiontitle">Required topic and map element attributes</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The root element for a structural type must reference the <code class="xmlatt">@DITAArchVersion</code>
+        attribute and the <code class="xmlatt">@domains</code> attribute. These attributes give processors a
+        reliable way to check the architecture version and look up the list of domains available in
+        the document type. The attributes are referenced as in the following example:</p>
+
+      <pre class="pre codeblock">&lt;xs:attributeGroup name="concept.attributes"&gt;
+  &lt;!-- Various other attributes --&gt;
+  &lt;xs:attribute ref="ditaarch:DITAArchVersion"/&gt;
+  &lt;xs:attributeGroup ref="domains-att"/&gt;
+  &lt;xs:attributeGroup ref="global-atts"/&gt;
+&lt;/xs:attributeGroup&gt;</pre>
+
+    </div>
+
+    <div class="section" id="xsdStructuralSpecializationReqs__topic-nesting"><h2 class="title sectiontitle">Controlling nesting in topic types</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For topic modules, the last position in the content model is typically a reference to the
+            <samp class="ph codeph"><span class="keyword varname">topictype</span>-info-types</samp> group. Document types shells
+        can control how topics are allowed to nest by redefining the group. If topic nesting is hard
+        coded in the structural module, and cannot be modified from the document-type shell, the
+            <samp class="ph codeph"><span class="keyword varname">topictype</span>-info-types</samp> group is not needed.</p>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the vocabulary module for the
+          <code class="xmlelement">&lt;concept&gt;</code> structural type uses the group
+          <samp class="ph codeph">concept-info-types</samp>; this group is given a default value, and then
+        referenced from the content model for the <code class="xmlelement">&lt;concept&gt;</code> element
+        type:<pre class="pre codeblock">&lt;xs:group name="concept-info-types"&gt;
+  &lt;xs:choice&gt;
+    &lt;xs:group ref="concept"/&gt;
+    &lt;xs:group ref="info-types"/&gt;
+  &lt;/xs:choice&gt;
+&lt;/xs:group&gt;
+
+&lt;xs:group name="concept.content"&gt;
+  &lt;xs:sequence&gt;
+    &lt;xs:group ref="title"/&gt;
+    &lt;!-- ...other elements, such as shortdesc and body, and then... --&gt;
+    &lt;xs:group ref="related-links" minOccurs="0"/&gt;
+    &lt;xs:group ref="concept-info-types" minOccurs="0" maxOccurs="unbounded"/&gt;
+  &lt;/xs:sequence&gt;
+&lt;/xs:group&gt;</pre>
+</div>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/xsd-requirements.html" title="This section explains how to implement XML Schema (XSD) based document-type shells, specializations, and constraints.">2.6.5 XML Schema coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-element-types.html" title="Structural and domain vocabulary modules have the same XSD coding requirements for element type declarations.">2.6.5.3 XML Schema: Coding requirements for element type declarations</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-attribute-domains.html" title="An attribute domain vocabulary module declares one new attribute specialized from either the props or base attribute.">2.6.5.5 XML Schema: Coding requirements for attribute domain modules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#xsdStructuralSpecializationReqs">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

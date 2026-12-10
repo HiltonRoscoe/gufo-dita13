@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Scaling a list of controlled values to define a taxonomy"/>
+<meta name="abstract" content="Optional classification elements make it possible to create a taxonomy from a list of controlled values."/>
+<meta name="description" content="Optional classification elements make it possible to create a taxonomy from a list of controlled values."/>
+<meta name="DC.subject" content="controlled values, defining a taxonomy, examples, subjectScheme, defining a taxonomy, taxonomy, defining"/>
+<meta name="keywords" content="controlled values, defining a taxonomy, examples, subjectScheme, defining a taxonomy, taxonomy, defining"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/subject-scheme-maps-and-usage.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/extending-a-subject-scheme.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/classification-maps.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_m1h_t3x_54"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Scaling a list of controlled values to define a taxonomy</title>
+</head>
+<body id="concept_m1h_t3x_54">
+
+
+    <h1 class="title topictitle1">2.2.3.6 Scaling a list of controlled values to define a taxonomy</h1>
+
+    
+    
+    <div class="body conbody"><p class="shortdesc">Optional classification elements make it possible to create a taxonomy from a list of
+        controlled values.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A taxonomy differs from a controlled values list primarily in the degree of precision
+            with which the metadata values are defined. A controlled values list sometimes is
+            regarded as the simplest form of taxonomy. Regardless of whether the goal is a simple
+            list of controlled values or a taxonomy:</p>
+
+        <ul class="ul">
+            <li class="li">The same core elements are used: <code class="xmlelement">&lt;subjectScheme&gt;</code> and
+                    <code class="xmlelement">&lt;subjectdef&gt;</code>.</li>
+
+            <li class="li">A category and its subjects can have a binding that enumerates the values of an
+                attribute.</li>
+
+        </ul>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Beyond the core elements and the attribute binding elements, sophisticated taxonomies can
+            take advantage of some optional elements. These optional elements make it possible to
+            specify more precise relationships among subjects. The
+                <code class="xmlelement">&lt;hasNarrower&gt;</code>, <code class="xmlelement">&lt;hasPart&gt;</code>,
+                <code class="xmlelement">&lt;hasKind&gt;</code>, <code class="xmlelement">&lt;hasInstance&gt;</code>, and
+                <code class="xmlelement">&lt;hasRelated&gt;</code> elements specify the kind of relationship in a
+            hierarchy between a container subject and its contained subjects. </p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">While users who have access to sophisticated processing tools benefit from defining
+            taxonomies with this level of precision, other users can safely ignore this advanced
+            markup and define taxonomies with hierarchies of <code class="xmlelement">&lt;subjectdef&gt;</code>
+            elements that are not precise about the kind of relationship between the subjects.</p>
+
+        <div class="example" id="concept_m1h_t3x_54__example-taxonomy"><h2 class="title sectiontitle">Example: A taxonomy defined using subject scheme elements</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example defines San Francisco as both an instance of a city and a
+                geographic part of California.</p>
+
+            <pre class="pre codeblock">&lt;subjectScheme&gt;
+  &lt;hasInstance&gt;
+    &lt;subjectdef keys="city" navtitle="City"&gt;
+      &lt;subjectdef keys="la" navtitle="Los Angeles"/&gt;
+      &lt;subjectdef keys="nyc" navtitle="New York City"/&gt;
+      &lt;subjectdef keys="sf" navtitle="San Francisco"/&gt;
+    &lt;/subjectdef&gt;
+    &lt;subjectdef keys="state" navtitle="State"&gt;
+      &lt;subjectdef keys="ca" navtitle="California"/&gt;
+      &lt;subjectdef keys="ny" navtitle="New York"/&gt;
+    &lt;/subjectdef&gt;
+  &lt;/hasInstance&gt;
+  &lt;hasPart&gt;
+    &lt;subjectdef keys="place" navtitle="Place"&gt;
+      &lt;subjectdef keyref="ca"&gt;
+        &lt;subjectdef keyref="la"/&gt;
+        &lt;subjectdef keyref="sf"/&gt;
+      &lt;/subjectdef&gt;
+      &lt;subjectdef keyref="ny"&gt;
+        &lt;subjectdef keyref="nyc"/&gt;
+      &lt;/subjectdef&gt;
+    &lt;/subjectdef&gt;
+  &lt;/hasPart&gt;
+&lt;/subjectScheme&gt;</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Sophisticated tools can use this subject scheme map to associate content about San
+                Francisco with related content about other California places or with related content
+                about other cities (depending on the interests of the current user).</p>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The subject scheme map also can define relationships between subjects that are not
+                hierarchical. For instance, cities sometimes have "sister city" relationships. An
+                information architect could add a <code class="xmlelement">&lt;subjectRelTable&gt;</code> element
+                to define these associative relationships, with a row for each sister-city pair and
+                the two cities in different columns in the row.</p>
+
+        </div>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/subject-scheme-maps-and-usage.html" title="Subject scheme maps can be used to define controlled values and subject definitions. The controlled values can be bound to attributes, as well as element and attribute pairs. The subject definitions can contain metadata and provide links to more detailed information; they can be used to classify content and provide semantics that can be used in taxonomies and ontologies.">2.2.3 Subject scheme maps and their usage</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/extending-a-subject-scheme.html" title="The schemeref element provides a mechanism for extending a subject scheme. This makes it possible to add new relationships to existing subjects and extend enumerations of controlled values.">2.2.3.5 Extending subject schemes</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/classification-maps.html" title="A classification map is a DITA map in which the classification domain has been made available.">2.2.3.7 Classification maps</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_m1h_t3x_54">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

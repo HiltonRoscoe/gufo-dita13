@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="prop"/>
+<meta name="abstract" content="The prop element identifies an attribute, and usually values in the attribute, to take an action on. The attribute either must be a conditional-processing attribute (platform, product, audience, deliveryTarget, props, and otherprops) or a specialization of the props attribute."/>
+<meta name="description" content="The prop element identifies an attribute, and usually values in the attribute, to take an action on. The attribute either must be a conditional-processing attribute (platform, product, audience, deliveryTarget, props, and otherprops) or a specialization of the props attribute."/>
+<meta name="DC.subject" content="DITAVAL elements, prop"/>
+<meta name="keywords" content="DITAVAL elements, prop"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ditaval-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-style-conflict.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-revprop.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="ditaval-prop"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>prop</title>
+</head>
+<body id="ditaval-prop">
+
+
+<h1 class="title topictitle1">3.9.3 <code class="xmlelement">&lt;prop&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;prop&gt;</code> element identifies an attribute, and usually values in
+    the attribute, to take an action on. The attribute either must be a conditional-processing
+    attribute (<code class="xmlatt">@platform</code>, <code class="xmlatt">@product</code>, <code class="xmlatt">@audience</code>,
+      <code class="xmlatt">@deliveryTarget</code>, <code class="xmlatt">@props</code>, and
+      <code class="xmlatt">@otherprops</code>) or a specialization of the <code class="xmlatt">@props</code> attribute. </p>
+
+<div class="section" id="ditaval-prop__section-1">A <code class="xmlelement">&lt;prop&gt;</code> element <span class="ph">can</span>
+      do one of the following:<ul class="ul">
+        <li class="li">A <code class="xmlelement">&lt;prop&gt;</code> element with no <code class="xmlatt">@att</code> attribute specified
+          sets a default action for every <code class="xmlelement">&lt;prop&gt;</code> element. It is an error to
+          use more than one <code class="xmlelement">&lt;prop&gt;</code> element with no attribute in a single
+          document. Recovery from this error is implementation dependent; in such cases processors
+            <dfn class="term RFC-2119">MAY</dfn> provide an error or warning message.</li>
+
+        <li class="li">A <code class="xmlelement">&lt;prop&gt;</code> element with an <code class="xmlatt">@att</code> attribute but no
+            <code class="xmlatt">@val</code> attribute sets a default action for that specific attribute <span class="ph">or attribute group</span>. For each specific attribute, it is an
+          error to use more than one <code class="xmlelement">&lt;prop&gt;</code> element with that attribute and
+          no value in a single document. Recovery from this error is implementation dependent; in
+          such cases processors <dfn class="term RFC-2119">MAY</dfn> provide an error or warning
+          message.</li>
+
+        <li class="li">A <code class="xmlelement">&lt;prop&gt;</code> element with an <code class="xmlatt">@att</code> attribute and a
+            <code class="xmlatt">@val</code> attribute sets an action for that value within that attribute <span class="ph">or attribute group</span>. It is an error to use more than one
+            <code class="xmlelement">&lt;prop&gt;</code> element with the same attribute and value. Recovery from
+          this error is implementation dependent; in such cases processors <dfn class="term RFC-2119">MAY</dfn> provide an error or warning message. </li>
+
+      </ul>
+</div>
+
+<div class="section" id="ditaval-prop__contains"><h2 class="title sectiontitle">Contains</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><a class="xref" href="ditaval-startflag.html" title="The startflag takes an optional image reference and an optional alt-text element for identifying the beginning of flagged content. If an image is specified, the specified image will be used to flag the beginning of the content, with the alt-text contents as alternative text. If alt-text is specified without an image, that text will be used to flag the content instead of an image. If no image and no alt-text are specified, then this element has no defined purpose. The startflag element is allowed inside either prop or revprop.">startflag</a> (<em class="ph i">optional</em>) then <a class="xref" href="ditaval-endflag.html" title="The endflag element takes an optional image reference and an optional alt-text element for identifying the end of flagged content. If an image is specified, the specified image will be used to flag the end of the content, with the alt-text contents as alternative text. If alt-text is specified without an image, that text will be used to flag the content instead of an image. If no image and no alt-text are specified, then this element has no defined purpose. The endflag element is allowed inside either prop or revprop.">endflag</a> (<em class="ph i">optional</em>)</p>
+</div>
+
+<div class="section" id="ditaval-prop__containedby"><h2 class="title sectiontitle">Contained by</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><a class="xref" href="ditaval-val.html" title="The val element is the root element of a DITAVAL file.">val</a></p>
+</div>
+
+<div class="example" id="ditaval-prop__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See the example
+in the <a class="xref" href="ditaval-val.html" title="The val element is the root element of a DITAVAL file.">&lt;val&gt;</a> description.</p>
+</div>
+
+<div class="section" id="ditaval-prop__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element:<dl class="dl">
+          
+            <dt class="dt dlterm"><code class="xmlatt">@att</code></dt>
+            <dd class="dd">The attribute to be acted upon. <span class="ph">If using a literal
+                attribute name, it must be one of <code class="xmlatt">@props</code>, <code class="xmlatt">@audience</code>,
+                  <code class="xmlatt">@platform</code>, <code class="xmlatt">@product</code>, <code class="xmlatt">@otherprops</code>,
+                  <code class="xmlatt">@deliveryTarget</code>, or a specialization of
+                  <code class="xmlatt">@props</code>. Otherwise, the value should be the name of a group used
+                within the <code class="xmlatt">@audience</code>, <code class="xmlatt">@platform</code>,
+                  <code class="xmlatt">@product</code>, or <code class="xmlatt">@otherprops</code> attributes.</span> If the
+                <code class="xmlatt">@att</code> attribute is absent, then the <code class="xmlelement">&lt;prop&gt;</code>
+              element declares a default behavior for any conditional processing attribute.</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlatt">@val</code></dt>
+            <dd class="dd">The value to be acted upon. If the <code class="xmlatt">@val</code> attribute is absent, then
+              the <code class="xmlelement">&lt;prop&gt;</code> element declares a default behavior for any value in
+              the specified attribute.</dd>
+
+          
+          
+            <dt class="dt dlterm"><code class="xmlatt">@action</code>
+              <span class="ph">(REQUIRED)</span></dt>
+            <dd class="dd">The action to be taken. Allowable values are:<dl class="dl">
+                
+                  <dt class="dt dlterm">include</dt>
+                  <dd class="dd">Include the content in output. This is the default behavior unless otherwise
+                    set.</dd>
+
+                
+                
+                  <dt class="dt dlterm">exclude</dt>
+                  <dd class="dd">Exclude the content from output (if all values in the particular attribute are
+                    excluded).</dd>
+
+                
+                
+                  <dt class="dt dlterm">passthrough</dt>
+                  <dd class="dd">Include the content in output, and preserve the attribute value as part of the
+                    output stream for further processing by a runtime engine, for example runtime
+                    filtering based on individual user settings. The value should be preserved in
+                    whatever syntax is required by the target runtime. Values that are not
+                    explicitly passed through should be removed from the output stream, even though
+                    the content is still included.</dd>
+
+                
+                
+                  <dt class="dt dlterm">flag</dt>
+                  <dd class="dd">Include and flag the content on output (if the content has not been
+                    excluded).</dd>
+
+                
+              </dl>
+</dd>
+
+          
+          
+                                                <dt class="dt dlterm"><code class="xmlatt">@color</code></dt>
+                                                <dd class="dd">If flag has been set, the color to use to flag
+                                                text. Colors <span class="ph">can</span> be
+                                                entered by name or code. Processors <dfn class="term RFC-2119">SHOULD</dfn> support the
+                                                color names listed under the heading "&lt;color&gt;" in
+                                                  <a class="xref" href="http://www.w3.org/TR/2006/REC-xsl11-20061205/#datatype" target="_blank">http://www.w3.org/TR/2006/REC-xsl11-20061205/#datatype</a> and for the 6 digit hex code
+                                                form (#rrggbb, case insensitive). If flag has not
+                                                been set, this attribute is ignored.</dd>
+
+                                        
+          
+                                                <dt class="dt dlterm"><code class="xmlatt">@backcolor</code></dt>
+                                                <dd class="dd">If flag has been set, the color to use as
+                                                background for flagged text. Colors <span class="ph">can</span> be entered by name
+                                                or code. Processor support is recommended for the
+                                                color names listed under the heading "&lt;color&gt;" in
+                                                  <a class="xref" href="http://www.w3.org/TR/2006/REC-xsl11-20061205/#datatype" target="_blank">http://www.w3.org/TR/2006/REC-xsl11-20061205/#datatype</a> and for the 6
+                                                digit hex code form (#rrggbb, case insensitive). If
+                                                flag has not been set, this attribute is
+                                                ignored.</dd>
+
+                                        
+          
+                                                <dt class="dt dlterm"><code class="xmlatt">@style</code></dt>
+                                                <dd class="dd">
+                                                  If flag has been set, the text styles to use
+                                                  for flagged text. <span class="ph">This attribute can contain multiple
+                                                  space-delimited tokens. The following tokens <dfn class="term RFC-2119">SHOULD</dfn> be processed by all DITAVAL
+                                                  processors:</span>
+
+                                                  <ul class="ul" id="ditaval-prop__d11696e1909">
+                                                  <li class="li">underline</li>
+
+                                                  <li class="li">double-underline</li>
+
+                                                  <li class="li">italics</li>
+
+                                                  <li class="li">overline</li>
+
+                                                  <li class="li">bold</li>
+
+                                                  </ul>
+
+                                                  <p class="p">In addition, processors <span class="ph">might</span> support other
+                                                  proprietary tokens for different types of styling.
+                                                  Such tokens <dfn class="term RFC-2119">SHOULD</dfn> have a processor-specific prefix to
+                                                  identify them as proprietary. If a processor
+                                                  encounters an unsupported style token, it <dfn class="term RFC-2119">MAY</dfn> issue a warning,
+                                                  and <dfn class="term RFC-2119">MAY</dfn> render
+                                                  content flagged with such a style token using some
+                                                  default formatting.</p>
+
+                                                  <p class="p">If flag has not been set, this attribute is
+                                                  ignored.</p>
+
+                                                </dd>
+
+                                        
+        </dl>
+</div>
+
+    </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">3.9 DITAVAL elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/ditaval/ditaval-style-conflict.html" title="The style-conflict element declares behavior to be used when one or more flagging methods collide on a single content element.">3.9.2 style-conflict</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/ditaval/ditaval-revprop.html" title="Identifies a value in the rev attribute that should be flagged in some manner. Unlike the other conditional processing attributes, which can be used for both filtering and flagging, the rev attribute can only be used for flagging.">3.9.4 revprop</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#ditaval-prop">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

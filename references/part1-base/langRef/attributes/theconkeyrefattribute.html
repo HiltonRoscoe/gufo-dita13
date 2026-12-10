@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="The conkeyref attribute"/>
+<meta name="abstract" content="The conkeyref attribute provides an indirect content reference to topic elements, map elements, or elements within maps or topics. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."/>
+<meta name="description" content="The conkeyref attribute provides an indirect content reference to topic elements, map elements, or elements within maps or topics. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/complexattributedefinitions.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theconrefendattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/thetypeattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/conref-overview.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="theconkeyrefattribute"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>The conkeyref attribute</title>
+</head>
+<body id="theconkeyrefattribute">
+
+
+<h1 class="title topictitle1">3.10.13.8 The <code class="xmlatt">@conkeyref</code> attribute</h1>
+
+  
+<div class="body refbody"><p class="shortdesc">The <code class="xmlatt">@conkeyref</code> attribute provides an indirect content reference to
+    topic elements, map elements, or elements within maps or topics. When the DITA content is
+    processed, the key references are resolved using key definitions from DITA maps.</p>
+
+    <div class="section" id="theconkeyrefattribute__section-1">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For content references from map elements to map elements or topic elements to topic
+        elements, the value of the <code class="xmlatt">@conkeyref</code> attribute is a key name, where the key
+        must be bound to a map element (for references from map elements) or a topic element (for
+        references from topic elements). For all other elements, the value of the
+          <code class="xmlatt">@conkeyref</code> attribute is a key name, an optional <span class="ph">slash</span> ("/"), and the ID of the target element, where the key name must be bound to
+        the map or topic that contains the topic element. </p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the key name specified by the <code class="xmlatt">@conkeyref</code> attribute is not defined and
+        the element also specifies a <code class="xmlatt">@conref</code> attribute, the <code class="xmlatt">@conref</code>
+        attribute is used to determine the content reference relationship. If no
+          <code class="xmlatt">@conref</code> attribute is specified there is no content reference relationship.
+        Processors <dfn class="term RFC-2119">SHOULD</dfn> issue a warning when
+        a <code class="xmlatt">@conkeyref</code> reference cannot be resolved and there is no
+          <code class="xmlatt">@conref</code> attribute to use as a fallback. Processors <dfn class="term RFC-2119">MAY</dfn> issue a warning when a <code class="xmlatt">@conkeyref</code> cannot
+        be resolved to an element and a specified <code class="xmlatt">@conref</code> is used as a fallback.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@conrefend</code> attribute, which defines the end of a conref range, <span class="ph">cannot</span> include a key. Instead the map or topic element
+        addressed by the key name component of the <code class="xmlatt">@conkeyref</code> is used in place of
+        whatever map or topic element is addressed by the <code class="xmlatt">@conrefend</code> attribute. See
+          <a class="xref" href="theconrefendattribute.html#theconrefendattribute__conkeyref">Using conrefend together with conkeyref</a> for more
+        information and for examples of this behavior.</p>
+
+    </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/attributes/complexattributedefinitions.html" title="Several DITA attributes require more explanation than can fit in a single table cell. Those attributes are collected here.">3.10.13 Complex attribute definitions</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/attributes/theconrefendattribute.html" title="The conrefend attribute is used when referencing a range of elements with the conref mechanism. The conref or conkeyref attribute references the first element in the range, while conrefend references the last element in the range.">3.10.13.7 The conrefend attribute</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/attributes/thetypeattribute.html" title="The type attribute is used on linking elements to describe the target of a cross-reference. It also is used on the note element to describe the note type, as well as on several other elements for varying purposes.">3.10.13.9 The type attribute</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/conref-overview.html" title="The DITA conref, conkeyref, conrefend, and conaction attributes provide mechanisms for reusing content within DITA topics or maps. These mechanisms can be used both to pull and push content.">2.4.2.1 Conref overview</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#theconkeyrefattribute">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

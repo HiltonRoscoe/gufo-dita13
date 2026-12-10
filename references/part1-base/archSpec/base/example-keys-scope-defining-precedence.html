@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: How key scopes affect key precedence"/>
+<meta name="abstract" content="For purposes of key definition precedence, the scope-qualified key definitions from a child scope are considered to occur at the location of the scope-defining element within the parent scope."/>
+<meta name="description" content="For purposes of key definition precedence, the scope-qualified key definitions from a child scope are considered to occur at the location of the scope-defining element within the parent scope."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-scopes-omnibus-publications.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-splitting-combining-targets.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-key-precedence-with-scopes"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: How key scopes affect key precedence</title>
+</head>
+<body id="example-key-precedence-with-scopes">
+
+
+  <h1 class="title topictitle1">2.3.4.10.14 Example: How key scopes affect key precedence</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc"><span class="ph">For purposes of key definition
+          precedence, the scope-qualified key definitions from a child scope are considered to occur
+          at the location of the scope-defining element within the parent scope.</span></p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Within a single key scope, key precedence is determined by which key definition comes first
+      in the map, or by the depth of the submap that defines the key. This was true for all key
+      definitions prior to DITA 1.3, because all key definitions were implicitly in the same key
+      scope. Scope-qualified key names differ in that precedence is determined by the location where
+      the key scope is defined.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This distinction is particularly important when key names or key scope names contain periods.
+      While avoiding periods within these names will avoid this sort of issue, such names are legal
+      so processors will need to handle them properly.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following root map contains one submap and one key definition. The submap defines a key
+      named "sample".</p>
+
+    <div class="fig fignone" id="example-key-precedence-with-scopes__fig_uqd_4rz_sr"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Root map</span></div>
+      
+      <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- The following mapref defines the key scope "scopeName" --&gt;
+  &lt;mapref href="submap.ditamap" keyscope="scopeName"/&gt;
+
+  &lt;!-- The following keydef defines the key "scopeName.sample" --&gt;
+  &lt;keydef keys="scopeName.sample" href="losing-key.dita"/&gt;
+
+  &lt;!-- Other content, key definitions, etc. --&gt;
+&lt;/map&gt;</pre>
+
+    </div>
+
+    <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. Submap</span></div>
+      
+      <pre class="pre codeblock">&lt;map&gt;
+  &lt;keydef keys="sample" href="winning-key.dita"/&gt;
+  &lt;!-- Other content, key definitions, etc. --&gt;
+&lt;/map&gt;</pre>
+
+    </div>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When determining precedence, all keys from the key scope "scopeName" occur at the location of
+      the scope-defining element -- in this case, the <code class="xmlelement">&lt;mapref&gt;</code> element in the
+      root map. Because the <code class="xmlelement">&lt;mapref&gt;</code> comes first in the root map, the
+      scope-qualified key name "scopeName.sample" that is pulled from
+        <span class="ph filepath">submap.ditamap</span> occurs before the definition of "scopeName.sample" in
+      the root map. This means that in the context of the root map, the effective definition of
+      "scopeName.sample" is the scope-qualified key definition that references
+        <span class="ph filepath">winning-key.dita</span>.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following illustration shows a root map and several submaps. Each submap defines a new
+      key scope, and each map defines a key. In order to aid understanding, this sample does not use
+      valid DITA markup; instead, it shows the content of submaps inline where they are
+      referenced.</p>
+
+    <div class="fig fignone" id="example-key-precedence-with-scopes__fig_qxt_3lz_sr"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 3. Complex map with multiple submaps and scopes</span></div>
+      
+      <pre class="pre codeblock">&lt;map&gt;   &lt;!-- Start of the root map --&gt;
+
+  &lt;mapref href="submapA.ditamap" keyscope="scopeA"&gt;  
+    &lt;!-- Contents of submapA.ditamap begin here --&gt;
+    &lt;mapref href="submapB.ditamap" keyscope="scopeB"&gt;
+      &lt;!-- Contents of submapB.ditamap: define key MYKEY --&gt;
+      <strong class="ph b">&lt;keydef keys="MYKEY" href="example-ONE.dita"/&gt;</strong>
+    &lt;/mapref&gt;
+    <strong class="ph b">&lt;keydef keys="scopeB.MYKEY" href="example-TWO.dita"/&gt;</strong>
+    &lt;!-- END contents of submapA.ditamap --&gt;
+  &lt;/mapref&gt;
+
+  &lt;mapref href="submapC.ditamap" keyscope="scopeA.scopeB"&gt;
+    &lt;!-- Contents of submapC.ditamap begin here --&gt;
+    <strong class="ph b">&lt;keydef keys="MYKEY" href="example-THREE.dita"/&gt;</strong>
+  &lt;/mapref&gt;
+
+  <strong class="ph b">&lt;keydef keys="scopeA.scopeB.MYKEY" href="example-FOUR.dita"/&gt;</strong>
+&lt;/map&gt;</pre>
+
+      
+    </div>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The sample map shows four key definitions. <span class="ph">From the context of the
+        root scope, all have key names of "scopeA.scopeB.MYKEY".</span></p>
+
+    <ol class="ol">
+      <li class="li"><span class="ph filepath">submapB.ditamap</span> defines the key "MYKEY". The key scope "scopeB" is
+        defined on the <code class="xmlelement">&lt;mapref&gt;</code> to <span class="ph filepath">submapB.ditamap</span>, so
+        from the context of <span class="ph filepath">submapA.ditamap</span>, the scope-qualified key name is
+        "scopeB.MYKEY". The key scope "scopeA" is defined on the <code class="xmlelement">&lt;mapref&gt;</code> to
+          <span class="ph filepath">submapA.ditamap</span>, so from the context of the root map, the
+        scope-qualified key name is "scopeA.scopeB.MYKEY".</li>
+
+      <li class="li"><span class="ph filepath">submapA.ditamap</span> defines the key "scopeB.MYKEY". The key scope
+        "scopeA" is defined on the <code class="xmlelement">&lt;mapref&gt;</code> to
+          <span class="ph filepath">submapA.ditamap</span>, so from the context of the root map, the
+        scope-qualified key name is "scopeA.scopeB.MYKEY".</li>
+
+      <li class="li"><span class="ph filepath">submapC.ditamap</span> defines the key "MYKEY". The key scope
+        "scopeA.scopeB" is defined on the <code class="xmlelement">&lt;mapref&gt;</code> to
+          <span class="ph filepath">submapC.ditamap</span>, so from the context of the root map, the
+        scope-qualified key name is "scopeA.scopeB.MYKEY".</li>
+
+      <li class="li">Finally, the root map defines the key "scopeA.scopeB.MYKEY".</li>
+
+    </ol>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because scope-qualified key definitions are considered to occur at the location of the
+      scope-defining element, the effective key definition is the one from
+        <span class="ph filepath">submapB.ditamap</span> (the definition that references
+        <span class="ph filepath">example-ONE.dita</span>).</p>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-key-scopes-omnibus-publications.html" title="Key scopes enable you to create omnibus publications that include multiple submaps that define the same key names for common items, such as product names or common topic clusters.">2.3.4.10.13 Example: Key scopes and omnibus publications</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-keys-splitting-combining-targets.html" title="Keys enable authors to collaborate and work with evolving content with a minimum of time spent reworking topic references.">2.3.4.10.15 Example: Keys and collaboration</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-key-precedence-with-scopes">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

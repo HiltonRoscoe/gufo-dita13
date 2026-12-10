@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="keydef"/>
+<meta name="abstract" content="The keydef element is a convenience element that is used to define keys without any of the other effects that occur when using a topicref element: no content is included in output, no title is included in the table of contents, and no linking or other relationships are defined. The keydef element is not the only way to define keys; its purpose is to simplify the process by defaulting several attributes to achieve the described behaviors."/>
+<meta name="description" content="The keydef element is a convenience element that is used to define keys without any of the other effects that occur when using a topicref element: no content is included in output, no title is included in the table of contents, and no linking or other relationships are defined. The keydef element is not the only way to define keys; its purpose is to simplify the process by defaulting several attributes to achieve the described behaviors."/>
+<meta name="DC.subject" content="convenience elements, keydef, elements, mapgroup, keys, definition, examples, maps, key definition"/>
+<meta name="keywords" content="convenience elements, keydef, elements, mapgroup, keys, definition, examples, maps, key definition"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/mapgroup-d.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/anchorref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/mapref.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="keydef"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>keydef</title>
+</head>
+<body id="keydef">
+
+
+<h1 class="title topictitle1">3.3.2.2 <code class="xmlelement">&lt;keydef&gt;</code></h1>
+
+
+  
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;keydef&gt;</code> element is a convenience element that is used to
+    define keys without any of the other effects that occur when using a
+      <code class="xmlelement">&lt;topicref&gt;</code> element: no content is included in output, no title is
+    included in the table of contents, and no linking or other relationships are defined. The
+      <code class="xmlelement">&lt;keydef&gt;</code> element is not the only way to define keys; its purpose is to
+    simplify the process by defaulting several attributes to achieve the described
+    behaviors.</p>
+
+<div class="section" id="keydef__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasek.html#cmbasek__keydef">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="keydef__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">+ map/topicref <span class="ph">mapgroup-d</span>/keydef </p>
+</div>
+
+<div class="example" id="keydef__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example defines keys that can be used to refer to the indicated topics. These keys
+          <span class="ph">can</span> be used within the map, from any topic in this map, or
+        in any context where this map is imported. Note that the <code class="xmlatt">@processing-role</code>
+        attribute defaults to "resource-only", which ensures that specified topics will not be
+        rendered in a print document or in a navigation TOC based on this definition in the map. In
+        addition, it means that links will not be generated to or from the
+          <code class="xmlelement">&lt;keydef&gt;</code> elements.</p>
+<pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;Defining bird keys&lt;/title&gt;
+  &lt;keydef keys="darwinfinch galapagosfinch"  href="galapagosfinch.dita"/&gt;
+  &lt;keydef keys="goldfinch"  href="about-goldfinches.dita"/&gt;
+  &lt;keydef keys="puffin"     href="about-puffins.dita"/&gt;
+  &lt;keydef keys="loon diver" href="common-loon.dita"/&gt;
+&lt;/map&gt;</pre>
+</div>
+
+<div class="section" id="keydef__attributes"><h2 class="title sectiontitle">Attributes</h2><div class="sectiondiv">
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">Link relationship attribute group</a> (with a narrowed definition of
+            <code class="xmlatt">@href</code>, given below), <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a> (with a narrowed definition of <code class="xmlatt">@processing-role</code>, given below), <a class="xref" href="../attributes/topicrefElementAttributes.html" title="The topicref element attributes group includes attributes that are defined for the topicref element, and are reused on most or all specializations of the topicref element.">Topicref element attributes group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, <a class="xref" href="../attributes/thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."><code class="xmlatt">@keyref</code></a>, and the
+          attributes defined below.</p>
+
+        <dl class="dl">
+          
+            <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@keys</code>
+              <span class="ph">(REQUIRED)</span></dt>
+            <dd class="dd">On this element the <code class="xmlatt">@keys</code> attribute is required, because the purpose
+              of the element is to define a key. Otherwise, the attribute is the same as described
+              in <a class="xref" href="../attributes/thekeysattribute.html" title="A keys attribute consists of one or more space-separated keys. Map authors define keys using a topicref or topicref specialization that contains the keys attribute. Each key definition introduces an identifier for a resource referenced from a map. Keys resolve to the resources given as the href value on the key definition topicref element, to content contained within the key definition topicref element, or both.">The keys attribute</a>.</dd>
+
+          
+          
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@href</code></dt>
+                                                <dd class="dd">A pointer to the resource represented by the
+                                                  <code class="xmlelement">&lt;topicref&gt;</code>. See <a class="xref" href="../attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">The href attribute</a> for detailed information on supported values
+                                                  and processing implications. References to DITA
+                                                  content cannot be below the topic level: that is,
+                                                  you cannot reference individual elements inside a
+                                                  topic. References to content other than DITA
+                                                  topics should use the <code class="xmlatt">@format</code>
+                                                  attribute to identify the kind of resource being
+                                                  referenced.</dd>
+
+                                        
+          
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@processing-role</code></dt>
+                                                <dd class="dd">For this element, the default value for
+                                                  <code class="xmlatt">@processing-role</code> is
+                                                  "resource-only". Otherwise, the definition matches
+                                                  the one found in <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a>.</dd>
+
+                                        
+        </dl>
+
+      </div></div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/mapgroup-d.html" title="The map group domain elements define, group, or reference content. Many of the map group elements are convenience elements, which means that they simply make it easier for an author to make use of existing functions.">3.3.2 Map group elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/anchorref.html" title="The anchorref element is used to reference an anchor element in a map. The contents of an anchorref element are rendered both in the original authored location and at the location of the referenced anchor element. The referenced anchor element might be defined in the current map or another map. When possible, this integration is done when displaying the map with anchor to an end user.">3.3.2.1 anchorref</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/mapref.html" title="The mapref element is a convenience element that is equivalent to a topicref element with the format attribute set to &#34;ditamap&#34;. The hierarchy of the referenced map is merged into the container map at the position of the reference, and the relationship tables of the child map are added to the parent map.">3.3.2.3 mapref</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#keydef">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

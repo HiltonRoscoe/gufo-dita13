@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Element generalization"/>
+<meta name="abstract" content="Elements are generalized by examining the class attribute. When a generalization process detects that an element belongs to one of the modules that is being generalized, the element is renamed to a more general form."/>
+<meta name="description" content="Elements are generalized by examining the class attribute. When a generalization process detects that an element belongs to one of the modules that is being generalized, the element is renamed to a more general form."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-processor-expectations.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="generalize"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Element generalization</title>
+</head>
+<body id="generalize">
+
+
+  <h1 class="title topictitle1">2.5.4.2 Element generalization</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Elements are generalized by examining the <code class="xmlatt">@class</code> attribute. When a
+    generalization process detects that an element belongs to one of the modules that is being
+    generalized, the element is renamed to a more general form.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the <code class="xmlelement">&lt;step&gt;</code> element has a
+        <code class="xmlatt">@class</code> attribute value of <samp class="ph codeph">"- topic/li task/step "</samp>. If the
+      task module is being generalized, the <code class="xmlelement">&lt;step&gt;</code> element is renamed to its
+      more general form from the topic module: <code class="xmlelement">&lt;li&gt;</code>.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For specific concerns when generalizing structural types with
+      dependencies on non-ancestor modules, see <a class="xref" href="generalization-w-cross-specialization-dependencies.html" title="Dependencies across specializations limit generalization targets to those that either preserve the dependency or eliminate them. Some generalization targets will not be valid and should be detected before generalization occurs.">Generalization with cross-specialization dependencies</a>.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">While the tag name of a given element is normally the same as the type name of the last token
+      in the <code class="xmlatt">@class</code> value, this is not required. <span class="ph">For
+        example, if a generalization process has already run on the element, the
+          <code class="xmlatt">@class</code> attribute could contain tokens from two or more modules based on
+        the original specialization. In that case, the element name could already match the first
+        token or an intermediate token in the <code class="xmlatt">@class</code> attribute. A second
+        generalization process could end up renaming the element again or could leave it alone,
+        depending on the target module or document type.</span></p>
+
+<div class="section" id="generalize__generalization-and-conref"><h2 class="title sectiontitle">Generalization and conref</h2>
+
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">To determine compatibility between a document instance and a target document type when resolving
+a conref reference, a generalization processor can use the <code class="xmlatt">@domains</code> and
+<code class="xmlatt">@class</code> attributes for the document instance and the <code class="xmlatt">@domains</code>
+attribute for the target document type to determine how to rename elements in the resolved instance.
+For each element type, a generalization processor:</p>
+
+<ul class="ul">
+<li class="li">Iterates over the <code class="xmlatt">@class</code> attribute from specific to general, inspecting the
+vocabulary modules.</li>
+
+<li class="li">Identifies the first vocabulary module that is both present in each document type, with a
+compatible set of constraints for that vocabulary module. If such a module is not found, the
+instance can only be generalized to a less constrained document type.</li>
+
+</ul>
+
+</div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/generalization.html" title="Generalization is the process of reversing a specialization. It converts specialized elements or attributes into the original types from which they were derived.">2.5.4 Generalization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/generalization-overview.html" title="Specialized content can be generalized to any ancestor type. The generalization process can preserve information about the former level of specialization to allow round-tripping between specialized and unspecialized forms of the same content.">2.5.4.1 Overview of generalization</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/generalization-processor-expectations.html" title="Generalization processors convert elements from one or more modules into their less specialized form. The list of modules can be supplied to a generalization processor, or it can be inferred based on knowledge of a target document-type shell.">2.5.4.3 Processor expectations when generalizing elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#generalize">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

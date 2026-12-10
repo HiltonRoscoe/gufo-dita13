@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Multiple ditavalref elements as children of map in a root map"/>
+<meta name="abstract" content="Using multiple instances of the ditavalref element as direct children of the map element in a root map is equivalent to setting multiple sets of global filtering conditions for the root map."/>
+<meta name="description" content="Using multiple instances of the ditavalref element as direct children of the map element in a root map is equivalent to setting multiple sets of global filtering conditions for the root map."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-with-mapref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-multiple-ditavalref-with-mapref.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-multiple-ditavalref-as-child-of-map"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Multiple ditavalref elements as children of map in a root map</title>
+</head>
+<body id="example-multiple-ditavalref-as-child-of-map">
+
+
+  <h1 class="title topictitle1">2.4.4.6.5 Example: Multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements as children of
+      <code class="xmlelement">&lt;map&gt;</code> in a root map</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Using multiple instances of the <code class="xmlelement">&lt;ditavalref&gt;</code> element as direct
+    children of the <code class="xmlelement">&lt;map&gt;</code> element in a root map is equivalent to setting
+    multiple sets of global filtering conditions for the root map.</p>
+
+    <div class="example" id="example-multiple-ditavalref-as-child-of-map__multiple-ditavalref-as-child-of-map">
+      <div class="note note"><span class="notetitle">Note:</span> Unlike most other examples of branch filtering, this example cannot be rewritten using
+          <span class="ph">a single valid map with</span> alternate markup that avoids having
+        multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements as children of the same grouping
+        element. </div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Processing the following root map is equivalent to processing all the contents of the map
+        with the conditions in the <span class="ph filepath">mac.ditaval</span> file and again with the
+          <span class="ph filepath">linux.ditaval</span> file. If additional conditions are provided externally
+        (for example, as a parameter to the publishing process), <span class="ph">those</span> global conditions take precedence.</p>
+
+      <div class="fig fignone" id="example-multiple-ditavalref-as-child-of-map__fig_ihb_dfh_1r"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. <span class="ph filepath">input.ditamap</span></span></div>
+        
+        <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;Setting up my product 
+on &lt;keyword platform="mac"&gt;Mac&lt;/keyword&gt;&lt;keyword platform="linux"&gt;Linux&lt;/keyword&gt;&lt;/title&gt;
+  &lt;topicmeta&gt;
+    &lt;othermeta platform="mac"   name="ProductID" content="1234M"/&gt;
+    &lt;othermeta platform="linux" name="ProductID" content="1234L"/&gt;
+  &lt;/topicmeta&gt;
+  &lt;ditavalref href="mac.ditaval"/&gt;
+  &lt;ditavalref href="linux.ditaval"/&gt;
+  &lt;!-- lots of content, including relationship tables --&gt;
+&lt;/map&gt;</pre>
+
+      </div>
+
+      <div class="fig fignone" id="example-multiple-ditavalref-as-child-of-map__fig_xpd_2fh_1r"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. Contents of <span class="ph filepath">mac.ditaval</span></span></div>
+        
+        <pre class="pre codeblock">&lt;val&gt;
+  &lt;prop att="platform" val="mac"   action="include"/&gt;
+  &lt;prop att="platform" val="linux" action="exclude"/&gt;
+&lt;/val&gt;</pre>
+
+      </div>
+
+      <div class="fig fignone" id="example-multiple-ditavalref-as-child-of-map__fig_zwb_hfh_1r"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 3. Contents of <span class="ph filepath">linux.ditaval</span></span></div>
+        
+        <pre class="pre codeblock">&lt;val&gt;
+  &lt;prop att="platform" val="mac"   action="exclude"/&gt;
+  &lt;prop att="platform" val="linux" action="include"/&gt;
+&lt;/val&gt;</pre>
+
+      </div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because the title and metadata each contain filterable content, processing using the
+        conditions that are referenced by the <code class="xmlelement">&lt;ditavalref&gt;</code> element results in
+        two variants of the title and common metadata. While this cannot be expressed using valid
+        DITA markup, it is conceptually similar to something like the following.</p>
+
+      <pre class="pre codeblock">&lt;!-- The following wrapperElement is not a real DITA element.
+     It is used here purely as an example to illustrate one possible 
+     way of picturing the conditions. --&gt;
+&lt;wrapperElement&gt;
+  &lt;map&gt;
+    &lt;title&gt;Setting up my product on &lt;keyword platform="mac"&gt;Mac&lt;/keyword&gt;&lt;/title&gt;
+    &lt;topicmeta&gt;
+      &lt;othermeta platform="mac"   name="ProductID" content="1234M"/&gt;
+    &lt;/topicmeta&gt;
+    &lt;ditavalref href="mac.ditaval"/&gt;
+    &lt;!-- lots of content, including relationship tables --&gt;
+  &lt;/map&gt;
+  &lt;map&gt;
+    &lt;title&gt;Setting up my product on &lt;keyword platform="linux"&gt;Linux&lt;/keyword&gt;&lt;/title&gt;
+    &lt;topicmeta&gt;
+      &lt;othermeta platform="linux" name="ProductID" content="1234L"/&gt;
+    &lt;/topicmeta&gt;
+    &lt;ditavalref href="linux.ditaval"/&gt;
+    &lt;!-- lots of content, including relationship tables --&gt;
+  &lt;/map&gt;
+&lt;/wrapperElement&gt;</pre>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">How this map is rendered is implementation dependent. If this root map is rendered as a
+        PDF, possible renditions might include the following:</p>
+
+      <ul class="ul">
+        <li class="li">Two PDFs, with one using the conditions from <span class="ph filepath">mac.ditaval</span> and
+          another using the conditions from <span class="ph filepath">linux.ditaval</span></li>
+
+        <li class="li">One PDF, with a title page that includes each filtered variant of the title and product
+          ID, followed by Mac-specific and Linux-specific renderings of the content as chapters in
+          the PDF</li>
+
+        <li class="li">One PDF, with the first set of filter conditions used to set book level titles and
+          metadata, followed by content filtered with those conditions, followed by content filtered
+          with conditions from the remaining <code class="xmlelement">&lt;ditavalref&gt;</code> element.</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-branch-filter.html" title="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements.">2.4.4.6 Examples of branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-ditavalref-with-mapref.html" title="Using a ditavalref element in a reference to a map is equivalent to setting filtering conditions for the referenced map.">2.4.4.6.4 Example: Single ditavalref in a reference to a map</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-multiple-ditavalref-with-mapref.html" title="Using multiple instances of the ditavalref element in a reference to a map is equivalent to referencing that map multiple times, with each reference nesting one of the ditavalref elements.">2.4.4.6.6 Example: Multiple ditavalref elements in a reference to a map</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-multiple-ditavalref-as-child-of-map">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

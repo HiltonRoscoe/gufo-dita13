@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Cascading of attributes from map to map"/>
+<meta name="abstract" content="Certain elements cascade from map to map, although some of the attributes that cascade within a map do not cascade from map to map."/>
+<meta name="description" content="Certain elements cascade from map to map, although some of the attributes that cascade within a map do not cascade from map to map."/>
+<meta name="DC.subject" content="cascading, map-to-map, attributes, map-to-map cascading"/>
+<meta name="keywords" content="cascading, map-to-map, attributes, map-to-map cascading"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/map-to-map-cascading-of-metadata.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/map-to-map-cascading-of-metadata.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/cascading-of-metadata-elements-from-map-to-map.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="cascading-of-attributes-from-map-to-map"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Cascading of attributes from map to map</title>
+</head>
+<body id="cascading-of-attributes-from-map-to-map">
+
+
+  <h1 class="title topictitle1">2.2.4.6.1 Cascading of attributes from map to map</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">Certain elements cascade from map to map, although some of the attributes that cascade
+    within a map do not cascade from map to map.</p>
+
+    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes cascade from map to map:<ul class="ul" id="cascading-of-attributes-from-map-to-map__cascading-attributes">
+        <li class="li"><code class="xmlatt">@audience</code>, <code class="xmlatt">@platform</code>, <code class="xmlatt">@product</code>,
+            <code class="xmlatt">@otherprops</code>, <code class="xmlatt">@rev</code></li>
+
+        <li class="li"><code class="xmlatt">@props</code> and any attribute specialized from <code class="xmlatt">@props</code></li>
+
+        <li class="li"><code class="xmlatt">@linking</code>, <code class="xmlatt">@toc</code>, <code class="xmlatt">@print</code>,
+            <code class="xmlatt">@search</code></li>
+
+        <li class="li"><code class="xmlatt">@type</code></li>
+
+        <li class="li"><code class="xmlatt">@translate</code></li>
+
+        <li class="li"><code class="xmlatt">@processing-role</code></li>
+
+        <li class="li"><code class="xmlatt">@cascade</code></li>
+
+      </ul>
+</div>
+
+    <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that the above list excludes the following attributes:<dl class="dl">
+        
+          <dt class="dt dlterm"><code class="xmlatt">@format</code></dt>
+          <dd class="dd">The <code class="xmlatt">@format</code> attribute must be set to "ditamap" in order to reference a
+            map or a branch of a map, so it cannot cascade through to the referenced map.</dd>
+
+        
+        
+          <dt class="dt dlterm"><code class="xmlatt">@xml:lang</code> and <code class="xmlatt">@dir</code></dt>
+          <dd class="dd">Cascading behavior for <code class="xmlatt">@xml:lang</code> is defined in <a class="xref" href="xmllang.html" title="The xml:lang attribute specifies the language and (optional) locale of the element content. The xml:lang attribute applies to all attributes and content of the element where it is specified, unless it is overridden with xml:lang on another element within that content.">The xml:lang attribute</a>. The <code class="xmlatt">@dir</code> attribute work the same way.</dd>
+
+        
+        
+          <dt class="dt dlterm"><code class="xmlatt">@scope</code></dt>
+          <dd class="dd">The value of the <code class="xmlatt">@scope</code> attribute describes the map itself, rather
+            than the content. When the <code class="xmlatt">@scope</code> attribute is set to "external", it
+            indicates that the referenced map itself is external and unavailable, so the value
+            cannot cascade into that referenced map.</dd>
+
+        
+      </dl>
+</div>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@class</code> attribute is used to determine the processing roles that cascade
+      from map to map. See <a class="xref" href="cascading-of-roles-in-specialized-maps.html" title="When specialized topicref elements (such as chapter or mapref) reference a map, they typically imply a semantic role for the referenced content.">Cascading of roles from map to map</a> for more
+      information.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">As with values that cascade within a map, the cascading is additive if the attribute permits
+      multiple values (such as <code class="xmlatt">@audience</code>). When the attribute only permits one
+      value, the cascading value overrides the top-level element.</p>
+
+    <div class="example" id="cascading-of-attributes-from-map-to-map__example"><h2 class="title sectiontitle">Example of attributes cascading between maps</h2>
+      
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, assume the following references in
+        <span class="ph filepath">test.ditamap</span>:<pre class="pre codeblock">&lt;map&gt;
+  &lt;topicref href="a.ditamap" format="ditamap" toc="no"/&gt;
+  &lt;mapref   href="b.ditamap" audience="developer"/&gt;
+  &lt;topicref href="c.ditamap#branch1" format="ditamap" print="no"/&gt;
+  &lt;mapref   href="c.ditamap#branch2" platform="myPlatform"/&gt;
+&lt;/map&gt;</pre>
+</div>
+
+      <ul class="ul">
+        <li class="li">The map <span class="ph filepath">a.ditamap</span> is treated as if <samp class="ph codeph">toc="no"</samp> is
+          specified on the root <code class="xmlelement">&lt;map&gt;</code> element. This means that the topics
+          that are referenced by <span class="ph filepath">a.ditamap</span> do not appear in the navigation
+          generated by <span class="ph filepath">test.ditamap</span> (except for branches within the map that
+          explicitly set <samp class="ph codeph">toc="yes"</samp>).</li>
+
+        <li class="li">The map <span class="ph filepath">b.ditamap</span> is treated as if
+            <samp class="ph codeph">audience="developer"</samp> is set on the root <code class="xmlelement">&lt;map&gt;</code>
+          element. If the <code class="xmlatt">@audience</code> attribute is already set on the root
+            <code class="xmlelement">&lt;map&gt;</code> element within <span class="ph filepath">b.ditamap</span>, the value
+          "developer" is added to any existing values.</li>
+
+        <li class="li">The element with <samp class="ph codeph">id="branch1"</samp> within the map
+            <span class="ph filepath">c.ditamap</span> is treated as if <samp class="ph codeph">print="no"</samp> is specified
+          on that element. This means that the topics within the branch with
+            <samp class="ph codeph">id="branch1"</samp> do not appear in the printed output generated by
+            <span class="ph filepath">test.ditamap</span> (except for nested branches within that branch that
+          explicitly set <samp class="ph codeph">print="yes"</samp>).</li>
+
+        <li class="li">The element with <samp class="ph codeph">id="branch2"</samp> within the map
+            <span class="ph filepath">c.ditamap</span> is treated as if <samp class="ph codeph">platform="myPlatform"</samp>
+          is specified on that element. If the <code class="xmlatt">@platform</code> attribute is already
+          specified on the element with <samp class="ph codeph">id="branch"</samp>, the value "myPlatform" is
+          added to existing values.</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/map-to-map-cascading-of-metadata.html" title="When a DITA map (or branch of a DITA map) is referenced by another DITA map, by default, certain rules apply. These rules pertain to the cascading behaviors of attributes, metadata elements, and roles assigned to content (for example, the role of &#34;Chapter&#34; assigned by a chapter element). Attributes and elements that cascade within a map generally follow the same rules when cascading from one map to another map, but there are some exceptions and additional rules that apply.">2.2.4.6 Map-to-map cascading behaviors</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/map-to-map-cascading-of-metadata.html" title="When a DITA map (or branch of a DITA map) is referenced by another DITA map, by default, certain rules apply. These rules pertain to the cascading behaviors of attributes, metadata elements, and roles assigned to content (for example, the role of &#34;Chapter&#34; assigned by a chapter element). Attributes and elements that cascade within a map generally follow the same rules when cascading from one map to another map, but there are some exceptions and additional rules that apply.">2.2.4.6 Map-to-map cascading behaviors</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/cascading-of-metadata-elements-from-map-to-map.html" title="Elements that are contained within topicmeta or metadata elements follow the same rules for cascading from map to map as the rules that apply within a single DITA map.">2.2.4.6.2 Cascading of metadata elements from map to map</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#cascading-of-attributes-from-map-to-map">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

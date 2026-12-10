@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="XML Schema: Coding requirements for element type declarations"/>
+<meta name="abstract" content="Structural and domain vocabulary modules have the same XSD coding requirements for element type declarations."/>
+<meta name="description" content="Structural and domain vocabulary modules have the same XSD coding requirements for element type declarations."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-doctype-shell.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-structural-modules.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="xsdGeneralCodingReq"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>XML Schema: Coding requirements for element type declarations</title>
+</head>
+<body id="xsdGeneralCodingReq">
+
+
+  <h1 class="title topictitle1">2.6.5.3 XML Schema: Coding requirements for element type declarations</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Structural and domain vocabulary modules have the same XSD coding requirements for
+    element type declarations.</p>
+
+    <div class="section" id="xsdGeneralCodingReq__element-definitions"><h2 class="title sectiontitle">Element definitions</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A structural or domain vocabulary module must contain a declaration for each specialized
+        element type named by the module. While the XSD standard allows content models to refer to
+        undeclared element types, all element types named in content models within a vocabulary
+        module must have an <code class="xmlelement">&lt;xs:element&gt;</code> declaration, either in the
+        vocabulary module, in a base module from which the vocabulary module is specialized, or in a
+        required domain module.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Domain modules consist of a single XSD document. Structural modules consist of two modules;
+        one module contains all element name groups, and the other contains all other declarations
+        for the module.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For each element type that is declared in the vocabulary module, the following set of
+        groups and declarations must be used to define the content model and attributes for the
+        element type. These groups are typically placed together within the module for clarity.</p>
+
+      <ul class="ul">
+        <li class="li">For each element type declared in the vocabulary module there must be an
+            <code class="xmlelement">&lt;xs:group&gt;</code> element whose name is the element type name, and whose
+          one member is a reference to the element type. This element name group provides a layer of
+          abstraction that facilitates redefinition. A document-type shell can redefine an element
+          group to add domain-specialized elements or to replace a base element type with one or
+          more specializations of that type.</li>
+
+        <li class="li">Each element type must have a corresponding content model group named
+              <samp class="ph codeph"><em class="ph i">tagname</em>.content</samp>. The value of the group is the complete
+          content model definition; the content model group can be overridden in constraint modules
+          to further constrain the content model.</li>
+
+        <li class="li">Each element type must have a corresponding attribute group named
+            <samp class="ph codeph"><em class="ph i">tagname</em>.attributes</samp>. The value of the group is the complete
+          attribute set for the element type, except for the <code class="xmlatt">@class</code> attribute. Like
+          the content model, this group can be overridden in a constraint module to constrain the
+          attribute set.</li>
+
+        <li class="li">Each element type must have a complex type definition named
+              <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.class</samp>, which references the
+              <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.content</samp> and
+              <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attributes</samp> groups.</li>
+
+        <li class="li">Each element type must have an <code class="xmlelement">&lt;xs:element&gt;</code> declaration named
+              <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span></samp>, that uses as its type the
+              <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.class</samp> complex type and extends that
+          complex type to add the <code class="xmlatt">@class</code> attribute for the element.</li>
+
+      </ul>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following set of declarations shows each of the
+        required groups and definitions for the specialized <code class="xmlelement">&lt;codeph&gt;</code>
+        element.<pre class="pre codeblock">&lt;xs:group name="codeph"&gt;
+  &lt;xs:sequence&gt;
+    &lt;xs:choice&gt;
+      &lt;xs:element ref="codeph"/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:sequence&gt;
+&lt;/xs:group&gt;
+
+&lt;xs:group name="codeph.content"&gt;
+  &lt;xs:sequence&gt;
+    &lt;xs:choice minOccurs="0" maxOccurs="unbounded"&gt;
+      &lt;xs:group ref="basic.ph.notm"/&gt;
+      &lt;xs:group ref="data.elements.incl"/&gt;
+      &lt;xs:group ref="draft-comment"/&gt;
+      &lt;xs:group ref="foreign.unknown.incl"/&gt;
+      &lt;xs:group ref="required-cleanup"/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:sequence&gt;
+&lt;/xs:group&gt;
+
+&lt;xs:attributeGroup name="codeph.attributes"&gt;
+  &lt;xs:attributeGroup ref="univ-atts"/&gt;
+  &lt;xs:attribute name="outputclass" type="xs:string"/&gt;
+  &lt;xs:attributeGroup ref="global-atts"/&gt;
+&lt;/xs:attributeGroup&gt;
+
+&lt;xs:complexType name="codeph.class" mixed="true"&gt;
+  &lt;xs:sequence&gt;  
+    &lt;xs:group ref="codeph.content"/&gt;
+  &lt;/xs:sequence&gt;        
+  &lt;xs:attributeGroup ref="codeph.attributes"/&gt;
+&lt;/xs:complexType&gt;
+
+&lt;xs:element name="codeph"&gt;
+  &lt;xs:annotation&gt;
+    &lt;xs:documentation&gt; &lt;!-- documentation for codeph --&gt; &lt;/xs:documentation&gt;
+  &lt;/xs:annotation&gt;
+  &lt;xs:complexType&gt;
+    &lt;xs:complexContent&gt;
+      &lt;xs:extension base="codeph.class"&gt;
+        &lt;xs:attribute ref="class" default="+ topic/ph pr-d/codeph "/&gt;
+      &lt;/xs:extension&gt;
+    &lt;/xs:complexContent&gt;
+  &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;</pre>
+</div>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/xsd-requirements.html" title="This section explains how to implement XML Schema (XSD) based document-type shells, specializations, and constraints.">2.6.5 XML Schema coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-doctype-shell.html" title="XSD-based document-type shells are organized into sections; each section contains a specific type of declaration.">2.6.5.2 XML Schema: Coding requirements for document-type shells</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-structural-modules.html" title="An XSD structural module declares a top-level map or topic type. It is implemented as a pair of XSD documents, one that defines groups used to integrate and override the type and one that defines the element types specific to the type.">2.6.5.4 XML Schema: Coding requirements for structural modules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#xsdGeneralCodingReq">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Complex-table attribute group"/>
+<meta name="abstract" content="The Complex-table attribute group includes several attributes that are defined on complex table elements. Most of these attributes are part of the OASIS Exchange model; table elements generally use only a subset of the attributes defined in this group. These attributes are not available for the simpletable elements."/>
+<meta name="description" content="The Complex-table attribute group includes several attributes that are defined on complex table elements. Most of these attributes are part of the OASIS Exchange model; table elements generally use only a subset of the attributes defined in this group. These attributes are not available for the simpletable elements."/>
+<meta name="DC.subject" content="Complex-table attribute group, Commonly referenced attribute descriptions, Complex-table attributes"/>
+<meta name="keywords" content="Complex-table attribute group, Commonly referenced attribute descriptions, Complex-table attributes"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/commonMapAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/dataElementAttributes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="oet-atts"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Complex-table attribute group</title>
+</head>
+<body id="oet-atts">
+
+
+ <h1 class="title topictitle1">3.10.4 Complex-table attribute group</h1>
+
+ 
+ 
+ <div class="body refbody"><p class="shortdesc">The Complex-table attribute group includes several attributes that are defined on
+  complex table elements. Most of these attributes are part of the OASIS Exchange model; table
+  elements generally use only a subset of the attributes defined in this group. These attributes are
+  not available for the <code class="xmlelement">&lt;simpletable&gt;</code> elements.</p>
+
+  <div class="section" id="oet-atts__section-1">
+   <dl class="dl">
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="oet-atts__align"><!-- --></a><code class="xmlatt">@align</code></dt>
+     <dd class="dd">Describes
+      the alignment of text in a table column. Allowable values are: <dl class="dl">
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">left </dt>
+        <dd class="dd">Indicates left alignment of the text. </dd>
+
+       
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">right </dt>
+        <dd class="dd">Indicates right alignment of the text. </dd>
+
+       
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">center </dt>
+        <dd class="dd">Indicates center alignment of the text. </dd>
+
+       
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">justify </dt>
+        <dd class="dd">Justifies the contents to both the left and the right. </dd>
+
+       
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">char </dt>
+        <dd class="dd">Use the character specified on the <code class="xmlatt">@char</code> attribute for alignment. </dd>
+
+       
+       
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">-dita-use-conref-target </dt>
+                                        <dd class="dd">See <a class="xref" href="ditauseconreftarget.html" title="The value -dita-use-conref-target is available on enumerated attributes and can also be specified on other attributes. When an element uses conref to pull in content, for any of its attributes assigned a value of &#34;-dita-use-conref-target&#34;, the resulting value for those attributes is also pulled in from the referenced element.">Using the -dita-use-conref-target value</a> for more information. </dd>
+
+                                
+      </dl>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@align</code> attribute is available on the following table elements:
+        <code class="xmlelement">&lt;tgroup&gt;</code>, <code class="xmlelement">&lt;colspec&gt;</code>, and
+        <code class="xmlelement">&lt;entry&gt;</code>.</p>
+</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="oet-atts__char"><!-- --></a><code class="xmlatt">@char</code></dt>
+     <dd class="dd">Specifies
+      the character for aligning the table entry data. <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Default source for
+        <code class="xmlelement">&lt;entry&gt;</code> elements starting in this column. If character alignment is
+       specified, the value is the single alignment character source for any implied
+        <code class="xmlatt">@char</code> values for entry immediately in this column. A value of ""
+       (the null string) means there is no aligning character.
+       </p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+       example, if <samp class="ph codeph">align="char"</samp> and <samp class="ph codeph">char="r"</samp> are specified, then
+       text in the entry should align with the first occurrence of the letter "r" within the entry.
+       </p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@char</code> attribute is available on the following table elements:
+        <code class="xmlelement">&lt;colspec&gt;</code> and
+      <code class="xmlelement">&lt;entry&gt;</code>.</p>
+</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="oet-atts__charoff"><!-- --></a><code class="xmlatt">@charoff</code></dt>
+     <dd class="dd">Specifies
+      the horizontal offset of alignment character when <samp class="ph codeph">align="char"</samp>.
+       <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Default
+       source for <code class="xmlelement">&lt;entry&gt;</code> elements starting in this column. For character
+       alignment on an entry in the column, horizontal character offset is the percent of the
+       current column width to the left of the (left edge of the) alignment character. </p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This
+       value should be number, greater than 0 and less than or equal to 100. </p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, if
+        <samp class="ph codeph">align="char"</samp>, <samp class="ph codeph">char="r"</samp>, and <samp class="ph codeph">charoff="50"</samp>
+       are all specified, then text in the entry should align 50% of the distance to the left of the
+       first occurrence of the character "r" within the entry. </p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@charoff</code>
+       attribute is available on the following table elements: <code class="xmlelement">&lt;colspec&gt;</code> and
+        <code class="xmlelement">&lt;entry&gt;</code>.</p>
+</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="oet-atts__colsep"><!-- --></a><code class="xmlatt">@colsep</code></dt>
+     <dd class="dd">Column
+      separator. A value of 0 indicates no separators; 1 indicates separators.
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The
+        <code class="xmlatt">@colsep</code> attribute is available on the following table elements:
+        <code class="xmlelement">&lt;table&gt;</code>, <code class="xmlelement">&lt;tgroup&gt;</code>,
+        <code class="xmlelement">&lt;colspec&gt;</code>, and <code class="xmlelement">&lt;entry&gt;</code>.</p>
+</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="oet-atts__rowsep"><!-- --></a><code class="xmlatt">@rowsep</code></dt>
+     <dd class="dd">Row
+      separator. A value of 0 indicates no separators; 1 indicates separators.
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The
+        <code class="xmlatt">@rowsep</code> attribute is available on the following table elements:
+        <code class="xmlelement">&lt;table&gt;</code>, <code class="xmlelement">&lt;tgroup&gt;</code>,
+        <code class="xmlelement">&lt;row&gt;</code>, <code class="xmlelement">&lt;colspec&gt;</code>, and
+        <code class="xmlelement">&lt;entry&gt;</code>.</p>
+</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="oet-atts__rowheader"><!-- --></a><code class="xmlatt">@rowheader</code></dt>
+     <dd class="dd">Indicates whether the entries in the respective column <dfn class="term RFC-2119">SHOULD</dfn> be considered row headers. Allowable values are: <dl class="dl">
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">firstcol</dt>
+        <dd class="dd">Indicates that entries in the first column of the table are functionally row headers
+         (analogous to the way that a <code class="xmlelement">&lt;thead&gt;</code> element provides column
+         headers). Applies when <code class="xmlatt">@rowheader</code> is used on the
+          <code class="xmlelement">&lt;table&gt;</code> element.</dd>
+
+       
+      </dl>
+<dl class="dl">
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">headers</dt>
+        <dd class="dd">Indicates that entries of a column described using the <code class="xmlelement">&lt;colspec&gt;</code>
+         element are functionally row headers (for cases with more than one column of row headers).
+         Applies when <code class="xmlatt">@rowheader</code> is used on the <code class="xmlelement">&lt;colspec&gt;</code>
+         element.</dd>
+
+       
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">norowheader</dt>
+        <dd class="dd">Indicates that entries in the first column have no special significance with respect to
+         column headers. Applies when <code class="xmlatt">@rowheader</code> is used on the
+          <code class="xmlelement">&lt;table&gt;</code> element.</dd>
+
+       
+       
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">-dita-use-conref-target </dt>
+                                        <dd class="dd">See <a class="xref" href="ditauseconreftarget.html" title="The value -dita-use-conref-target is available on enumerated attributes and can also be specified on other attributes. When an element uses conref to pull in content, for any of its attributes assigned a value of &#34;-dita-use-conref-target&#34;, the resulting value for those attributes is also pulled in from the referenced element.">Using the -dita-use-conref-target value</a> for more information. </dd>
+
+                                
+      </dl>
+<div class="note note"><span class="notetitle">Note:</span> This attribute is not part of the OASIS Exchange Table model upon which DITA tables
+       are based. Some DITA processors or output formats might not support all values. </div>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The
+        <code class="xmlatt">@rowheader</code> attribute is available on the following table elements:
+        <code class="xmlelement">&lt;table&gt;</code> and <code class="xmlelement">&lt;colspec&gt;</code>.</p>
+</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="oet-atts__valign"><!-- --></a><code class="xmlatt">@valign</code></dt>
+     <dd class="dd">Indicates
+      the vertical alignment of text in a table entry (cell). Allowable values are: <dl class="dl">
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">top </dt>
+        <dd class="dd">Align the text to the top of the table entry (cell). </dd>
+
+       
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">bottom </dt>
+        <dd class="dd">Align the text to the bottom of the table entry (cell). </dd>
+
+       
+       
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">middle </dt>
+        <dd class="dd">Align the text to the middle of the table entry (cell). </dd>
+
+       
+       
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">-dita-use-conref-target </dt>
+                                        <dd class="dd">See <a class="xref" href="ditauseconreftarget.html" title="The value -dita-use-conref-target is available on enumerated attributes and can also be specified on other attributes. When an element uses conref to pull in content, for any of its attributes assigned a value of &#34;-dita-use-conref-target&#34;, the resulting value for those attributes is also pulled in from the referenced element.">Using the -dita-use-conref-target value</a> for more information. </dd>
+
+                                
+      </dl>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The
+        <code class="xmlatt">@valign</code> attribute is available on the following table elements:
+        <code class="xmlelement">&lt;thead&gt;</code>, <code class="xmlelement">&lt;tbody&gt;</code>,
+       <code class="xmlelement">&lt;row&gt;</code>, and <code class="xmlelement">&lt;entry&gt;</code>.</p>
+</dd>
+
+    
+   </dl>
+
+  </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/attributes/attributes.html" title="This section collects commonly used attributes, with common definitions. If an element uses a different definition, or narrows the scope of, an otherwise common attribute, it will be called out in the topic that defines the element.">3.10 Attributes</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">3.10.3 Attributes common to many map elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/attributes/dataElementAttributes.html" title="The data element attributes group includes attributes that are defined for the data element, and are reused on most or all specializations of the data element.">3.10.5 Data element attributes group</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#oet-atts">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

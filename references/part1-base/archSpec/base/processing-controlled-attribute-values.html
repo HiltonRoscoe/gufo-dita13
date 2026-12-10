@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Processing controlled attribute values"/>
+<meta name="abstract" content="An enumeration of controlled values can be defined with hierarchical levels by nesting subject definitions. This affects how processors perform filtering and flagging."/>
+<meta name="description" content="An enumeration of controlled values can be defined with hierarchical levels by nesting subject definitions. This affects how processors perform filtering and flagging."/>
+<meta name="DC.subject" content="controlled values, validation of, DITAVAL, processing expectations, examples, subjectScheme, filtering or flagging a hierarchy, processing, filtering and flagging, controlled values, attribute values, hierarchies of, filtering and flagging, validating controlled values"/>
+<meta name="keywords" content="controlled values, validation of, DITAVAL, processing expectations, examples, subjectScheme, filtering or flagging a hierarchy, processing, filtering and flagging, controlled values, attribute values, hierarchies of, filtering and flagging, validating controlled values"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/subject-scheme-maps-and-usage.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/binding-controlled-values-to-attribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/extending-a-subject-scheme.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_afh_lx1_wp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Processing controlled attribute values</title>
+</head>
+<body id="concept_afh_lx1_wp">
+
+
+ <h1 class="title topictitle1">2.2.3.4 Processing controlled attribute values</h1>
+
+ 
+  
+ <div class="body conbody"><p class="shortdesc">An enumeration of controlled values can be defined with hierarchical levels by nesting
+    subject definitions. This <span class="ph">affects</span> how processors perform
+    filtering and flagging.</p>
+
+    
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following algorithm applies when processors apply filtering and
+      flagging rules to attribute values that are defined as a hierarchy of controlled values and
+      bound to an enumeration:</p>
+
+    <ol class="ol">
+      <li class="li">If an attribute specifies a value in the taxonomy, and a DITAVAL or other categorization
+        tool is configured with that value, the rule matches.</li>
+
+      <li class="li">Otherwise, if the parent value in the taxonomy has a rule, that matches.</li>
+
+      <li class="li">Otherwise, continue up the chain in the taxonomy until a matching rule is found.</li>
+
+    </ol>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following behavior is expected of processors:</p>
+
+    <ul class="ul">
+      <li class="li">Processors <dfn class="term RFC-2119">SHOULD</dfn> be aware of the
+        hierarchies of attribute values that are defined in subject scheme maps<span class="ph"> for purposes of filtering, flagging, or other metadata-based
+          categorization.</span></li>
+
+      <li class="li">Processors <dfn class="term RFC-2119">SHOULD</dfn> validate that the
+        values of attributes that are bound to controlled values contain only valid values from
+        those sets. (The list of controlled values <span class="ph">is</span> not validated
+        by basic XML parsers.) <span class="ph">If the controlled values are part of a named key
+          scope, the scope name is ignored for the purpose of validating the controlled
+        values.</span></li>
+
+      <li class="li">Processors <dfn class="term RFC-2119">SHOULD</dfn> check that all
+        values listed for an attribute in a DITAVAL file are bound to the attribute by the subject
+        scheme before filtering or flagging. If a processor encounters values that are not included
+        in the subject scheme, it <dfn class="term RFC-2119">SHOULD</dfn> issue
+        a warning.</li>
+
+    </ul>
+
+    <div class="example" id="concept_afh_lx1_wp__example-hierarchy"><h2 class="title sectiontitle">Example: A hierarchy of controlled values and conditional processing</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example illustrates a set of controlled values that contains a hierarchy. </p>
+
+      <pre class="pre codeblock">&lt;subjectScheme&gt;
+  &lt;subjectdef keys="users"&gt;
+    &lt;subjectdef keys="therapist"&gt;
+      &lt;subjectdef keys="novice-therapist"/&gt;
+      &lt;subjectdef keys="expert-therapist"/&gt;
+    &lt;/subjectdef&gt;
+    &lt;subjectdef keys="oncologist"/&gt;
+    &lt;subjectdef keys="physicist"/&gt;
+    &lt;subjectdef keys="radiologist"/&gt;
+  &lt;/subjectdef&gt;
+  &lt;enumerationdef&gt;
+    &lt;attributedef name="audience"/&gt;
+    &lt;subjectdef keyref="users"/&gt;
+  &lt;/enumerationdef&gt;
+&lt;/subjectScheme&gt;</pre>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Processors that are aware of the hierarchy that is defined in the subject scheme map will
+        handle filtering and flagging in the following ways:</p>
+
+      <ul class="ul">
+        <li class="li">If "therapist" is excluded, both "novice-therapist" and
+          "expert-therapist" are by default excluded (unless they are explicitly set to be
+          included).</li>
+
+        <li class="li">If "therapist" is flagged and "novice-therapist" is not explicitly flagged, processors
+          automatically should flag "novice" since it is a type of therapist.</li>
+
+      </ul>
+
+      
+      
+      
+      
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/subject-scheme-maps-and-usage.html" title="Subject scheme maps can be used to define controlled values and subject definitions. The controlled values can be bound to attributes, as well as element and attribute pairs. The subject definitions can contain metadata and provide links to more detailed information; they can be used to classify content and provide semantics that can be used in taxonomies and ontologies.">2.2.3 Subject scheme maps and their usage</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/binding-controlled-values-to-attribute.html" title="The controlled values defined in a subject scheme map can be bound to an attribute or an element and attribute pair. This affects the expected behavior for processors and authoring tools.">2.2.3.3 Binding controlled values to an attribute</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/extending-a-subject-scheme.html" title="The schemeref element provides a mechanism for extending a subject scheme. This makes it possible to add new relationships to existing subjects and extend enumerations of controlled values.">2.2.3.5 Extending subject schemes</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_afh_lx1_wp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

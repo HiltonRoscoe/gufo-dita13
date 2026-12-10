@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Sorting"/>
+<meta name="abstract" content="Processors can be configured to sort elements. Typical processing includes sorting glossary entries, lists of parameters or reference entries in custom navigation structures, and tables based on the contents of cells in specific columns or rows."/>
+<meta name="description" content="Processors can be configured to sort elements. Typical processing includes sorting glossary entries, lists of parameters or reference entries in custom navigation structures, and tables based on the contents of cells in specific columns or rows."/>
+<meta name="DC.subject" content="base sort phrase, collation, definitions, examples, effective sort phrase, grouping, index-sort-as, processing, sorting, processing expectations, base sort phrase, documentation of, sort-as"/>
+<meta name="keywords" content="base sort phrase, collation, definitions, examples, effective sort phrase, grouping, index-sort-as, processing, sorting, processing expectations, base sort phrase, documentation of, sort-as"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/behaviors.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/module-compatibility.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration-specialization-and-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/sort-as.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/index-sort-as.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="sort-as-processing"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Sorting</title>
+</head>
+<body id="sort-as-processing">
+
+
+ <h1 class="title topictitle1">2.4.8 Sorting</h1>
+
+ 
+ 
+ <div class="body conbody"><p class="shortdesc">Processors can be configured to sort elements. Typical processing
+  includes sorting glossary entries, lists of parameters or reference entries in custom navigation
+  structures, and tables based on the contents of cells in specific columns or rows.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each element to be sorted must have some inherent text on which it will be sorted. This text is
+   the <dfn class="term">base sort phrase</dfn> for the element. For elements that have titles, the base sort
+   phrase usually is the content of the <code class="xmlelement">&lt;title&gt;</code> element. For elements that do
+   not have titles, the base sort phrase might be literal content in the DITA source, or it might be
+   generated or constructed based on the semantics of the element involved; for example, it could be
+   constructed from various attribute or metadata values.  Processors that perform sorting <dfn class="term RFC-2119">SHOULD</dfn> explicitly document how the base sort phrase is determined
+   for a given element.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;sort-as&gt;</code> element can be used to specify an effective sort phrase
+   when the base sort phrase is not appropriate for sorting. For index terms, the
+    <code class="xmlelement">&lt;index-sort-as&gt;</code> element can be used to specify <span class="ph">the
+    effective sort phrase for an index entry</span>.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The details of sorting and grouping are implementation specific. Processors might provide
+   different mechanisms for defining or configuring collation and grouping details. Even where the
+    <code class="xmlelement">&lt;sort-as&gt;</code> element is specified, two processors might produce different
+   sorted and grouped results because they might use different collation and grouping rules. For
+   example, one processor might be configured to sort English terms before non-English terms, while
+   another might be configured to sort them after. The grouping and sorting of content is subject to
+   local editorial rules. </p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a <code class="xmlelement">&lt;sort-as&gt;</code> element is specified, processors
+        that sort the containing element <dfn class="term RFC-2119">MUST</dfn>
+        construct the effective sort phrase by prepending the content of the
+          <code class="xmlelement">&lt;sort-as&gt;</code> element to the base sort phrase. This ensures that two
+        items with the same <code class="xmlelement">&lt;sort-as&gt;</code> element but different base sort phrases
+        will sort in the appropriate order.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, if a processor uses the content of the
+          <code class="xmlelement">&lt;title&gt;</code> element as the base sort phrase, and the title of a topic
+        is "24 Hour Support Hotline" and the value of the <code class="xmlelement">&lt;sort-as&gt;</code> element
+        is "twenty-four hour", then the effective sort phrase would be "twenty-four hour24 Hour
+        Support Hotline".</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/behaviors.html" title="DITA processing is affected by a number of factors, including attributes that indicate the set of vocabulary and constraint modules on which a DITA document depends; navigation; linking; content reuse (using direct or indirect addressing); conditional processing; branch filtering; chunking; and more. In addition, translation of DITA content is expedited through the use of the dir, translate, and xml:lang attributes, and the index-sort-as element.">2.4 DITA processing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/module-compatibility.html" title="When DITA elements are copied from one document to another, processors need to determine the validity of the copied elements. This copying might occur as the result of a content reference (conref) or key reference (keyref), or it might occur in the context of an author editing a DITA document.">2.4.7 Processing documents with different values of the domains attribute</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/configuration-specialization-and-constraints.html" title="The extension facilities of DITA allow existing vocabulary and constraint modules to be combined to create specific DITA document types. Vocabulary modules also can be specialized to meet requirements that are not satisfied by existing markup.">2.5 Configuration, specialization, generalization, and constraints</a></div>
+</div>
+<div class="relinfo relref"><strong>Related reference</strong><br/>
+<div><a class="link" href="../../langRef/base/sort-as.html" title="For elements that are sorted, the sort-as element provides text that is combined with the base sort phrase to construct the effective sort phrase. The text can be specified in the content of the sort-as element or in the value attribute on the sort-as element. The sort-as element is useful for elements where the base sort phrase is inadequate or non-existent, for example, a glossary entry for a Japanese Kanji phrase.">3.5.3.5 sort-as</a></div>
+<div><a class="link" href="../../langRef/base/index-sort-as.html" title="The index-sort-as element specifies a sort phrase under which an index entry would be sorted.">3.4.2.5 index-sort-as</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#sort-as-processing">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

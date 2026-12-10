@@ -1,0 +1,209 @@
+@prefix dita: <https://hiltonroscoe.com/ns/gufo/dita13#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/dita13#conformance> a owl:Ontology ;
+    dc:title "gUFO-DITA 1.3 constraints"@en ;
+    rdfs:comment "Constraints and the violation situation of the base edition. Each constraint subclasses markup:Constraint. This module does not import the spine. Definitions are original wording. Ordered processing procedures are not given fake cardinality axioms."@en .
+
+skos:definition a owl:AnnotationProperty .
+
+dita:DitaViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "DITA violation"@en ;
+    skos:definition "A situation in which a DITA constraint fails of a document, an element, or a processor."@en ;
+    rdfs:comment "Particular: situation, through markup:Violation. Stereotype: gufo:SituationType."@en .
+
+dita:DitaConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "DitaConstraint"@en ;
+    skos:definition "A rule of the DITA base edition. It is the same rule for every subject."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:ConformanceStatementConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "ConformanceStatementConstraint"@en ;
+    skos:definition "A conforming implementation's statement names the DITA version it supports."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:OptionalFeatureInteroperabilityConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "OptionalFeatureInteroperabilityConstraint"@en ;
+    skos:definition "An implementation interoperates with another implementation whether or not an optional feature is present."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:WellFormedDocumentConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "WellFormedDocumentConstraint"@en ;
+    skos:definition "A conforming DITA document is a well-formed XML document."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:DitaOrForeignContentConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "DitaOrForeignContentConstraint"@en ;
+    skos:definition "Every element in a conforming document is a DITA element, or a non-DITA element placed inside foreign or unknown content."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:NonconformingGrammarConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "NonconformingGrammarConstraint"@en ;
+    skos:definition "A grammar file that does not conform to DITA does not change how a processor processes a conforming document."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:AwareProcessorSupportConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "AwareProcessorSupportConstraint"@en ;
+    skos:definition "A DITA-aware processor supports at least one map type or one topic type."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:FinalFormResolutionConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "FinalFormResolutionConstraint"@en ;
+    skos:definition "A processor that produces a rendered result resolves addresses and content references for features that are not specific to one vocabulary."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:StorageAllowsFeaturesConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "StorageAllowsFeaturesConstraint"@en ;
+    skos:definition "A processor that stores or edits DITA documents can store documents that use every DITA feature."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:UnnamespacedElementConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "UnnamespacedElementConstraint"@en ;
+    skos:definition "A DITA element has no XML namespace. The architecture-version attribute is the attribute that uses the DITA architecture namespace."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:ClassAttributeRequiredConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "ClassAttributeRequiredConstraint"@en ;
+    skos:definition "Every DITA element other than a ditabase root carries a class attribute."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:DomainsAttributeRequiredConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "DomainsAttributeRequiredConstraint"@en ;
+    skos:definition "The root element of a topic or a map carries a domains attribute."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:DitaArchVersionRequiredConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "DitaArchVersionRequiredConstraint"@en ;
+    skos:definition "The root element of a topic or a map carries an architecture-version attribute."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:ClassAttributeDefaultConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "ClassAttributeDefaultConstraint"@en ;
+    skos:definition "When a grammar declares the class attribute, the declaration supplies a default value, and that default is not fixed. A module does not change the class attribute of an element it reuses without specializing it."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:DomainsModuleTokenConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "DomainsModuleTokenConstraint"@en ;
+    skos:definition "Each domain module and each constraint module contributes a token for the domains attribute."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:DomainSpecializationConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "DomainSpecializationConstraint"@en ;
+    skos:definition "A domain element used in topics specializes from the topic module, and a domain element used in maps specializes from the map module."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:GrammarShellConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "GrammarShellConstraint"@en ;
+    skos:definition "A document-type shell does not directly define element or attribute types, aside from the shell exceptions. A shell that is not an OASIS shell has its own public identifier and does not name OASIS as the owner."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:ConstraintDomainsDeclarationConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "ConstraintDomainsDeclarationConstraint"@en ;
+    skos:definition "A constraint integrated into a document type is declared on the domains attribute, and a document instance declares its constraints."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:MixedGeneralizationConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "MixedGeneralizationConstraint"@en ;
+    skos:definition "An element does not carry both a generalized value and a specialized value for one attribute."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:UseConrefTargetConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "UseConrefTargetConstraint"@en ;
+    skos:definition "After a content-reference chain is resolved, an attribute whose token says to use the referenced target is treated as unspecified."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:ConrefValidityConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "ConrefValidityConstraint"@en ;
+    skos:definition "A content-reference processor does not resolve a reuse that would be invalid for the reused content or the reusing content, except where a weak constraint allows it."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:ContentReferenceRangeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "ContentReferenceRangeConstraint"@en ;
+    skos:definition "The start and end of a content-reference range share a parent, the start precedes the end, and both are the referencing element's type or generalizable to it."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:ConrefAddressResolutionConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "ConrefAddressResolutionConstraint"@en ;
+    skos:definition "A processor resolves a direct URI in reused content relative to the source document, and resolves a same-topic fragment or a key reference relative to the referencing context."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:KeyReferenceFallbackConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "KeyReferenceFallbackConstraint"@en ;
+    skos:definition "When a key name is undefined, a processor uses the href or conref on the same element as the fallback address."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:DuplicateIdResolutionConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "DuplicateIdResolutionConstraint"@en ;
+    skos:definition "When two elements in one map share an identifier, a processor resolves a reference to that identifier to the first element in document order."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:XmlLangConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "XmlLangConstraint"@en ;
+    skos:definition "A processor uses the xml:lang value as the language of the document, and reused content keeps the referenced element's effective language."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:LocalUriScopeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "LocalUriScopeConstraint"@en ;
+    skos:definition "A processor treats a relative URI as local unless the scope attribute says otherwise."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:RootElementConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "RootElementConstraint"@en ;
+    skos:definition "The root of a DITA document is a map, a topic, a specialization of one of those, or the ditabase element."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:RequiredAttributeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "RequiredAttributeConstraint"@en ;
+    skos:definition "When an attribute table marks an attribute required, a conforming element of that type carries the attribute."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:TopicGroupTitleConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "TopicGroupTitleConstraint"@en ;
+    skos:definition "A processor ignores a navigation title placed on a topic group."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+
+dita:CascadingRoleConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf dita:DitaConstraint ;
+    rdfs:label "CascadingRoleConstraint"@en ;
+    skos:definition "A topic reference brought in by a map reference is not processed as a map reference."@en ;
+    rdfs:comment "Particular: abstract individual, through markup:Constraint. Stereotype: gufo:AbstractIndividualType. The rule is not the situation in which it fails."@en .
+

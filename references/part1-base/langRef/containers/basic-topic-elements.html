@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Basic topic elements"/>
+<meta name="abstract" content="The generic topic structure is used for untyped topics."/>
+<meta name="description" content="The generic topic structure is used for untyped topics."/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/topic-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/topic-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topic.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topic.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/title.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/titlealts.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/searchtitle.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/navtitle.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/shortdesc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/abstract.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/body.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/bodydiv.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/related-links.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/dita.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="topic2"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Basic topic elements</title>
+</head>
+<body id="topic2">
+
+
+<h1 class="title topictitle1">3.2.1 Basic topic elements</h1>
+
+
+<div class="body refbody"><p class="shortdesc">The generic topic structure is used for untyped topics. </p>
+
+<div class="section" id="topic2__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For an answer to the question "What are topics?" and more details on when to use different
+                information types, see <a class="xref" href="../../archSpec/base/topicover.html" title="DITA topics are the basic units of DITA content and the basic units of reuse. Each topic contains a single subject.">DITA topics</a>.</p>
+</div>
+
+</div>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../langRef/base/topic.html">3.2.1.1 topic</a></strong><br/>
+The <code class="xmlelement">&lt;topic&gt;</code> element is the top-level DITA element for a   single-subject topic or article. </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/title.html">3.2.1.2 title</a></strong><br/>
+The <code class="xmlelement">&lt;title&gt;</code> element contains a heading or label for the main parts     of a topic: the topic as a whole, sections, examples, and labelled content such as figures and     tables. The element also can be used to provide a title for a map or a relationship table; when     used in a relationship table, the title typically is used as a authoring convenience and is not     rendered for display to an end user.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/titlealts.html">3.2.1.3 titlealts</a></strong><br/>
+The <code class="xmlelement">&lt;titlealts&gt;</code> element allows the insertion of alternate titles, such as titles that       should be used in creating a table of contents for navigation or a title specific to search       results. When the <code class="xmlelement">&lt;titlealts&gt;</code> element is absent, the          <code class="xmlelement">&lt;title&gt;</code> element is used for all title       purposes.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/searchtitle.html">3.2.1.4 searchtitle</a></strong><br/>
+The <code class="xmlelement">&lt;searchtitle&gt;</code> element is used to specify a title that <span class="ph">is</span> displayed by search tools that locate the topic. This is most     useful when the topic has a title that makes sense in the context of a single information set,     but <span class="ph">might</span> be too general in a list of search results; for     example, a topic title of "Markup example" <span class="ph">might</span> make sense as     part of a guide to DITA, but when found among thousands of unrelated topics, a search title of     "DITA markup example" is more useful.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/navtitle.html">3.2.1.5 navtitle</a></strong><br/>
+The navigation title (<code class="xmlelement">&lt;navtitle&gt;</code>) element is one of a set of     alternate titles that can be included inside the <code class="xmlelement">&lt;titlealts&gt;</code> element.     This navigation title <span class="ph">might</span> differ from the first level heading     that shows in the main browser window. Use <code class="xmlelement">&lt;navtitle&gt;</code> when the actual     title of the topic isn't appropriate for use in a table of contents, navigation pane, or online     content (for example, because the actual title is too long). <span class="ph">Beginning with DITA 1.2, the         <code class="xmlelement">&lt;navtitle&gt;</code> element is also available in the         <code class="xmlelement">&lt;topicmeta&gt;</code> element in a <code class="xmlelement">&lt;topicref&gt;</code> in a map,       and its use is preferred over the <code class="xmlelement">&lt;topicref&gt;</code> element's         <code class="xmlatt">@navtitle</code> attribute.</span></li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/shortdesc.html">3.2.1.6 shortdesc</a></strong><br/>
+The <code class="xmlelement">&lt;shortdesc&gt;</code> element provides a short description of the topic.     The short description, which represents the purpose or theme of the topic, is also intended to     be used as a link preview and for search results. The element can occur both in topics and     maps.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/abstract.html">3.2.1.7 abstract</a></strong><br/>
+The <code class="xmlelement">&lt;abstract&gt;</code> element occurs between the topic title and the 		topic body. It is presented as the initial content of a topic. The 			<code class="xmlelement">&lt;abstract&gt;</code> can contain paragraph-level content as well as one or 		more <code class="xmlelement">&lt;shortdesc&gt;</code> elements which can be used for providing link 		previews or summaries.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/body.html">3.2.1.8 body</a></strong><br/>
+The <code class="xmlelement">&lt;body&gt;</code> element is the container for the main content of a <code class="xmlelement">&lt;topic&gt;</code>.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/bodydiv.html">3.2.1.9 bodydiv</a></strong><br/>
+The <code class="xmlelement">&lt;bodydiv&gt;</code> element is used to contain informal blocks of     information within the body of a topic. The <code class="xmlelement">&lt;bodydiv&gt;</code> element is     specifically designed to be a grouping element, without any explicit semantics, other than to     organize subsets of content into logical groups that are not intended or should not be contained     as a topic. As such, it does not contain an explicit title to avoid enabling the creation of     deeply nested content that would otherwise be written as separate topics. <span class="ph">For content that requires a title, use a         <code class="xmlelement">&lt;section&gt;</code> element or a nested topic.</span></li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/related-links.html">3.2.1.10 related-links</a></strong><br/>
+The related information links of a topic (<code class="xmlelement">&lt;related-links&gt;</code> element)     are stored in a special section following the body of the topic. After a topic is processed into     its final output form, the related links are usually displayed at the end of the topic, although     some Web-based help systems might display them in a separate navigation frame.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/dita.html">3.2.1.11 dita</a></strong><br/>
+The <code class="xmlelement">&lt;dita&gt;</code> element provides a top-level container for multiple     topics when you create documents using the ditabase document type. The       <code class="xmlelement">&lt;dita&gt;</code> element lets you create any sequence of topics, and the ditabase     document type lets you nest these topic types inside each other. The       <code class="xmlelement">&lt;dita&gt;</code> element has no particular output implications; it simply allows     you to create multiple topics of different types at the same level in a single     document.</li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/topic-elements.html" title="The base topic elements include elements that make up the core building blocks of the DITA topic, such as topic, body, and related-links, as well as elements like p and ph that are used in many topic specializations. Some of these elements are also available inside the topicmeta map element.">3.2 Topic elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/containers/topic-elements.html" title="The base topic elements include elements that make up the core building blocks of the DITA topic, such as topic, body, and related-links, as well as elements like p and ph that are used in many topic specializations. Some of these elements are also available inside the topicmeta map element.">3.2 Topic elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/topic.html" title="The topic element is the top-level DITA element for a single-subject topic or article.">3.2.1.1 topic</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#topic2">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

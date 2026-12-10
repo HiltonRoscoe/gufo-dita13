@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: References to scoped keys"/>
+<meta name="abstract" content="You can address scoped keys from outside the key scope in which the keys are defined."/>
+<meta name="description" content="You can address scoped keys from outside the key scope in which the keys are defined."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keydef-with-keyref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-nested-key-scopes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_zms_tw1_mp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: References to scoped keys</title>
+</head>
+<body id="concept_zms_tw1_mp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.7 Example: <span class="ph">References to scoped keys</span></h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">You can address scoped keys from outside the key scope <span class="ph">in which the
+   keys are defined</span>.</p>
+
+  <pre class="pre codeblock">&lt;map xml:lang="en"&gt;
+  &lt;title&gt;Examples of scoped key references&lt;/title&gt;
+
+  &lt;!-- Key scope #1 --&gt;
+  &lt;topicgroup keyscope="scope-1"&gt;
+    <strong class="ph b">&lt;keydef keys="key-1" href="topic-1.dita"/&gt;</strong>
+    &lt;topicref keyref="key-1"/&gt;
+    &lt;topicref keyref="scope-1.key-1"/&gt;
+    &lt;topicref keyref="scope-2.key-1"/&gt;
+  &lt;/topicgroup&gt;
+
+  &lt;!-- Key scope #2 --&gt;
+  &lt;topicgroup keyscope="scope-2"&gt;
+    <strong class="ph b">&lt;keydef keys="key-1" href="topic-2.dita"/&gt;</strong>
+    &lt;topicref keyref="key-1"/&gt;
+    &lt;topicref keyref="scope-1.key-1"/&gt;
+    &lt;topicref keyref="scope-2.key-1" /&gt;
+  &lt;/topicgroup&gt;
+
+  &lt;topicref keyref="key-1" /&gt;
+  &lt;topicref keyref="scope-1.key-1" /&gt;
+  &lt;topicref keyref="scope-2.key-1" /&gt;
+
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For this example, the effective key definitions are listed in the following tables.</p>
+
+  
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 1. Effective key definitions for <span class="ph">scope-1</span></span></caption>
+    
+    
+    <thead class="thead" align="left">
+     <tr class="row">
+      <th class="entry" valign="top" width="50%" id="d17407e49">Key reference</th>
+
+      <th class="entry" valign="top" width="50%" id="d17407e52">Resource</th>
+
+     </tr>
+
+    </thead>
+
+    <tbody class="tbody">
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e49 ">key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e52 "><span class="ph filepath">topic-1.dita</span></td>
+
+     </tr>
+
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e49 ">scope-1.key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e52 "><span class="ph filepath">topic-1.dita</span></td>
+
+     </tr>
+
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e49 ">scope-2.key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e52 "><span class="ph filepath">topic-2.dita</span></td>
+
+     </tr>
+
+    </tbody>
+
+   </table>
+</div>
+
+  
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 2. Effective key definitions for <span class="ph">scope-2</span></span></caption>
+    
+    
+    <thead class="thead" align="left">
+     <tr class="row">
+      <th class="entry" valign="top" width="50%" id="d17407e109">Key reference</th>
+
+      <th class="entry" valign="top" width="50%" id="d17407e112">Resource</th>
+
+     </tr>
+
+    </thead>
+
+    <tbody class="tbody">
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e109 ">key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e112 "><span class="ph filepath">topic-2.dita</span></td>
+
+     </tr>
+
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e109 ">scope-1.key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e112 "><span class="ph filepath">topic-1.dita</span></td>
+
+     </tr>
+
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e109 ">scope-2.key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e112 "><span class="ph filepath">topic-2.dita</span></td>
+
+     </tr>
+
+    </tbody>
+
+   </table>
+</div>
+
+  
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 3. <span class="ph">Effective key definitions for the key scope associated with the root
+     map</span></span></caption>
+    
+    
+    <thead class="thead" align="left">
+     <tr class="row">
+      <th class="entry" valign="top" width="50%" id="d17407e168">Key reference</th>
+
+      <th class="entry" valign="top" width="50%" id="d17407e171">Resource</th>
+
+     </tr>
+
+    </thead>
+
+    <tbody class="tbody">
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e168 ">key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e171 ">Undefined</td>
+
+     </tr>
+
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e168 ">scope-1.key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e171 "><span class="ph filepath">topic-1.dita</span></td>
+
+     </tr>
+
+     <tr class="row">
+      <td class="entry" valign="top" width="50%" headers="d17407e168 ">scope-2.key-1</td>
+
+      <td class="entry" valign="top" width="50%" headers="d17407e171 "><span class="ph filepath">topic-2.dita</span></td>
+
+     </tr>
+
+    </tbody>
+
+   </table>
+</div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-keydef-with-keyref.html" title="When a key definition also specifies a key reference, the key reference must also be resolved in order to determine the effective resources bound to that key definition.">2.3.4.10.6 Example: Key definition with key reference</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-nested-key-scopes.html" title="In this scenario, the root map contains nested key scopes, each of which contain duplicate key definitions. The effective key definition depends on key-scope precedence rules.">2.3.4.10.8 Example: Key definitions in nested key scopes</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_zms_tw1_mp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

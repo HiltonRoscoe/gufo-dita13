@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="The conrefend attribute"/>
+<meta name="abstract" content="The conrefend attribute is used when referencing a range of elements with the conref mechanism. The conref or conkeyref attribute references the first element in the range, while conrefend references the last element in the range."/>
+<meta name="description" content="The conrefend attribute is used when referencing a range of elements with the conref mechanism. The conref or conkeyref attribute references the first element in the range, while conrefend references the last element in the range."/>
+<meta name="DC.subject" content="conrefend attribute"/>
+<meta name="keywords" content="conrefend attribute"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/complexattributedefinitions.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theconactionattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/theconkeyrefattribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/conref-overview.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="theconrefendattribute"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>The conrefend attribute</title>
+</head>
+<body id="theconrefendattribute">
+
+
+<h1 class="title topictitle1">3.10.13.7 The <code class="xmlatt">@conrefend</code> attribute</h1>
+
+  
+  
+<div class="body refbody"><p class="shortdesc">The <code class="xmlatt">@conrefend</code> attribute is used when referencing a range of elements
+    with the conref mechanism. The <code class="xmlatt">@conref</code> or <code class="xmlatt">@conkeyref</code> attribute
+    references the first element in the range, while <code class="xmlatt">@conrefend</code> references the last
+    element in the range. </p>
+
+<div class="section" id="theconrefendattribute__section-1"><h2 class="title sectiontitle">Using <code class="xmlatt">@conref</code> together with <code class="xmlatt">@conrefend</code></h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Several items must be taken into account when using or implementing
+        <code class="xmlatt">@conrefend</code>.</p>
+<ul class="ul">
+<li class="li">Processors will resolve the range by pulling in the start target and following sibling XML nodes
+          across to and including the end target.</li>
+
+<li class="li">The start and end elements of a range <dfn class="term RFC-2119">MUST</dfn> be of the same type as the referencing element or generalizable to the
+          referencing element. For example, <code class="xmlatt">@conref</code> and <code class="xmlatt">@conrefend</code>
+          attributes on an <code class="xmlelement">&lt;li&gt;</code> element might reference other
+            <code class="xmlelement">&lt;li&gt;</code> elements, or they might reference specializations of
+            <code class="xmlelement">&lt;li&gt;</code> such as <code class="xmlelement">&lt;step&gt;</code>.</li>
+
+<li class="li">As with <code class="xmlatt">@conref</code>, if the <code class="xmlatt">@conrefend</code> references a more specialized
+          version of the referencing element, applications should generalize the target when
+          resolving. </li>
+
+<li class="li">It is not valid to use <code class="xmlatt">@conrefend</code> to reference a more general version of an
+          element (such as using <code class="xmlelement">&lt;step&gt;</code> to reference an
+            <code class="xmlelement">&lt;li&gt;</code> element).</li>
+
+<li class="li">Other nodes (such as elements or text) between the start and end
+of a range do not have to match the referencing element.</li>
+
+<li class="li">The start and end elements in a range <dfn class="term RFC-2119">MUST</dfn>
+          share the same parent, and the start element <dfn class="term RFC-2119">MUST</dfn> precede the end element in document order.</li>
+
+<li class="li">The parent of the referencing element <dfn class="term RFC-2119">MUST</dfn> be the same as
+          the parent of the referenced range or generalizable to the parent of the referencing
+          element. For example, it is possible to pull a range from <code class="xmlelement">&lt;conbody&gt;</code>
+          into <code class="xmlelement">&lt;body&gt;</code>, because <code class="xmlelement">&lt;conbody&gt;</code> is
+          generalizable to <code class="xmlelement">&lt;body&gt;</code>. It is not possible to pull a range from
+            <code class="xmlelement">&lt;body&gt;</code> into <code class="xmlelement">&lt;conbody&gt;</code>, because the result
+            <span class="ph">might</span> not be valid in
+          <code class="xmlelement">&lt;conbody&gt;</code>.</li>
+
+<li class="li">With single conref, an <code class="xmlatt">@id</code> attribute from the referenced element will not be
+          preserved on the resolved content. With a range, an <code class="xmlatt">@id</code> on both the start
+          and the end elements will not be preserved. <code class="xmlatt">@id</code> attributes on intermediate
+          or child nodes should be preserved; if this results in duplicate <code class="xmlatt">@id</code>
+          values, an application <span class="ph">can recover by changing the <code class="xmlatt">@id</code>,
+            warning the user, or implementing another strategy.</span></li>
+
+<li class="li">With a single conref, attributes specified on the referencing element<span class="ph">can</span> be used to override attributes on the referenced element. With a conref range,
+          the same is true, with the following clarifications: <ul class="ul">
+            <li class="li">When an <code class="xmlatt">@id</code> attribute is specified on the referencing element, it
+              will only be preserved on the first element of the resolved range.</li>
+
+            <li class="li">When other attributes are specified, they will only apply to referenced elements of
+              the same type. For example, if <code class="xmlelement">&lt;step&gt;</code> is used to pull in a
+              range of sequential <code class="xmlelement">&lt;step&gt;</code> elements, locally specified
+              attributes apply to all steps in the range. If <code class="xmlelement">&lt;ol&gt;</code> is used to
+              pull in a series of (<code class="xmlelement">&lt;ol&gt;</code>, <code class="xmlelement">&lt;p&gt;</code>,
+                <code class="xmlelement">&lt;ol&gt;</code>), locally specified attributes apply only to the
+                <code class="xmlelement">&lt;ol&gt;</code> elements in that range.</li>
+
+          </ul>
+</li>
+
+</ul>
+</div>
+
+<div class="example" id="theconrefendattribute__example-reuse-li"><h2 class="title sectiontitle">Example: reusing a set of list items</h2>
+      
+      <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. List example: Source <span class="ph filepath">topic.dita</span> with ids</span></div>
+        
+        <pre class="pre codeblock">&lt;topic id="x"&gt;
+ 	...
+ 	&lt;body&gt;
+ 		&lt;ol&gt;
+ 			&lt;li id="apple"&gt;A&lt;/li&gt;
+ 			&lt;li id="bear"&gt;B&lt;/li&gt;
+ 			&lt;li id="cat"&gt;C&lt;/li&gt;
+ 			&lt;li id="dog"&gt;D&lt;/li&gt;
+ 			&lt;li id="eel"&gt;E&lt;/li&gt;
+ 		&lt;/ol&gt;
+ 	&lt;/body&gt;
+ &lt;/topic&gt;
+ </pre>
+
+      </div>
+
+      <div class="fig fignone" id="theconrefendattribute__fig_C0AF6F23F1E74AF98540F736113DFFAB"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. List example: Reusing topic with conrefs</span></div>
+        
+        <pre class="pre codeblock"> &lt;topic id="y"&gt;
+ 	...
+ 	&lt;body&gt;
+ 		&lt;ol&gt;
+ 			&lt;li&gt;My own first item&lt;/li&gt;
+ 			&lt;li conref="topic.dita#x/bear" conrefend="topic.dita#x/dog"/&gt;
+ 			&lt;li&gt;And a different final item&lt;/li&gt;
+ 		&lt;/ol&gt;
+ 	&lt;/body&gt;
+ &lt;/topic&gt;
+ </pre>
+
+      </div>
+
+      <div class="fig fignone" id="theconrefendattribute__fig_A79BE8A6869B4DFDAAFA2F55BC113AA1"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 3. List example: Processed result of reusing topic</span></div>
+        
+        <pre class="pre codeblock"> &lt;topic id="y"&gt;
+ 	...
+ 	&lt;body&gt;
+ 		&lt;ol&gt;
+ 			&lt;li&gt;My own first item&lt;/li&gt;
+ 			&lt;li&gt;B&lt;/li&gt;
+ 			&lt;li id="cat"&gt;C&lt;/li&gt;
+ 			&lt;li&gt;D&lt;/li&gt;
+ 			&lt;li&gt;And a different final item&lt;/li&gt;
+ 		&lt;/ol&gt;
+ 	&lt;/body&gt;
+&lt;/topic&gt;
+</pre>
+
+      </div>
+
+    </div>
+
+<div class="example" id="theconrefendattribute__example-reuse-blocks"><h2 class="title sectiontitle">Example: Reusing a set of blocks</h2>
+      
+      <div class="fig fignone" id="theconrefendattribute__fig_7BB281DFE28F474BB9197BAE691B927C"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 4. Block level example: Source <span class="ph filepath">topic.dita</span> with ids</span></div>
+        
+        <pre class="pre codeblock">&lt;topic id="x"&gt;
+ 	...
+ 	&lt;body&gt;
+   &lt;p id="p1"&gt;First para&lt;/p&gt;
+ 	 &lt;ol id="mylist"&gt;
+     &lt;li id="apple"&gt;A&lt;/li&gt;
+     &lt;li id="bear"&gt;B&lt;/li&gt;
+     &lt;li id="cat"&gt;C&lt;/li&gt;
+     &lt;li id="dog"&gt;D&lt;/li&gt;
+     &lt;li id="eel"&gt;E&lt;/li&gt;
+   &lt;/ol&gt;
+   &lt;p id="p2"&gt;Second para&lt;/p&gt;
+ 	&lt;/body&gt;
+ &lt;/topic&gt;
+ </pre>
+
+      </div>
+
+      <div class="fig fignone" id="theconrefendattribute__fig_BF890E35527C41FBA93878660EFC1636"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 5. Block level example: Reusing topic with conrefs</span></div>
+        
+        <pre class="pre codeblock"> &lt;topic id="y"&gt;
+ 	...
+ 	&lt;body&gt;
+ 		&lt;p conref="topic.dita#x/p1" conrefend="topic.dita#x/p2"/&gt;
+ 	&lt;/body&gt;
+ &lt;/topic&gt;</pre>
+
+      </div>
+
+      <div class="fig fignone" id="theconrefendattribute__fig_D257C3B1EE2B49DA85457B1753A8C79D"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 6. Block level example: Processed result of reusing topic</span></div>
+        
+        <pre class="pre codeblock"> &lt;topic id="y"&gt;
+ 	...
+ 	&lt;body&gt;
+    &lt;p&gt;First para&lt;/p&gt;
+ 	  &lt;ol id="mylist"&gt;
+      &lt;li id="apple"&gt;A&lt;/li&gt;
+      &lt;li id="bear"&gt;B&lt;/li&gt;
+      &lt;li id="cat"&gt;C&lt;/li&gt;
+      &lt;li id="dog"&gt;D&lt;/li&gt;
+      &lt;li id="eel"&gt;E&lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;p&gt;Second para&lt;/p&gt;
+ 	&lt;/body&gt;
+&lt;/topic&gt;
+</pre>
+
+      </div>
+
+    </div>
+
+    <div class="section" id="theconrefendattribute__conkeyref"><h2 class="title sectiontitle">Using <code class="xmlatt">@conrefend</code> together with <code class="xmlatt">@conkeyref</code></h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the <code class="xmlatt">@conkeyref</code> attribute is used in place of <code class="xmlatt">@conref</code>,
+        a key is used to address the target of the reference. The <code class="xmlatt">@conrefend</code>
+        attribute, which indicates the end of a <code class="xmlatt">@conref</code> range, <span class="ph">cannot</span> use a key. Instead the the map or topic element
+        addressed by the key name component of the <code class="xmlatt">@conkeyref</code> is used in place of
+        whatever map or topic element is addressed by the <code class="xmlatt">@conrefend</code> attribute.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, if the value of the <code class="xmlatt">@conkeyref</code> attribute is "config/step1" and
+        the value of the <code class="xmlatt">@conrefend</code> is
+          <samp class="ph codeph">defaultconfig.dita#config/laststep</samp>, the conref range will end with the
+        step that has id="laststep" in whatever topic is addressed by the key name "config". If the
+        key name "config" is not defined, and the <code class="xmlatt">@conref</code> attribute itself is not
+        present for fallback, the <code class="xmlatt">@conrefend</code> attribute is ignored.</p>
+
+    </div>
+
+    <div class="example" id="theconrefendattribute__conrefend-with-conkeyref"><h2 class="title sectiontitle">Example: Combining <code class="xmlatt">@conrefend</code> with <code class="xmlatt">@conkeyref</code></h2>
+      
+      <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 7. Defining and referencing a key with <code class="xmlatt">@conkeyref</code></span></div>
+        
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example the key "xmp" is defined as the first topic in the file
+            <span class="ph filepath">examples.dita.</span></p>
+
+        <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- ... --&gt;
+  &lt;keydef keys="xmp" href="examples.dita"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;
+
+examples.dita:
+&lt;topic id="examples"&gt;
+  &lt;title&gt;These are examples&lt;/title&gt;
+  &lt;body&gt;
+    &lt;ul&gt;
+      &lt;li id="first"&gt;A first example&lt;/li&gt;
+      &lt;li&gt;Another trivial example&lt;/li&gt;
+      &lt;li id="last"&gt;Final example&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/body&gt;
+&lt;/topic&gt;
+</pre>
+
+        <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">To reuse these list items by using the key, the <code class="xmlatt">@conkeyref</code> attribute
+          combines the key itself with the sub-topic id (first) to define the start of the range.
+          The <code class="xmlatt">@conrefend</code> attribute defines a default high-level object along with
+          the sub-topic id (last) that ends the
+          range:<pre class="pre codeblock">  &lt;li conkeyref="xmp/first" 
+      conrefend="default.dita#default/last"/&gt;</pre>
+</div>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@conkeyref</code> attribute uses a key to reference the first topic in
+            <span class="ph filepath">examples.dita</span>, so the range begins with the object
+            <samp class="ph codeph">examples.dita#examples/first</samp>. The high-level object in the
+            <code class="xmlatt">@conrefend</code> attribute (<samp class="ph codeph">default.dita#default</samp>) is replaced
+          with the object represented by the key (the first topic in
+            <span class="ph filepath">examples.dita</span>), resulting in a range that ends with the object
+            <samp class="ph codeph">examples.dita#examples/last</samp>.</p>
+
+      </div>
+
+      <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 8. Combining <code class="xmlatt">@conref</code>, <code class="xmlatt">@conkeyref</code>, and
+            <code class="xmlatt">@conrefend</code></span></div>
+        
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When <code class="xmlatt">@conref</code>, <code class="xmlatt">@conkeyref</code>, and <code class="xmlatt">@conrefend</code>
+          are all specified, the key value takes priority.</p>
+
+        <pre class="pre codeblock">  &lt;li conkeyref="thisconfig/start"
+      conref="standardconfig.dita#config/start"
+      conrefend="standardconfig.dita#config/end"/&gt;</pre>
+
+        <ul class="ul">
+          <li class="li">If the key "thisconfig" is defined as <samp class="ph codeph">mySpecialConfig.dita#myconfig</samp>,
+            then the range will go from the list item with id="start" to the list item with id="end"
+            in the topic <samp class="ph codeph">mySpecialConfig.dita#myconfig</samp>.</li>
+
+          <li class="li">If the key "thisconfig" is defined as <samp class="ph codeph">myConfig.dita</samp>, then the range
+            will go from the list item with id="start" to the list item with id="end" within the
+            first topic in <samp class="ph codeph">myConfig.dita</samp>.</li>
+
+          <li class="li">If the key "thisconfig" is not defined, then the unchanged <code class="xmlatt">@conref</code> and
+              <code class="xmlatt">@conrefend</code> attributes are used as fallback. In that case, the range
+            will go from the list item with id="start" to the list item with id="end" within the
+            topic <samp class="ph codeph">standardconfig.dita#config</samp>.</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+<div class="section" id="theconrefendattribute__error-conditions"><h2 class="title sectiontitle">Error conditions</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When encountering an error condition, an implementation can issue an error message.</p>
+
+      
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" class="table" frame="border" border="1" rules="all">
+          
+          
+          <thead class="thead" align="left">
+            <tr class="row">
+              <th class="entry" valign="top" width="50%" id="d93051e480">Condition or Issue</th>
+
+              <th class="entry" valign="top" width="50%" id="d93051e483">Result</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody class="tbody">
+            <tr class="row">
+              <td class="entry" valign="top" width="50%" headers="d93051e480 ">The <code class="xmlatt">@conref</code> attribute cannot be resolved in the
+                target document (the target element <span class="ph">might</span> have been
+                removed or its id has changed). </td>
+
+              <td class="entry" valign="top" width="50%" headers="d93051e483 ">The <code class="xmlatt">@conref</code> is ignored.</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" width="50%" headers="d93051e480 ">The <code class="xmlatt">@conrefend</code> attribute cannot be resolved in
+                the target document (the target element <span class="ph">might</span> have
+                been removed or its id has changed).</td>
+
+              <td class="entry" valign="top" width="50%" headers="d93051e483 ">Range cannot be resolved, optional recovery processes the result
+                as a simple conref.</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" width="50%" headers="d93051e480 ">Start and end elements are not siblings in the target
+                document.</td>
+
+              <td class="entry" valign="top" width="50%" headers="d93051e483 ">If the start element exists, optional recovery processes the
+                result as a simple conref. </td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" width="50%" headers="d93051e480 ">End element occurs before the start element in the target
+                document.</td>
+
+              <td class="entry" valign="top" width="50%" headers="d93051e483 ">If the start element exists, optional recovery processes the
+                result as a simple conref.</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" width="50%" headers="d93051e480 ">An element has a <code class="xmlatt">@conrefend</code> attribute but is
+                missing the <code class="xmlatt">@conref</code> attribute.</td>
+
+              <td class="entry" valign="top" width="50%" headers="d93051e483 ">No result.</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+</div>
+
+    </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/attributes/complexattributedefinitions.html" title="Several DITA attributes require more explanation than can fit in a single table cell. Those attributes are collected here.">3.10.13 Complex attribute definitions</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/attributes/theconactionattribute.html" title="The conaction attribute allows users to push content from one topic into another. It causes the conref attribute to work in reverse, so that the content is pushed from the current topic into another, rather than pulled from another topic into the current one. Allowable values for conaction are: pushafter, pushbefore, pushreplace, mark, and -dita-use-conref-target.">3.10.13.6 The conaction attribute</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/attributes/theconkeyrefattribute.html" title="The conkeyref attribute provides an indirect content reference to topic elements, map elements, or elements within maps or topics. When the DITA content is processed, the key references are resolved using key definitions from DITA maps.">3.10.13.8 The conkeyref attribute</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/conref-overview.html" title="The DITA conref, conkeyref, conrefend, and conaction attributes provide mechanisms for reusing content within DITA topics or maps. These mechanisms can be used both to pull and push content.">2.4.2.1 Conref overview</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#theconrefendattribute">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

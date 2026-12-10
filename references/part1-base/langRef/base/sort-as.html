@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="sort-as"/>
+<meta name="abstract" content="For elements that are sorted, the sort-as element provides text that is combined with the base sort phrase to construct the effective sort phrase. The text can be specified in the content of the sort-as element or in the value attribute on the sort-as element. The sort-as element is useful for elements where the base sort phrase is inadequate or non-existent, for example, a glossary entry for a Japanese Kanji phrase."/>
+<meta name="description" content="For elements that are sorted, the sort-as element provides text that is combined with the base sort phrase to construct the effective sort phrase. The text can be specified in the content of the sort-as element or in the value attribute on the sort-as element. The sort-as element is useful for elements where the base sort phrase is inadequate or non-existent, for example, a glossary entry for a Japanese Kanji phrase."/>
+<meta name="DC.subject" content="sort-as, utilities domain"/>
+<meta name="keywords" content="sort-as, utilities domain"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ut-d.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/shape.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ditaval-d.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/sort-as-processing.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="sort-as"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>sort-as</title>
+</head>
+<body id="sort-as">
+
+
+  <h1 class="title topictitle1">3.5.3.5 <code class="xmlelement">&lt;sort-as&gt;</code></h1>
+
+  
+  
+  <div class="body refbody"><p class="shortdesc">For elements that are sorted, the <code class="xmlelement">&lt;sort-as&gt;</code> element provides
+    text that is combined with the base sort phrase to construct the effective sort phrase. The text
+    can be specified in the content of the <code class="xmlelement">&lt;sort-as&gt;</code> element or in the
+      <code class="xmlatt">@value</code> attribute on the <code class="xmlelement">&lt;sort-as&gt;</code> element. The
+      <code class="xmlelement">&lt;sort-as&gt;</code> element is useful for elements where the base sort phrase is
+    inadequate or non-existent, for example, a glossary entry for a Japanese Kanji
+    phrase.</p>
+
+    <div class="section" id="sort-as__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbases.html#cmbases__sort-as">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+    <div class="section" id="sort-as__section-1">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;sort-as&gt;</code> element can contain <code class="xmlelement">&lt;text&gt;</code> and
+          <code class="xmlelement">&lt;keyword&gt;</code> elements in order to enable content referencing. If a
+          <code class="xmlelement">&lt;keyword&gt;</code> element is used within <code class="xmlelement">&lt;sort-as&gt;</code>,
+        the <code class="xmlatt">@keyref</code> attribute can be used to set the sort phrase. If a
+          <code class="xmlelement">&lt;keyword&gt;</code> uses <code class="xmlatt">@keyref</code> and would otherwise also act
+        as a navigation link, the link aspect of the <code class="xmlatt">@keyref</code> attribute is
+        ignored.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">As a specialization of <code class="xmlelement">&lt;data&gt;</code>, the <code class="xmlelement">&lt;sort-as&gt;</code>
+        element is allowed in any context where <code class="xmlelement">&lt;data&gt;</code> is allowed. However,
+        the presence of <code class="xmlelement">&lt;sort-as&gt;</code> within an element does not, by itself,
+        indicate that the containing element should be sorted. Processors can choose to sort any
+        DITA elements for any reason. Likewise, processors are not required to sort any elements.
+        See <a class="xref" href="../../archSpec/base/sort-as-processing.html" title="Processors can be configured to sort elements. Typical processing includes sorting glossary entries, lists of parameters or reference entries in custom navigation structures, and tables based on the contents of cells in specific columns or rows.">Sorting</a> for more information on
+        sorting.</p>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Some elements in the base DITA vocabulary are natural candidates for sorting, including
+        topics, definition list entries, and rows in tables and simple tables. Authors are likely to
+        include <code class="xmlelement">&lt;sort-as&gt;</code> elements in the following locations:<ul class="ul" id="sort-as__ul_ush_jnn_zj">
+          <li class="li">For topics, the <code class="xmlelement">&lt;sort-as&gt;</code> element can be included directly in
+              <code class="xmlelement">&lt;title&gt;</code>, <code class="xmlelement">&lt;searchtitle&gt;</code>, or
+              <code class="xmlelement">&lt;navtitle&gt;</code> when the different forms of title need different
+            effective sort phrases. If the effective sort phrase is common to all the titles for a
+            topic, the <code class="xmlelement">&lt;sort-as&gt;</code> element can be included as a direct child of
+            the topic prolog anywhere <code class="xmlelement">&lt;data&gt;</code> is allowed. </li>
+
+          <li class="li">For glossary entry topics, the <code class="xmlelement">&lt;sort-as&gt;</code> element can be
+            included directly in <code class="xmlelement">&lt;glossterm&gt;</code> or as a direct child of
+              <code class="xmlelement">&lt;prolog&gt;</code>.</li>
+
+          <li class="li">For topic references, the <code class="xmlelement">&lt;sort-as&gt;</code> element can be included
+            directly in the <code class="xmlelement">&lt;navtitle&gt;</code> or <code class="xmlelement">&lt;title&gt;</code>
+            element within <code class="xmlelement">&lt;topicmeta&gt;</code> or as a child of
+              <code class="xmlelement">&lt;topicmeta&gt;</code>.</li>
+
+          <li class="li">For definition list items, include the <code class="xmlelement">&lt;sort-as&gt;</code> element in the
+              <code class="xmlelement">&lt;dt&gt;</code> element.</li>
+
+        </ul>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Processors <dfn class="term RFC-2119">SHOULD</dfn> expect to encounter
+          <code class="xmlelement">&lt;sort-as&gt;</code> elements in the above locations. Processors that sort
+          <dfn class="term RFC-2119">SHOULD</dfn> use the following precedence
+        rules:</p>
+
+      <ul class="ul">
+        <li class="li">A <code class="xmlelement">&lt;sort-as&gt;</code> element that is specified in a title takes precedence
+          over a <code class="xmlelement">&lt;sort-as&gt;</code> element that is specified as a child of the topic
+          prolog.</li>
+
+        <li class="li">Except for instances in the topic prolog, processors only apply
+            <code class="xmlelement">&lt;sort-as&gt;</code> elements that are either a direct child of the element
+          to be sorted or a direct child of the title- or label-defining element of the element to
+          be sorted.</li>
+
+        <li class="li">When an element contains multiple, direct-child, <code class="xmlelement">&lt;sort-as&gt;</code>
+          elements, the first direct-child <code class="xmlelement">&lt;sort-as&gt;</code> element in document
+          order takes precedence.
+          </li>
+
+        <li class="li"><span class="ph" id="sort-as__index-sort-as-error">When located
+                                within the <code class="xmlelement">&lt;indexterm&gt;</code> element, the
+                                        <code class="xmlelement">&lt;sort-as&gt;</code> element is equivalent to
+                                        <code class="xmlelement">&lt;index-sort-as&gt;</code>. It is an error for
+                                an <code class="xmlelement">&lt;indexterm&gt;</code> element to directly contain
+                                both <code class="xmlelement">&lt;sort-as&gt;</code> and
+                                        <code class="xmlelement">&lt;index-sort-as&gt;</code>
+                        elements.</span></li>
+
+        <li class="li">Sort phrases are determined after filtering and content reference resolution occur.</li>
+
+      </ul>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a <code class="xmlelement">&lt;sort-as&gt;</code> element is specified, processors
+        that sort the containing element <dfn class="term RFC-2119">MUST</dfn>
+        construct the effective sort phrase by prepending the content of the
+          <code class="xmlelement">&lt;sort-as&gt;</code> element to the base sort phrase. This ensures that two
+        items with the same <code class="xmlelement">&lt;sort-as&gt;</code> element but different base sort phrases
+        will sort in the appropriate order.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, if a processor uses the content of the
+          <code class="xmlelement">&lt;title&gt;</code> element as the base sort phrase, and the title of a topic
+        is "24 Hour Support Hotline" and the value of the <code class="xmlelement">&lt;sort-as&gt;</code> element
+        is "twenty-four hour", then the effective sort phrase would be "twenty-four hour24 Hour
+        Support Hotline".</p>
+
+    </div>
+
+    <div class="section" id="sort-as__inheritance"><h2 class="title sectiontitle">Inheritance</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">+ topic/data ut-d/sort-as </p>
+
+    </div>
+
+    <div class="example" id="sort-as__example"><h2 class="title sectiontitle">Example</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following examples illustrate how a glossary entry for the Chinese ideographic
+        character for "big" might specify an effective sort phrase of "dada" (the Pin-Yin
+        transliteration for Mandarin):</p>
+
+      <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. The <code class="xmlelement">&lt;sort-as&gt;</code> element located within
+            <code class="xmlelement">&lt;glossterm&gt;</code></span></div>
+        
+        <pre class="pre codeblock">&lt;glossentry id="gloss-dada"&gt;
+  &lt;glossterm&gt;&lt;sort-as value="dada"/&gt;&amp;#x5927;&amp;#x5927;&lt;/glossterm&gt;
+    &lt;glossdef&gt;Literally "big big".&lt;/glossdef&gt;
+&lt;/glossentry&gt;</pre>
+
+      </div>
+
+      <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. The <code class="xmlelement">&lt;sort-as&gt;</code> element within
+          <code class="xmlelement">&lt;prolog&gt;</code></span></div>
+        
+        <pre class="pre codeblock">&lt;glossentry id="gloss-dada"&gt;
+  &lt;glossterm&gt;&amp;#x5927;&amp;#x5927;&lt;/glossterm&gt;
+  &lt;prolog&gt;
+    &lt;sort-as&gt;dada&lt;/sort-as&gt;
+  &lt;/prolog&gt;
+    &lt;glossdef&gt;Literally "big big".&lt;/glossdef&gt;
+&lt;/glossentry&gt;</pre>
+
+      </div>
+
+    </div>
+
+    <div class="section" id="sort-as__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p" id="sort-as__only-universal">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a> and the attributes defined below.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@name</code></dt>
+          <dd class="dd">Names the metadata item that the element represents. The default value is "sort-as".
+            Specializations of <code class="xmlelement">&lt;sort-as&gt;</code> can set the default value of the
+              <code class="xmlatt">@name</code> attribute to reflect the tag name of the specialized
+            element.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@value</code></dt>
+          <dd class="dd">The value of the metadata item. When the <code class="xmlelement">&lt;sort-as&gt;</code> element has
+            content and the <code class="xmlatt">@value</code> attribute is specified, the
+              <code class="xmlatt">@value</code> attribute takes precedence. If the <code class="xmlatt">@value</code>
+            attribute is not specified and the <code class="xmlelement">&lt;sort-as&gt;</code> element does not
+            contain content, then the <code class="xmlelement">&lt;sort-as&gt;</code> element has no effect.</dd>
+
+        
+      </dl>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/ut-d.html" title="The utilities domain elements represent common features of a language that might not necessarily be semantic, such as image maps.">3.5.3 Utilities elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/shape.html" title="The shape element defines the shape of a linkable area in an imagemap.">3.5.3.4 shape</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/containers/ditaval-d.html" title="The DITAVAL reference domain is used to reference a DITAVAL file that contains conditions that apply only to a subset of a DITA map. It also can be used to replicate a subset of a DITA map for multiple audiences.">3.5.4 DITAVAL reference domain</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/sort-as-processing.html" title="Processors can be configured to sort elements. Typical processing includes sorting glossary entries, lists of parameters or reference entries in custom navigation structures, and tables based on the contents of cells in specific columns or rows.">2.4.8 Sorting</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#sort-as">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

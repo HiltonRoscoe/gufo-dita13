@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Filtering and flagging topic content"/>
+<meta name="abstract" content="A publisher might want to flag information that applies to administrators, and to exclude information that applies to the extended product."/>
+<meta name="description" content="A publisher might want to flag information that applies to administrators, and to exclude information that applies to the extended product."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-conditional-processing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-setting-condproc-values.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="evaluating-conditional-processing-attributes"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Filtering and flagging topic content</title>
+</head>
+<body id="evaluating-conditional-processing-attributes">
+
+
+ <h1 class="title topictitle1">2.4.3.5.2 Example: Filtering and flagging topic content</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">A publisher might want to flag information that applies to administrators, and to
+    exclude information that applies to the extended product.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the following DITA source fragment and conditional processing profile:</p>
+
+    <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. DITA source fragment</span></div>
+      
+      <pre class="pre codeblock">&lt;p audience="administrator"&gt;Set the configuration options:
+  &lt;ul&gt;
+    &lt;li product="extendedprod"&gt;Set foo to bar&lt;/li&gt;
+    &lt;li product="basicprod extendedprod"&gt;Set your blink rate&lt;/li&gt;
+    &lt;li&gt;Do some other stuff&lt;/li&gt;
+    &lt;li&gt;Do a special thing for Linux&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/p&gt;</pre>
+
+    </div>
+
+    <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. DITAVAL profile</span></div>
+      
+      <pre class="pre codeblock">&lt;val&gt;
+  &lt;prop att="audience" val="administrator" action="flag"&gt;
+    &lt;startflag&gt;&lt;alt-text&gt;ADMIN&lt;/alt-text&gt;&lt;/startflag&gt;
+  &lt;/prop&gt;
+  &lt;prop att="product" val="extendedprod" action="exclude"/&gt;
+&lt;/val&gt;</pre>
+
+    </div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the content is rendered, the paragraph is flagged, and the first list item is excluded
+      (since it applies to extendedprod). The second list item is still included; even though it
+      does apply to extendedprod, it also applies to basicprod, which was not excluded.</p>
+
+  <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The result should look something like the following: <div class="fig fignone"><div class="figcapblock"/>
+    <div class="p"><strong class="ph b">ADMIN</strong> Set the configuration options: <ul class="ul">
+      <li class="li">Set your blink rate</li>
+
+      <li class="li">Do some other stuff </li>
+
+      <li class="li">Do a special thing for Linux</li>
+
+     </ul>
+</div>
+
+   </div>
+</div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-conditional-processing.html" title="This section provides examples that illustrate the ways that conditional processing attributes can be set and used.">2.4.3.5 Examples of conditional processing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-setting-condproc-values.html" title="Conditional processing attributes can be used to classify content using either individual values or using groups.">2.4.3.5.1 Example: Setting conditional processing values and groups</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering.html" title="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication.">2.4.4 Branch filtering</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#evaluating-conditional-processing-attributes">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

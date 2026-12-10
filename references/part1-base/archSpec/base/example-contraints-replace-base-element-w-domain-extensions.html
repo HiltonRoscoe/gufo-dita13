@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Replace a base element with the domain extensions"/>
+<meta name="abstract" content="In this scenario, an information architect wants to remove the ph element but allow the extensions of ph that exist in the highlighting, programming, software, and user interface domains."/>
+<meta name="description" content="In this scenario, an information architect wants to remove the ph element but allow the extensions of ph that exist in the highlighting, programming, software, and user interface domains."/>
+<meta name="DC.subject" content="constraints, examples, replacing base element with domain extensions"/>
+<meta name="keywords" content="constraints, examples, replacing base element with domain extensions"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-subset-domain.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-apply-multiple-constraints.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="reference_cfb_ck4_5p"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Replace a base element with the domain extensions</title>
+</head>
+<body id="reference_cfb_ck4_5p">
+
+
+  <h1 class="title topictitle1">2.5.5.6.4 Example: Replace a base element with the domain extensions</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">In this scenario, an information architect wants to remove the
+      <code class="xmlelement">&lt;ph&gt;</code> element but allow the extensions of <code class="xmlelement">&lt;ph&gt;</code>
+    that exist in the highlighting, programming, software, and user interface domains.</p>
+
+    <div class="example" id="reference_cfb_ck4_5p__example">
+      <ol class="ol">
+        <li class="li">The information architect creates an entities file named
+            <span class="ph filepath">noPhConstraint.ent</span>, where "no" is a qualifier string that
+          characterizes the constraint. </li>
+
+        <li class="li">The information architect adds the following content to
+            <span class="ph filepath">noPhConstraint.ent</span>:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--      CONSTRAINED HIGHLIGHTING DOMAIN ENTITIES                 --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY ph-constraints     
+  "(topic noPh-ph-c)"
+&gt;</pre>
+
+          <div class="note note"><span class="notetitle">Note:</span> Because the highlighting and programming domains cannot be generalized without the
+              <code class="xmlelement">&lt;ph&gt;</code> element, this entity must be defined so that there is a
+            separate parenthetical expression that can be included in the <code class="xmlatt">@domains</code>
+            attribute for the topic.</div>
+</li>
+
+        <li class="li">The information architect then integrates the constraint module into a document-type
+          shell for concept by adding the following section above the "TOPIC ELEMENT INTEGRATION"
+          comment:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                    CONTENT CONSTRAINT INTEGRATION             --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY % noPh-ph-c-def  
+  PUBLIC "-//ACME//ELEMENTS DITA Ph Constraint//EN" 
+  "acme-PhConstraint-constraints" "noPhConstraint.ent"&gt;
+%noPh-ph-c-def;</pre>
+</li>
+
+        <li class="li">In the "DOMAIN EXTENSIONS" section, the information architect removes the reference to
+          the <code class="xmlelement">&lt;ph&gt;</code>
+          element:<pre class="pre codeblock">&lt;!-- Removed "ph | " so as to make &lt;ph&gt; not available, only the domain extensions. --&gt;
+&lt;!ENTITY % ph           "%pr-d-ph; |
+                         %sw-d-ph; | 
+                         %ui-d-ph;
+                        "&gt;</pre>
+</li>
+
+        <li class="li">She then adds the constraint to the list of domains and constraints that need to be
+          included in the value of the <code class="xmlatt">@domains</code>
+          attribute:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY included-domains 
+                          "&amp;concept-att;
+                           &amp;hi-d-att; 
+                           &amp;indexing-d-att;
+                           &amp;pr-d-att; 
+                           &amp;sw-d-att;
+                           &amp;ui-d-att;
+                           <strong class="ph b">&amp;ph-constraint;</strong>
+  "
+&gt;</pre>
+</li>
+
+        <li class="li">After updating the <span class="ph filepath">catalog.xml</span> file to include the new constraints
+          file, the information architect's work is done.</li>
+
+      </ol>
+
+    </div>
+
+  </div>
+
+  
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-constraints.html" title="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells.">2.5.5.6 Examples: Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-subset-domain.html" title="In this scenario, an information architect wants to use only a subset of the elements defined in the highlighting domain. She wants to use b and i, but not line-through, overline, sup, sup, tt, or u. She wants to integrate this constraint into the document-type shell for task.">2.5.5.6.3 Example: Constrain a domain module</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-apply-multiple-constraints.html" title="You can apply multiple constraints to a single document-type shell. However, there can be only one constraint for a given element or domain.">2.5.5.6.5 Example: Apply multiple constraints to a single document-type shell</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#reference_cfb_ck4_5p">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

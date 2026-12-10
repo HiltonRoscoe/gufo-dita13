@@ -1,0 +1,39 @@
+@prefix dita: <https://hiltonroscoe.com/ns/gufo/dita13#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/dita13#abox> a owl:Ontology ;
+    dc:title "gUFO-DITA 1.3 examples"@en ;
+    rdfs:comment "One conforming topic document and one map document. The topic is not a map. Property declarations below repeat the spine so this file stays OWL 2 DL when its predicates are copied. They are the same properties."@en .
+
+dita:hasRoot a owl:ObjectProperty .
+dita:carries a owl:ObjectProperty .
+dita:pullsFrom a owl:ObjectProperty .
+dita:placesInto a owl:ObjectProperty .
+markup:defines a owl:ObjectProperty .
+
+dita:sampleTopicDocument a dita:TopicDocument , dita:ConformingDitaDocument ;
+    dita:hasRoot dita:sampleTopic ;
+    rdfs:label "sample topic document"@en .
+
+dita:sampleTopic a dita:TopicElement ;
+    dita:carries dita:sampleTopicId ;
+    rdfs:label "sample topic element"@en .
+
+dita:sampleTopicId a dita:IdAttribute ;
+    rdfs:label "sample topic identifier"@en .
+
+dita:sampleMapDocument a dita:MapDocument ;
+    rdfs:label "sample map document"@en .
+
+dita:sampleConref a dita:ContentReference ;
+    dita:pullsFrom dita:sampleTopic ;
+    dita:placesInto dita:sampleTopic ;
+    rdfs:label "sample content reference"@en .

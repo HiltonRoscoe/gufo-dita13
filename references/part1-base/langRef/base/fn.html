@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="fn"/>
+<meta name="abstract" content="The fn element is a footnote used to annotate text with notes that are inappropriate for inline inclusion. It is also used to indicate the source for facts or other material used in the text."/>
+<meta name="description" content="The fn element is a footnote used to annotate text with notes that are inappropriate for inline inclusion. It is also used to indicate the source for facts or other material used in the text."/>
+<meta name="DC.subject" content="processing expectations, fn"/>
+<meta name="keywords" content="processing expectations, fn"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/body-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/figgroup.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/image.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="fn"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>fn</title>
+</head>
+<body id="fn">
+
+
+<h1 class="title topictitle1">3.2.2.16 <code class="xmlelement">&lt;fn&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;fn&gt;</code> element is a footnote used to annotate text with notes
+  that are inappropriate for inline inclusion. It is also used to indicate the source for facts or
+  other material used in the text. </p>
+
+<div class="section" id="fn__section-1">Footnote content is skipped at the place where it was entered and rendered
+      elsewhere, according to these rules: <ul class="ul">
+        <li class="li">A footnote with no specified <code class="xmlatt">@id</code> attribute is a <dfn class="term">single-use
+            footnote</dfn>. Upon output, it generates a number as a superscript "callout" that is
+          linked to the placement of the footnote, such as at the bottom of the immediate printed
+          page or at the end of an online article. If a character is specified in the
+            <code class="xmlatt">@callout</code> attribute for the footnote, that character <span class="ph">is</span> used as the superscript "callout" that is linked to the
+          placement of the footnote.</li>
+
+        <li class="li">A footnote that specifies an <code class="xmlatt">@id</code> attribute is a <dfn class="term">use-by-reference
+            footnote</dfn>. Upon output, it does not appear anywhere unless it has been referenced
+          using an <code class="xmlelement">&lt;xref&gt;</code> with the <code class="xmlatt">@type</code> attribute set to
+          "fn". </li>
+
+        <li class="li">Ordinarily, a footnote in one topic can't be referenced in another topic. The previous
+          behaviors are local to each topic. But by using the conref mechanism, you can create a new
+          copy of another topic's footnote within the local topic where it will then follow these behaviors:<ul class="ul">
+            <li class="li">If you use <samp class="ph codeph">&lt;fn conref="file.dita#topic/thatid"&gt;&lt;/fn&gt;</samp>
+              all by itself, the result will be the same as the single-use footnote entered
+              literally in the same location. That is, it creates a local copy of the footnote with
+              no local <code class="xmlatt">@id</code> attribute, so it uses the behavior from the first bullet
+              above.</li>
+
+            <li class="li">If you use <samp class="ph codeph">&lt;fn conref="file.dita#topic/thatid"
+                id="thisid"&gt;&lt;/fn&gt;</samp>, followed by <samp class="ph codeph">&lt;xref
+                href="#thistopic/thisid" type="fn"/&gt;</samp>, the result will be the same as the
+              use-by-reference model described in the second bullet. That is, the
+                <code class="xmlelement">&lt;fn&gt;</code> element creates a local copy of the footnote with an id
+              of "thisid"; that local copy is then referenced by the <code class="xmlelement">&lt;xref&gt;</code>
+              element.</li>
+
+          </ul>
+</li>
+
+      </ul>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The details of footnote processing and styling are implementation and/or stylesheet
+        dependent. For example, a tool that renders DITA as PDF <span class="ph">might</span>
+        lack support for the <code class="xmlatt">@callout</code> attribute, or footnotes <span class="ph">might</span> be collected as endnotes for certain types of
+        publications.</p>
+</div>
+
+<div class="section" id="fn__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasef.html#cmbasef__fn">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="fn__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/fn </p>
+</div>
+
+<div class="example" id="fn__example"><h2 class="title sectiontitle">Example</h2><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The first example is of a <strong class="ph b">single-use</strong> footnote. It uses a simple
+          <code class="xmlelement">&lt;fn&gt;</code> element, with no <code class="xmlatt">@id</code> and no
+          <code class="xmlatt">@callout</code> attribute. In that case, markup such as the
+          following:<pre class="pre codeblock">The memory storage capacity of the computer is 
+2 GB&lt;fn&gt;A GB (gigabyte) is equal to 
+1000 million bytes&lt;/fn&gt; with error correcting support.</pre>
+<span class="ph">might</span> produce output similar to the following:<blockquote class="lq">
+          <p class="p">The memory storage capacity of the computer is 2 GB<sup class="ph sup">1</sup> with error correcting
+            support.</p>
+
+          <p class="p"><samp class="ph codeph">......</samp></p>
+
+          <p class="p"><sup class="ph sup">1</sup> A GB (gigabyte) is equal to 1000 million bytes</p>
+
+          <p class="p">----- [bottom of page]
+            -----------------------------------------------------------------</p>
+
+        </blockquote>
+</div>
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The second example is a <strong class="ph b">single-use</strong> footnote that uses a <code class="xmlatt">@callout</code>
+        attribute. It is marked up as
+        follows:<pre class="pre codeblock">The memory storage capacity of the computer is 
+2 GB&lt;fn callout="#"&gt;A GB (gigabyte) is equal to 
+1000 million bytes&lt;/fn&gt; with error correcting support.</pre>
+That
+        DITA markup <span class="ph">might</span> produce output similar to the following:<blockquote class="lq">
+          <p class="p">The memory storage capacity of the computer is 2 GB<sup class="ph sup">#</sup> with error correcting
+            support.</p>
+
+          <p class="p"><samp class="ph codeph">......</samp></p>
+
+          <p class="p"><sup class="ph sup">#</sup> A GB (gigabyte) is equal to 1000 million bytes</p>
+
+          <p class="p">----- [bottom of page]
+            -----------------------------------------------------------------</p>
+
+        </blockquote>
+</div>
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The third example is a <strong class="ph b">use-by-reference</strong> footnote. It uses an <code class="xmlatt">@id</code> on a
+        footnote, and then references that <code class="xmlatt">@id</code> multiple times. The DITA markup looks
+        like
+        this:<pre class="pre codeblock">I like pets. &lt;fn id="reuse-fn"&gt;This is the name of an animal.&lt;/fn&gt;
+At my house, I have a dog&lt;xref href="#topic/reuse-fn" type="fn"/&gt;, a
+cat&lt;xref href="#topic/reuse-fn" type="fn"/&gt;, and a 
+llama&lt;xref href="#topic/reuse-fn" type="fn"/&gt;.</pre>
+and
+          <span class="ph">might</span> produce output similar to the following:<blockquote class="lq">
+          <p class="p">I like pets. At my house, I have a dog<sup class="ph sup">1</sup>, a cat<sup class="ph sup">1</sup>, and a
+              llama<sup class="ph sup">1</sup>.</p>
+
+          <p class="p"><samp class="ph codeph">......</samp></p>
+
+          <p class="p"><sup class="ph sup">1</sup>This is the name of an animal.</p>
+
+          <p class="p">----- [bottom of page]
+            -----------------------------------------------------------------</p>
+
+        </blockquote>
+</div>
+</div>
+
+<div class="section" id="fn__attributes"><h2 class="title sectiontitle">Attributes</h2><div class="sectiondiv">
+                                <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and the attribute defined below.</p>
+
+                                <dl class="dl">
+                                        
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="fn__d2978e334"><!-- --></a><code class="xmlatt">@callout</code></dt>
+                                                <dd class="dd">Specifies what character is used for the
+                                                  footnote link, for example a number or an alpha
+                                                  character. The attribute <span class="ph">can</span> also specify a short string of
+                                                  characters. When no <code class="xmlatt">@callout</code> value
+                                                  is specified, footnotes are typically
+                                                  numbered.</dd>
+
+                                        
+                                </dl>
+
+                                <dl class="dl">
+                                        
+                                                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="fn__d2978e355"><!-- --></a><code class="xmlatt">@datatype</code></dt>
+                                                <dd class="dd">Available for describing the type of data
+                                                  contained in the value attribute for this metadata
+                                                  element. The default value is the empty string
+                                                  "".</dd>
+
+                                        
+                                </dl>
+
+                        </div></div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/body-elements.html" title="The body elements support the most common types of content authoring for topics: paragraphs, lists, phrases, figures, and other common types of exhibits in a document.">3.2.2 Body elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/figgroup.html" title="The figgroup element is used primarily for specialization, in order to create segments within a figure. The element can nest itself, which allows it to create complex specialized structures (such as the nestable groups of syntax within a syntax diagram). Figure groups can be used to contain multiple cross-references, footnotes or keywords.">3.2.2.15 figgroup</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/image.html" title="Use the image element to include artwork or images in a DITA topic.">3.2.2.17 image</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#fn">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

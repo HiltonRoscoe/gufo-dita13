@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Localization attribute group"/>
+<meta name="abstract" content="The localization attribute group defines a set of common attributes related to translation and localization. These attributes are available on most DITA elements."/>
+<meta name="description" content="The localization attribute group defines a set of common attributes related to translation and localization. These attributes are available on most DITA elements."/>
+<meta name="DC.subject" content="Localization attribute group, Commonly referenced attribute descriptions, localization-atts"/>
+<meta name="keywords" content="Localization attribute group, Commonly referenced attribute descriptions, localization-atts"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/universalAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/metadataAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/debugAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/translation.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="localization-atts"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Localization attribute group</title>
+</head>
+<body id="localization-atts">
+
+
+<h1 class="title topictitle1">3.10.1.3 Localization attribute group</h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The localization attribute group defines a set of common attributes related to
+  translation and localization. These attributes are available on most DITA elements.</p>
+
+<div class="section" id="localization-atts__section-1">       
+   <dl class="dl">
+        
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="localization-atts__translate"><!-- --></a><code class="xmlatt">@translate</code></dt>
+     <dd class="dd">Indicates
+            whether the content of the element should be translated or not. <span class="ph">Allowable values are yes, no, and -dita-use-conref-target. See <a class="xref" href="../../non-normative/elementsMerged.html" title="This topic contains a list of all OASIS DITA elements that are available in the edition. It includes recommendations on how to present the element type to translators, whether the element contents are likely to be suitable for translation, and whether the element has attributes whose values are likely to be suitable for translation. Examples of content that is not suitable for translation include code fragments and mailing addresses.">Element-by-element recommendations for translators: Base edition</a> for suggested processing defaults
+              for each element.</span></dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="localization-atts__xml-lang"><!-- --></a><code class="xmlatt">@xml:lang</code></dt>
+     <dd class="dd">Specifies
+            the language of the element content. The <code class="xmlatt">@xml:lang</code> attribute and its
+            values are described in the XML Recommendation at <a class="xref" href="http://www.w3.org/TR/REC-xml/#sec-lang-tag" target="_blank">http://www.w3.org/TR/REC-xml/#sec-lang-tag</a>. Allowable values are language
+            tokens or the null string.</dd>
+
+    
+     
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="localization-atts__dir"><!-- --></a><code class="xmlatt">@dir</code></dt>
+     <dd class="dd">Specifies the
+      directionality of text: left-to-right (ltr, the processing default) or right-to-left (rtl).
+      The value lro indicates an override of normal bidi text presentation, forcing the element into
+      left-to-right mode; rlo overrides normal rules to force right-to-left presentation. Allowable
+      values are ltr, rtl, lro, rlo, and -dita-use-conref-target. See <a class="xref" href="../../archSpec/base/diratt.html" title="The dir attribute provides instructions to processors about how bi-directional text should be rendered.">The dir attribute</a> for more information.</dd>
+
+    
+   </dl>
+     </div>
+
+<div class="example" id="localization-atts__example">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@translate</code>, <code class="xmlatt">@xml:lang</code>, and <code class="xmlatt">@dir</code>
+        attributes identify language-specific words or phrases for specific processing (or
+        non-processing, in the case of <samp class="ph codeph">translate="no"</samp>).</p>
+
+      <pre class="pre codeblock">&lt;p&gt;The cordial response to the question is 
+&lt;q translate="no" xml:lang="de-de" dir="ltr"&gt;nein.&lt;/q&gt;&lt;/p&gt;</pre>
+
+    </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">3.10.1 Universal attribute group</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/attributes/metadataAttributes.html" title="The metadata attribute group includes common metadata attributes, several of which support conditional processing (filtering and flagging) or the creation of new attribute domain specializations.">3.10.1.2 Metadata attribute group</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/attributes/debugAttributes.html" title="The debug attributes group includes a set of debugging attributes that are normally hidden from authoring view. These attributes are defined for every DITA element.">3.10.1.4 Debug attribute group</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/translation.html" title="DITA has features that facilitate preparing content for translation and working with multilingual content, including the xml:lang attribute, the dir attribute, and the translate attribute. In addition, the sort-as and index-sort-as elements provide support for sorting in languages in which the correct sorting of an element requires text that is different from the base content of the element.">2.4.6 Translation and localization</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#localization-atts">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="XML Schema coding requirements"/>
+<meta name="abstract" content="This section explains how to implement XML Schema (XSD) based document-type shells, specializations, and constraints."/>
+<meta name="description" content="This section explains how to implement XML Schema (XSD) based document-type shells, specializations, and constraints."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/coding-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-coding-constraint-modules.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-doctype-shell.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-element-types.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-structural-modules.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-attribute-domains.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-constraint-modules.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="xsd-requirements"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>XML Schema coding requirements</title>
+</head>
+<body id="xsd-requirements">
+
+
+ <h1 class="title topictitle1">2.6.5 XML Schema coding requirements</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">This section explains how to implement XML Schema (XSD) based document-type shells,
+  specializations, and constraints.</p>
+</div>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/xsd-coding-overview.html">2.6.5.1 XML Schema: Overview and limitations of coding requirements</a></strong><br/>
+DITA coding practices for XML Schema rely on the XSD redefine facility in order to   implement specializations or constraints. However, limitations in the redefine facility can   present problems for some DITA modules implemented in XML Schema.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/xsd-coding-doctype-shell.html">2.6.5.2 XML Schema: Coding requirements for document-type shells</a></strong><br/>
+XSD-based document-type shells are organized into sections; each section contains a     specific type of declaration.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/xsd-coding-element-types.html">2.6.5.3 XML Schema: Coding requirements for element type declarations</a></strong><br/>
+Structural and domain vocabulary modules have the same XSD coding requirements for     element type declarations.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/xsd-coding-structural-modules.html">2.6.5.4 XML Schema: Coding requirements for structural modules</a></strong><br/>
+An XSD structural module declares a top-level map or topic type. It is implemented as a     pair of XSD documents, one that defines groups used to integrate and override the type and one     that defines the element types specific to the type.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/xsd-coding-attribute-domains.html">2.6.5.5 XML Schema: Coding requirements for attribute domain modules</a></strong><br/>
+An attribute domain vocabulary module declares one new attribute specialized from     either the <code class="xmlatt">@props</code> or <code class="xmlatt">@base</code> attribute.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/xsd-coding-constraint-modules.html">2.6.5.6 XML Schema: Coding requirements for constraint modules</a></strong><br/>
+A structural constraint module defines the constraints for a map or topic element type.     A domain constraint module defines the constraints for an element or attribute     domain.</li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/coding-requirements.html" title="This section collects all of the rules for creating modular DTD, RELAX NG, or XML Schema grammar files to represent DITA document types, specializations, and constraints.">2.6 Coding practices for DITA grammar files</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-coding-constraint-modules.html" title="A structural constraint module defines the constraints for a map or topic element type. A domain constraint module defines the constraints for an element or attribute domain.">2.6.4.7 RELAX NG: Coding requirements for constraint modules</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-overview.html" title="DITA coding practices for XML Schema rely on the XSD redefine facility in order to implement specializations or constraints. However, limitations in the redefine facility can present problems for some DITA modules implemented in XML Schema.">2.6.5.1 XML Schema: Overview and limitations of coding requirements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#xsd-requirements">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

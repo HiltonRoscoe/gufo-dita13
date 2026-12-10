@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="section"/>
+<meta name="abstract" content="The section element represents an organizational division in a topic. Sections are used to organize subsets of information that are directly related to the topic. Multiple section elements within a single topic do not represent a hierarchy, but rather peer divisions of that topic. Sections cannot be nested. A section can have an optional title."/>
+<meta name="description" content="The section element represents an organizational division in a topic. Sections are used to organize subsets of information that are directly related to the topic. Multiple section elements within a single topic do not represent a hierarchy, but rather peer divisions of that topic. Sections cannot be nested. A section can have an optional title."/>
+<meta name="DC.subject" content="elements, body, section"/>
+<meta name="keywords" content="elements, body, section"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/body-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/q.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/sectiondiv.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="section"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>section</title>
+</head>
+<body id="section">
+
+
+<h1 class="title topictitle1">3.2.2.32 <code class="xmlelement">&lt;section&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;section&gt;</code> element represents an organizational division in a
+    topic. Sections are used to organize subsets of information that are directly related to the
+    topic. Multiple <code class="xmlelement">&lt;section&gt;</code> elements within a single topic do not represent
+    a hierarchy, but rather peer divisions of that topic. Sections cannot be nested. A
+      <code class="xmlelement">&lt;section&gt;</code>
+    <span class="ph">can</span> have an optional title.</p>
+
+  <div class="section" id="section__section-1">
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the titles <strong class="ph b">Reference Syntax</strong> and <strong class="ph b">Properties</strong> might represent
+    section-level discourse within a topic about a command-line process—the content in each
+     <code class="xmlelement">&lt;section&gt;</code> relates uniquely to the subject of that topic.</p>
+
+   <div class="note note"><span class="notetitle">Note:</span> For maximum flexibility, sections allow plain text as well as phrase
+    and block level elements. Because of the way XML grammars are defined within a DTD, any element
+    that allows plain text cannot restrict the order or frequency of other elements. As a result,
+    the <code class="xmlelement">&lt;section&gt;</code> element allows <code class="xmlelement">&lt;title&gt;</code> to appear
+    anywhere as a child of <code class="xmlelement">&lt;section&gt;</code>. However, the intent of the
+    specification is that <code class="xmlelement">&lt;title&gt;</code> should only be used once in any
+     <code class="xmlelement">&lt;section&gt;</code>, and when used, it should precede any other text or element
+    content.</div>
+
+  </div>
+
+<div class="section" id="section__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbases.html#cmbases__section">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="section__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/section </p>
+</div>
+
+<div class="example" id="section__example"><h2 class="title sectiontitle">Example</h2><pre class="pre codeblock">&lt;reference id="reference"&gt;
+ &lt;title&gt;Copy Command&lt;/title&gt;
+ &lt;refbody&gt;
+  &lt;section&gt;
+   &lt;title&gt;Purpose&lt;/title&gt;
+   &lt;p&gt;This little command copies
+   things.&lt;/p&gt;
+  &lt;/section&gt;
+ &lt;/refbody&gt;
+&lt;/reference&gt;</pre>
+</div>
+
+<div class="section" id="section__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following
+                                attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>,
+                                        <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and <a class="xref" href="../attributes/specializationAttributes.html#specialization-atts__spectitle">spectitle</a>.</p>
+
+   </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/body-elements.html" title="The body elements support the most common types of content authoring for topics: paragraphs, lists, phrases, figures, and other common types of exhibits in a document.">3.2.2 Body elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/q.html" title="The q element includes content quoted from another source. This element is used for short quotes that are displayed inline. Use the long quote element (&lt;lq&gt;) for quotations that should be set off from the surrounding text or that contain multiple paragraphs.">3.2.2.31 q</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/sectiondiv.html" title="The sectiondiv element allows logical grouping of content within a section. There is no additional meaning associated with the sectiondiv element. The sectiondiv element does not contain a title; the lowest level of titled content within a topic is the section itself. If additional hierarchy is required, use nested topics instead of the section.">3.2.2.33 sectiondiv</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#section">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

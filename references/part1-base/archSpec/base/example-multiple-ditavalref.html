@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Multiple ditavalref elements on a branch"/>
+<meta name="abstract" content="Multiple ditavalref elements can be used on a single map branch to create multiple distinct copies of the branch."/>
+<meta name="description" content="Multiple ditavalref elements can be used on a single map branch to create multiple distinct copies of the branch."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-single-ditavalref-on-branch.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-as-child-of-map.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-multiple-ditavalref"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Multiple ditavalref elements on a branch</title>
+</head>
+<body id="example-multiple-ditavalref">
+
+
+  <h1 class="title topictitle1">2.4.4.6.2 Example: Multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements on a branch</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements can be used on a single map
+    branch to create multiple distinct copies of the branch.</p>
+
+    <div class="example" id="example-multiple-ditavalref__mutltiple-ditavalref-create-multiple-branches">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the following DITA map that contains a branch with three peer
+          <code class="xmlelement">&lt;ditavalref&gt;</code> elements. <span class="ph">Because topics in
+          the branch are filtered in three different ways, processors are effectively required to
+          handle three copies of the entire branch. Sub-elements within the
+            <code class="xmlelement">&lt;ditavalref&gt;</code> elements are used to control how new resource names
+          are constructed for two copies of the branch; one copy (based on the conditions in
+            <span class="ph filepath">win.ditaval</span>) is left with the original file names.</span></p>
+
+      <div class="fig fignone" id="example-multiple-ditavalref__fig_gmm_phj_ln"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. <span class="ph filepath">input.ditamap</span></span></div>
+        
+        <pre class="pre codeblock">&lt;map&gt;
+  &lt;topicref href="intro.dita"/&gt;
+  <strong class="ph b">&lt;!-- Begining of installing branch --&gt;</strong>
+  &lt;topicref href="install.dita"&gt;
+    &lt;ditavalref href="win.ditaval"/&gt;
+    &lt;ditavalref href="mac.ditaval"&gt;
+      &lt;ditavalmeta&gt;
+        &lt;dvrResourceSuffix&gt;-apple&lt;/dvrResourceSuffix&gt;
+      &lt;/ditavalmeta&gt;
+    &lt;/ditavalref&gt;
+    &lt;ditavalref href="linux.ditaval"&gt;
+      &lt;ditavalmeta&gt;
+        &lt;dvrResourceSuffix&gt;-linux&lt;/dvrResourceSuffix&gt;
+      &lt;/ditavalmeta&gt;
+    &lt;/ditavalref&gt;
+    &lt;topicref href="do-stuff.dita"&gt;
+      &lt;topicref href="mac-specific-stuff.dita" platform="mac"/&gt;
+    &lt;/topicref&gt;
+    <strong class="ph b">&lt;!-- End of installing branch --&gt;</strong>
+    &lt;topicref href="cleanup.dita"/&gt;
+  &lt;/topicref&gt;
+&lt;/map&gt;</pre>
+
+      </div>
+
+      <div class="fig fignone" id="example-multiple-ditavalref__fig_fsm_phj_ln"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. Contents of <span class="ph filepath">win.ditaval</span></span></div>
+        
+        <pre class="pre codeblock">&lt;val&gt;
+  &lt;prop att="platform" val="win" action="include"/&gt;
+  &lt;prop att="platform" action="exclude"/&gt;
+&lt;/val&gt;</pre>
+
+      </div>
+
+      <div class="fig fignone" id="example-multiple-ditavalref__fig_dym_phj_ln"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 3. Contents of <span class="ph filepath">mac.ditaval</span></span></div>
+        
+        <pre class="pre codeblock">&lt;val&gt;
+  &lt;prop att="platform" val="mac" action="include"/&gt;
+  &lt;prop att="platform" action="exclude"/&gt;
+&lt;/val&gt;</pre>
+
+      </div>
+
+      <div class="fig fignone" id="example-multiple-ditavalref__fig_d2n_phj_ln"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 4. Contents of <span class="ph filepath">linux.ditaval</span></span></div>
+        
+        <pre class="pre codeblock">&lt;val&gt;
+  &lt;prop att="platform" val="linux" action="include"/&gt;
+  &lt;prop att="platform" action="exclude"/&gt;
+&lt;/val&gt;</pre>
+
+      </div>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a processor evaluates this markup, it results in three copies of the installing
+        branch. The following processing takes place:<ul class="ul">
+          <li class="li">The first topic (<span class="ph filepath">intro.dita</span>) is published normally, potentially
+            using any other DITAVAL conditions that are specified externally.</li>
+
+          <li class="li">The installing branch appears three times, once for each DITAVAL document. The
+            branches are created as follows:<ul class="ul">
+              <li class="li">The first branch uses the first DITAVAL document
+                (<span class="ph filepath">win.ditaval</span>). Resources use their original names as specified
+                in the map. The <span class="ph filepath">mac-specific-stuff.dita</span> topic is removed. The
+                resulting branch, with indenting to show the hierarchy, matches the original without
+                the mac topic:
+                <pre class="pre codeblock">install.dita
+   do-stuff.dita
+     ...more topics and nested branches...
+   cleanup.dita
+</pre>
+</li>
+
+              <li class="li">The second branch uses the second DITAVAL document
+                  (<span class="ph filepath">mac.ditaval</span>). Resources are renamed based on the
+                  <code class="xmlelement">&lt;dvrResourceSuffix&gt;</code> element. The
+                  <span class="ph filepath">mac-specific-stuff.dita</span> topic is included. The resulting
+                branch, with indenting to show the hierarchy, is as follows:
+                <pre class="pre codeblock">install-apple.dita
+   do-stuff-apple.dita
+      mac-specific-stuff-apple.dita
+      ...more topics and nested branches...
+   cleanup-apple.dita
+</pre>
+</li>
+
+              <li class="li">The third branch uses the last DITAVAL document
+                  (<span class="ph filepath">linux.ditaval</span>). Resources are renamed based on the
+                  <code class="xmlelement">&lt;dvrResourceSuffix&gt;</code> element. The
+                  <span class="ph filepath">mac-specific-stuff.dita</span> topic is removed. The resulting
+                branch, with indenting to show the hierarchy, is as follows:
+                <pre class="pre codeblock">install-linux.dita
+   do-stuff-linux.dita
+     ...more topics and nested branches...
+   cleanup-linux.dita
+</pre>
+</li>
+
+            </ul>
+</li>
+
+        </ul>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The example used three DITAVAL documents to avoid triple maintenance of the installing
+        branch in a map; the following map is functionally equivalent, but it requires parallel
+        maintenance of each branch.</p>
+
+      <div class="fig fignone" id="example-multiple-ditavalref__fig_akn_phj_ln"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 5. <span class="ph filepath">input.ditamap</span></span></div>
+        
+        <pre class="pre codeblock">&lt;map&gt;
+  &lt;topicref href="intro.dita"/&gt;
+  <strong class="ph b">&lt;!-- Windows installing branch --&gt;</strong>
+  &lt;topicref href="install.dita"&gt;
+    &lt;ditavalref href="win.ditaval"/&gt;
+    &lt;topicref href="do-stuff.dita"&gt;
+      &lt;!-- more topics and nested branches --&gt;
+    &lt;/topicref&gt;
+    &lt;topicref href="cleanup.dita"/&gt;
+  &lt;/topicref&gt;
+  <strong class="ph b">&lt;!-- Mac installing branch --&gt;</strong>
+  &lt;topicref href="install.dita"&gt;
+    &lt;ditavalref href="mac.ditaval"&gt;
+      &lt;ditavalmeta&gt;&lt;dvrResourceSuffix&gt;-apple&lt;/dvrResourceSuffix&gt;&lt;/ditavalmeta&gt;
+    &lt;/ditavalref&gt;
+    &lt;topicref href="do-stuff.dita"&gt;
+      &lt;topicref href="mac-specific-stuff.dita" platform="mac"/&gt;
+      &lt;!-- more topics and nested branches --&gt;
+    &lt;/topicref&gt;
+    &lt;topicref href="cleanup.dita"/&gt;
+  &lt;/topicref&gt;
+  <strong class="ph b">&lt;!-- Linux installing branch --&gt;</strong>
+  &lt;topicref href="install.dita"&gt;
+    &lt;ditavalref href="linux.ditaval"&gt;
+      &lt;ditavalmeta&gt;&lt;dvrResourceSuffix&gt;-linux&lt;/dvrResourceSuffix&gt;&lt;/ditavalmeta&gt;
+    &lt;/ditavalref&gt;
+    &lt;topicref href="do-stuff.dita"&gt;
+      &lt;!-- more topics and nested branches --&gt;
+    &lt;/topicref&gt;
+    &lt;topicref href="cleanup.dita"/&gt;
+  &lt;/topicref&gt;
+  &lt;!-- Several chapters worth of other material --&gt;
+&lt;/map&gt;</pre>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-branch-filter.html" title="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements.">2.4.4.6 Examples of branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-single-ditavalref-on-branch.html" title="A single ditavalref element can be used to supply filtering conditions for a branch.">2.4.4.6.1 Example: Single ditavalref on a branch</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-ditavalref-as-child-of-map.html" title="Using a ditavalref element as a direct child of the map element is equivalent to setting global filtering conditions for the map.">2.4.4.6.3 Example: Single ditavalref as a child of map</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-multiple-ditavalref">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

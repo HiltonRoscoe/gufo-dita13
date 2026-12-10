@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Single ditavalref on a branch"/>
+<meta name="abstract" content="A single ditavalref element can be used to supply filtering conditions for a branch."/>
+<meta name="description" content="A single ditavalref element can be used to supply filtering conditions for a branch."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-multiple-ditavalref.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-single-ditavalref"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Single ditavalref on a branch</title>
+</head>
+<body id="example-single-ditavalref">
+
+
+  <h1 class="title topictitle1">2.4.4.6.1 Example: Single <code class="xmlelement">&lt;ditavalref&gt;</code> on a branch</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">A single <code class="xmlelement">&lt;ditavalref&gt;</code> element can be used to supply filtering
+    conditions for a branch.</p>
+
+    <div class="example" id="example-single-ditavalref__ditaval-specific-to-branch">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the following DITA map and the DITAVAL file that is referenced from the
+          <code class="xmlelement">&lt;ditavalref&gt;</code> element:</p>
+
+      <div class="fig fignone" id="example-single-ditavalref__fig_bcv_nhj_ln"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. <span class="ph filepath">input.ditamap:</span></span></div>
+        
+        <pre class="pre codeblock">
+&lt;map&gt;
+  &lt;topicref href="intro.dita"/&gt;
+  &lt;topicref href="install.dita"&gt;
+    &lt;ditavalref href="novice.ditaval"/&gt;
+    &lt;topicref href="do-stuff.dita"/&gt;
+    &lt;topicref href="advanced-stuff.dita" audience="admin"/&gt;
+    &lt;!-- more topics --&gt;
+  &lt;/topicref&gt;
+  &lt;!-- Several chapters worth of other material --&gt;
+&lt;/map&gt;
+</pre>
+
+      </div>
+
+      <div class="fig fignone" id="example-single-ditavalref__fig_b3v_nhj_ln"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. Contents of <span class="ph filepath">novice.ditaval</span></span></div>
+        
+        <pre class="pre codeblock">&lt;val&gt;
+  &lt;prop att="audience" val="novice" action="include"/&gt;
+  &lt;prop att="audience" val="admin" action="exclude"/&gt;
+&lt;/val&gt;</pre>
+
+      </div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When this content is published, the following processing occurs:</p>
+
+      <ul class="ul">
+        <li class="li">The first topic (<span class="ph filepath">intro.dita</span>) does not use any of the conditions
+          that are specified in <span class="ph filepath">novice.ditaval</span>. It is published normally,
+          potentially using other DITAVAL conditions that are specified externally.</li>
+
+        <li class="li">The second topic (<span class="ph filepath">install.dita</span>) is filtered using any external
+          conditions as well as the conditions that are specified in
+            <span class="ph filepath">novice.ditaval</span>.</li>
+
+        <li class="li">The third topic (<span class="ph filepath">do-stuff.dita</span>) is filtered using any external
+          conditions as well as the conditions that are specified in
+            <span class="ph filepath">novice.ditaval</span>.</li>
+
+        <li class="li">The fourth topic (<span class="ph filepath">advanced-stuff.dita</span>) is removed from the map
+          entirely, because it is filtered out with the conditions that are specified for the
+          branch.</li>
+
+      </ul>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, no resources are renamed based on the
+          <code class="xmlelement">&lt;ditavalref&gt;</code> processing.</p>
+
+      <div class="note note"><span class="notetitle">Note:</span> <span class="ph">In cases where the original resource names map
+          directly to names or anchors in a deliverable,</span> the absence of renaming ensures that
+        external links to those topics are stable regardless of whether a DITAVAL document is
+        used.</div>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-branch-filter.html" title="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements.">2.4.4.6 Examples of branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/examples-of-branch-filter.html" title="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements.">2.4.4.6 Examples of branch filtering</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-multiple-ditavalref.html" title="Multiple ditavalref elements can be used on a single map branch to create multiple distinct copies of the branch.">2.4.4.6.2 Example: Multiple ditavalref elements on a branch</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-single-ditavalref">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

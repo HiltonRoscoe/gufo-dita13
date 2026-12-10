@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Cascading of metadata elements from map to map"/>
+<meta name="abstract" content="Elements that are contained within topicmeta or metadata elements follow the same rules for cascading from map to map as the rules that apply within a single DITA map."/>
+<meta name="description" content="Elements that are contained within topicmeta or metadata elements follow the same rules for cascading from map to map as the rules that apply within a single DITA map."/>
+<meta name="DC.subject" content="cascading, map-to-map, metadata elements, map-to-map cascading, metadata elements"/>
+<meta name="keywords" content="cascading, map-to-map, metadata elements, map-to-map cascading, metadata elements"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/map-to-map-cascading-of-metadata.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/cascading-of-attributes-from-map-to-map.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/cascading-of-roles-in-specialized-maps.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="cascading-of-metadata-elements-from-map-to-map"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Cascading of metadata elements from map to map</title>
+</head>
+<body id="cascading-of-metadata-elements-from-map-to-map">
+
+
+    <h1 class="title topictitle1">2.2.4.6.2 Cascading of metadata elements from map to map</h1>
+
+    
+    
+    <div class="body conbody"><p class="shortdesc">Elements that are contained within <code class="xmlelement">&lt;topicmeta&gt;</code> or
+            <code class="xmlelement">&lt;metadata&gt;</code> elements follow the same rules for cascading from map
+        to map as the rules that apply within a single DITA map.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For a complete list of which elements cascade within a map, see the column "<span class="ph">Does it cascade to child <code class="xmlelement">&lt;topicref&gt;</code> elements?</span>" in the topic
+                <a class="xref" href="reconciling-topic-and-map-metadata.html" title="The topicmeta element in maps contains numerous elements that can be used to declare metadata. These metadata elements have an effect on the parent topicref element, any child topicref elements, and – if a direct child of the map element – on the map as a whole.">Reconciling topic and map metadata elements</a>.</p>
+
+        <div class="note note"><span class="notetitle">Note:</span> It is possible that a specialization might define metadata that should replace rather
+            than add to metadata in the referenced map, but DITA (by default) does not currently
+            support this behavior.</div>
+
+        <div class="example" id="cascading-of-metadata-elements-from-map-to-map__example">
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, consider the following code examples:</p>
+
+            <div class="fig fignone" id="cascading-of-metadata-elements-from-map-to-map__figtest2"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. <span class="ph filepath">test-2.ditamap</span></span></div>
+                
+                <pre class="pre codeblock">&lt;map&gt;
+    &lt;topicref href="a.ditamap" format="ditamap"&gt;
+        &lt;topicmeta&gt;
+            &lt;shortdesc&gt;This map contains information about Acme defects.&lt;/shortdesc&gt;
+        &lt;/topicmeta&gt;
+    &lt;/topicref&gt;
+    &lt;topicref href="b.ditamap" format="ditamap"&gt;
+        &lt;topicmeta&gt;
+            &lt;audience type="programmer"/&gt;
+        &lt;/topicmeta&gt;
+    &lt;/topicref&gt;    
+    &lt;mapref href="c.ditamap" format="ditamap"/&gt;
+    &lt;mapref href="d.ditamap" format="ditamap"/&gt;
+    &lt;/map&gt;</pre>
+
+            </div>
+
+            <div class="fig fignone" id="cascading-of-metadata-elements-from-map-to-map__figb"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. <span class="ph filepath">b.ditamap</span></span></div>
+                
+                <pre class="pre codeblock">&lt;map&gt;
+    &lt;topicmeta&gt;
+        &lt;audience type="writer"/&gt;
+    &lt;/topicmeta&gt;
+    &lt;topicref href="b-1.dita"/&gt;
+    &lt;topicref href="b-2.dita"/&gt;
+&lt;/map&gt;
+</pre>
+
+            </div>
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When <span class="ph filepath">test-2.ditamap</span> is processed, the following behavior occurs:<ul class="ul">
+                    <li class="li">Because the <code class="xmlelement">&lt;shortdesc&gt;</code> element does not cascade, it
+                        does not apply to the DITA topics that are referenced in
+                            <span class="ph filepath">a.ditamap</span>.</li>
+
+                    <li class="li">Because the <code class="xmlelement">&lt;audience&gt;</code> element cascades, the
+                            <code class="xmlelement">&lt;audience&gt;</code> element in the reference to
+                            <span class="ph filepath">b.ditamap</span> combines with the
+                            <code class="xmlelement">&lt;audience&gt;</code> element that is specified at the top
+                        level of <span class="ph filepath">b.ditamap</span>. The result is that the
+                            <span class="ph filepath">b-1.dita</span> topic and <span class="ph filepath">b-2.dita</span>
+                        topic are processed as though hey each contained the following child
+                            <code class="xmlelement">&lt;topicmeta&gt;</code>
+                        element:<pre class="pre codeblock">&lt;topicmeta&gt;
+    &lt;audience type="programmer"/&gt;
+    &lt;audience type="writer"/&gt;
+&lt;/topicmeta&gt;</pre>
+</li>
+
+                </ul>
+</div>
+
+        </div>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/map-to-map-cascading-of-metadata.html" title="When a DITA map (or branch of a DITA map) is referenced by another DITA map, by default, certain rules apply. These rules pertain to the cascading behaviors of attributes, metadata elements, and roles assigned to content (for example, the role of &#34;Chapter&#34; assigned by a chapter element). Attributes and elements that cascade within a map generally follow the same rules when cascading from one map to another map, but there are some exceptions and additional rules that apply.">2.2.4.6 Map-to-map cascading behaviors</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/cascading-of-attributes-from-map-to-map.html" title="Certain elements cascade from map to map, although some of the attributes that cascade within a map do not cascade from map to map.">2.2.4.6.1 Cascading of attributes from map to map</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/cascading-of-roles-in-specialized-maps.html" title="When specialized topicref elements (such as chapter or mapref) reference a map, they typically imply a semantic role for the referenced content.">2.2.4.6.3 Cascading of roles from map to map</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#cascading-of-metadata-elements-from-map-to-map">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

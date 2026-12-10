@@ -1,0 +1,228 @@
+architectural-attributes	MUST	Every DITA element (except the <dita> element that is used as the root of a ditabase document) MUST declare a @class attribute.
+architectural-attributes	MUST	The root element of every topic and map MUST declare a @domains attribute.
+architectural-attributes	MUST	The root element of every topic and map MUST declare a @DITAArchVersion attribute.
+conover	SHOULD	DITA maps SHOULD have .ditamap as the file extension.
+concept_fpj_jlx_54	SHOULD	If an enumeration is bound, processors SHOULD validate attribute values against the controlled values that are defined in the subject scheme map.
+branch-filtering-implications-of-processing-order	MUST	Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure.
+branch-filter-overview	MAY	In addition to filtering, applications MAY support flagging at the branch level based on conditions that are specified in referenced DITAVAL documents.
+resource-names__conflicts	SHOULD	Processors SHOULD report an error in such cases.
+resource-names__conflicts	MAY	Processors MAY recover by using an alternate naming scheme for the conflicting topics.
+resource-names__conflicts	MAY	A processor MAY consider this form of equivalence when determining if two references to the same resource should be reported as an error.
+branch-filter	MUST	2.4.4.5 Branch filtering: Implications of processing order Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure.
+cascading-in-a-ditamap__merging-of-cascaded-attrs	MAY	Implementers MAY define their own custom, implementation-specific tokens.
+cascading-in-a-ditamap__merging-of-cascaded-attrs	SHOULD	To avoid name conflicts between implementations or with future additions to the standard, implementation-specific tokens SHOULD consist of a prefix that gives the name or an abbreviation for the implementation followed by a colon followed by the token or method name.
+cascading-in-a-ditamap__merging-of-cascaded-attrs	MUST	The following rules apply: The predefined values for the @cascade attribute MUST precede any implementation-specific tokens, for example, cascade="merge appToken:audience" .
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	When determining the value of an attribute, processors MUST evaluate each attribute on each individual element in a specific order; this order is specified in the following list.
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	Applications MUST continue through the list until a value is established or until the end of the list is reached (at which point no value is established for the attribute).
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	For example, in the case of <topicref toc="yes"> , applications MUST stop at item 2 in the list; a value is specified for @toc in the document instance, so @toc values from containing elements will not cascade to that specific <topicref> element.
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	For attributes within a map, the following processing order MUST occur: The @conref and @keyref attributes are evaluated.
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	However, a processor-supplied default of toc="yes" MUST not override a value of toc="no" that is set on a referenced map.
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	If the toc="yes" value is explicitly specified, is given as a default through a DTD, XSD, RNG, or controlled values file, or cascades from a containing element in the map, it MUST override a toc="no" setting on the referenced map.
+cascading-of-roles-in-specialized-maps	MUST NOT	Alternatively, the <mapref> element in the mapgroup domain is a convenience element; the top-level <topicref> elements in the map referenced by a <mapref> element MUST NOT be processed as if they are <mapref> elements.
+cascading-of-roles-in-specialized-maps	MAY	The result is implementation specific; processors MAY choose to treat this as an error, issue a warning, or simply assign new roles to the problematic elements.
+cascading-of-roles-in-specialized-maps__example	MAY	Nested <chapter> elements might not be understandable by processors; applications MAY recover as described above.
+chunkingdetails	MUST	When specified on a <topicref> that contains a title but no target, this indicates that processors MUST generate a title-only topic in the rendered result, along with any topics referenced by child <topicref> elements of this <topicref> .
+chunkingdetails	SHOULD	When unsupported or conflicting tokens are encountered during output processing, processors SHOULD produce warning or error messages.
+chunkingdetails	SHOULD	When chunk processing results in new documents, the resource name or identifier for the new document (if relevant) is determined as follows: If an entire map is used to generate a single chunk (by placing to-content on the <map> element), the resource name SHOULD be taken from the resource name of the map.
+chunkingdetails	MUST	If the @copy-to attribute is specified, the resource name MUST taken from the @copy-to attribute.
+chunkingdetails	SHOULD	If the @copy-to attribute is not specified and one or more keys are specified on the <topicref> , the resource name SHOULD be constructed using one of the keys.
+chunkingdetails	SHOULD	If @copy-to and @keys are not specified and the by-topic policy is in effect, the resource name SHOULD be taken from the @id attribute of the topic.
+chunkingdetails	SHOULD	If @copy-to and @keys are not specified and the by-document policy is in effect, the resource name SHOULD be taken from the resource name of the referenced document.
+chunkingdetails	MAY	When following these steps results in resource name clashes, processors MAY recover by generating alternate resource identifiers.
+chunkingdetails__implementation-tokens	MAY	Implementers MAY define their own custom, implementation-specific tokens.
+chunkingdetails__implementation-tokens	SHOULD	To avoid name conflicts between implementations or with future additions to the standard, implementation-specific tokens SHOULD consist of a prefix that gives the name or an abbreviation for the implementation followed by a colon followed by the token or method name.
+condproc	SHOULD	Processors SHOULD be able to perform filtering and flagging using the attributes listed above.
+condproc	SHOULD	The @props attribute can be specialized to create new attributes, and processors SHOULD be able to perform conditional processing on specializations of @props .
+concept_m3j_jvb_lq	MUST	If the final resolved element (after the complete resolution of any conref chain, as explained below) has an attribute with the "-dita-use-conref-target" value, that element MUST be treated as equivalent to having that attribute unspecified.
+concept_wf2_3sb_lq	MUST NOT	Except where allowed by weak constraints, a conref processor MUST NOT permit resolution of a reuse relationship that could be rendered invalid under the rules of either the reused or reusing content.
+concept_wf2_3sb_lq	SHOULD	In both cases, processors resolving conrefs SHOULD tolerate specializations of valid elements and generalize elements in the pushed or pulled content fragment as needed for the resolving context.
+concept_ycp_3jm_vp	MUST	Contribution to the @domains attribute Each constraint that is integrated into a DITA document type MUST be declared in the @domains attribute for each structural type that is integrated into the document type.
+concept_nqd_ys5_kq	MUST	Thus, for a processor to determine whether a document instance is compatible with another document type, the document instance MUST declare any constraints on the document type.
+concept_ofy_pmz_vq	MAY	The following behavior is expected of processors: Processors MAY perform constraint compatibility checking.
+concept_ofy_pmz_vq	SHOULD	If processors perform constraint compatibility checking, they SHOULD enforce strict compatibility for strong constraints.
+concept_ofy_pmz_vq	MAY	Processors MAY have an option for configuring whether all constraints are treated as strong constraints.
+controlled-values-for-attributes	SHOULD	The following behavior is expected of processors: Authoring tools SHOULD use these lists of controlled values to provide lists from which authors can select values when they specify attribute values.
+controlled-values-for-attributes	MAY	Authoring tools MAY give an organization a list of readable labels, a hierarchy of values to simplify selection, and a shared definition of the value.
+controlled-values-for-attributes	MAY	An editor MAY support accessing and displaying the content of the subject definition resource in order to provide users with a detailed explanation of the subject.
+controlled-values-for-attributes	MAY	Tools MAY produce a help file, PDF, or other readable catalog to help authors better understand the controlled values.
+definition-of-ditamaps	SHOULD	DITA maps SHOULD have .ditamap as the file extension.
+diratt__recommended-usage	SHOULD	If used, the @dir attribute SHOULD be specified on the highest level element in the topic or document element of the map.
+diratt__processing-expectations	SHOULD	Applications that process DITA documents, whether at the authoring, translation, publishing, or any other stage, SHOULD fully support the Unicode bidirectional algorithm to correctly implement the script and directionality for each language that is used in the document.
+diratt__processing-expectations	SHOULD	Applications SHOULD ensure that the root element in every topic document and the root element in the root map has values for the @dir and @xml:lang attributes.
+terminology__basic-terminology	MUST	A DITA document MUST have as its root element one of the following elements: <map> or a specialization of the <map> element <topic> or a specialization of the <topic> element <dita> , which cannot be specialized, but which allows documents with multiple sibling topics DITA document type A unique set of structural modules, domain modules, and constraint modules that taken together provide the XML element and attribute declarations that define the structure of DITA documents.
+ditamap-attributes	MAY	In addition to the following specified values, processors also MAY define additional values.
+ditamaps	SHOULD	DITA maps SHOULD have .ditamap as the file extension.
+dtdStructuralCoding__topic-nesting	SHOULD	The following example shows a structural module that uses %info-types; for default topic nesting: <!ENTITY % concept-info-types "%info-types;"> Content model of the root element The last position in the content model defined for the root element of a topic type SHOULD be the topictype -info-types parameter entity.
+reference_cfb_ck4_5p	REQUIRED	--> <!ENTITY % section.attributes "id CDATA #REQUIRED %conref-atts; %select-atts; %localization-atts; outputclass CDATA #IMPLIED"> Note: The information architect had to declare all the parameter entities that are referenced in the redefined attributes for <section> .
+fileext	SHOULD	Files that contain DITA content SHOULD use the following file extensions: DITA topics *.dita (preferred) *.xml DITA maps *.ditamap Conditional processing profiles *.ditaval Parent topic: 2.1 Introduction to DITA Previous topic: 2.1.2 Basic concepts Next topic: 2.1.4 Producing different deliverables from a single source Return to main page .
+attributegeneralize	SHOULD	Specialization-aware processors SHOULD process both the specialized and generalized forms of an attribute as equivalent in their values.
+attributegeneralize	MUST NOT	A single element MUST NOT contain both generalized and specialized values for the same attribute.
+generalization-overview	SHOULD	When generalizing for round-tripping, the @class attribute and @domains attribute SHOULD retain the original specialized values in the generalized instance document.
+generalization-processor-expectations	SHOULD	A generalization processor SHOULD be able to handle cases where it is given: Only source modules for generalization (in which case the designated source types are generalized to topic or map) Only target modules for generalization (in which case all descendants of each target are generalized to that target) Both (in which case only the specified descendants of each target are generalized to that target) For each structural type instance, the generalization processor checks whether the structural type instance is a candidate for generalization, or whether it has domains that are candidates for generalization.
+generalization-processor-expectations	SHOULD	When renaming elements during round-trip generalization, the generalization processor SHOULD preserve the values of all attributes.
+generalization-processor-expectations	SHOULD	When renaming elements during one-way or migration generalization, the process SHOULD preserve the values of all attributes except the @class and @domains attribute, both of which should be supplied by the target document type.
+generalization-w-cross-specialization-dependencies	SHOULD	When possible, generalizing processes SHOULD detect invalid generalization target combinations and report them as errors.
+generalization	SHOULD	Specialization-aware processors SHOULD process both the specialized and generalized forms of an attribute as equivalent in their values.
+handling-xref-and-conref-within-topics	MUST	Direct URI reference (but not a same-topic fragment identifier ) When the address is a direct URI reference of any form other than a same-topic fragment identifier, processors MUST resolve it relative to the source document that contains the original URI reference .
+handling-xref-and-conref-within-topics	MUST	Same-topic fragment identifier When the address is a same-topic fragment identifier, processors MUST resolve it relative to the location of the content reference (referencing context).
+handling-xref-and-conref-within-topics	MUST	Key reference When the address is a key reference, processors MUST resolve it relative to the location of the content reference (referencing context).
+id	SHOULD	Within a map document, the values of the @id attributes for all elements SHOULD be unique.
+id	MUST	When two elements within a map have the same value for the @id attribute, processors MUST resolve references to that ID to the first element with the given ID value in document order.
+metadata-in-maps-and-topics__where-specified	MAY	The short description in the map MAY override the short description in the topic if the <topicref> element specifies a @copy-to attribute.
+module-compatibility	SHOULD	When copying content from one DITA document to another, processors SHOULD determine if the data being copied (the copy source) requires modules that are not required by the document into which the data is to be copied (the copy target).
+module-compatibility	MAY	When a copy operation is unsafe, processors MAY compare the copy source to the copy target to determine if the copy source satisfies the constraints of the copy target.
+module-compatibility	SHOULD	Processors SHOULD issue a warning that the copy was allowed but the constraints are not compatible.
+module-compatibility	MAY	If the copy source does not meet the constraints of the copy target, processors MAY apply generalization until the generalized result either satisfies the copy target constraints or no further generalization can be performed.
+module-compatibility	SHOULD	If the copy operation can be performed following generalization, the processor SHOULD issue a warning that the constraints are not compatible and generalization had to be performed in order to complete the copy operation.
+concept_afh_lx1_wp	SHOULD	The following behavior is expected of processors: Processors SHOULD be aware of the hierarchies of attribute values that are defined in subject scheme maps for purposes of filtering, flagging, or other metadata-based categorization.
+concept_afh_lx1_wp	SHOULD	Processors SHOULD validate that the values of attributes that are bound to controlled values contain only valid values from those sets.
+concept_afh_lx1_wp	SHOULD	Processors SHOULD check that all values listed for an attribute in a DITAVAL file are bound to the attribute by the subject scheme before filtering or flagging.
+concept_afh_lx1_wp	SHOULD	If a processor encounters values that are not included in the subject scheme, it SHOULD issue a warning.
+processing_key_references__processing-undefined-keys	MUST	If both @keyref and @href attributes are specified on an element, the @href value MUST be used as a fallback address when the key name is undefined.
+processing_key_references__processing-undefined-keys	MUST	If both @conkeyref and @conref attributes are specified on an element, the @conref value MUST be used as a fallback address when the key name is undefined.
+processing_key_references__keys-and-condproc	SHOULD	Processors SHOULD perform conditional processing before determining the effective key definitions.
+processing_key_references__reusing-topic-across-scopes	MUST	If a topic that contains key references is reused in multiple key scopes within a given root map such that its references resolve differently in each use context, processors MUST produce multiple copies of the source topic in resolved output for each distinct set of effective key definitions that are referenced by the topic.
+processing_key_references__error-conditions	MAY	If it is an error for the element to be empty, an implementation MAY give an error message; it also MAY recover from this error condition by leaving the key reference element empty.
+processing_key_references	SHOULD	When the effective content for a key reference element results in invalid elements, those elements SHOULD be generalized to produce a valid result.
+processing-keyref-on-topicref	MAY	Processors MAY impose reasonable limits on the number of intermediate key references that they will resolve.
+processing-keyref-on-topicref	SHOULD	Processors SHOULD support at least three levels of key references.
+reconciling-topic-and-map-metadata	MAY	Note: Processors MAY or MAY NOT implement this behavior.
+rng-requirements-overview	MAY	RELAX NG grammars for DITA document-type shells, vocabulary modules, and constraint modules MAY do the following: Use the <a:documentation> element anywhere that foreign elements are allowed by RELAX NG.
+rng-requirements-overview	MAY	Processors MAY ignore any foreign vocabularies within DITA grammars that are not in the http://relaxng.org/ns/compatibility/annotations/1.0 or http://dita.oasis-open.org/architecture/2005/ namespaces.
+rng-requirements-overview__complex-vs-xml-syntax	MAY	Conforming RELAX NG-based DITA modules MAY omit the annotations and foreign elements that are used in the OASIS grammar files to enable generation of other XML grammars, such as DTDs and XML Schema.
+relax-ng-structural-module-coding-requirements__topic-nesting	SHOULD	--> </div> Content model of the root element In the declaration of the root element of a topic type, the last position in the content model SHOULD be the topictype -info-types pattern.
+concept_vrp_lzb_wr	MAY	While the DITA specification only defines coding requirements for DTD, RELAX NG, and XML Schema documents, conforming DITA documents MAY use other document-type constraint languages, such as Schematron.
+concept_vrp_lzb_wr	MUST NOT	With two exceptions, a document-type shell MUST NOT directly define element or attribute types; it only includes and configures vocabulary and constraint modules.
+concept_vrp_lzb_wr	MUST	Document type shells that are not provided by OASIS MUST have a unique public identifier, if public identifiers are used.
+concept_vrp_lzb_wr	MUST NOT	Document type shells that are not provided by OASIS MUST NOT indicate OASIS as the owner; the public identifier or URN for such document-type shells SHOULD reflect the owner or creator of the document-type shell.
+sort-as-processing	SHOULD	Processors that perform sorting SHOULD explicitly document how the base sort phrase is determined for a given element.
+sort-as-processing	MUST	When a <sort-as> element is specified, processors that sort the containing element MUST construct the effective sort phrase by prepending the content of the <sort-as> element to the base sort phrase.
+classatt__rules	MUST	When the @class attribute is declared in an XML grammar , it MUST be declared with a default value.
+classatt__rules	MUST NOT	In order to support generalization round-tripping (generalizing specialized content into a generic form and then returning it to the specialized form) the default value MUST NOT be fixed.
+classatt__rules	MUST NOT	A vocabulary module MUST NOT change the @class attribute for elements that it does not specialize, but simply reuses by reference from more generic levels.
+classatt__rules	MUST NOT	For example, if <task> , <bctask> , and <guitask> use the <p> element without specializing it, they MUST NOT declare mappings for it.
+classatt__rules	SHOULD NOT	Authors SHOULD NOT modify the @class attribute.
+domainsatt__syntax	MUST	Each domain and constraint module MUST provide a value for use by the @domains attribute.
+domainsatt__syntax	SHOULD	Each structural vocabulary module SHOULD provide a value for use by the @domains attribute, and it MUST do so when it has a dependency on elements from any module that is not part of its specialization ancestry.
+domainsatt__syntax	MUST	In these cases the structural module has a dependency on the non-ancestor module, and the structural module contribution to the value of the @domains attribute MUST include the names of each dependent, non-ancestor module.
+vocabularymodules	MAY	Structural modules based on topic MAY define additional topic types that are then allowed to occur as subordinate topics within the top-level topic.
+vocabularymodules	MAY	However, such subordinate topic types MAY NOT be used as the root elements of conforming DITA documents.
+vocabularymodules	MUST	Domain elements intended for use in topics MUST ultimately be specialized from elements that are defined in the topic module.
+vocabularymodules	MUST	Domain elements intended for use in maps MUST ultimately be specialized from elements defined by or used in the map module.
+concept_gfn_skx_54	MAY	Processors also MAY provide parameters by which subject scheme maps are referenced.
+uri-based-addressing__URIs	MAY	DITA processors MAY ignore queries on URI references to DITA resources.
+uri-based-addressing__URIs	MAY	URI references that address components in the same document MAY consist of just the fragment identifier.
+xmllang	SHOULD	The @xml:lang attribute SHOULD be explicitly set on the root element of each map and topic.
+xmllang	MUST	When the @xml:lang attribute is specified for a document, DITA processors MUST use the specified value to determine the language of the document.
+xmllang	SHOULD	If the root element of a map or a top-level topic has no value for the @xml:lang attribute , a processor SHOULD assume a default value.
+xmllang__recommended-use-topics	SHOULD	Processors SHOULD style each element in a way that is appropriate for its language as identified by the @xml:lang attribute.
+xmllang__recommended-use-maps	SHOULD	The primary language for the map SHOULD be set on the <map> element.
+xmllang__recommended-use-with-conref	MUST	When a @conref or @conkeyref attribute is used to include content from one element into another, the processor MUST use the effective value of the @xml:lang attribute from the referenced element, that is, the element that contains the content.
+xmllang__recommended-use-with-conref	SHOULD	If the referenced element does not have an explicit value for the @xml:lang attribute, the processor SHOULD default to using the same value that is used for topics that do not set the @xml:lang attribute.
+constraintsDomainDesignPattern-xsd	SHOULD	The group name SHOULD be named " qualifier domain -c- tagname " where qualifier is a description for the constraint module , domain is the name of the domain, map, or topic being constrained, and tagname is the name of the extension element being restricted.
+xsd-requirements-overview	MAY	You MAY modify OASIS-provided XSD modules to refactor content models if required by your constraint.
+xsd-requirements-overview	SHOULD	You SHOULD notify the DITA Technical Committee (TC) of your constraint requirements, so the TC can consider adding the required refactoring to the OASIS-provided XSDs.
+conformance__implementations	MUST	Conforming DITA implementations MUST include a conformance statement that gives the version of the DITA specification that is supported.
+conformance__implementations	MUST	An implementation that does not include a particular optional feature MUST be prepared to interoperate with other implementations that do include the feature, though perhaps with reduced functionality.
+conformance__implementations	MUST	An implementation that does include a particular optional feature MUST be prepared to interoperate with other implementations that do not include the feature.
+conformance__documents	MUST NOT	If using non-DITA-conforming grammar files for conforming DITA documents, those grammar files MUST NOT be structured in a way that affects the ability of processors to process those documents.
+conformance__processors	MUST	A DITA-aware processor MUST support at least one map or topic type, whether defined by the DITA standard or defined as a custom vocabulary module.
+conformance__processors	MUST	For processors that produce final form output, all features that are relevant to the type of processing that the processor performs MUST be implemented, with the exception of features that are vocabulary-specific.
+conformance__processors	MUST	In particular, such processors MUST implement address resolution and content reference resolution.
+conformance__processors	SHOULD	Such processors SHOULD implement filtering.
+conformance__processors	MUST	However, such processors MUST enable the creation or storage of DITA documents that use all DITA features, even if the processor is not aware of the DITA semantics for those features.
+ditaspec	MUST	1.2 Terminology The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT, "RECOMMEND", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119] .
+terminology	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT, "RECOMMEND", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119] .
+terminology	MUST	MUST This word, or the terms "REQUIRED" or "SHALL", mean that the definition is an absolute requirement of the specification.
+terminology	MUST NOT	MUST NOT This phrase, or the phrase "SHALL NOT", means that the definition is an absolute prohibition of the specification.
+terminology	SHOULD	SHOULD This word, or the adjective "RECOMMENDED", means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.
+terminology	SHOULD NOT	SHOULD NOT This phrase, or the phrase "NOT RECOMMENDED", means that there may exist valid reasons in particular circumstances when the particular behavior is acceptable or even useful, but the full implications should be understood and the case carefully weighed before implementing any behavior described with this label.
+terminology	MAY	MAY This word, or the adjective "OPTIONAL", means that an item is truly optional.
+arch-atts	SHOULD	This attribute is defined with the XML data type CDATA, and each new document type SHOULD specify a default.
+oet-atts	SHOULD	@rowheader Indicates whether the entries in the respective column SHOULD be considered row headers.
+topicref-atts	SHOULD	If no value is set, and no value cascades from an ancestor element, processors SHOULD assume a default of "merge".
+theconactionattribute__replacing-content	MAY	Applications MAY warn users if more than one element attempts to replace a single target.
+theconkeyrefattribute	SHOULD	Processors SHOULD issue a warning when a @conkeyref reference cannot be resolved and there is no @conref attribute to use as a fallback.
+theconkeyrefattribute	MAY	Processors MAY issue a warning when a @conkeyref cannot be resolved to an element and a specified @conref is used as a fallback.
+theconrefendattribute__section-1	MUST	The start and end elements of a range MUST be of the same type as the referencing element or generalizable to the referencing element.
+theconrefendattribute__section-1	MUST	The start and end elements in a range MUST share the same parent, and the start element MUST precede the end element in document order.
+theconrefendattribute__section-1	MUST	The parent of the referencing element MUST be the same as the parent of the referenced range or generalizable to the parent of the referencing element.
+theformatattribute	MAY	If the actual format of the referenced content differs from the effective value of the @format attribute, and a processor is capable of identifying such cases, it MAY recover gracefully and treat the content as its actual format, but SHOULD also issue a message.
+thehrefattribute	MAY	An implementation MAY generate an error message; it MAY recover from this error condition by attempting to convert the value to a valid URI reference.
+thescopeattribute	MUST	Processors MUST always consider relative URIs as "local" by default.
+thetypeattribute__linking	MAY	In this case, an implementation MAY give an error message, and MAY recover from this error condition by using the @type attribute value.
+thetypeattribute__linking	MAY	When a referencing element is first added to or updated in a document, DITA aware editors MAY set the @type attribute value based on the actual type of a referenced DITA topic.
+thetypeattribute__linking	MAY	Applications MAY issue a warning when the specified or inherited @type attribute value does not match the target (or a specialization ancestor of the target).
+topicref-element-atts	MAY	Applications MAY support @copy-to for references to local non-DITA resources.
+anchor__attributes	REQUIRED	@id (REQUIRED) Provides an integration point that another map can reference in order to insert its navigation into the current navigation tree.
+anchorid__attributes	REQUIRED	@id (REQUIRED) Indicates an ID within the specific topic that will be preserved during processing.
+anchorkey__attributes	REQUIRED	@keyref (REQUIRED) Defines a key that, when possible, is preserved in content generated from the DITA source material.
+attributedef__attributes	REQUIRED	@name (REQUIRED) Defines an attribute that will take a set of enumerated values.
+boolean__attributes	REQUIRED	@state (REQUIRED) The state of the <boolean> element.
+created__attributes	REQUIRED	@date (REQUIRED) The document creation date.
+desc	MAY	<xref> and <link> Provides a description of the target; processors MAY choose to display this text as hover help for a link.
+ditavalref__limitations	MAY	For example, the following map fragment would result in two distinct copies of the c.dita topic with the same file name: <topicref href="c.dita"> <ditavalref href="one.ditaval"/> <ditavalref href="two.ditaval"/> </topicref> Processors MAY recover by using an alternate naming scheme for the conflicting copies.
+ditavalref__attributes	MUST	@format Format of the target document, which MUST be a DITAVAL document.
+draft-comment	SHOULD	Processing systems SHOULD provide a mechanism that causes the content of this element to be rendered in draft output only.
+draft-comment	SHOULD	By default, processors SHOULD strip them out to prevent publishing internal comments by mistake.
+elementdef__attributes	REQUIRED	@name (REQUIRED) Defines the element for which an attribute enumeration is defined.
+foreign	MAY	If the processor cannot render the content, it MAY issue a warning.
+hazardsymbol__attributes	SHOULD	If necessary, the image SHOULD be scaled to the specified size.
+hazardsymbol__attributes	SHOULD	If a height value is specified and no width value is specified, the width SHOULD be scaled by the same factor as the height.
+hazardsymbol__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+hazardsymbol__attributes	SHOULD	If necessary, the image SHOULD be scaled to the specified size.
+hazardsymbol__attributes	SHOULD	If a width value is specified and no height value is specified, the height SHOULD be scaled by the same factor as the width.
+hazardsymbol__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+image__attributes	SHOULD	If necessary, the image SHOULD be scaled to the specified size.
+image__attributes	SHOULD	If a height value is specified and no width value is specified, the width SHOULD be scaled by the same factor as the height.
+image__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+image__attributes	SHOULD	If necessary, the image SHOULD be scaled to the specified size.
+image__attributes	SHOULD	If a width value is specified and no height value is specified, the height SHOULD be scaled by the same factor as the width.
+image__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+index-see	MAY	This is to prevent index entries that are both a redirect and a page reference, such as: * Memory stick     42, 106      * See USB drive An implementation MAY give an error message when it encounters this condition, and MAY recover from this error condition by treating the <index-see> as an <index-see-also> .
+index-sort-as	MUST	When an <index-sort-as> element is specified, processors that sort the containing index term MUST construct the effective sort phrase by prepending the content of the <index-sort-as> element to the textual content of its parent <indexterm> element.
+indexterm	MAY	(Note: <index-see> and <index-see-also> elements within <indexterm> elements that do contain <indexterm> children are ignored.) In the case of this error condition, an implementation MAY give an error message, and might recover by treating all such <index-see> elements as <index-see-also> elements.
+keydef__attributes	REQUIRED	@keys (REQUIRED) On this element the @keys attribute is required, because the purpose of the element is to define a key.
+linklist	SHOULD	When rendering the links, processors SHOULD preserve the order of links specified within a <linklist> element.
+navtitle	SHOULD	When both a <navtitle> element and a @navtitle attribute are specified, the <navtitle> element SHOULD be used.
+object__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+object__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+othermeta__attributes	REQUIRED	@name (REQUIRED) The name of the metadata property.
+othermeta__attributes	REQUIRED	@content (REQUIRED) The value for the property named in the @name attribute.
+param__attributes	REQUIRED	@name (REQUIRED) The name of the parameter.
+q	SHOULD	Processors that render the <q> element SHOULD add appropriate styling, such as locale-specific quotation marks.
+relcolspec__example-with-titles	MAY	An application MAY render the link with a language-appropriate heading such as "Related reference", indicating that the target of the link is a reference topic.
+revised__attributes	REQUIRED	@modified (REQUIRED) The last modification date, entered as YYYY-MM-DD, where YYYY is the year, MM is the month from 01 to 12, and DD is the day from 01-31.
+shortdesc__section-2	SHOULD	The content of the <shortdesc> element SHOULD be rendered as the initial paragraph of the topic.
+shortdesc__section-3	SHOULD	When processors generate link previews that are based on the map context, they SHOULD use the content of the <shortdesc> that is located in the map rather than the <shortdesc> that is located in the DITA topic.
+shortdesc__section-3	SHOULD	However, processors SHOULD use the content of the <shortdesc> element in the DITA topic when they render the topic itself, unless the @copy-to attribute is specified on the topic reference to the element.
+sort-as__contains	SHOULD	Processors SHOULD expect to encounter <sort-as> elements in the above locations.
+sort-as__contains	SHOULD	Processors that sort SHOULD use the following precedence rules: A <sort-as> element that is specified in a title takes precedence over a <sort-as> element that is specified as a child of the topic prolog.
+sort-as__contains	MUST	When a <sort-as> element is specified, processors that sort the containing element MUST construct the effective sort phrase by prepending the content of the <sort-as> element to the base sort phrase.
+state__attributes	REQUIRED	@name (REQUIRED) The name of the property whose state is being described.
+state__attributes	REQUIRED	@value (REQUIRED) The state of the property identified by the @name attribute.
+tgroup__attributes	REQUIRED	@cols (REQUIRED) Indicates the number of columns in a <tgroup> .
+tm__attributes	REQUIRED	@tmtype (REQUIRED) Specifies the trademark type.
+topic__attributes	REQUIRED	@id (REQUIRED) An anchor point.
+topicgroup	MUST	The <topicgroup> element is meant as a non-titled grouping element, so adding a <navtitle> element to the <topicgroup> element has no defined purpose, and processors MUST ignore the title.
+topicgroup	MAY	Processors MAY issue a message when ignoring the title.
+topichead	SHOULD	DITA processors SHOULD generate a warning if a navigation title is not specified.
+topicset__attributes	REQUIRED	@id (REQUIRED) This ID is the target for references by to the current set of information.
+topicsetref	MAY	For situations that do not support reusing a topic set as an independent unit, such as a rendered PDF, applications MAY resolve the <topicsetref> element as for other <topicset> (or <topicref> ) elements that have the @format attribute set to "ditamap".
+ux-window__attributes	REQUIRED	@name (REQUIRED) The value used to refer to this window definition.
+vrm__attributes	REQUIRED	@version (REQUIRED) Indicates the released version number of the product(s) that the document describes.
+relatedl	SHOULD	When rendering the links, processors SHOULD preserve the order of links specified within a <linklist> element.
+ditaval-prop	MAY	Recovery from this error is implementation dependent; in such cases processors MAY provide an error or warning message.
+ditaval-prop	MAY	Recovery from this error is implementation dependent; in such cases processors MAY provide an error or warning message.
+ditaval-prop	MAY	Recovery from this error is implementation dependent; in such cases processors MAY provide an error or warning message.
+ditaval-prop__attributes	REQUIRED	@action (REQUIRED) The action to be taken.
+ditaval-prop__attributes	SHOULD	Processors SHOULD support the color names listed under the heading "<color>" in http://www.w3.org/TR/2006/REC-xsl11-20061205/#datatype and for the 6 digit hex code form (#rrggbb, case insensitive).
+ditaval-prop__attributes	SHOULD	The following tokens SHOULD be processed by all DITAVAL processors: underline double-underline italics overline bold In addition, processors might support other proprietary tokens for different types of styling.
+ditaval-prop__attributes	SHOULD	Such tokens SHOULD have a processor-specific prefix to identify them as proprietary.
+ditaval-prop__attributes	MAY	If a processor encounters an unsupported style token, it MAY issue a warning, and MAY render content flagged with such a style token using some default formatting.
+ditaval-revprop	MAY	Recovery from this error is implementation dependent; in such cases processors MAY provide an error or warning message.
+ditaval-revprop__attrs	REQUIRED	@action (REQUIRED) The action to be taken.
+ditaval-revprop__attrs	SHOULD	Processors SHOULD support the color names listed under the heading "<color>" in http://www.w3.org/TR/2006/REC-xsl11-20061205/#datatype and for the 6 digit hex code form (#rrggbb, case insensitive).
+ditaval-revprop__attrs	SHOULD	The following tokens SHOULD be processed by all DITAVAL processors: underline double-underline italics overline bold In addition, processors might support other proprietary tokens for different types of styling.
+ditaval-revprop__attrs	SHOULD	Such tokens SHOULD have a processor-specific prefix to identify them as proprietary.
+ditaval-revprop__attrs	MAY	If a processor encounters an unsupported style token, it MAY issue a warning, and MAY render content flagged with such a style token using some default formatting.

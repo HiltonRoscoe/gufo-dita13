@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DTD: Coding requirements for attribute domain modules"/>
+<meta name="abstract" content="The vocabulary modules that define attribute domains have additional coding requirements. The module must include a parameter entity for the new attribute, which can be referenced in document-type shells, as well as a text entity that specifies the contribution to the domains attribute for the attribute domain."/>
+<meta name="description" content="The vocabulary modules that define attribute domains have additional coding requirements. The module must include a parameter entity for the new attribute, which can be referenced in document-type shells, as well as a text entity that specifies the contribution to the domains attribute for the attribute domain."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-element-domains.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-constraint-modules.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="attdomain"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DTD: Coding requirements for attribute domain modules</title>
+</head>
+<body id="attdomain">
+
+
+  <h1 class="title topictitle1">2.6.3.6 DTD: Coding requirements for attribute domain modules</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">The vocabulary modules that define attribute domains have additional coding
+    requirements. The module must include a parameter entity for the new attribute, which can be
+    referenced in document-type shells, as well as a text entity that specifies the contribution to
+    the <code class="xmlatt">@domains</code> attribute for the attribute domain.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">An attribute domain's name is the name of the attribute plus
+        "Att". For example, for the attribute named "deliveryTarget" the attribute domain name is
+        "deliveryTargetAtt". The attribute domain name is used to construct entity names for the
+        domain. </p>
+
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Parameter entity name and value</dt>
+        <dd class="dd">The name of the parameter entity is the attribute domain name, followed by the literal
+          "-d-attribute". The value of the parameter entity is a DTD declaration for the
+          attribute.</dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Text entity name and value</dt>
+        <dd class="dd">The text entity name is the attribute domain name, followed by the literal
+            <samp class="ph codeph">-d-Att</samp>. The value of the text entity is the <code class="xmlatt">@domains</code>
+          attribute contribution for the module; see <a class="xref" href="specialization-domains-attribute.html" title="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences.">domains attribute rules and syntax</a> for details on how to construct this
+          value. </dd>
+
+      
+    </dl>
+
+    <div class="example" id="attdomain__example"><h2 class="title sectiontitle">Example</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@deliveryTarget</code> attribute can be defined in a vocabulary module using
+        the following two entities.</p>
+
+      <pre class="pre codeblock">&lt;!ENTITY % deliveryTargetAtt-d-attribute
+  "deliveryTarget  CDATA  #IMPLIED"
+&gt;
+
+&lt;!ENTITY deliveryTargetAtt-d-att "a(props deliveryTarget)" &gt;</pre>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-element-domains.html" title="The vocabulary modules that define element domains have an additional coding requirement. The entity declaration file must include a parameter entity for each element that the domain extends.">2.6.3.5 DTD: Coding requirements for element domain modules</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-constraint-modules.html" title="A structural constraint module defines the constraints for a map or topic element type. A domain constraint module defines the constraints for an element or attribute domain.">2.6.3.7 DTD: Coding requirements for constraint modules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#attdomain">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

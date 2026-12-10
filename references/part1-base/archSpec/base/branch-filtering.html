@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Branch filtering"/>
+<meta name="abstract" content="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication."/>
+<meta name="description" content="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/behaviors.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/evaluating-conditional-processing-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-single-set.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-multiple-sets.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-resource-names.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-implications-of-processing-order.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="branch-filter"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Branch filtering</title>
+</head>
+<body id="branch-filter">
+
+
+  <h1 class="title topictitle1">2.4.4 Branch filtering</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">The branch filtering mechanism enables map authors to set
+    filtering conditions for specific branches of a map. This makes it possible for multiple
+    conditional-processing profiles to be applied within a <span class="ph">single</span>
+    publication.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><span class="ph">Without the branch filtering mechanism, the
+        conditions specified in a DITAVAL document are applied globally. With branch filtering, the
+          <code class="xmlelement">&lt;ditavalref&gt;</code> element specifies a DITAVAL document that can be
+        applied to a subset of content; the location of the <code class="xmlelement">&lt;ditavalref&gt;</code>
+        element determines the content to which filtering conditions are applied.</span> The filtering
+      conditions then are used to filter the map branch itself (map elements used to create the
+      branch), as well as the local maps or topics that are referenced by that branch.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;ditavalref&gt;</code> element also provides the
+      ability to process a single branch of content multiple times, applying unique conditions to
+      each instance of the branch. </p>
+
+    
+  </div>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/branch-filtering-overview.html">2.4.4.1 Overview of branch filtering</a></strong><br/>
+Maps or map branches can be filtered by adding a             <code class="xmlelement">&lt;ditavalref&gt;</code> element that specifies the DITAVAL document to use         for that map or map branch.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/branch-filtering-single-set.html">2.4.4.2 Branch filtering: Single condition set for a branch</a></strong><br/>
+Using a single <code class="xmlelement">&lt;ditavalref&gt;</code> element as a child of a map or map         branch indicates that the map or map branch must be conditionally processed using the rules         specified in the referenced DITAVAL document.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/branch-filtering-multiple-sets.html">2.4.4.3 Branch filtering: Multiple condition sets for a branch</a></strong><br/>
+Using multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements as the children of a map         or map branch indicates that the map or map branch must be conditionally processed using the         rules that are specified in the referenced DITAVAL documents.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/branch-filtering-resource-names.html">2.4.4.4 Branch filtering: Impact on resource and key names</a></strong><br/>
+When map branches are cloned by a processor in order to support multiple condition         sets, processors must manage conflicting resource and key names. The ditavalref domain         includes metadata elements that authors can use to specify how resource and key names are         renamed.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/branch-filtering-implications-of-processing-order.html">2.4.4.5 Branch filtering: Implications of processing order</a></strong><br/>
+Because the branch filtering process can result in new or renamed keys, key scopes, or     URIs, the full effects of the branch filtering process <dfn class="term RFC-2119">MUST</dfn> be calculated by processors before they construct the effective     map and key scope structure.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/examples-of-branch-filter.html">2.4.4.6 Examples of branch filtering</a></strong><br/>
+The branch filtering examples illustrate the processing expectations         for various scenarios that involve <code class="xmlelement">&lt;ditavalref&gt;</code> elements. Processing         examples use either before and after sample markup or expanded syntax that shows the         equivalent markup without the <code class="xmlelement">&lt;ditavalref&gt;</code> elements.</li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/behaviors.html" title="DITA processing is affected by a number of factors, including attributes that indicate the set of vocabulary and constraint modules on which a DITA document depends; navigation; linking; content reuse (using direct or indirect addressing); conditional processing; branch filtering; chunking; and more. In addition, translation of DITA content is expedited through the use of the dir, translate, and xml:lang attributes, and the index-sort-as element.">2.4 DITA processing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/evaluating-conditional-processing-attributes.html" title="A publisher might want to flag information that applies to administrators, and to exclude information that applies to the extended product.">2.4.3.5.2 Example: Filtering and flagging topic content</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-overview.html" title="Maps or map branches can be filtered by adding a ditavalref element that specifies the DITAVAL document to use for that map or map branch.">2.4.4.1 Overview of branch filtering</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#branch-filter">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

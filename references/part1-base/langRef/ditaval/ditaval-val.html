@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="val"/>
+<meta name="abstract" content="The val element is the root element of a DITAVAL file."/>
+<meta name="description" content="The val element is the root element of a DITAVAL file."/>
+<meta name="DC.subject" content="DITAVAL elements, val"/>
+<meta name="keywords" content="DITAVAL elements, val"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ditaval-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ditaval-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-style-conflict.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/flagging.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-conditional-processing.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="ditaval-val"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>val</title>
+</head>
+<body id="ditaval-val">
+
+
+<h1 class="title topictitle1">3.9.1 <code class="xmlelement">&lt;val&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;val&gt;</code> element is the root element of a DITAVAL
+      file.</p>
+
+<div class="section" id="ditaval-val__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For information about processing DITAVAL files,
+including how to filter or flag elements with multiple property attributes
+or multiple properties within a single attribute, see <a class="xref" href="../../archSpec/base/condproc.html" title="Conditional processing, also known as profiling, is the filtering or flagging of information based on processing-time criteria.">Conditional processing (profiling)</a>. </p>
+</div>
+
+<div class="section" id="ditaval-val__contains"><h2 class="title sectiontitle">Contains</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><a class="xref" href="ditaval-style-conflict.html" title="The style-conflict element declares behavior to be used when one or more flagging methods collide on a single content element.">style-conflict</a> (<em class="ph i">optional</em>)
+then (<a class="xref" href="ditaval-prop.html" title="The prop element identifies an attribute, and usually values in the attribute, to take an action on. The attribute either must be a conditional-processing attribute (platform, product, audience, deliveryTarget, props, and otherprops) or a specialization of the props attribute.">prop</a> <em class="ph i">or</em> <a class="xref" href="ditaval-revprop.html" title="Identifies a value in the rev attribute that should be flagged in some manner. Unlike the other conditional processing attributes, which can be used for both filtering and flagging, the rev attribute can only be used for flagging.">revprop</a>) (<em class="ph i">any number</em>)</p>
+</div>
+
+<div class="example" id="ditaval-val__example"><h2 class="title sectiontitle">Example</h2><div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Sample
+DITAVAL file</span></div>
+<pre class="pre codeblock">&lt;val&gt;
+   &lt;style-conflict <span class="ph">background-conflict-color</span>="red"/&gt;
+   &lt;prop action="include" att="audience" val="everybody"/&gt;
+   &lt;prop action="flag" att="product" val="YourProd" backcolor="purple"/&gt;
+   &lt;prop action="flag" att="product" backcolor="blue"
+         color="yellow" style="underline" val="MyProd"&gt;
+      &lt;startflag imageref="startflag.jpg"&gt;
+        &lt;alt-text&gt;This is the start of my product info&lt;/alt-text&gt;
+      &lt;/startflag&gt;
+      &lt;endflag imageref="endflag.jpg"&gt;
+        &lt;alt-text&gt;This is the end of my product info&lt;/alt-text&gt;
+      &lt;/endflag&gt;
+   &lt;/prop&gt;
+   &lt;revprop action="flag" val="1.2"/&gt;
+&lt;/val&gt;</pre>
+
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This sample DITAVAL file performs the following actions:<ul class="ul">
+                  <li class="li">Elements with <samp class="ph codeph">audience="everybody"</samp> are included without
+                     change.</li>
+
+                  <li class="li">Elements with <samp class="ph codeph">product="YourProd"</samp> get a background color of
+                     purple.</li>
+
+                  <li class="li">Elements with <samp class="ph codeph">product="MyProd"</samp> get the following actions:<ul class="ul">
+                        <li class="li">The image <span class="ph filepath">startflag.jpg</span> is placed at the start of
+                           the element.</li>
+
+                        <li class="li">The image <span class="ph filepath">endflag.jpg</span> is placed at the end of the
+                           element.</li>
+
+                        <li class="li">The element gets a background color of blue.</li>
+
+                        <li class="li">The text in the element appears in yellow; the text is underlined.</li>
+
+                     </ul>
+</li>
+
+                  <li class="li">Elements marked with are flagged with the default revision flags,
+                     which are implementation dependent.</li>
+
+                  <li class="li">When there are conflicts, for example,  if an element is marked with
+                        <samp class="ph codeph">product="MyProd YourProd"</samp>, it will be flagged with a
+                     background color of red.</li>
+
+               </ul>
+</div>
+
+</div>
+<div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. DITAVAL file that overrides the default "include"
+action</span></div>
+<pre class="pre codeblock">&lt;val&gt;
+   &lt;prop action="exclude"/&gt;
+   &lt;prop action="include" att="audience" val="everybody"/&gt;
+   &lt;prop action="include" att="audience" val="novice"/&gt;
+   &lt;prop action="include" att="product" val="productA"/&gt;
+   &lt;prop action="include" att="product" val="productB"/&gt;
+&lt;/val&gt;</pre>
+
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This simple DITAVAL file performs the following actions:<ul class="ul">
+                  <li class="li">The first <code class="xmlelement">&lt;prop&gt;</code> element does not specify an attribute,
+                     which sets a default action of "exclude" for every prop value. This means that,
+                     by default, any property value not otherwise defined in this file evaluates to
+                     "exclude". Note that this same behavior can be limited to a single attribute;
+                     the following <code class="xmlelement">&lt;prop&gt;</code> element sets a default action of
+                     "exclude" for all properties specified on the <code class="xmlatt">@platform</code> attribute:
+                        <samp class="ph codeph">&lt;prop action="exclude" <span class="ph">att="platform"</span>/&gt;</samp></li>
+
+                  <li class="li">The second and third <code class="xmlelement">&lt;prop&gt;</code> elements set an action of
+                     "include" for two values on the <code class="xmlatt">@audience</code> attribute. All other
+                     values on the <code class="xmlatt">@audience</code> attribute still evaluate to
+                     "exclude".</li>
+
+                  <li class="li">The fourth and fifth <code class="xmlelement">&lt;prop&gt;</code> elements set an action of
+                     "include" for two values on the <code class="xmlatt">@product</code> attribute. All other
+                     values on the <code class="xmlatt">@product</code> attribute still evaluate to
+                     "exclude".</li>
+
+               </ul>
+</div>
+
+</div>
+
+   <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 3. DITAVAL with conditions for groups</span></div>
+            
+            <pre class="pre codeblock">&lt;val&gt;
+   &lt;prop action="exclude" att="product" val="appserver"/&gt;
+   &lt;prop action="include" att="product" val="mySERVER"/&gt;
+   &lt;prop action="include" att="database" val="dbFIRST"/&gt;
+   &lt;prop action="include" att="database" val="dbSECOND"/&gt;
+   &lt;prop action="exclude" att="database" val="newDB"/&gt;
+&lt;/val&gt;</pre>
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Assume that "database" and "appserver" are used as group names within the
+                  <code class="xmlatt">@product</code> attribute. In that case, the sample DITAVAL above
+               performs the following actions:<ul class="ul">
+                  <li class="li">The first <code class="xmlelement">&lt;prop&gt;</code> element excludes the value "appserver"
+                     when used within the <code class="xmlatt">@product</code> attribute. It also sets a default
+                     of "exclude" for values within any appserver() group inside of the
+                        <code class="xmlatt">@product</code> attribute.</li>
+
+                  <li class="li">The second <code class="xmlelement">&lt;prop&gt;</code> element sets "mySERVER" to include;
+                     this applies whether "mySERVER" appears alone in the <code class="xmlatt">@product</code>
+                     attribute (<samp class="ph codeph">product="mySERVER"</samp>) or inside of any group
+                        (<samp class="ph codeph">product="appserver(mySERVER)"</samp> or
+                        <samp class="ph codeph">product="otherGroup(mySERVER)"</samp>).</li>
+
+                  <li class="li">The third and fourth <code class="xmlelement">&lt;prop&gt;</code> elements set the database
+                     values "dbFIRST" and "dbSECOND" to include. If those values appear inside of a
+                     "database" group, they are explicitly set to "include". If they appear
+                     elsewhere in a conditional attribute (such as
+                        <samp class="ph codeph">product="dbFIRST"</samp> or <samp class="ph codeph">platform="dbSECOND"</samp>),
+                     this rule does not apply.</li>
+
+                  <li class="li">The final <code class="xmlelement">&lt;prop&gt;</code> element sets the database value
+                     "newDB" to exclude. If that value appears inside of a database group, it is
+                     explicitly set to "exclude". If it appears in any other group or attribute,
+                     this rule does not apply.</li>
+
+               </ul>
+</div>
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Remember that with groups, if all values inside of a single group evaluate to
+               "exclude", that is equivalent to an entire attribute evaluating to "exclude", which
+               results in the removal of the content. Using the above sample DITAVAL:<ul class="ul">
+                  <li class="li"><samp class="ph codeph">&lt;p product="appserver"&gt;</samp> is filtered out, because this
+                     value is excluded.</li>
+
+                  <li class="li"><samp class="ph codeph">&lt;p product="appserver(A B)"&gt;</samp> is filtered out, because
+                     there is no explicit rule for A or B, and values in the "appserver" group
+                     inside of <code class="xmlatt">@product</code> default to exclude.</li>
+
+                  <li class="li"><samp class="ph codeph">&lt;p product="appserver(A B mySERVER)"&gt;</samp> is included, because
+                        <samp class="ph codeph">product="mySERVER"</samp> evaluates to "include", which means the
+                     entire group evaluates to "include".</li>
+
+                  <li class="li"><samp class="ph codeph">&lt;p product="newDB"&gt;</samp> is included, because no rule in the
+                     DITAVAL applies, so the "newDB" token defaults to "include".</li>
+
+                  <li class="li"><samp class="ph codeph">&lt;p product="database(newDB)"&gt;</samp> is filtered out, because the
+                     token "newDB" is excluded when found in the database group.</li>
+
+                  <li class="li"><samp class="ph codeph">&lt;p product="database(dbFIRST dbSECOND newDB)"&gt;</samp> is
+                     included, because both "dbFIRST" and "dbSECOND" are included, so the group
+                     evaluates to include.</li>
+
+                  <li class="li"><samp class="ph codeph">&lt;p product="database(newDB) appserver(mySERVER)"&gt;</samp> is
+                     filtered out, because the token "newDB" is excluded when found in the database
+                     group. The entire "database" group on this paragraph evaluates to "exclude", so
+                     the element is excluded, regardless of how the "appserver" group
+                     evaluates.</li>
+
+               </ul>
+</div>
+
+            <div class="note note"><span class="notetitle">Note:</span> If two groups with the same name exist on different attributes, each group will
+               evaluate the same way. For example, rules for the database group in this sample would
+               evaluate the same whether the group is used within <code class="xmlatt">@product</code> or
+                  <code class="xmlatt">@platform</code>. See <a class="xref" href="../../archSpec/base/condproc.html" title="Conditional processing, also known as profiling, is the filtering or flagging of information based on processing-time criteria.">Conditional processing (profiling)</a>
+               for suggestions on how to handle similar groups on different attributes.</div>
+
+         </div>
+</div>
+
+      <div class="section" id="ditaval-val__attributes"><h2 class="title sectiontitle">Attributes</h2>
+         
+         <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This element does not define any attributes.</p>
+
+      </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">3.9 DITAVAL elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">3.9 DITAVAL elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/ditaval/ditaval-style-conflict.html" title="The style-conflict element declares behavior to be used when one or more flagging methods collide on a single content element.">3.9.2 style-conflict</a></div>
+</div>
+<div class="relinfo relconcepts"><strong>Related concepts</strong><br/>
+<div><a class="link" href="../../archSpec/base/filtering.html" title="At processing time, a conditional processing profile can be used to specify profiling attribute values that determine whether an element with those values is included or excluded.">2.4.3.2 Filtering</a></div>
+<div><a class="link" href="../../archSpec/base/flagging.html" title="Flagging is the application of text, images, or styling during rendering. This can highlight the fact that content applies to a specific audience or operating system, for example; it also can draw a reader's attention to content that has been marked as being revised.">2.4.3.3 Flagging</a></div>
+<div><a class="link" href="../../archSpec/base/examples-of-conditional-processing.html" title="This section provides examples that illustrate the ways that conditional processing attributes can be set and used.">2.4.3.5 Examples of conditional processing</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#ditaval-val">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

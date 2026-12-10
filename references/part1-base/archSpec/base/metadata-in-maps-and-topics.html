@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Metadata in maps and topics"/>
+<meta name="abstract" content="Topic metadata can be specified in a DITA map as well as in the topics that the map references. By default, metadata in the map supplements or overrides metadata that is specified at the topic level, unless the lockmeta attribute of the topicmeta element is set to &#34;no&#34;."/>
+<meta name="description" content="Topic metadata can be specified in a DITA map as well as in the topics that the map references. By default, metadata in the map supplements or overrides metadata that is specified at the topic level, unless the lockmeta attribute of the topicmeta element is set to &#34;no&#34;."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dita-metadata.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/architectural-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/cascading-in-a-ditamap.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="metadata-in-maps-and-topics"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Metadata in maps and topics</title>
+</head>
+<body id="metadata-in-maps-and-topics">
+
+<h1 class="title topictitle1">2.2.4.3 Metadata in maps and topics</h1>
+
+  <div class="body conbody"><p class="shortdesc">Topic metadata can be specified in a DITA map as well as in the topics that the map
+    references. By default, metadata in the map supplements or overrides metadata that is specified
+    at the topic level, unless the <code class="xmlatt">@lockmeta</code> attribute of the <code class="xmlelement">&lt;topicmeta&gt;</code> element is set to "no".</p>
+
+    <div class="section" id="metadata-in-maps-and-topics__where-specified"><h2 class="title sectiontitle"><span class="ph" id="metadata-in-maps-and-topics__1.2">Where metadata about topics can be specified</span></h2>
+      
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Information about topics can be specified as metadata on the map, as attributes on the
+          <code class="xmlelement">&lt;topicref&gt;</code> element, or as metadata attributes or elements in the
+        topic itself:<dl class="dl">
+          
+            <dt class="dt dlterm">DITA map: Metadata elements</dt>
+            <dd class="dd">
+              At the map level, properties can be set by using metadata elements. They can be set
+                for an individual topic, for a set of topics, or globally for the entire document.
+                The metadata elements are authored within a <code class="xmlelement">&lt;topicmeta&gt;</code>
+                element, which associates metadata with the parent element and its children. Because
+                the topics in a branch of the hierarchy typically have some common subjects or
+                properties, this is a convenient mechanism to define properties for a set of topics.
+                For example, the <code class="xmlelement">&lt;topicmeta&gt;</code> element in a
+                  <code class="xmlelement">&lt;relcolspec&gt;</code> can associate metadata with all the topics
+                that are referenced in the <code class="xmlelement">&lt;reltable&gt;</code> column.
+
+              <p class="p">A map can override or supplement everything about a topic except its primary title
+                and body content. All the metadata elements that are available in a topic also are
+                available in a map. In addition, a map <span class="ph">can</span> provide
+                alternate titles and a short description. The alternate titles can override their
+                  <span class="ph">equivalent titles</span> in the topic. The short
+                description in the map <dfn class="term RFC-2119">MAY</dfn> override the short
+                description in the topic if the <code class="xmlelement">&lt;topicref&gt;</code> element specifies
+                a <code class="xmlatt">@copy-to</code> attribute.</p>
+
+            </dd>
+
+          
+          
+            <dt class="dt dlterm">DITA map: Attributes of the <code class="xmlelement">&lt;topicref&gt;</code> element</dt>
+            <dd class="dd">At the map level, properties can be set as attributes of the
+                <code class="xmlelement">&lt;topicref&gt;</code> element. </dd>
+
+          
+          
+            <dt class="dt dlterm">DITA topic</dt>
+            <dd class="dd">Within a topic, authors can either set metadata attributes on the root element or
+              add metadata elements in the <code class="xmlelement">&lt;prolog&gt;</code> element.</dd>
+
+          
+        </dl>
+</div>
+
+    </div>
+
+    <div class="section" id="metadata-in-maps-and-topics__topic-map-intersection"><h2 class="title sectiontitle">How metadata set at both the map and topic level intersects</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In a topic, the metadata elements apply to the entire topic. In a map, they supplement or
+        override any metadata that is provided in the referenced topics. When the same metadata
+        element or attribute is specified in both a map and a topic, by default the value in the map
+        takes precedence; the assumption here is that the author of the map has more knowledge of
+        the reusing context than the author of the topic. The <code class="xmlatt">@lockmeta</code> attribute on
+        the <code class="xmlelement">&lt;topicmeta&gt;</code> element controls whether map-specified values
+        override values in the referenced topic.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;navtitle&gt;</code> element is an exception to the rule of how metadata
+        specified by the <code class="xmlelement">&lt;topicmeta&gt;</code> element cascades. The content of the
+          <code class="xmlelement">&lt;navtitle&gt;</code> element is used as a navigation title only if the
+          <code class="xmlatt">@locktitle</code> attribute of the parent <code class="xmlelement">&lt;topicref&gt;</code>
+        element is set to "yes".</p>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dita-metadata.html" title="Metadata can be applied in both DITA topics and DITA maps. Metadata that is assigned in DITA topics can be supplemented or overridden by metadata that is assigned in a DITA map; this design facilitates the reuse of DITA topics in different DITA maps and use-specific contexts.">2.2.4 DITA metadata</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/architectural-attributes.html" title="The architectural attributes specify the version of DITA that the content supports; they also identify the DITA domains, structural types, and specializations that are in use by the content.">2.2.4.2.3 Architectural attributes</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/cascading-in-a-ditamap.html" title="Certain map-level attributes cascade throughout a map, which facilitates attribute and metadata management. When attributes cascade, they apply to the elements that are children of the element where the attributes were specified. Cascading applies to a containment hierarchy, as opposed to a element-type hierarchy.">2.2.4.4 Cascading of metadata attributes in a DITA map</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#metadata-in-maps-and-topics">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

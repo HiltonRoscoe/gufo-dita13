@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="XML Schema: Coding requirements for constraint modules"/>
+<meta name="abstract" content="A structural constraint module defines the constraints for a map or topic element type. A domain constraint module defines the constraints for an element or attribute domain."/>
+<meta name="description" content="A structural constraint module defines the constraints for a map or topic element type. A domain constraint module defines the constraints for an element or attribute domain."/>
+<meta name="DC.subject" content="coding requirements, XSD, constraints, coding requirements, examples, integrating into document-type shells, domain constraint modules, file names, domain constraint modules, structural contraint modules, structural constraint modules"/>
+<meta name="keywords" content="coding requirements, XSD, constraints, coding requirements, examples, integrating into document-type shells, domain constraint modules, file names, domain constraint modules, structural contraint modules, structural constraint modules"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-attribute-domains.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/langRef-base.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="constraintsDomainDesignPattern-xsd"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>XML Schema: Coding requirements for constraint modules</title>
+</head>
+<body id="constraintsDomainDesignPattern-xsd">
+
+
+  <h1 class="title topictitle1">2.6.5.6 XML Schema: Coding requirements for constraint modules</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">A structural constraint module defines the constraints for a map or topic element type.
+    A domain constraint module defines the constraints for an element or attribute
+    domain.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">All vocabulary and constraint modules must document their
+          <code class="xmlatt">@domains</code> attribute contribution. The OASIS grammar files use a
+          <code class="xmlelement">&lt;dita:domainsModule&gt;</code> element to document the contribution; this
+        element is used consistently to make it easy to find values when creating a document type
+        shell. An XML comment or <code class="xmlelement">&lt;xs:appinfo&gt;</code> element can also be used.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><span class="ph">For each vocabulary module with a content model or attributes to be
+        constrained</span>, there <span class="ph">must</span> be <span class="ph">an</span>
+      <code class="xmlelement">&lt;xs:redefine&gt;</code> element that references the vocabulary module. Within the
+        <code class="xmlelement">&lt;xs:redefine&gt;</code> element, for each element type content model to be
+      constrained, an <code class="xmlelement">&lt;xs:group&gt;</code> element is needed with the name
+          <samp class="ph codeph"><span class="keyword varname">element</span>.content</samp>. Also within the
+        <code class="xmlelement">&lt;xs:redefine&gt;</code> element, for each attribute set to be constrained, an
+        <code class="xmlelement">&lt;xs:attributeGroup&gt;</code> element is needed with the name
+          <samp class="ph codeph"><span class="keyword varname">element</span>.attributes</samp>. The constrained model is defined
+      inside of the <code class="xmlelement">&lt;xs:group&gt;</code> or
+      <code class="xmlelement">&lt;xs:attributeGroup&gt;</code>.</p>
+
+    <div class="note note"><span class="notetitle">Note:</span> This means that when adding a constraint module to an existing document-type shell, you
+      must remove any <code class="xmlelement">&lt;xs:include&gt;</code> elements that refer to the XSD module to
+      which the redefine is applied. For example, to redefine groups defined in
+        <span class="ph filepath">commonElementsMod.xsd</span>, you must remove any
+        <code class="xmlelement">&lt;xs:include&gt;</code> reference to
+      <span class="ph filepath">commonElementsMod.xsd</span>.</div>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because the constraint module includes the module that it modifies, only one constraint
+      module can be used per vocabulary module (otherwise the module being constrained would be
+      included multiple times). If multiple constraint modules are needed for a single vocabulary
+      module, they must be combined into a single XSD module. For example, when combining existing
+      constraint modules for <code class="xmlelement">&lt;p&gt;</code> and <code class="xmlelement">&lt;div&gt;</code>, a single
+      module must be created that combines the <code class="xmlelement">&lt;xs:group&gt;</code> and
+        <code class="xmlelement">&lt;xs:attributeGroup&gt;</code> constraints from existing modules inside a single
+        <code class="xmlelement">&lt;xs:redefine&gt;</code> reference to
+      <span class="ph filepath">commonElementsMod.xsd</span>. </p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When constraining a list of elements provided by a domain, there must be a group <span class="ph">that lists the subset of domain elements in a constraints module</span>. The
+      group name <dfn class="term RFC-2119">SHOULD</dfn> be named
+        "<span class="keyword varname">qualifier</span><span class="keyword varname">domain</span>-c-<span class="keyword varname">tagname</span>" where
+        <span class="keyword varname">qualifier</span> is a description for the <span class="ph">constraint
+        module</span>, <span class="keyword varname">domain</span> is the name of the domain, map, or topic being
+      constrained, and <span class="keyword varname">tagname</span> is the name of the extension element being
+      restricted.</p>
+
+    <div class="example" id="constraintsDomainDesignPattern-xsd__example-structural-constraint"><h2 class="title sectiontitle">Example: Structural constraint module</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following code <span class="ph">fragment</span> shows how the
+          <code class="xmlelement">&lt;topic&gt;</code> element can be constrained to disallow the
+          <code class="xmlelement">&lt;body&gt;</code> element. This <code class="xmlelement">&lt;xs:redefine&gt;</code> element
+        is located in a constraint module that references the file <span class="ph filepath">topicMod.xsd</span>, which means that a document-type shell using this constraint
+        would reference this module <em class="ph i">instead of</em> referencing <span class="ph filepath">topicMod.xsd</span> (it would not reference both).</p>
+
+      <pre class="pre codeblock">&lt;xs:redefine schemaLocation="urn:oasis:names:tc:dita:xsd:topicMod.xsd:1.2"&gt;
+  &lt;xs:group name="topic.content"&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:group ref="title"/&gt;
+        &lt;xs:group ref="titlealts" minOccurs="0"/&gt;
+        &lt;xs:choice minOccurs="1" &gt;
+          &lt;xs:group ref="shortdesc" /&gt;
+          &lt;xs:group ref="abstract" /&gt;
+        &lt;/xs:choice&gt;
+        &lt;xs:group ref="prolog" minOccurs="0"/&gt;
+        <strong class="ph b">&lt;!--&lt;xs:group ref="body" minOccurs="0"/&gt;--&gt;</strong>
+        &lt;xs:group ref="related-links" minOccurs="0"/&gt;
+        &lt;xs:group ref="topic-info-types" minOccurs="0"
+          maxOccurs="unbounded"/&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:group&gt;
+&lt;/xs:redefine&gt;</pre>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For a more complete example, see <span class="ph filepath">strictTaskbodyConstraintMod.xsd</span>,
+        delivered with the DITA 1.3 grammar files.</p>
+
+    </div>
+
+    <div class="example" id="constraintsDomainDesignPattern-xsd__example-domain-constraint"><h2 class="title sectiontitle">Example: Domain constraint module</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following code <span class="ph">fragment</span> shows how the highlighting
+        domain can be constrained to limit the elements that are available in the domain to only
+          <code class="xmlelement">&lt;b&gt;</code> and <code class="xmlelement">&lt;i&gt;</code>.</p>
+
+      <pre class="pre codeblock">&lt;xs:group name="basicHighlight-c-ph"&gt;
+  &lt;xs:choice&gt;
+    &lt;xs:element ref="b"/&gt;
+    &lt;xs:element ref="i"/&gt;
+  &lt;/xs:choice&gt;
+&lt;/xs:group&gt;</pre>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/xsd-requirements.html" title="This section explains how to implement XML Schema (XSD) based document-type shells, specializations, and constraints.">2.6.5 XML Schema coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-attribute-domains.html" title="An attribute domain vocabulary module declares one new attribute specialized from either the props or base attribute.">2.6.5.5 XML Schema: Coding requirements for attribute domain modules</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/langRef-base.html" title="The language reference portion of the DITA specification contains a topic for each DITA element. The topic defines the element, its inheritance hierarchy, and provides examples of usage. This portion of the DITA specification also includes information about DITA attributes.">3 Language Reference: Base edition</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#constraintsDomainDesignPattern-xsd">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

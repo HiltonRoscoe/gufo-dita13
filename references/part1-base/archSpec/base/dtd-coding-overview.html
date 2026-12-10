@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DTD: Overview of coding requirements"/>
+<meta name="abstract" content="DITA coding practices for DTDs rely heavily on entities to implement specialization and constrraints. As such, an understanding of entities is critical when working with DTD document-type shells, vocabulary modules, or constraint modules."/>
+<meta name="description" content="DITA coding practices for DTDs rely heavily on entities to implement specialization and constrraints. As such, an understanding of entities is critical when working with DTD document-type shells, vocabulary modules, or constraint modules."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-doctype-shell.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="dtd-requirements-overview"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DTD: Overview of coding requirements</title>
+</head>
+<body id="dtd-requirements-overview">
+
+
+ <h1 class="title topictitle1">2.6.3.1 DTD: Overview of coding requirements</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">DITA coding practices for DTDs rely heavily on entities to implement specialization and
+  constrraints. As such, an understanding of entities is critical when working with DTD
+  document-type shells, vocabulary modules, or constraint modules.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Entities can be defined multiple times within a single document type, but only the first
+   definition is effective. How entities work shapes DTD coding practices. The following list
+   describes a few of the more important entities that are used in DITA DTDs:</p>
+
+  <dl class="dl">
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Elements defined as entities</dt>
+    <dd class="dd">In DITA DTDs, every element is defined as an entity. When elements are added to a content
+     model, they are added using the entity. This enables extension with domain specializations. For
+     example, the entity <samp class="ph codeph">%ph;</samp> usually just means "the ph element", but can be
+     (pre)defined in a document-type shell to mean "ph plus several elements from the highlighting
+     domain". Because the document-type shell places that entity definition before the usual
+     definition, every element that included <samp class="ph codeph">%ph;</samp> in its content model now includes
+      <code class="xmlelement">&lt;ph&gt;</code> plus every phrase specialization in the highlighting domain.</dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Content models defined as entities</dt>
+    <dd class="dd">Every element in a DITA DTD defines its content model using an entity. For example, rather
+     than directly setting what is allowed in <code class="xmlelement">&lt;ph&gt;</code>, that element sets its
+     content model to <samp class="ph codeph">%ph.content;</samp>; that entity defines the actual content model.
+     This is done to enable constraints; a constraint module can (pre)define the
+      <samp class="ph codeph">%ph.content;</samp> model to remove selected elements.</dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Attribute sets defined as entities</dt>
+    <dd class="dd">Every element in a DITA DTD defines its attribute using an entity. For example, rather than
+     directly defining attributes for <code class="xmlelement">&lt;ph&gt;</code>, that element sets its attributes
+     using the <samp class="ph codeph">%ph.attributes;</samp> entity; that entity defines the actual attributes.
+     As above, this is done to enable constraints; a constraint module can (pre)define the
+      <samp class="ph codeph">%ph.attributes;</samp> model to remove selected attributes.</dd>
+
+   
+  </dl>
+
+  <div class="note note"><span class="notetitle">Note:</span> When constructing a constraint module or document-type shell, new entities are usually
+   viewed as "redefinitions" because they redefine entities that already exist. However, these new
+   definitions only work because they are added to a document-type shell before the existing
+   definitions, which is why they are described here as (pre)definitions. Most topics about DITA
+   DTDs, including others in this specification, will describe these overrides as redefinitions to
+   ease understanding.</div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-doctype-shell.html" title="A DTD-based document-type shell is organized into sections; each section contains entity declarations that follow specific coding rules.">2.6.3.2 DTD: Coding requirements for document-type shells</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#dtd-requirements-overview">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="object"/>
+<meta name="abstract" content="The DITA object element corresponds to the HTML object element, and attribute semantics derive from their HTML definitions. For example, the type attribute differs from the type attribute on many other DITA elements."/>
+<meta name="description" content="The DITA object element corresponds to the HTML object element, and attribute semantics derive from their HTML definitions. For example, the type attribute differs from the type attribute on many other DITA elements."/>
+<meta name="DC.subject" content="objects, overview, elements, body, object"/>
+<meta name="keywords" content="objects, overview, elements, body, object"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/body-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/note.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/ol.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="object"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>object</title>
+</head>
+<body id="object">
+
+
+<h1 class="title topictitle1">3.2.2.25 <code class="xmlelement">&lt;object&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The DITA <code class="xmlelement">&lt;object&gt;</code> element corresponds to the
+            HTML <code class="xmlelement">&lt;object&gt;</code> element, and attribute semantics derive from their
+        HTML definitions. For example, the <code class="xmlatt">@type</code> attribute differs from the
+            <code class="xmlatt">@type</code> attribute on many other DITA elements.</p>
+
+<div class="section" id="object__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;object&gt;</code> element enables authors to include animated images, applets,
+                plug-ins, ActiveX controls, video clips, and other multimedia objects in a
+                topic.</p>
+</div>
+
+<div class="section" id="object__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbaseo.html#cmbaseo__object">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="object__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/object </p>
+</div>
+
+<div class="example" id="object__example"><h2 class="title sectiontitle">Example</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Output processors might need to modify data in order to enable compatible function
+                across various browsers, so these examples are only representative:</p>
+
+            <pre class="pre codeblock">&lt;p&gt;Cutting the keys from the system unit:&lt;/p&gt;
+&lt;object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+ codebase="http://download.macromedia.com/pub/shockwave/cabs/
+flash/swflash.cab#version=6,0,0,0"
+ data="cutkey370.swf"
+ type="application/x-shockwave-flash"
+ height="280"
+ width="370"
+ id="cutkey370"&gt;
+ &lt;desc&gt;A description of the task&lt;/desc&gt;
+ &lt;param name="movie" value="cutkey370.swf"/&gt;
+ &lt;param name="quality" value="high"/&gt;
+ &lt;param name="bgcolor" value="#FFFFFF"/&gt;
+&lt;/object&gt;
+</pre>
+
+            <pre class="pre codeblock">&lt;p&gt;What's EIM?&lt;/p&gt;
+&lt;object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+ codebase="http://download.macromedia.com/pub/shockwave/cabs/
+flash/swflash.cab#version=6,0,0,0"
+ data="eim.swf"
+ height="400"
+ width="500"
+ id="eim"&gt;
+ &lt;desc&gt;Some great, glorious info&lt;/desc&gt;
+ &lt;param name="movie" value="eim.swf"/&gt;
+ &lt;param name="quality" value="high"/&gt;
+ &lt;param name="bgcolor" value="#FFFFFF"/&gt;
+ &lt;param name="pluginspace"
+ value="http://www.macromedia.com/go/getflashplayer"/&gt;
+&lt;/object&gt;</pre>
+
+            <div class="fig fignone" id="object__fig_o2l_bfb_4k"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Object with reference to video using key reference on the
+                        <code class="xmlelement">&lt;param&gt;</code> elements</span></div>
+                
+                <pre class="pre codeblock">&lt;object
+  id="E5123_026.mp4"
+  width="300"
+  height="300"&gt;
+  &lt;param name="poster"
+     <strong class="ph b">keyref="E5123_026_poster"</strong>
+  /&gt;
+  &lt;param name="source"
+     <strong class="ph b">keyref="E5123_026_video"</strong>
+  /&gt;
+&lt;/object&gt;</pre>
+
+                <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Where the keys could
+                    be:<pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- ... --&gt;
+  &lt;keydef keys="E5123_026_poster"
+      href="../images/E5123_026_poster.png"
+      type="video/mp4"
+  /&gt;
+  &lt;keydef keys="E5123_026_video"
+      href="../media/E5123_026_poster.mp4"
+      type="video/mp4"
+  /&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+</div>
+
+            </div>
+
+            <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. Object with indirect reference to a flash file and fallback
+                        <code class="xmlatt">@data</code> value</span></div>
+                
+                <pre class="pre codeblock">&lt;object 
+ <strong class="ph b">classidkeyref="video_classid"</strong>
+ <strong class="ph b">codebasekeyref="video_codebase"</strong>
+ <strong class="ph b">datakeyref="cutkey370"</strong>
+ height="280"
+ width="370"
+ id="cutkey370"&gt;
+ &lt;desc&gt;A description of the task&lt;/desc&gt;
+ &lt;param name="movie" <strong class="ph b">keyref="cutkey370"</strong>/&gt;
+ &lt;param name="quality" value="high"/&gt;
+ &lt;param name="bgcolor" value="#FFFFFF"/&gt;
+&lt;/object&gt;</pre>
+
+                <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Where the key could
+                    be:<pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- ... --&gt;
+  &lt;!-- NOTE: Using @scope="external" because
+       the class ID is a URI that is not intended to
+       be directly resolved.
+    --&gt;
+  &lt;keydef keys="video_classid"
+    href="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+    scope="external"
+  /&gt;
+  &lt;!-- NOTE: Using @scope="external" to avoid systems trying to
+             download this file when they don't need to.
+    --&gt;
+  &lt;keydef keys="video_codebase"
+    href="http://download.macromedia.com/pub/shockwave/cabs/
+flash/swflash.cab#version=6,0,0,0"
+    format="shockwave"
+    scope="external"
+  /&gt;
+  &lt;!-- Using @scope="external" here because the referenced URL
+       is not intended to be resolved in isolation but relative
+       to the codebase URI.
+    --&gt;
+  &lt;keydef keys="cutkey370"
+      href="cutkey370.swf"
+      type="application/x-shockwave-flash"
+      scope="external"
+  /&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+</div>
+
+            </div>
+
+        </div>
+
+<div class="section" id="object__attributes"><h2 class="title sectiontitle">Attributes</h2>
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, and the
+                attributes defined below.</p>
+
+   <dl class="dl">
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@archive</code></dt>
+                    <dd class="dd">Specifies a space-separated list of URIs indicating resources needed by the
+                        object. These resources <span class="ph">might</span> include those
+                        URIs specified by the <code class="xmlatt">@classid</code> and <code class="xmlatt">@data</code>
+                        attributes. Preloading these resources usually results in faster loadtimes
+                        for objects. The URIs in the list should be relative to the URI specified in
+                        the <code class="xmlatt">@codebase</code> attribute.
+                        </dd>
+
+                
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@archivekeyrefs</code></dt>
+     <dd class="dd">Key references to one or more archives, as for <code class="xmlatt">@archive</code>. The value is a
+                        space-separated list of key names. Each resolvable key reference is treated
+                        as a URI as though it had been specified on the <code class="xmlatt">@archive</code>
+                        attribute. When specified, and at least one key name is resolvable, the
+                        key-provided archive list is used. If <code class="xmlatt">@archive</code> is specified,
+                        it is used as a fallback when no key names can be resolved to a URI.
+                        </dd>
+
+    
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@classid</code></dt>
+                    <dd class="dd">Contains a URI that specifies the location of an object's
+                        implementation. It can be used together with the <code class="xmlatt">@data</code>
+                        attribute which is specified relative to the value of the
+                            <code class="xmlatt">@codebase</code> attribute.
+                        </dd>
+
+                
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@classidkeyref</code></dt>
+     <dd class="dd">Key reference to the URI that specifies the location of an object's implementation, as for
+                            <code class="xmlatt">@classid</code>. When specified, and the key is resolvable, the
+                        key-provided class ID URI is used. If <code class="xmlatt">@classid</code> is specified,
+                        it is used as a fallback when the key cannot be resolved to a URI.
+                        </dd>
+
+    
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@codebase</code></dt>
+                    <dd class="dd">Specifies the base URI used for resolving the relative URI values given for
+                            <code class="xmlatt">@classid</code>, <code class="xmlatt">@data</code>, and
+                            <code class="xmlatt">@archive</code> attributes. If <code class="xmlatt">@codebase</code> is not
+                        set, the default is the base URI of the current element.
+                        </dd>
+
+                
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@codebasekeyref</code></dt>
+     <dd class="dd">Key reference to the base URI used for resolving other attributes, as for
+                            <code class="xmlatt">@codebase</code>. When specified, and the key is resolvable,
+                        the key-provided code base URI is used. If <code class="xmlatt">@codebase</code> is
+                        specified, it is used as a fallback if the key cannot be resolved to a URI.
+                        If no URI results from processing <code class="xmlatt">@codebasekeyref</code> and
+                            <code class="xmlatt">@codebase</code> is not specified, the default is the base URL
+                        of the current element.
+                        </dd>
+
+    
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@data</code></dt>
+                    <dd class="dd">Contains a reference to the location of an object's data. If this
+                        attribute is a relative URL, it is specified relative to the value of the
+                            <code class="xmlatt">@codebase</code> attribute. If this attribute is set, the
+                            <code class="xmlatt">@type</code> attribute should also be set.
+                        </dd>
+
+                
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@datakeyref</code></dt>
+     <dd class="dd">Key reference to the location of an object's data, as for <code class="xmlatt">@data</code>. When
+                        specified and the key is resolvable, the key-provided URI is used. A key
+                        that has no associated resource, only link text, is considered to be
+                        unresolved for the purpose of the <code class="xmlatt">@datakeyref</code> attribute. If
+                            <code class="xmlatt">@data</code> is specified, it is used as a fallback when the
+                        key cannot be resolved to a resource.
+                        </dd>
+
+    
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@declare</code></dt>
+                    <dd class="dd">When this attribute is set to "declare", the current object definition is a
+                        declaration only. The object must be instantiated by a later nested object
+                        definition referring to this declaration. The only allowable value is
+                        "declare".</dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@type</code></dt>
+                    <dd class="dd">Indicates the content type (MIME type) for the data specified by the
+                            <code class="xmlatt">@data</code>
+                        <span class="ph">or <code class="xmlatt">@datakeyref</code>
+                        </span> attribute. This attribute should be set when the <code class="xmlatt">@data</code>
+                        attribute is set to avoid loading unsupported content types. Note that this
+                        differs from the <code class="xmlatt">@type</code> attribute on many other DITA elements
+                        (it specifies a MIME type rather than a content type). <span class="ph">If <code class="xmlatt">@type</code> is not specified,
+                            the effective type value for the key named by the
+                                <code class="xmlatt">@datakeyref</code> attribute is used as the this
+                            attribute's value.</span></dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@standby</code></dt>
+                    <dd class="dd">Contains a message to be displayed while an object is loading.
+                        </dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@height</code></dt>
+                    <dd class="dd">Indicates the vertical dimension for the resulting object display. If
+                        necessary, the object is scaled to the specified size. <span class="ph">The
+                                        value of this attribute is a real number (expressed in
+                                        decimal notation) optionally followed by a unit of measure
+                                        from the set of pc, pt, px, in, cm, mm, em (picas, points,
+                                        pixels, inches, centimeters, millimeters, and ems
+                                        respectively). The default unit is px (pixels). Possible
+                                        values include: "5", "5in", and "10.5cm".</span> If a height value is specified and no width value is specified, the width
+                        will be scaled by the same factor as the height. <span class="ph">If both a height value and width
+                                        value are specified, implementations <dfn class="term RFC-2119">MAY</dfn> ignore one of the
+                                        two values when they are unable to scale to each direction
+                                        using different factors.</span>
+                        </dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@width</code></dt>
+                    <dd class="dd">Indicates the horizontal dimension for the resulting object display. If
+                        necessary, the object is scaled to the specified size. <span class="ph">The
+                                        value of this attribute is a real number (expressed in
+                                        decimal notation) optionally followed by a unit of measure
+                                        from the set of pc, pt, px, in, cm, mm, em (picas, points,
+                                        pixels, inches, centimeters, millimeters, and ems
+                                        respectively). The default unit is px (pixels). Possible
+                                        values include: "5", "5in", and "10.5cm".</span> If a width value is specified and no height value is specified, the
+                        height will be scaled by the same factor as the width. <span class="ph">If both a height value and width
+                                        value are specified, implementations <dfn class="term RFC-2119">MAY</dfn> ignore one of the
+                                        two values when they are unable to scale to each direction
+                                        using different factors.</span>
+                        </dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@usemap</code></dt>
+                    <dd class="dd">Indicates that a client-side image map is to be used. An image map specifies
+                        active geometric regions of an included object and assigns a link to each
+                        region. When a link is selected, a document <span class="ph">might</span> be retrieved or a program <span class="ph">might</span> run on the server.
+                        </dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@name</code></dt>
+                    <dd class="dd">Defines a unique name for the object.
+                        </dd>
+
+                
+   </dl>
+
+            <dl class="dl">
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@tabindex</code></dt>
+                    <dd class="dd">Position the object in tabbing order.
+                        </dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@longdescref</code>
+                        <span class="ph">(DEPRECATED)</span>
+                    </dt>
+                    <dd class="dd">A reference to a textual description of the graphic or object. This
+                        attribute supports creating accessible content. See <a class="xref" href="../attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">The href attribute</a> for detailed information on
+                        supported values and processing implications. <span class="ph">For examples of how this
+                            attribute is used in output, see this topic on <a class="xref" href="http://www.w3.org/TR/WCAG10-HTML-TECHS/#long-descriptions" target="_blank">long descriptions</a>.</span> NOTE: This attribute
+                        is deprecated in favor of the <a class="xref" href="longdescref.html" title="The longdescref element supports a reference to a text description of the graphic or object. This element replaces the deprecated longdescref attribute on image and object elements.">longdescref</a> subelement to
+                        this element.
+                        </dd>
+
+                
+            </dl>
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/body-elements.html" title="The body elements support the most common types of content authoring for topics: paragraphs, lists, phrases, figures, and other common types of exhibits in a document.">3.2.2 Body elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/note.html" title="A note element contains information that expands on or calls attention to a particular point. This information is typically differentiated from the main text.">3.2.2.24 note</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/ol.html" title="The ol element includes a list of items sorted by sequence or order of importance.">3.2.2.26 ol</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#object">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

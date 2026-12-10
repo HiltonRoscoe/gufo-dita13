@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Processing key references for navigation links and images"/>
+<meta name="abstract" content="Keys can be used to create or redirect links and cross references. Keys also can be used to address resources such as images or videos. This topic explains how to evaluate key references on links and cross references to determine a link target."/>
+<meta name="description" content="Keys can be used to create or redirect links and cross references. Keys also can be used to address resources such as images or videos. This topic explains how to evaluate key references on links and cross references to determine a link target."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/processing-key-references-general.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/processing-keyref-on-topicref.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="processing_key_references"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Processing key references for navigation links and images</title>
+</head>
+<body id="processing_key_references">
+
+
+    <h1 class="title topictitle1">2.3.4.7 <span class="ph">Processing key references for navigation links and images</span></h1>
+
+    
+    <div class="body conbody"><p class="shortdesc">Keys can be used to create or redirect links and cross references. Keys also can be
+        used to address resources such as images or videos. This topic explains how to evaluate key
+        references on links and cross references to determine a link target. </p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a key definition is bound to a resource that is addressed by the
+                <code class="xmlatt">@href</code> or <code class="xmlatt">@keyref</code> attributes, and does not specify
+            "none" for the <code class="xmlatt">@linking</code> attribute, all references to that key definition
+            become links to the bound resource. When a key definition is not bound to a resource or
+            specifies "none" for the <code class="xmlatt">@linking</code> attribute, references to that key
+            definition do not become links.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a key definition has no <code class="xmlatt">@href</code> value and no <code class="xmlatt">@keyref</code>
+            value, references to that key will not result in a link, even if they do contain an
+                <code class="xmlatt">@href</code> attribute of their own. If the key definition also does not
+            contain a <code class="xmlelement">&lt;topicmeta&gt;</code> subelement, empty elements that refer to
+            the key (such as <samp class="ph codeph">&lt;link keyref="a"/&gt;</samp> or <samp class="ph codeph">&lt;xref keyref="a"
+                href="fallback.dita"/&gt;</samp>) are <span class="ph">ignored</span>.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;object&gt;</code> element has additional key-referencing attributes
+                (<code class="xmlatt">@archivekeyrefs</code>, <code class="xmlatt">@classidkeyref</code>,
+                <code class="xmlatt">@codebasekeyref</code>, and <code class="xmlatt">@datakeyref</code>). Key names in
+            these attributes are resolved using the same processing that is described for the normal
+                <code class="xmlatt">@keyref</code> attribute.</p>
+
+        
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/processing-key-references-general.html" title="Key references can resolve as links, as text, or as both. Within a map, they also can be used to create or supplement information on a topic reference. This topic covers information that is common to all key processing, regardless of how the key is used.">2.3.4.6 Processing key references</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/processing-keyref-on-topicref.html" title="While topicref elements are used to define keys, they also can reference keys that are defined elsewhere. This topic explains how to evaluate key references on topicref elements and its specializations.">2.3.4.8 Processing key references on topicref elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#processing_key_references">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Key scopes and omnibus publications"/>
+<meta name="abstract" content="Key scopes enable you to create omnibus publications that include multiple submaps that define the same key names for common items, such as product names or common topic clusters."/>
+<meta name="description" content="Key scopes enable you to create omnibus publications that include multiple submaps that define the same key names for common items, such as product names or common topic clusters."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-conref-redirection.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-scope-defining-precedence.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_bgq_np2_mp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Key scopes and omnibus publications</title>
+</head>
+<body id="concept_bgq_np2_mp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.13 Example: Key scopes and omnibus publications</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Key scopes enable you to create omnibus publications that include multiple submaps that
+    define the same <span class="ph">key names for common items, such as product names or common
+      topic clusters.</span></p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this scenario, a training organization wants to produce a deliverable that includes all of
+   their training course materials. Each course manual uses common keys for standard parts of the
+   course materials, including "prerequisites," "overview", "assessment", and "summary.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">An information architect creates a root map that contains the following markup:</p>
+
+  <pre class="pre codeblock">&lt;map xml:lang="en"&gt;
+  &lt;title&gt;Training courses&lt;/title&gt;
+  &lt;mapref href="course-1.ditamap"/&gt;
+  &lt;mapref href="course-2.ditamap"/&gt;
+  &lt;mapref href="course-3.ditamap"/&gt;
+  &lt;topicref href="omnibus-summary.dita"/&gt;
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each of the submaps contain <code class="xmlelement">&lt;topicref&gt;</code> elements that <span class="ph">refer to</span> resources using the <code class="xmlatt">@keyref</code> attribute. Each submap uses
+      common keys for standard parts of the course materials, including "prerequisites," "overview",
+      "assessment", and "summary", and their key definitions <span class="ph">bind</span> the
+      key names to course-specific resources. For example:</p>
+
+  <pre class="pre codeblock">&lt;map xml:lang="en"&gt;
+  &lt;title&gt;Training course #1&lt;/title&gt;
+  &lt;mapref href="course-1/key-definitions.ditamap"/&gt;
+  &lt;topicref keyref="prerequisites"/&gt;
+  &lt;topicref keyref="overview"/&gt;
+  &lt;topicref keyref="assessment"/&gt;
+  &lt;topicref keyref="summary"/&gt;
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Without using key scopes, the effective key definitions for the common keys resolve to those
+   found in <span class="ph filepath">course-1.ditamap</span>. This is not the desired outcome. By adding key
+   scopes to the submaps, however, the information architect can ensure that the key references in
+   the submaps resolve to the course-specific key definitions.</p>
+
+  <pre class="pre codeblock">&lt;map xml:lang="en"&gt;
+  &lt;title&gt;Training courses&lt;/title&gt;
+  &lt;mapref href="course-1.ditamap" <strong class="ph b">keyscope="course-1"</strong>/&gt;
+  &lt;mapref href="course-2.ditamap" <strong class="ph b">keyscope="course-2"</strong>/&gt;
+  &lt;mapref href="course-3.ditamap" <strong class="ph b">keyscope="course-3"</strong>/&gt;
+  &lt;topicref href="omnibus-summary.dita"/&gt;
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The information architect does <strong class="ph b">not</strong> set <samp class="ph codeph">keys="summary"</samp> on the
+        <code class="xmlelement">&lt;topicref&gt;</code> element in the root map. Doing so would mean that all key
+      references to "summary" in the submaps would resolve to
+        <span class="ph filepath">omnibus-summary.dita</span>, rather than the course-specific summary topics.
+      This is because key definitions located in parent scopes override those located in child
+      scopes.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-keys-conref-redirection.html" title="The conkeyref attribute enables authors to share DITA topics that reuse content. It also enables map authors to specify different key definitions for common keys.">2.3.4.10.12 Example: conref redirection</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-keys-scope-defining-precedence.html" title="For purposes of key definition precedence, the scope-qualified key definitions from a child scope are considered to occur at the location of the scope-defining element within the parent scope.">2.3.4.10.14 Example: How key scopes affect key precedence</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_bgq_np2_mp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

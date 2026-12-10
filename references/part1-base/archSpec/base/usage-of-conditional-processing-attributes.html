@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Conditional processing values and groups"/>
+<meta name="abstract" content="Conditional processing attributes classify elements with metadata. The metadata is specified using space-delimited string values or grouped values."/>
+<meta name="description" content="Conditional processing attributes classify elements with metadata. The metadata is specified using space-delimited string values or grouped values."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/condproc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/condproc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/metadataAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ditaval-elements.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="usage-of-conditional-processing-attributes"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Conditional processing values and groups</title>
+</head>
+<body id="usage-of-conditional-processing-attributes">
+
+
+  <h1 class="title topictitle1">2.4.3.1 Conditional processing values and groups</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Conditional processing attributes classify elements with metadata. The metadata is
+    specified using space-delimited string values <span class="ph">or grouped
+      values.</span></p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the string values within <code class="xmlatt">@product</code> in <samp class="ph codeph">&lt;p
+        product="basic deluxe"&gt;</samp> indicate that the paragraph applies to the “basic” product
+      and to the “deluxe” product. </p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Groups organize classification metadata into subcategories. <span class="ph">This is
+intended to support situations where a predefined metadata attribute applies to multiple specialized
+subcategories. <span class="ph">For example, the <code class="xmlatt">@product</code> attribute can be
+used to classify an element based on both related databases and related application servers. Using
+groups for these subcategories allows each category to be processed independently; when filter
+conditions exclude all applicable databases within a group, the element can be safely excluded,
+regardless of any other <code class="xmlatt">@product</code> conditions.</span></span></p>
+
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Groups can be used within <code class="xmlatt">@audience</code>, <code class="xmlatt">@product</code>,
+<code class="xmlatt">@platform</code>, or <code class="xmlatt">@otherprops</code>. The following rules apply:</p>
+
+    <ul class="ul">
+      <li class="li">Groups consist of a name immediately followed by a parenthetical group of one or more
+        space-delimited string values. For example, <samp class="ph codeph">"groupName(valueOne
+        valueTwo)"</samp>.</li>
+
+      <li class="li">Groups cannot be nested.</li>
+
+      <li class="li">If two groups with the same name are found in a single attribute, they should be treated
+        as if all values are specified in the same group. The following values for the
+          <code class="xmlatt">@otherprops</code> attribute are
+        equivalent:<pre class="pre codeblock">otherprops="groupA(a b) groupA(c) groupZ(APPNAME)"
+otherprops="groupA(a b c) groupZ(APPNAME)"</pre>
+</li>
+
+      <li class="li">If both grouped values and ungrouped values are found in a single attribute, the ungrouped
+        values belong to an implicit group; the name of that group matches the name of the
+        attribute. Therefore, the following values for the <code class="xmlatt">@product</code> attribute are
+        equivalent:
+        <pre class="pre codeblock">product="a database(dbA dbB) b appserver(mySERVER) c"
+product="product(a b c) database(dbA dbB) appserver(mySERVER)"</pre>
+</li>
+
+    </ul>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Setting a conditional processing attribute to an empty value,
+      such as <samp class="ph codeph">product=""</samp>, is equivalent to omitting that attribute from the
+      element. An empty group within an attribute is equivalent to omitting that group from the
+      attribute. For example, <samp class="ph codeph">&lt;ph product="database() A"&gt;</samp> is equivalent to
+        <samp class="ph codeph">&lt;ph product="A"&gt;</samp>. Combining both rules into one example, <samp class="ph codeph">&lt;ph
+        product="operatingSystem()"&gt;</samp> is equivalent to <samp class="ph codeph">&lt;ph&gt;</samp>.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If two groups with the same name exist on different attributes,
+      a rule specified for that group will evaluate the same way on each attribute. For example, if
+      the group "sampleGroup" is specified within both <code class="xmlatt">@platform</code> and
+        <code class="xmlatt">@otherprops</code>, a DITAVAL rule for <samp class="ph codeph">sampleGroup="value"</samp> will
+      evaluate the same in each attribute.
+      
+      If there is a need to distinguish between similarly named groups on different attributes, the
+      best practice is to use more specific group names such as platformGroupname and
+      productGroupname. Alternatively, DITAVAL rules can be specified based on the attribute name
+      rather than the group name.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">If the same group name is used in different attributes, a
+      complex scenario could be created where different defaults are specified for different
+      attributes, with no rule set for a group or individual value. In this case a value might end
+      up evaluating differently in the different attributes. For example, a DITAVAL can set a
+      default of "exclude" for <code class="xmlatt">@platform</code> and a default of "flag" for
+        <code class="xmlatt">@product</code>. If no rules are specified for group <samp class="ph codeph">oddgroup()</samp>,
+      or for the value <samp class="ph codeph">oddgroup="edgecase"</samp>, the attribute
+        <samp class="ph codeph">platform="oddgroup(edgecase)"</samp> will evaluate to "exclude" while
+        <samp class="ph codeph">product="oddgroup(edgecase)"</samp> will resolve to "flag". See <a class="xref" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">DITAVAL elements</a> for information on how to change
+      default behaviors in DITAVAL provile.</p>
+
+    <div class="note note"><span class="notetitle">Note:</span> While the grouped values  reuse the generalized attribute syntax found in <a class="xref" href="generalization-attributes.html#attributegeneralize" title="DITA provides a syntax to generalize attributes that have been specialized from the props or base attribute. Specialization-aware processors SHOULD process both the specialized and generalized forms of an attribute as equivalent in their values.">Attribute generalization</a>, the
+        <code class="xmlatt">@audience</code>, <code class="xmlatt">@product</code>, <code class="xmlatt">@platform</code>, and
+        <code class="xmlatt">@otherprops</code> attributes cannot be specialized or generalized.</div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/condproc.html" title="Conditional processing, also known as profiling, is the filtering or flagging of information based on processing-time criteria.">2.4.3 Conditional processing (profiling)</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/condproc.html" title="Conditional processing, also known as profiling, is the filtering or flagging of information based on processing-time criteria.">2.4.3 Conditional processing (profiling)</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/filtering.html" title="At processing time, a conditional processing profile can be used to specify profiling attribute values that determine whether an element with those values is included or excluded.">2.4.3.2 Filtering</a></div>
+</div>
+<div class="relinfo relref"><strong>Related reference</strong><br/>
+<div><a class="link" href="../../langRef/attributes/metadataAttributes.html" title="The metadata attribute group includes common metadata attributes, several of which support conditional processing (filtering and flagging) or the creation of new attribute domain specializations.">3.10.1.2 Metadata attribute group</a></div>
+<div><a class="link" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">3.9 DITAVAL elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#usage-of-conditional-processing-attributes">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

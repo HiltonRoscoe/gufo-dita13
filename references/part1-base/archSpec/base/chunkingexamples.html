@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Chunking examples"/>
+<meta name="abstract" content="The following examples cover many common chunking scenarios, such as splitting one document into many rendered objects or merging many documents into one rendered object."/>
+<meta name="description" content="The following examples cover many common chunking scenarios, such as splitting one document into many rendered objects or merging many documents into one rendered object."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/chunking.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/chunkingdetails.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/translation.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="chunkingexamples"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Chunking examples</title>
+</head>
+<body id="chunkingexamples">
+
+
+   <h1 class="title topictitle1">2.4.5.2 Chunking examples</h1>
+
+   
+   <div class="body conbody"><p class="shortdesc">The following examples cover many common chunking scenarios, such as splitting one
+      document into many rendered objects or merging many documents into one rendered
+      object.</p>
+
+      <div class="example" id="chunkingexamples__example">
+         <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the examples below, an extension of ".xxxx" is used in place of the actual extensions
+            that will vary by output format. For example, when the output format is HTML, the
+            extension <span class="ph">might</span> actually be ".html", but this is not
+            required.</p>
+
+         <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The examples below assume the existence of the following files:<ul class="ul" id="chunkingexamples__ul_51f70fb1-03f5-460c-8990-6614b124ecc2">
+               <li class="li"><span class="ph filepath">parent1.dita</span>, <span class="ph filepath">parent2.dita</span>, etc., each
+                  containing a single topic with id P1, P2, etc.</li>
+
+               <li class="li"><span class="ph filepath">child1.dita</span>, <span class="ph filepath">child2.dita</span>, etc., each
+                  containing a single topic with id C1, C2, etc.</li>
+
+               <li class="li"><span class="ph filepath">grandchild1.dita</span>, <span class="ph filepath">grandchild2.dita</span>,
+                  etc., each containing a single topic with id GC1, GC2, etc.</li>
+
+               <li class="li"><span class="ph filepath">nested1.dita</span>, <span class="ph filepath">nested2.dita</span>, etc., each
+                  containing two topics: parent topics with id N1, N2, etc., and child topics with
+                  ids N1a, N2a, etc.</li>
+
+               <li class="li"><span class="ph filepath">ditabase.dita</span>, with the following
+                  contents:<pre class="pre codeblock">&lt;dita xml:lang="en-us"&gt;
+  &lt;topic id="X"&gt;
+    &lt;title&gt;Topic X&lt;/title&gt;&lt;body&gt;&lt;p&gt;content&lt;/p&gt;&lt;/body&gt;
+  &lt;/topic&gt;
+  &lt;topic id="Y"&gt;
+    &lt;title&gt;Topic Y&lt;/title&gt;&lt;body&gt;&lt;p&gt;content&lt;/p&gt;&lt;/body&gt;
+    &lt;topic id="Y1"&gt;
+      &lt;title&gt;Topic Y1&lt;/title&gt;&lt;body&gt;&lt;p&gt;content&lt;/p&gt;&lt;/body&gt;
+      &lt;topic id="Y1a"&gt;
+       &lt;title&gt;Topic Y1a&lt;/title&gt;&lt;body&gt;&lt;p&gt;content&lt;/p&gt;&lt;/body&gt;
+      &lt;/topic&gt;
+    &lt;/topic&gt;
+    &lt;topic id="Y2"&gt;
+      &lt;title&gt;Topic Y2&lt;/title&gt;&lt;body&gt;&lt;p&gt;content&lt;/p&gt;&lt;/body&gt;
+    &lt;/topic&gt;
+  &lt;/topic&gt;
+  &lt;topic id="Z"&gt;
+    &lt;title&gt;Topic Z&lt;/title&gt;&lt;body&gt;&lt;p&gt;content&lt;/p&gt;&lt;/body&gt;
+    &lt;topic id="Z1"&gt;
+      &lt;title&gt;Topic Z1&lt;/title&gt;&lt;body&gt;&lt;p&gt;content&lt;/p&gt;&lt;/body&gt;
+    &lt;/topic&gt;
+  &lt;/topic&gt;
+&lt;/dita&gt;</pre>
+</li>
+
+            </ul>
+</div>
+
+         <ol class="ol" id="chunkingexamples__ol_ecc1e554-0573-4210-be1d-610940157305">
+            <li class="li" id="chunkingexamples__singlechunk">The following map causes the entire map to generate a single output
+               chunk.<pre class="pre codeblock">&lt;map chunk="to-content"&gt; 
+   &lt;topicref href="parent1.dita"&gt; 
+      &lt;topicref href="child1.dita"/&gt; 
+      &lt;topicref href="child2.dita"/&gt; 
+   &lt;/topicref&gt; 
+&lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__multiplechunks">The following map will generate a separate chunk for every topic
+               in every document referenced by the map. In this case, it will result in the topics
+                  <span class="ph filepath">P1.xxxx</span>, <span class="ph filepath">N1.xxxx</span>, and
+                  <span class="ph filepath">N1a.xxxx</span>.<pre class="pre codeblock">&lt;map chunk="by-topic"&gt; 
+   &lt;topicref href="parent1.dita"&gt; 
+      &lt;topicref href="nested1.dita"/&gt; 
+   &lt;/topicref&gt; 
+&lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__twochunks">The following map will generate two chunks:
+                  <span class="ph filepath">parent1.xxxx</span> will contain only topic P1, while
+                  <span class="ph filepath">child1.xxxx</span> will contain topic C1, with topics GC1 and GC2
+               nested within
+               C1.<pre class="pre codeblock">&lt;map&gt; 
+   &lt;topicref href="parent1.dita"&gt; 
+      &lt;topicref href="child1.dita" chunk="to-content"&gt; 
+        &lt;topicref href="grandchild1.dita"/&gt;
+        &lt;topicref href="grandchild2.dita"/&gt;
+      &lt;/topicref&gt;
+   &lt;/topicref&gt; 
+&lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__selectingtopics">The following map breaks down portions of
+                  <span class="ph filepath">ditabase.dita</span> into three chunks. The first chunk
+                  <span class="ph filepath">Y.xxxx</span> will contain only the single topic Y. The second chunk
+                  <span class="ph filepath">Y1.xxxx</span> will contain the topic Y1 along with its child Y1a.
+               The final chunk <span class="ph filepath">Y2.xxxx</span> will contain only the topic Y2. For
+               navigation purposes, the chunks for Y1 and Y2 are still nested within the chunk for
+               Y.<pre class="pre codeblock">&lt;map&gt;
+  &lt;topicref href="ditabase.dita#Y" copy-to="Y.dita"
+            chunk="to-content select-topic"&gt;
+    &lt;topicref href="ditabase.dita#Y1" copy-to="Y1.dita"
+              chunk="to-content select-branch"/&gt;
+    &lt;topicref href="ditabase.dita#Y2" copy-to="Y2.dita"
+              chunk="to-content select-topic"/&gt;
+  &lt;/topicref&gt;
+&lt;/map&gt;</pre>
+</li>
+
+            <li class="li" id="chunkingexamples__singleparent">The following map will produce a single output chunk named
+                  <span class="ph filepath">parent1.xxxx</span>, containing topic P1, with topic Y1 nested
+               within P1, but without topic
+               Y1a.<pre class="pre codeblock">&lt;map chunk="by-document"&gt; 
+   &lt;topicref href="parent1.dita" chunk="to-content"&gt; 
+      &lt;topicref href="ditabase.dita#Y1" 
+         chunk="select-topic"/&gt; 
+   &lt;/topicref&gt; 
+&lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__li_ip4_wry_qn">The following map will produce a single output chunk,
+                  <span class="ph filepath">parent1.xxxx</span>, containing topic P1, topic Y1 nested within P1,
+               and topic Y1a nested within
+               Y1.<pre class="pre codeblock">&lt;map chunk="by-document"&gt; 
+   &lt;topicref href="parent1.dita" chunk="to-content"&gt; 
+      &lt;topicref href="ditabase.dita#Y1" 
+         chunk="select-branch"/&gt; 
+   &lt;/topicref&gt; 
+&lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__li_erk_xry_qn">The following map will produce a single output chunk,
+                  <span class="ph filepath">P1.xxxx</span>. The topic P1 will be the root topic, and topics X,
+               Y, and Z (together with their descendents) will be nested within topic
+               P1.<pre class="pre codeblock">&lt;map chunk="by-topic"&gt; 
+   &lt;topicref href="parent1.dita" chunk="to-content"&gt; 
+      &lt;topicref href="ditabase.dita#Y1" 
+         chunk="select-document"/&gt; 
+   &lt;/topicref&gt; 
+&lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__li_rkq_xry_qn">The following map will produce a single output chunk named
+                  <span class="ph filepath">parentchunk.xxxx</span> containing topic P1 at the root. Topic N1
+               will be nested within P1, and N1a will be nested within
+               N1.<pre class="pre codeblock">&lt;map chunk="by-document"&gt; 
+   &lt;topicref href="parent1.dita" chunk="to-content" copy-to="parentchunk.dita"&gt; 
+      &lt;topicref href="nested1.dita" chunk="select-branch"/&gt; 
+   &lt;/topicref&gt; 
+&lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__li_ihx_xry_qn">The following map will produce two output chunks. The first chunk
+               named <span class="ph filepath">parentchunk.xxxx</span> will contain the topics P1, C1, C3, and
+               GC3. The "to-content" token on the reference to <span class="ph filepath">child2.dita</span>
+               causes that branch to begin a new chunk named <span class="ph filepath">child2chunk.xxxx</span>,
+               which will contain topics C2 and
+               GC2.<pre class="pre codeblock">&lt;map chunk="by-document"&gt; 
+   &lt;topicref href="parent1.dita" 
+      chunk="to-content" copy-to="parentchunk.dita"&gt; 
+      &lt;topicref href="child1.dita" chunk="select-branch"/&gt; 
+      &lt;topicref href="child2.dita" 
+         chunk="to-content select-branch" 
+         copy-to="child2chunk.dita"&gt; 
+         &lt;topicref href="grandchild2.dita"/&gt; 
+      &lt;/topicref&gt; 
+      &lt;topicref href="child3.dita"&gt; 
+         &lt;topicref href="grandchild3.dita" 
+            chunk="select-branch"/&gt; 
+      &lt;/topicref&gt; 
+   &lt;/topicref&gt; 
+ &lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__li_mhf_yry_qn">The following map produces a single chunk named
+                  <span class="ph filepath">nestedchunk.xxxx</span>, which contains topic N1 with no topics
+               nested
+               within.<pre class="pre codeblock">&lt;map&gt; 
+   &lt;topicref href="nested1.dita#N1" 
+             copy-to="nestedchunk.dita" 
+             chunk="to-content select-topic"/&gt; 
+&lt;/map&gt; </pre>
+</li>
+
+            <li class="li" id="chunkingexamples__li_fzm_yry_qn">In DITA 1.3, the "to-navigation" chunk is deprecated. In earlier
+               releases, the following map produced two navigation chunks, one for P1, C1, and the
+               other topic references nested under <span class="ph filepath">parent1.dita</span>, and a second
+               for P2, C2, and the other topic references nested under
+                  <span class="ph filepath">parent2.dita</span>.<pre class="pre codeblock">&lt;map&gt; 
+    &lt;topicref href="parent1.dita" 
+          navtitle="How to set up a web server"
+          chunk="to-navigation"&gt; 
+       &lt;topicref href="child1.dita" 
+          chunk="select-branch"/&gt; 
+       &lt;!-- ... --&gt;
+    &lt;/topicref&gt; 
+    &lt;topicref href="parent2.dita" 
+          navtitle="How to ensure database security"
+          chunk="to-navigation"&gt; 
+       &lt;topicref href="child2.dita" 
+          chunk="select-branch"/&gt; 
+       &lt;!-- ... --&gt;
+    &lt;/topicref&gt; 
+    &lt;!-- ... --&gt;
+&lt;/map&gt; 
+  </pre>
+</li>
+
+         </ol>
+
+      </div>
+
+   </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/chunking.html" title="Content can be chunked (divided or merged into new output documents) in different ways for the purposes of delivering content and navigation. For example, content best authored as a set of separate topics might need to be delivered as a single Web page. A map author can use the chunk attribute to split up multi-topic documents into component topics or to combine multiple topics into a single document as part of output processing.">2.4.5 Chunking</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/chunkingdetails.html" title="The specification defines tokens for the chunk attribute that cover the most common chunking scenarios. These tokens can be used to override whatever default chunking behavior is set by a processor. Chunking is necessarily format specific, with chunked output required for some and not supported for other rendered formats. Chunking is also implementation specific with some implementations supporting some, but not all, chunking methods, or adding new methods to the standard ones described in this specification.">2.4.5.1 Using the chunk attribute</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/translation.html" title="DITA has features that facilitate preparing content for translation and working with multilingual content, including the xml:lang attribute, the dir attribute, and the translate attribute. In addition, the sort-as and index-sort-as elements provide support for sorting in languages in which the correct sorting of an element requires text that is different from the base content of the element.">2.4.6 Translation and localization</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#chunkingexamples">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

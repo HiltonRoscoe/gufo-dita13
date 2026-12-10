@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Other common attributes"/>
+<meta name="abstract" content="These common attributes are used across a wide variety of elements, with the common definition included below. These attributes are not defined as a group, and many elements only specify one or two from this list."/>
+<meta name="description" content="These common attributes are used across a wide variety of elements, with the common definition included below. These attributes are not defined as a group, and many elements only specify one or two from this list."/>
+<meta name="DC.subject" content="Common attributes group, Commonly referenced attribute descriptions, Common attributes"/>
+<meta name="keywords" content="Common attributes group, Commonly referenced attribute descriptions, Common attributes"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/linkRelationshipAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/simpletableAttributes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="common-atts"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Other common attributes</title>
+</head>
+<body id="common-atts">
+
+
+ <h1 class="title topictitle1">3.10.9 Other common attributes</h1>
+
+ 
+ 
+ <div class="body refbody"><p class="shortdesc">These common attributes are used across a wide variety of elements, with the common
+    definition included below. These attributes are not defined as a group, and many elements only
+    specify one or two from this list.</p>
+
+  <div class="section" id="common-atts__section-1">
+   <dl class="dl">
+        
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="common-atts__keyref"><!-- --></a><code class="xmlatt">@keyref</code></dt>
+     <dd class="dd"><span class="ph" id="common-atts__keyrefDescription"><code class="xmlatt">@keyref</code> provides a redirectable reference based
+              on a key defined within a map. See <a class="xref" href="thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps.">The keyref attribute</a> for
+              information on using this attribute.
+              </span></dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="common-atts__outputclass"><!-- --></a><code class="xmlatt">@outputclass</code></dt>
+     <dd class="dd">Names
+            a role that the element is playing. The role must be consistent with the basic semantic
+            and expectations for the element. In particular, the <code class="xmlatt">@outputclass</code>
+            attribute can be used for styling during output processing; HTML output will typically
+            preserve <code class="xmlatt">@outputclass</code> for CSS processing.
+            </dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="common-atts__compact"><!-- --></a><code class="xmlatt">@compact</code></dt>
+     <dd class="dd">Indicates
+            close vertical spacing between list items. Expanded spacing is the processing default.
+            The output result of compact spacing depends on the processor or browser. Allowable
+            values are: <dl class="dl">
+              
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">yes </dt>
+                <dd class="dd">Indicates compact spacing. </dd>
+
+              
+              
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">no </dt>
+                <dd class="dd">Indicates expanded spacing. </dd>
+
+              
+              
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">-dita-use-conref-target </dt>
+                                        <dd class="dd">See <a class="xref" href="ditauseconreftarget.html" title="The value -dita-use-conref-target is available on enumerated attributes and can also be specified on other attributes. When an element uses conref to pull in content, for any of its attributes assigned a value of &#34;-dita-use-conref-target&#34;, the resulting value for those attributes is also pulled in from the referenced element.">Using the -dita-use-conref-target value</a> for more information. </dd>
+
+                                
+            </dl>
+</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="common-atts__xmlspace"><!-- --></a><code class="xmlatt">@xml:space</code></dt>
+     <dd class="dd">This
+            attribute is provided on <code class="xmlelement">&lt;pre&gt;</code>, <code class="xmlelement">&lt;lines&gt;</code>,
+            and on elements specialized from those. It ensures that parsers in editors and
+            transforms respect the white space, including line-end characters, that is part of the
+            data in those elements. It is intended to be part of the default properties of these
+            elements, and not for authors to change or delete. When defined, it has a fixed value of
+            "preserve".</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="common-atts__anchorref"><!-- --></a><code class="xmlatt">@anchorref</code></dt>
+     <dd class="dd">Identifies
+            a location within another map file where this map will be anchored at runtime.
+            Resolution of the map is deferred until the final step in the delivery of any rendered
+            content. For example, <samp class="ph codeph">anchorref="map1.ditamap/a1"</samp> causes this map to be
+            pulled into the location of the anchor point "a1" inside
+              <span class="ph filepath">map1.ditamap</span> when <span class="ph filepath">map1.ditamap</span> is rendered
+            for delivery.
+            </dd>
+
+    
+        
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="common-atts__mapkeyref"><!-- --></a><code class="xmlatt">@mapkeyref</code></dt>
+     <dd class="dd">Identifies
+            the map, if any, from which the contained links or metadata are derived. This value <span class="ph">might</span> be automatically generated by a process that creates
+            the links or metadata based on map context, as a way to identify which map the material
+            came from. If the <code class="xmlelement">&lt;linklist&gt;</code>, or
+              <code class="xmlelement">&lt;linkpool&gt;</code>, or metadata is manually created by an author, there
+            is no need to use this attribute. <span class="ph">Note that this attribute is not related to the
+                <code class="xmlatt">@keyref</code> attribute, and is not used for key based processing.</span>
+            </dd>
+
+    
+   </dl>
+
+  </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/attributes/attributes.html" title="This section collects commonly used attributes, with common definitions. If an element uses a different definition, or narrows the scope of, an otherwise common attribute, it will be called out in the topic that defines the element.">3.10 Attributes</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">3.10.8 Link relationship attribute group</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/attributes/simpletableAttributes.html" title="The simpletable attribute group includes several attributes that are defined on the simpletable element and simpletable specializations. These attributes are not defined for the OASIS exchange table (table).">3.10.10 Simpletable attribute group</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#common-atts">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

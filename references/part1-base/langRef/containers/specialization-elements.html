@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Specialization elements"/>
+<meta name="abstract" content="Several DITA elements exist either for architectural reasons or for support of specialized markup yet to be designed. Although there is little need to use these elements unless you are directed to, some of them, such as state, can be used if your content makes use of these semantic distinctions. For example, a discussion of signals on a gate of an integrated logic circuit might use the state element to represent either on or off conditions of that gate."/>
+<meta name="description" content="Several DITA elements exist either for architectural reasons or for support of specialized markup yet to be designed. Although there is little need to use these elements unless you are directed to, some of them, such as state, can be used if your content makes use of these semantic distinctions. For example, a discussion of signals on a gate of an integrated logic circuit might use the state element to represent either on or off conditions of that gate."/>
+<meta name="DC.subject" content="specialization elements, element groups"/>
+<meta name="keywords" content="specialization elements, element groups"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/langRef-base.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/subjectCell.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/boolean.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/boolean.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/data.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/data-about.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/foreign.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/index-base.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/itemgroup.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/no-topic-nesting.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/state.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/unknown.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="special"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Specialization elements</title>
+</head>
+<body id="special">
+
+
+<h1 class="title topictitle1">3.7 Specialization elements</h1>
+
+<p class="shortdesc">Several DITA elements exist either for architectural reasons or for support of
+        specialized markup yet to be designed. Although there is little need to use these elements
+        unless you are directed to, some of them, such as <code class="xmlelement">&lt;state&gt;</code>, can be
+        used if your content makes use of these semantic distinctions. For example, a discussion of
+        signals on a gate of an integrated logic circuit might use the
+            <code class="xmlelement">&lt;state&gt;</code> element to represent either on or off conditions of that
+        gate.</p>
+
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../langRef/base/boolean.html">3.7.1 boolean</a></strong><br/>
+The <code class="xmlelement">&lt;boolean&gt;</code> element was deprecated in DITA version 1.1.         It was originally intended to express one of two opposite values, such as yes / no or on /         off.         </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/data.html">3.7.2 data</a></strong><br/>
+The <code class="xmlelement">&lt;data&gt;</code> element represents a property within a DITA topic or     map. While the <code class="xmlelement">&lt;data&gt;</code> element can be used directly to capture properties,     it is particularly useful as a basis for specialization. Default processing should treat the     content as an unknown kind of metadata and ignore it for rendering, but custom processing <span class="ph">might</span> match the <code class="xmlatt">@name</code> attribute or specialized     element and use the element for automated manipulation or to format data associated with the     body flow. For example, a specialized <code class="xmlelement">&lt;data&gt;</code> element <span class="ph">might</span> be used to format properties as sidebars or other adornments     or to harvest properties for automated processing.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/data-about.html">3.7.3 data-about</a></strong><br/>
+The <code class="xmlelement">&lt;data-about&gt;</code> element identifies the subject of a property when         the subject isn't associated with the context in which the property is specified. The         property itself is expressed by the <code class="xmlelement">&lt;data&gt;</code> element. The             <code class="xmlelement">&lt;data-about&gt;</code> element handles exception cases where a property         must be expressed somewhere other than inside the actual subject of the property. The             <code class="xmlelement">&lt;data-about&gt;</code> element is particularly useful as a basis for         specialization in combination with the <code class="xmlelement">&lt;data&gt;</code> element.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/foreign.html">3.7.4 foreign</a></strong><br/>
+The <code class="xmlelement">&lt;foreign&gt;</code> element allows the introduction of non-DITA content,     for example, MathML, SVG, or Rich Text Format (RTF). The <code class="xmlelement">&lt;foreign&gt;</code>     element or a specialization <span class="ph">can</span> contain more than one type of     non-DITA content or a mix of DITA and non-DITA content. Specialization of the       <code class="xmlelement">&lt;foreign&gt;</code> element generally is implemented as a domain, but architects     looking for more control over the content <span class="ph">can</span> implement foreign     vocabularies as structural specializations.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/index-base.html">3.7.5 index-base</a></strong><br/>
+The <code class="xmlelement">&lt;index-base&gt;</code> element allows indexing extensions to be added by     specializing this element.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/itemgroup.html">3.7.6 itemgroup</a></strong><br/>
+The <code class="xmlelement">&lt;itemgroup&gt;</code> element can be used to sub-divide or organize   elements that occur inside a list item, definition, or parameter definition.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/no-topic-nesting.html">3.7.7 no-topic-nesting</a></strong><br/>
+The <code class="xmlelement">&lt;no-topic-nesting&gt;</code> element is a placeholder in the DITA   architecture. It is not actually used by the default DITA document types; it is for use only when   creating a validly customized document type where the information designer wants to eliminate the   ability to nest topics. Not intended for use by authors, and has no associated output   processing.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/state.html">3.7.8 state</a></strong><br/>
+The <code class="xmlelement">&lt;state&gt;</code> element specifies a name/value pair whenever it is     necessary to represent a named state that has a variable value. The element is primarily     intended for use in specializations to represent specific states (like logic circuit states,     chemical reaction states, airplane instrumentation states, and so forth). </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/unknown.html">3.7.9 unknown</a></strong><br/>
+The <code class="xmlelement">&lt;unknown&gt;</code> element is an open extension that allows information     architects to incorporate xml fragments that do not necessarily fit into an existing DITA use     case. Processors should ignore this element unless otherwise instructed. </li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/langRef-base.html" title="The language reference portion of the DITA specification contains a topic for each DITA element. The topic defines the element, its inheritance hierarchy, and provides examples of usage. This portion of the DITA specification also includes information about DITA attributes.">3 Language Reference: Base edition</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/subjectCell.html" title="The subjectCell element contains subjects that are associated with topics in the first column of the current row in the topicSubjectTable. The subjects themselves have no defined relationship across columns, other than the fact that they apply to the same content.">3.6.2.8 subjectCell</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/boolean.html" title="The boolean element was deprecated in DITA version 1.1. It was originally intended to express one of two opposite values, such as yes / no or on / off.">3.7.1 boolean</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#special">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

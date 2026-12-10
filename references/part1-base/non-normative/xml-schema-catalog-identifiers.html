@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="XML Schema catalog identifiers"/>
+<meta name="abstract" content="Each Schema document must be uniquely identified using a Uniform Resource Name (URN). Each Schema document has a version-independent as well as a version-specific URN."/>
+<meta name="description" content="Each Schema document must be uniquely identified using a Uniform Resource Name (URN). Each Schema document has a version-independent as well as a version-specific URN."/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/non-normative-information.html"/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/dtd-public-identifiers.html"/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/domainscontainer.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="xml-schema-catalog-identifiers"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../oasis.css"/>
+<title>XML Schema catalog identifiers</title>
+</head>
+<body id="xml-schema-catalog-identifiers">
+
+
+  <h1 class="title topictitle1">B.8 XML Schema catalog identifiers</h1>
+
+  
+  <div class="body refbody"><p class="shortdesc">Each Schema document must be uniquely identified using a Uniform Resource Name (URN).
+    Each Schema document has a version-independent as well as a version-specific URN. </p>
+
+    <div class="section" id="xml-schema-catalog-identifiers__section-1">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">An XML resolver should be used to uniquely identify an XML Schema in order to map to a
+        local resource. The DITA specification includes both URN- and URL-based versions of the XML
+        schemas. The URL versions are included as a convenience for use with tools that do not
+        support catalog based resolution and are not normative.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The catalog identifiers use the following patterns.</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d154832e27" class="stentry" width="33.333333333333336%">Creator</th>
+
+          <th valign="bottom" align="left" id="d154832e30" class="stentry" width="66.66666666666667%">Pattern</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d154832e27" class="stentry">OASIS DITA Technical Committee</td>
+
+          <td valign="top" headers="d154832e30" class="stentry"><samp class="ph codeph">urn:oasis:names:tc:dita:xsd:<span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">filename</span>.xsd:<span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">version</span>
+            </samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d154832e27" class="stentry">Subcommittee of the OASIS DITA Technical Committee</td>
+
+          <td valign="top" headers="d154832e30" class="stentry"><samp class="ph codeph">urn:oasis:names:tc:dita:spec:<span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">subcomittee-specialization</span>:xsd:<span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">filename</span>.xsd:<span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">version</span>
+            </samp></td>
+
+        </tr>
+</table>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">where:<ul class="ul">
+          <li class="li"><span class="keyword varname">subcomittee-specialization</span> indicates the subcommittee and
+            specialization, for example, "machinery" or "learning".</li>
+
+          <li class="li"><span class="keyword varname">filename</span> is the base name of the document-type shell or module
+            component.</li>
+
+          <li class="li"><span class="keyword varname">version</span> either is a DITA version number (for example, 1.0, 1.1,
+            1.2, or 1.3) or is omitted entirely.</li>
+
+        </ul>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that "oasis" is the owner identifier; this indicates that the artifacts are owned by
+        OASIS. The keyword "dita" is a convention that indicates that the artifact is DITA-related.
+        The pattern "urn:oasis:names:tc:dita" is a convention that indicates that the artifact is
+        DITA-related and defined by the OASIS DITA Technical Committee.</p>
+
+    </div>
+
+    
+    
+    
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../non-normative/non-normative-information.html" title="This section contains non-normative information, including topics about new features in DITA 1.3 and migrating from DITA 1.2 to DITA 1.3.">Appendix B Non-normative information</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../non-normative/dtd-public-identifiers.html" title="Each document-type shell (.dtd file) or module component (.mod or .ent file) has a public identifier. The public identifier can reference either the latest version or a specific version of the document-type shell or module component.">B.7 DTD public identifiers</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../non-normative/domainscontainer.html" title="This section provides a summary of the domains and constraints that are available as part of the OASIS specification, as well as a summary of how they are used.">B.9 Domains and constraints in the OASIS specification</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../dita-v1.3-os-part1-base.html#xml-schema-catalog-identifiers">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

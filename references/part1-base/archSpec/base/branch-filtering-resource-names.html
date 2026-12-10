@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Branch filtering: Impact on resource and key names"/>
+<meta name="abstract" content="When map branches are cloned by a processor in order to support multiple condition sets, processors must manage conflicting resource and key names. The ditavalref domain includes metadata elements that authors can use to specify how resource and key names are renamed."/>
+<meta name="description" content="When map branches are cloned by a processor in order to support multiple condition sets, processors must manage conflicting resource and key names. The ditavalref domain includes metadata elements that authors can use to specify how resource and key names are renamed."/>
+<meta name="DC.subject" content="branch filtering"/>
+<meta name="keywords" content="branch filtering"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-multiple-sets.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-implications-of-processing-order.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="resource-names"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Branch filtering: Impact on resource and key names</title>
+</head>
+<body id="resource-names">
+
+
+    <h1 class="title topictitle1">2.4.4.4 Branch filtering: Impact on resource and key names</h1>
+
+    
+    
+    <div class="body conbody"><p class="shortdesc">When map branches are cloned by a processor in order to support multiple condition
+        sets, processors must manage conflicting resource and key names. The ditavalref domain
+        includes metadata elements that authors can use to specify how resource and key names are
+        renamed.</p>
+
+        <div class="note note"><span class="notetitle">Note:</span> While the processing controls that are described here are intended primarily for use
+            with map branches that specify multiple condition sets, they also can be used with map
+            branches that include only a single <code class="xmlelement">&lt;ditavalref&gt;</code> element.</div>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a map branch uses multiple condition sets, processors create multiple effective
+            copies of the branch to support the different conditions. This results in potential
+            conflicts for resource names, key names, and key scopes. Metadata elements inside of the
+                <code class="xmlelement">&lt;ditavalref&gt;</code> element are available to provide control over
+            these values, so that keys, key scopes, and URIs can be individually referenced within a
+            branch.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following map branch specifies two DITAVAL documents:</p>
+
+        <pre class="pre codeblock">&lt;topicref href="productFeatures.dita" keys="features" keyscope="prodFeatures"&gt;
+  &lt;ditavalref href="novice.ditaval"/&gt;
+  &lt;ditavalref href="admin.ditaval"/&gt;
+  &lt;topicref href="newFeature.dita" keys="newThing"/&gt;
+&lt;/topicref&gt;</pre>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this case, the processor has two effective copies of
+                <span class="ph filepath">productFeatures.dita</span> and <span class="ph filepath">newFeature.dita</span>.
+            One copy of each topic is filtered using the conditions specified in
+                <span class="ph filepath">novice.ditaval</span>, and the other copy is filtered using the
+            conditions specified in <span class="ph filepath">admin.ditaval</span>. If an author has referenced
+            a topic using <samp class="ph codeph">keyref="features"</samp> or<samp class="ph codeph">
+                keyref="prodFeatures.features"</samp>, there is no way for a processor to
+            distinguish which filtered copy is the intended target.</p>
+
+        <div class="section" id="resource-names__metadata-elements"><h2 class="title sectiontitle">Metadata elements in the DITAVAL reference domain</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Metadata within the <code class="xmlelement">&lt;ditavalref&gt;</code> element makes it possible to
+                control changes to resource names and key scope names, <span class="ph">so that each distinct filtered copy can be referenced in a predictable
+                    manner.</span></p>
+
+            <dl class="dl">
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;dvrResourcePrefix&gt;</code></dt>
+                    <dd class="dd">Enables a map author to specify a prefix that is added to the start of
+                        resource names for each resource in the branch.</dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;dvrResourceSuffix&gt;</code></dt>
+                    <dd class="dd">Enables a map author to specify a suffix that is added to the end of
+                        resource names (before any extension) for each resource in the branch.</dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;dvrKeyscopePrefix&gt;</code></dt>
+                    <dd class="dd">Enables a map author to specify a prefix that is added to the start of key
+                        scope names for each key scope in the branch. If no key scope is specified
+                        for the branch, this can be used to establish a new key scope, optionally
+                        combined with a value specified in
+                            <code class="xmlelement">&lt;dvrKeyscopeSuffix&gt;</code>.</dd>
+
+                
+                
+                    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlelement">&lt;dvrKeyscopeSuffix&gt;</code></dt>
+                    <dd class="dd">Enables a map author to specify a suffix that is added to the end of key
+                        scope names for each key scope in the branch.</dd>
+
+                
+            </dl>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the previous code sample can be modified as follows to create
+                predictable resource names and key scopes for the copy of the branch that is
+                filtered using the conditions that are specified in
+                    <span class="ph filepath">admin.ditaval</span>.</p>
+
+            <pre class="pre codeblock">&lt;topicref href="productFeatures.dita" keys="features" keyscope="prodFeatures"&gt;
+  &lt;ditavalref href="novice.ditaval"/&gt;
+  &lt;ditavalref href="admin.ditaval"&gt;
+    &lt;ditavalmeta&gt;
+      &lt;dvrResourcePrefix&gt;admin-&lt;/dvrResourcePrefix&gt;
+      &lt;dvrKeyscopePrefix&gt;adminscope-&lt;/dvrKeyscopePrefix&gt;
+    &lt;/ditavalmeta&gt;
+  &lt;/ditavalref&gt;
+  &lt;topicref href="newFeature.dita" keys="newThing"/&gt;
+&lt;/topicref&gt;</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The novice branch does not use any renaming, which allows it to be treated as the
+                default copy of the branch. As a result,  when the topics are filtered using the
+                conditions that are specified in <span class="ph filepath">novice.ditaval</span>, the resource
+                names and key names are unmodified, so that references to the original resource name
+                and key name will resolve to topics in the novice copy of the branch. This has the
+                following effect on topics that are filtered using the conditions specified in
+                    <span class="ph filepath">admin.ditaval</span>:</p>
+
+            <ul class="ul">
+                <li class="li">The prefix <samp class="ph codeph">admin-</samp> is added to the beginning of each resource
+                    name in the admin branch.<ul class="ul">
+                        <li class="li">The resource <span class="ph filepath">productFeatures.dita</span> becomes
+                                <span class="ph filepath">admin-productFeatures.dita</span></li>
+
+                        <li class="li">The resource <span class="ph filepath">newFeature.dita</span> becomes
+                                <span class="ph filepath">admin-newFeature.dita</span></li>
+
+                    </ul>
+</li>
+
+                <li class="li">The prefix <samp class="ph codeph">adminscope-</samp> is added to the existing key scope "prodFeatures".<ul class="ul">
+                        <li class="li">The attribute value
+                                <samp class="ph codeph">keyref="adminscope-prodFeatures.features"</samp> refers
+                            explicitly to the admin copy of
+                                <span class="ph filepath">productFeatures.dita</span></li>
+
+                        <li class="li">The attribute <samp class="ph codeph">keyref="adminscope-prodFeatures.newThing"</samp>
+                            refers explicitly to the admin copy of
+                                <span class="ph filepath">newFeature.dita</span></li>
+
+                    </ul>
+</li>
+
+            </ul>
+
+            <div class="note note"><span class="notetitle">Note:</span> In general, the best way to reference a topic that will be
+                modified based on branch filtering is to use a key rather than a URI. Key scopes and
+                key names (including those modified based on the elements above) must be calculated
+                by processors before other processing. This means that in the example above, a key
+                reference to <samp class="ph codeph">adminscope-prodFeatures.features</samp> will always refer
+                explicitly to the instance of <span class="ph filepath">productFeatures.dita</span> filtered
+                against the conditions in <span class="ph filepath">admin.ditaval</span>, regardless of whether
+                a processor has performed the filtering yet. References that use the URI
+                    <span class="ph filepath">productFeatures.dita</span> or
+                    <span class="ph filepath">admin-productFeatures.dita</span> could resolve differently (or
+                fail to resolve), as discussed in <a class="xref" href="branch-filtering-implications-of-processing-order.html" title="Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure.">Branch filtering: Implications of processing order</a>.</div>
+
+        </div>
+
+        <div class="section" id="resource-names__ditavalref-on-subbranch"><h2 class="title sectiontitle">Renaming based on multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">It is possible for a branch with <code class="xmlelement">&lt;ditavalref&gt;</code> already in
+                effect to specify an additional <code class="xmlelement">&lt;ditavalref&gt;</code>, where each
+                    <code class="xmlelement">&lt;ditavalref&gt;</code> includes renaming metadata. When renaming,
+                metadata on the <code class="xmlelement">&lt;ditavalref&gt;</code> nested more deeply within the
+                branch appears closer to the original resource or key name. For example:</p>
+
+            <pre class="pre codeblock">&lt;topicref href="branchParent.dita"&gt;
+  &lt;ditavalref href="parent.ditaval"&gt;
+    &lt;ditavalmeta&gt;
+      &lt;dvrResourcePrefix&gt;parentPrefix-&lt;/dvrResourcePrefix&gt;
+    &lt;/ditavalmeta&gt;
+  &lt;/ditavalref&gt;
+  &lt;!-- additional topics or layers of nesting --&gt;
+  &lt;topicref href="branchChild.dita"&gt;
+    &lt;ditavalref href="child.ditaval"&gt;
+      &lt;ditavalmeta&gt;
+        &lt;dvrResourcePrefix&gt;childPrefix-&lt;/dvrResourcePrefix&gt;
+      &lt;/ditavalmeta&gt;
+    &lt;/ditavalref&gt;
+  &lt;/topicref&gt;
+&lt;/topicref&gt;</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this situation, the resource <span class="ph filepath">branchChild.dita</span> is given a
+                prefix based on both the reference to <span class="ph filepath">parent.ditaval</span> and the
+                reference to <span class="ph filepath">child.ditaval</span>. The value "childPrefix-" is
+                specified in the <code class="xmlelement">&lt;ditavalref&gt;</code> that is nested more deeply
+                within the branch, so it appears closer to the original resource name. The resource
+                    <span class="ph filepath">branchChild.dita</span> would result in
+                    <span class="ph filepath">parentPrefix-childPrefix-branchChild.dita</span>. Suffixes (if
+                specified) would be added in a similar manner, resulting in a name like
+                    <span class="ph filepath">branchChild-childSuffix-parentSuffix.dita</span>. Note that the
+                hyphens are part of the specified prefix; they are not added automatically.</p>
+
+        </div>
+
+        <div class="section" id="resource-names__conflicts"><h2 class="title sectiontitle">Handling resource name conflicts</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">It is an error if <code class="xmlelement">&lt;ditavalref&gt;</code>-driven branch cloning results
+                in multiple copies of a topic that have the same resolved name. Processors <dfn class="term RFC-2119">SHOULD</dfn> report an error in such
+                cases. Processors <dfn class="term RFC-2119">MAY</dfn> recover
+                by using an alternate naming scheme for the conflicting topics.</p>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In rare cases, a single topic might appear in different branches that
+                set different conditions, yet still produce the same result. For example, a topic
+                might appear in both the admin and novice copies of a branch but not contain content
+                that is tailored to either audience; in that case, the filtered copies would match.
+                A processor <dfn class="term RFC-2119">MAY</dfn> consider this
+                form of equivalence when determining if two references to the same resource should
+                be reported as an error.</p>
+
+        </div>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering.html" title="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication.">2.4.4 Branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-multiple-sets.html" title="Using multiple ditavalref elements as the children of a map or map branch indicates that the map or map branch must be conditionally processed using the rules that are specified in the referenced DITAVAL documents.">2.4.4.3 Branch filtering: Multiple condition sets for a branch</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-implications-of-processing-order.html" title="Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure.">2.4.4.5 Branch filtering: Implications of processing order</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#resource-names">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

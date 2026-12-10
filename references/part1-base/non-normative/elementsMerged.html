@@ -1,0 +1,3181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Element-by-element recommendations for translators: Base edition"/>
+<meta name="abstract" content="This topic contains a list of all OASIS DITA elements that are available in the edition. It includes recommendations on how to present the element type to translators, whether the element contents are likely to be suitable for translation, and whether the element has attributes whose values are likely to be suitable for translation. Examples of content that is not suitable for translation include code fragments and mailing addresses."/>
+<meta name="description" content="This topic contains a list of all OASIS DITA elements that are available in the edition. It includes recommendations on how to present the element type to translators, whether the element contents are likely to be suitable for translation, and whether the element has attributes whose values are likely to be suitable for translation. Examples of content that is not suitable for translation include code fragments and mailing addresses."/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/non-normative-information.html"/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/foreigngeneralization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/dtd-public-identifiers.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="elements"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../oasis.css"/>
+<title>Element-by-element recommendations for translators: Base edition</title>
+</head>
+<body id="elements">
+
+
+  <h1 class="title topictitle1">B.6 Element-by-element recommendations for translators: <span class="ph">Base
+      edition</span></h1>
+
+  
+  <div class="body refbody"><p class="shortdesc">This topic contains a list of all OASIS DITA elements that are available in the
+    edition. It includes recommendations on how to present the element type to translators, whether
+    the element contents are likely to be suitable for translation, and whether the element has
+    attributes whose values are likely to be suitable for translation. Examples of content that is
+    not suitable for translation include code fragments and mailing addresses.</p>
+
+    <div class="section" id="elements__section-1">Since the distinction between block and inline elements is ultimately
+      controlled by the container of the element and the processing associated with it, the same
+      element <span class="ph">might</span> be a block in one context and an inline element
+      in another. Specializing document types <span class="ph">might</span> vary this
+      behavior according to the needs of the document type being created, and the distinctions given
+      below are provided only as a guide to known behavior with the base DITA document
+      types.</div>
+
+    <div class="section" id="elements__notes"><h2 class="title sectiontitle">Notes on the tables below</h2>
+      
+      
+      <ul class="ul">
+        <li class="li">For specializations, the second column gives the ancestor element, and the third column
+          gives a quick yes/no guide to indicate whether all behavior is inherited. If something is
+          not inherited, the change will appear in bold.</li>
+
+        <li class="li">For any specialization not listed below, the suggested default is to fall back to the
+          closest listed ancestor.</li>
+
+        <li class="li">The block/inline presentation column indicates whether the element is formatted as a
+          single block.</li>
+
+        <li class="li">The block/inline translation column indicates whether the element represents a complete
+          translatable segment. For example, the element <code class="xmlelement">&lt;cmd&gt;</code> is presented inline with other
+          elements, but represents a complete translation segment.</li>
+
+        <li class="li">Items marked as block*** are blocks on their own, but <span class="ph">might</span> appear in the middle of a segment. They should not break the flow of the
+          current segment. These are considered "subflow" elements for translation. We recommend
+          that, when possible, these elements should only be placed at sentence boundaries to aid in
+            translation.</li>
+
+        <li class="li">For all elements, the <code class="xmlatt">@translate</code> attribute will override the suggested default
+          translation setting. So, a translation setting of "yes" or "no" in the table below does
+          not guarantee that an element will always, or never, be translated.</li>
+
+        <li class="li">If an element has translatable attributes, they are listed in the last column. Note that
+          the <code class="xmlatt">@spectitle</code> and <code class="xmlatt">@specentry</code> attributes are described
+          with a footnote. </li>
+
+        <li class="li">The <code class="xmlelement">&lt;keyword&gt;</code> element (as well as specializations of
+            <code class="xmlelement">&lt;keyword&gt;</code>) is an inline, phrase-like element when it appears in
+          the body of a document. It <span class="ph">can</span> also appear in the
+            <code class="xmlelement">&lt;keywords&gt;</code> element in <code class="xmlelement">&lt;topicmeta&gt;</code> (for
+          maps) or in the <code class="xmlelement">&lt;prolog&gt;</code> (for topic). When it appears in the
+            <code class="xmlelement">&lt;keywords&gt;</code> element, each <code class="xmlelement">&lt;keyword&gt;</code>
+          represents an individual segment, and is not part of a larger segment; in that location,
+            <code class="xmlelement">&lt;keyword&gt;</code> can be considered a "subflow" element.</li>
+
+      </ul>
+
+    </div>
+
+    <div class="section" id="elements__section_topic"><h2 class="title sectiontitle">topic elements</h2>
+      
+      
+      
+      
+      
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_body" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e164" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e167" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e170" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e173" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e176" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e180" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;abstract&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;alt&gt;</code>
+            <a class="xref" href="elementsMerged.html#elements__alt"><sup>5</sup></a></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;audience&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;author&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;body&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;bodydiv&gt;</code>
+            <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;boolean&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;brand&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;category&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;cite&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;colspec&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;component&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;copyrholder&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;copyright&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;copyryear&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;created&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;critdates&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;data&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">no (likely to change for some specializations)</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;data-about&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;dd&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;ddhd&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;desc&gt;</code> 
+            </td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;div&gt;</code>
+            <em class="ph i">(new in DITA 1.3)</em></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;dl&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;dlentry&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;dlhead&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;draft-comment&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;dt&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;dthd&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;entry&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;example&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;featnum&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;fig&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;figgroup&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;fn&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;foreign&gt;</code> <a name="fnsrc_7" href="#fntarg_7"><sup>7</sup></a></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block<a class="xref" href="elementsMerged.html#elements__foreign"><sup>3</sup></a></td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block<a class="xref" href="elementsMerged.html#elements__foreign"><sup>3</sup></a></td>
+
+          <td valign="top" headers="d142318e176" class="stentry">no<a class="xref" href="elementsMerged.html#elements__foreign-translate"><sup>4</sup></a></td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;image&gt;</code> </td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block when <code class="xmlatt">@placement</code>= break, otherwise inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block when <code class="xmlatt">@placement</code>= break, otherwise inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@alt</code><a class="xref" href="elementsMerged.html#elements__alt"><sup>5</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;index-base&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;index-sort-as&gt;</code> <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A </td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;indexterm&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;indextermref&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;itemgroup&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;keyword&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline (except when within <code class="xmlelement">&lt;keywords&gt;</code> – see note above the table)</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;keywords&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;li&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;lines&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;link&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;linkinfo&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;linklist&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;linkpool&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;linktext&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;lq&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@reftitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;metadata&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;navtitle&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;no-topic-nesting&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;note&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@othertype</code>, <code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;object&gt;</code> </td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@standby</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;ol&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;othermeta&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@content</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;p&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;param&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;permissions&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;platform&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;pre&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;prodinfo&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;prodname&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;prognum&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;prolog&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;publisher&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;q&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;related-links&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;required-cleanup&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;resourceid&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;revised&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;row&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;searchtitle&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;section&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;sectiondiv&gt;</code> <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;series&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;shortdesc&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;simpletable&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;sl&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;sli&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;source&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;state&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@value</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;stentry&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@specentry</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;sthead&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;strow&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;table&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;tbody&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;term&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;text&gt;</code> <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;tgroup&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;thead&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;title&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;titlealts&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;tm&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;topic&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;ul&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;unknown&gt;</code> <em class="ph i">(new in DITA 1.1)</em></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;vrm&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;vrmlist&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">block (metadata)</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e164" class="stentry"><code class="xmlelement">&lt;xref&gt;</code></td>
+
+          <td valign="top" headers="d142318e167" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e170" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e173" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e176" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e180" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    <div class="section" id="elements__base_map"><h2 class="title sectiontitle">map elements</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">As of DITA 1.2, the <code class="xmlatt">@navtitle</code> attribute is deprecated, for translation purposes, in favor
+        of the new <code class="xmlelement">&lt;navtitle&gt;</code> element. The <code class="xmlelement">&lt;navtitle&gt;</code> element is also available in topics,
+        and is included in the topic table above.</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e2671" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e2674" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e2677" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e2680" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e2683" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e2687" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;anchor&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;linktext&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;map&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"><code class="xmlatt">@title</code> <a name="fnsrc_8" href="#fntarg_8"><sup>8</sup></a>
+          </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;navref&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">n/a</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;relcell&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;relcolspec&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;relheader&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;relrow&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;reltable&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;searchtitle&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;shortdesc&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;topicmeta&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e2671" class="stentry"><code class="xmlelement">&lt;ux-window&gt;</code></td>
+
+          <td valign="top" headers="d142318e2674" class="stentry">N/A</td>
+
+          <td valign="top" headers="d142318e2677" class="stentry">N/A (empty)</td>
+
+          <td valign="top" headers="d142318e2680" class="stentry">N/A (empty)</td>
+
+          <td valign="top" headers="d142318e2683" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e2687" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    
+    
+    
+    
+    
+    
+    <div class="section" id="elements__section_BA888B8F9FFD4526AD402A2181A5D349"><h2 class="title sectiontitle">hi-d elements (highlight domain)</h2>
+      
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_8993AC6E82504B59A5BCC7FBEBFC7A12" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e3020" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e3023" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e3026" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e3029" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3032" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3036" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e3039" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3020" class="stentry"><code class="xmlelement">&lt;b&gt;</code></td>
+
+          <td valign="top" headers="d142318e3023" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e3026" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3029" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3032" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3036" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3039" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3020" class="stentry"><code class="xmlelement">&lt;line-through&gt;</code> <em class="ph i">(new in DITA 1.3)</em></td>
+
+          <td valign="top" headers="d142318e3023" class="stentry"><span class="ph"/></td>
+
+          <td valign="top" headers="d142318e3026" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3029" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3032" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3036" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3039" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3020" class="stentry"><code class="xmlelement">&lt;i&gt;</code></td>
+
+          <td valign="top" headers="d142318e3023" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e3026" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3029" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3032" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3036" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3039" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3020" class="stentry"><code class="xmlelement">&lt;overline&gt;</code>
+            <em class="ph i">(new in DITA 1.3)</em></td>
+
+          <td valign="top" headers="d142318e3023" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e3026" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3029" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3032" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3036" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3039" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3020" class="stentry"><code class="xmlelement">&lt;sub&gt;</code></td>
+
+          <td valign="top" headers="d142318e3023" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e3026" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3029" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3032" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3036" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3039" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3020" class="stentry"><code class="xmlelement">&lt;sup&gt;</code></td>
+
+          <td valign="top" headers="d142318e3023" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e3026" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3029" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3032" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3036" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3039" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3020" class="stentry"><code class="xmlelement">&lt;tt&gt;</code></td>
+
+          <td valign="top" headers="d142318e3023" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e3026" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3029" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3032" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3036" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3039" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3020" class="stentry"><code class="xmlelement">&lt;u&gt;</code></td>
+
+          <td valign="top" headers="d142318e3023" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e3026" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3029" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3032" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3036" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3039" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    <div class="section" id="elements__section_677C81D1DF0A4D0F90624981D69DF788"><h2 class="title sectiontitle">indexing-d elements (indexing domain) <em class="ph i">(new in DITA 1.1)</em></h2>
+      
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_E4C631625D194DF49F05BC70E26F6C0E" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e3271" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e3274" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e3277" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e3280" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3283" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3287" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e3290" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3271" class="stentry"><code class="xmlelement">&lt;index-see&gt;</code></td>
+
+          <td valign="top" headers="d142318e3274" class="stentry"><code class="xmlelement">&lt;index-base&gt;</code></td>
+
+          <td valign="top" headers="d142318e3277" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3280" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e3283" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3287" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3290" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3271" class="stentry"><code class="xmlelement">&lt;index-see-also&gt;</code></td>
+
+          <td valign="top" headers="d142318e3274" class="stentry"><code class="xmlelement">&lt;index-base&gt;</code></td>
+
+          <td valign="top" headers="d142318e3277" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3280" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e3283" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3287" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3290" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3271" class="stentry"><code class="xmlelement">&lt;index-sort-as&gt;</code></td>
+
+          <td valign="top" headers="d142318e3274" class="stentry"><code class="xmlelement">&lt;index-base&gt;</code></td>
+
+          <td valign="top" headers="d142318e3277" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3280" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e3283" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3287" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3290" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    
+    
+    
+    <div class="section" id="elements__section_58A0DC39BCD744E7A8478C5C84E66A8B"><h2 class="title sectiontitle">ut-d elements (Utilities domain)</h2>
+      
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_0E5E93A44F1243A38F48EBEADF2617B9" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e3392" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e3395" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e3398" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e3401" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3404" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3408" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e3411" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3392" class="stentry"><code class="xmlelement">&lt;area&gt;</code></td>
+
+          <td valign="top" headers="d142318e3395" class="stentry"><code class="xmlelement">&lt;figgroup&gt;</code></td>
+
+          <td valign="top" headers="d142318e3398" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3401" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3404" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3408" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3411" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3392" class="stentry"><code class="xmlelement">&lt;coords&gt;</code></td>
+
+          <td valign="top" headers="d142318e3395" class="stentry"><code class="xmlelement">&lt;ph&gt;</code></td>
+
+          <td valign="top" headers="d142318e3398" class="stentry"><strong class="ph b">NO</strong></td>
+
+          <td valign="top" headers="d142318e3401" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3404" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3408" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e3411" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3392" class="stentry"><code class="xmlelement">&lt;imagemap&gt;</code></td>
+
+          <td valign="top" headers="d142318e3395" class="stentry"><code class="xmlelement">&lt;fig&gt;</code></td>
+
+          <td valign="top" headers="d142318e3398" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3401" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3404" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3408" class="stentry">yes (can contain translatable alternate text)</td>
+
+          <td valign="top" headers="d142318e3411" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3392" class="stentry"><code class="xmlelement">&lt;shape&gt;</code></td>
+
+          <td valign="top" headers="d142318e3395" class="stentry"><code class="xmlelement">&lt;keyword&gt;</code></td>
+
+          <td valign="top" headers="d142318e3398" class="stentry"><strong class="ph b">NO</strong></td>
+
+          <td valign="top" headers="d142318e3401" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3404" class="stentry">inline</td>
+
+          <td valign="top" headers="d142318e3408" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e3411" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3392" class="stentry"><code class="xmlelement">&lt;sort-as&gt;</code>
+            <em class="ph i">(new in DITA 1.3)</em></td>
+
+          <td valign="top" headers="d142318e3395" class="stentry"><code class="xmlelement">&lt;data&gt;</code></td>
+
+          <td valign="top" headers="d142318e3398" class="stentry"><strong class="ph b">NO</strong></td>
+
+          <td valign="top" headers="d142318e3401" class="stentry">block***<a class="xref" href="elementsMerged.html#elements__subflow"><sup>1</sup></a></td>
+
+          <td valign="top" headers="d142318e3404" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3408" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3411" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    <div class="section" id="elements__section_FB702013840E4227AB9F6C02B1F35D64"><h2 class="title sectiontitle">mapgroup-d elements (mapgroup domain)</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">As of DITA 1.2, the <code class="xmlatt">@navtitle</code> attribute is deprecated, for translation purposes, in favor
+        of the new <code class="xmlelement">&lt;navtitle&gt;</code> element.</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_C7DA2F9DD1804D4CA09B7BB04EB13076" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e3582" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e3585" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e3588" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e3591" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3594" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3598" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e3601" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3582" class="stentry"><code class="xmlelement">&lt;anchorref&gt;</code> <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e3585" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e3588" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3591" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3594" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3598" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3601" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3582" class="stentry"><code class="xmlelement">&lt;keydef&gt;</code> <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e3585" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e3588" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3591" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3594" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3598" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3601" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3582" class="stentry"><code class="xmlelement">&lt;mapref&gt;</code> <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e3585" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e3588" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3591" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3594" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3598" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3601" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3582" class="stentry"><code class="xmlelement">&lt;topicgroup&gt;</code></td>
+
+          <td valign="top" headers="d142318e3585" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e3588" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3591" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3594" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3598" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3601" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3582" class="stentry"><code class="xmlelement">&lt;topichead&gt;</code></td>
+
+          <td valign="top" headers="d142318e3585" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e3588" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3591" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3594" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3598" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3601" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3582" class="stentry"><code class="xmlelement">&lt;topicset&gt;</code> <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e3585" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e3588" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3591" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3594" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3598" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3601" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3582" class="stentry"><code class="xmlelement">&lt;topicsetref&gt;</code> <em class="ph i">(new in DITA 1.2)</em></td>
+
+          <td valign="top" headers="d142318e3585" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e3588" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3591" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3594" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3598" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3601" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+</table>
+
+    </div>
+
+    <div class="section" id="elements__ditavalref-d"><h2 class="title sectiontitle">ditavalref-d elements (ditavalref domain) <em class="ph i">(new in DITA 1.3)</em></h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@navtitle</code> attribute is deprecated, for translation purposes, in favor
+        of the <code class="xmlelement">&lt;navtitle&gt;</code> element.</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e3839" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e3842" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e3845" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e3848" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3851" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e3855" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e3858" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3839" class="stentry"><code class="xmlelement">&lt;ditavalmeta&gt;</code>
+          </td>
+
+          <td valign="top" headers="d142318e3842" class="stentry"><code class="xmlelement">&lt;topicmeta&gt;</code></td>
+
+          <td valign="top" headers="d142318e3845" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3848" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3851" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3855" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3858" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3839" class="stentry"><code class="xmlelement">&lt;ditavalref&gt;</code>
+          </td>
+
+          <td valign="top" headers="d142318e3842" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e3845" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3848" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3851" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3855" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3858" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3839" class="stentry"><code class="xmlelement">&lt;dvrKeyscopePrefix&gt;</code>
+          </td>
+
+          <td valign="top" headers="d142318e3842" class="stentry"><code class="xmlelement">&lt;data&gt;</code></td>
+
+          <td valign="top" headers="d142318e3845" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3848" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e3851" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3855" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e3858" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3839" class="stentry"><code class="xmlelement">&lt;dvrKeyscopeSuffix&gt;</code>
+          </td>
+
+          <td valign="top" headers="d142318e3842" class="stentry"><code class="xmlelement">&lt;data&gt;</code></td>
+
+          <td valign="top" headers="d142318e3845" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3848" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e3851" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3855" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e3858" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3839" class="stentry"><code class="xmlelement">&lt;dvrResourcePrefix&gt;</code>
+          </td>
+
+          <td valign="top" headers="d142318e3842" class="stentry"><code class="xmlelement">&lt;data&gt;</code></td>
+
+          <td valign="top" headers="d142318e3845" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3848" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e3851" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3855" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e3858" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e3839" class="stentry"><code class="xmlelement">&lt;dvrResourceSuffix&gt;</code>
+          </td>
+
+          <td valign="top" headers="d142318e3842" class="stentry"><code class="xmlelement">&lt;data&gt;</code></td>
+
+          <td valign="top" headers="d142318e3845" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e3848" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e3851" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e3855" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e3858" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    
+    <div class="section" id="elements__section_delayresolution"><h2 class="title sectiontitle">Delayed Conref Resolution domain elements <em class="ph i">(new in DITA 1.2)</em></h2>
+      
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_delayresolution" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e4040" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e4043" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e4046" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e4049" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e4052" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e4056" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e4059" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4040" class="stentry"><code class="xmlelement">&lt;anchorid&gt;</code></td>
+
+          <td valign="top" headers="d142318e4043" class="stentry"><code class="xmlelement">&lt;keyword&gt;</code></td>
+
+          <td valign="top" headers="d142318e4046" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e4049" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e4052" class="stentry"><strong class="ph b">n/a</strong></td>
+
+          <td valign="top" headers="d142318e4056" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e4059" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4040" class="stentry"><code class="xmlelement">&lt;anchorkey&gt;</code></td>
+
+          <td valign="top" headers="d142318e4043" class="stentry"><code class="xmlelement">&lt;keyword&gt;</code></td>
+
+          <td valign="top" headers="d142318e4046" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e4049" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e4052" class="stentry"><strong class="ph b">n/a</strong></td>
+
+          <td valign="top" headers="d142318e4056" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e4059" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4040" class="stentry"><code class="xmlelement">&lt;exportanchors&gt;</code></td>
+
+          <td valign="top" headers="d142318e4043" class="stentry"><code class="xmlelement">&lt;keywords&gt;</code></td>
+
+          <td valign="top" headers="d142318e4046" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e4049" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e4052" class="stentry"><strong class="ph b">n/a</strong></td>
+
+          <td valign="top" headers="d142318e4056" class="stentry"><strong class="ph b">no</strong></td>
+
+          <td valign="top" headers="d142318e4059" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    <div class="section" id="elements__section_hazard"><h2 class="title sectiontitle">Hazard Statement Domain <em class="ph i">(new in DITA 1.2)</em></h2>
+      
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_hazard" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e4163" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e4166" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e4169" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e4172" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e4175" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e4179" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e4182" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4163" class="stentry"><code class="xmlelement">&lt;consequence&gt;</code></td>
+
+          <td valign="top" headers="d142318e4166" class="stentry"><code class="xmlelement">&lt;li&gt;</code></td>
+
+          <td valign="top" headers="d142318e4169" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4172" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4175" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4179" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4182" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4163" class="stentry"><code class="xmlelement">&lt;hazardstatement&gt;</code></td>
+
+          <td valign="top" headers="d142318e4166" class="stentry"><code class="xmlelement">&lt;note&gt;</code></td>
+
+          <td valign="top" headers="d142318e4169" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4172" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4175" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4179" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4182" class="stentry"><code class="xmlatt">@othertype</code>, <code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4163" class="stentry"><code class="xmlelement">&lt;hazardsymbol&gt;</code></td>
+
+          <td valign="top" headers="d142318e4166" class="stentry"><code class="xmlelement">&lt;image&gt;</code></td>
+
+          <td valign="top" headers="d142318e4169" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4172" class="stentry">block when <code class="xmlatt">@placement</code>= break, otherwise inline</td>
+
+          <td valign="top" headers="d142318e4175" class="stentry">block when <code class="xmlatt">@placement</code>= break, otherwise inline</td>
+
+          <td valign="top" headers="d142318e4179" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4182" class="stentry"><em class="ph i">removes <code class="xmlatt">@alt</code></em></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4163" class="stentry"><code class="xmlelement">&lt;howtoavoid&gt;</code></td>
+
+          <td valign="top" headers="d142318e4166" class="stentry"><code class="xmlelement">&lt;li&gt;</code></td>
+
+          <td valign="top" headers="d142318e4169" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4172" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4175" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4179" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4182" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4163" class="stentry"><code class="xmlelement">&lt;messagepanel&gt;</code></td>
+
+          <td valign="top" headers="d142318e4166" class="stentry"><code class="xmlelement">&lt;ul&gt;</code></td>
+
+          <td valign="top" headers="d142318e4169" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4172" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4175" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4179" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4182" class="stentry"><code class="xmlatt">@spectitle</code><a class="xref" href="elementsMerged.html#elements__spectitle"><sup>2</sup></a></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4163" class="stentry"><code class="xmlelement">&lt;typeofhazard&gt;</code></td>
+
+          <td valign="top" headers="d142318e4166" class="stentry"><code class="xmlelement">&lt;li&gt;</code></td>
+
+          <td valign="top" headers="d142318e4169" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4172" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4175" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4179" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4182" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="section" id="elements__section_classify"><h2 class="title sectiontitle">classification domain elements <em class="ph i">(new in DITA 1.2)</em></h2>
+      
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_classify" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e4380" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e4383" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e4386" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e4389" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e4392" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e4396" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e4399" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4380" class="stentry"><code class="xmlelement">&lt;subjectCell&gt;</code></td>
+
+          <td valign="top" headers="d142318e4383" class="stentry"><code class="xmlelement">&lt;relcell&gt;</code></td>
+
+          <td valign="top" headers="d142318e4386" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4389" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4392" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4396" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4399" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4380" class="stentry"><code class="xmlelement">&lt;subjectref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4383" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4386" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4389" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4392" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4396" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4399" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4380" class="stentry"><code class="xmlelement">&lt;topicapply&gt;</code></td>
+
+          <td valign="top" headers="d142318e4383" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4386" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4389" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4392" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4396" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4399" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4380" class="stentry"><code class="xmlelement">&lt;topicCell&gt;</code></td>
+
+          <td valign="top" headers="d142318e4383" class="stentry"><code class="xmlelement">&lt;relcell&gt;</code></td>
+
+          <td valign="top" headers="d142318e4386" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4389" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4392" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4396" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4399" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4380" class="stentry"><code class="xmlelement">&lt;topicsubject&gt;</code></td>
+
+          <td valign="top" headers="d142318e4383" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4386" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4389" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4392" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4396" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4399" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4380" class="stentry"><code class="xmlelement">&lt;topicSubjectHeader&gt;</code></td>
+
+          <td valign="top" headers="d142318e4383" class="stentry"><code class="xmlelement">&lt;relrow&gt;</code></td>
+
+          <td valign="top" headers="d142318e4386" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4389" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4392" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4396" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4399" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4380" class="stentry"><code class="xmlelement">&lt;topicSubjectRow&gt;</code></td>
+
+          <td valign="top" headers="d142318e4383" class="stentry"><code class="xmlelement">&lt;relrow&gt;</code></td>
+
+          <td valign="top" headers="d142318e4386" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4389" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4392" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4396" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4399" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4380" class="stentry"><code class="xmlelement">&lt;topicSubjectTable&gt;</code></td>
+
+          <td valign="top" headers="d142318e4383" class="stentry"><code class="xmlelement">&lt;reltable&gt;</code></td>
+
+          <td valign="top" headers="d142318e4386" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4389" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4392" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4396" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4399" class="stentry"> </td>
+
+        </tr>
+</table>
+
+    </div>
+
+    <div class="section" id="elements__section_subjectscheme"><h2 class="title sectiontitle">subject scheme elements <em class="ph i">(new in DITA 1.2)</em></h2>
+      
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_subjectscheme" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e4631" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e4634" class="stentry">Specialized from</th>
+
+          <th valign="bottom" align="left" id="d142318e4637" class="stentry">Inherits everything from ancestor?</th>
+
+          <th valign="bottom" align="left" id="d142318e4640" class="stentry">Block/Inline (presentation)</th>
+
+          <th valign="bottom" align="left" id="d142318e4643" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e4647" class="stentry">Translatable content?</th>
+
+          <th valign="bottom" align="left" id="d142318e4650" class="stentry">Translatable attributes?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;attributedef&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;data&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">N/A (metadata</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;defaultSubject&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;elementdef&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;data&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">N/A (metadata)</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">no</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;enumerationdef&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;hasInstance&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;hasKind&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;hasNarrower&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;hasPart&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;hasRelated&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;relatedSubjects&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;subjectdef&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;subjectHead&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;subjectHeadMeta&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicmeta&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;schemeref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;topicref&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><code class="xmlatt">@navtitle</code></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;subjectRel&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;relrow&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;subjectRelHeader&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;relrow&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;subjectRelTable&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;reltable&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;subjectRole&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;relcell&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"> </td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e4631" class="stentry"><code class="xmlelement">&lt;subjectScheme&gt;</code></td>
+
+          <td valign="top" headers="d142318e4634" class="stentry"><code class="xmlelement">&lt;map&gt;</code></td>
+
+          <td valign="top" headers="d142318e4637" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4640" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4643" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e4647" class="stentry">yes</td>
+
+          <td valign="top" headers="d142318e4650" class="stentry"><em class="ph i">removes <code class="xmlatt">@title</code></em></td>
+
+        </tr>
+</table>
+
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="section" id="elements__section_ditaval"><h2 class="title sectiontitle">DITAVAL elements</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DITAVAL elements are not specialized, and are not rendered on their own, so related
+        columns are dropped from this table. There are no translatable attributes in the DITAVAL
+        element set.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">As of DITA 1.2, the only element that directly contains text for translation is
+          <code class="xmlelement">&lt;alt-text&gt;</code>.</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" id="elements__simpletable_ditaval" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d142318e5197" class="stentry">Element name</th>
+
+          <th valign="bottom" align="left" id="d142318e5200" class="stentry">Block/Inline (translation)</th>
+
+          <th valign="bottom" align="left" id="d142318e5203" class="stentry">Translatable content?</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e5197" class="stentry"><code class="xmlelement">&lt;alt-text&gt;</code></td>
+
+          <td valign="top" headers="d142318e5200" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e5203" class="stentry">yes</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e5197" class="stentry"><code class="xmlelement">&lt;endflag&gt;</code></td>
+
+          <td valign="top" headers="d142318e5200" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e5203" class="stentry">yes (inside nested elements)</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e5197" class="stentry"><code class="xmlelement">&lt;prop&gt;</code></td>
+
+          <td valign="top" headers="d142318e5200" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e5203" class="stentry">yes (inside nested elements)</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e5197" class="stentry"><code class="xmlelement">&lt;revprop&gt;</code></td>
+
+          <td valign="top" headers="d142318e5200" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e5203" class="stentry">yes (inside nested elements)</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e5197" class="stentry"><code class="xmlelement">&lt;startflag&gt;</code></td>
+
+          <td valign="top" headers="d142318e5200" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e5203" class="stentry">yes (inside nested elements)</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e5197" class="stentry"><code class="xmlelement">&lt;style-conflict&gt;</code></td>
+
+          <td valign="top" headers="d142318e5200" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e5203" class="stentry">N/A <em class="ph i">(empty element)</em></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d142318e5197" class="stentry"><code class="xmlelement">&lt;val&gt;</code></td>
+
+          <td valign="top" headers="d142318e5200" class="stentry">block</td>
+
+          <td valign="top" headers="d142318e5203" class="stentry">yes (inside nested elements)</td>
+
+        </tr>
+</table>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../non-normative/non-normative-information.html" title="This section contains non-normative information, including topics about new features in DITA 1.3 and migrating from DITA 1.2 to DITA 1.3.">Appendix B Non-normative information</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../non-normative/foreigngeneralization.html" title="The foreign element can contain a mixture of DITA and non-DITA content. Non-DITA content that is contained within a foreign element cannot be generalized. However, the foreign element itself, as well as any DITA elements that it contains, can be generalized using normal rules.">B.5 Considerations for generalizing foreign elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../non-normative/dtd-public-identifiers.html" title="Each document-type shell (.dtd file) or module component (.mod or .ent file) has a public identifier. The public identifier can reference either the latest version or a specific version of the document-type shell or module component.">B.7 DTD public identifiers</a></div>
+</div>
+</div>
+<div class="fn"><a id="elements__subflow"><sup>1</sup></a>  This element is considered a "subflow" element for
+            translation. If it is located in the middle of a translation segment, it should not be
+            translated as part of that segment. For example, <code class="xmlelement">&lt;indexterm&gt;</code>,
+              <code class="xmlelement">&lt;fn&gt;</code>, and <code class="xmlelement">&lt;draft-comment&gt;</code>
+            <span class="ph">might</span> divide a sentence in two, but should be treated as
+            blocks, and should not interrupt the sentence. </div><div class="fn"><a id="elements__spectitle"><sup>2</sup></a>  The <code class="xmlatt">@spectitle</code> and
+              <code class="xmlatt">@specentry</code> attributes can contain translatable text. The direct use of
+            fixed-in-the-DTD text by tools is discouraged, in favor of using the value as a lookup
+            string to find the translation outside of the file, using accepted localization methods
+            for generated text. </div><div class="fn"><a id="elements__foreign"><sup>3</sup></a>  The block vs. inline designation for the <code class="xmlelement">&lt;foreign&gt;</code>
+        element is likely to change for some specializations.</div><div class="fn"><a id="elements__foreign-translate"><sup>4</sup></a>  The <code class="xmlelement">&lt;desc&gt;</code>, <code class="xmlelement">&lt;object&gt;</code>,
+        and <code class="xmlelement">&lt;image&gt;</code> elements inside <code class="xmlelement">&lt;foreign&gt;</code> should
+        still be translatable; they provide an alternative display if the foreign content cannot be
+        processed.</div><div class="fn"><a id="elements__alt"><sup>5</sup></a>  The use of the <code class="xmlatt">@alt</code> attribute is deprecated in favor of the
+          <code class="xmlelement">&lt;alt&gt;</code> element.</div><div class="fn"><sup>6</sup>  The desc, object, and image elements inside
+              <code class="xmlelement">&lt;foreign&gt;</code> should still be translatable; they provide an alternative display if
+              the foreign content cannot be processed.</div><div class="fn"><a name="fntarg_7" href="#fnsrc_7"><sup>7</sup></a>  The block vs. inline designation for the <code class="xmlelement">&lt;foreign&gt;</code> element is likely to
+              change for some specializations.</div><div class="fn"><a name="fntarg_8" href="#fnsrc_8"><sup>8</sup></a>  (deprecated as of DITA 1.2 for translation purposes)</div><div><p/><p>Return to <a href="../dita-v1.3-os-part1-base.html#elements">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

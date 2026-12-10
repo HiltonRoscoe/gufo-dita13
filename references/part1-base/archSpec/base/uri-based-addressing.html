@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="URI-based (direct) addressing"/>
+<meta name="abstract" content="Content reference and link relationships can be established from DITA elements by using URI references. DITA uses URI references in href, conref, and other attributes for all direct addressing of resources."/>
+<meta name="description" content="Content reference and link relationships can be established from DITA elements by using URI references. DITA uses URI references in href, conref, and other attributes for all direct addressing of resources."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditaaddressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dita-linking.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="uri-based-addressing"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>URI-based (direct) addressing</title>
+</head>
+<body id="uri-based-addressing">
+
+
+  <h1 class="title topictitle1">2.3.3 URI-based (direct) addressing</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Content reference and link relationships can be established from DITA elements by using
+    URI references. DITA uses URI references in <code class="xmlatt">@href</code>, <code class="xmlatt">@conref</code>, and
+    other attributes for all direct addressing of resources. </p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">URI references address <dfn class="term">resources</dfn> and (in some cases) subcomponents of those
+      resources. In this context, a resource is a DITA document (map, topic, or DITA base document)
+      or a non-DITA resource (for example, an image, a Web page, or a PDF document).</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">URI references that are URLs must conform to the rules for URLs and URIs. Windows paths that
+      contain a backslash (\) are not valid URLs.</p>
+
+    <div class="section" id="uri-based-addressing__URIs"><h2 class="title sectiontitle">URIs and fragment identifiers</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For DITA resources, fragment identifiers can be used with the URI to address individual
+        elements. The fragment identifier is the part of the URI that starts with a number sign (#),
+        for example, <samp class="ph codeph">#topicid/elementid</samp>. URI references also can include a query
+        component that is introduced with a question mark (?).  DITA processors <dfn class="term RFC-2119">MAY</dfn> ignore queries on URI references to
+        DITA resources. <span class="ph">URI references that address components in the same
+          document <dfn class="term RFC-2119">MAY</dfn> consist of just the
+          fragment identifier. </span></p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For addressing DITA elements within maps and topics or individual topics within documents
+        containing multiple topics, URI references must include the appropriate DITA-defined
+        fragment identifier. URI references can be relative or absolute. A relative URI reference
+        can consist of just a fragment identifier. Such a reference is a reference to the document
+        that contains the reference.</p>
+
+    </div>
+
+    <div class="section" id="uri-based-addressing__non-dita"><h2 class="title sectiontitle">Addressing non-DITA targets using a URI</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><span class="ph">DITA can use URI references to directly address non-DITA
+          resources.</span> Any fragment identifier used must conform to the fragment identifier
+        requirements that are defined for the target media type or provided by processors.</p>
+
+    </div>
+
+    <div class="section" id="uri-based-addressing__elements-within-maps"><h2 class="title sectiontitle">Addressing elements within maps using a URI</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When addressing elements within maps, URI references can include a fragment identifier that
+        includes the ID of the map element, for example, <samp class="ph codeph">filename.ditamap#mapId</samp> or
+          <samp class="ph codeph">#mapId</samp>. <span class="ph">The same-topic, URI-reference fragment identifier of a period
+          (.) <span class="ph">can not</span> be used in URI references to elements within
+          maps.</span></p>
+
+    </div>
+
+    <div class="section" id="uri-based-addressing__topics-with-uri"><h2 class="title sectiontitle">Addressing topics using a URI</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When addressing a DITA topic element, URI references <span class="ph">can</span>
+        include a fragment identifier that includes the ID of the topic element
+          (<samp class="ph codeph">filename.dita#topicId</samp> or <samp class="ph codeph">#topicId</samp>). <span class="ph">When addressing
+          the DITA topic element that contains the URI reference, the URI reference <span class="ph">might</span> include the same topic fragment identifier of "."
+            (<samp class="ph codeph">#.</samp>).</span></p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Topics always can be addressed by a URI reference whose fragment identifier consists of the
+        topic ID. For the purposes of linking, a reference to a topic-containing document addresses
+        the first topic within that document in document order. For the purposes of rendering, a
+        reference to a topic-containing document addresses the root element of the document. </p>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the following examples:<ul class="ul">
+          <li class="li">Given a document whose root element is a topic, a URI reference (with no fragment
+            identifier) that addresses that document implicitly references the topic element.</li>
+
+          <li class="li">Given a <code class="xmlelement">&lt;dita&gt;</code> document that contains multiple topics, for the
+            purposes of linking, a URI reference that addresses the <code class="xmlelement">&lt;dita&gt;</code>
+            document implicitly references the first child topic.</li>
+
+          <li class="li">Given a <code class="xmlelement">&lt;dita&gt;</code> document that contains multiple topics, for the
+            purposes of rendering, a URI reference that addresses the <code class="xmlelement">&lt;dita&gt;</code>
+            document implicitly references all the topics that are contained by the
+              <code class="xmlelement">&lt;dita&gt;</code> element. This means that all the topics that are
+            contained by the<code class="xmlelement">&lt;dita&gt;</code> element are rendered in the result.</li>
+
+        </ul>
+</div>
+
+    </div>
+
+    <div class="section" id="uri-based-addressing__non-topic-with-uri"><h2 class="title sectiontitle">Addressing non-topic elements using a URI</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When addressing a non-topic element within a DITA topic, a URI reference must use a
+        fragment identifier that contains the ID of the ancestor topic element of the non-topic
+        element being referenced, a <span class="ph">slash</span> ("/"), and the ID of the
+        non-topic element (<samp class="ph codeph">filename.dita#topicId/elementId</samp> or
+          <samp class="ph codeph">#topicId/elementId</samp>). <span class="ph">When addressing a non-topic element within the topic that contains the URI reference, the
+          URI reference can use an abbreviated fragment-identifier syntax that replaces the topic ID
+          with "." (<samp class="ph codeph">#./elementId</samp>).</span></p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This addressing model makes it possible to reliably address elements that have values for
+        the <code class="xmlatt">@id</code> attribute that are unique within a single DITA topic, but which
+        might not be unique within a larger XML document that contains multiple DITA topics.</p>
+
+    </div>
+
+    <div class="example" id="uri-based-addressing__example-uri-references"><h2 class="title sectiontitle">Examples: URI reference syntax</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following table shows the URI syntax for common use cases.</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d32817e187" class="stentry">Use case</th>
+
+          <th valign="bottom" align="left" id="d32817e190" class="stentry">Sample syntax</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a table in a topic at a network location</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"http://example.com/file.dita#topicID/tableID"</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a section in a topic on a local file system</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"directory/file.dita#topicID/sectionID"</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a figure contained in the same XML document</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"#topicID/figureID"</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a figure contained in the same topic of an XML document</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"#./figureID"</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference an element within a map</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"http://example.com/map.ditamap#elementID"</samp> (and a value of
+            "ditamap" for the <code class="xmlatt">@format</code> attribute)</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a map element within the same map document</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"#elementID"</samp> (and a value of "ditamap" for the
+              <code class="xmlatt">@format</code> attribute)</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference an external Web site </td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"http://www.example.com"</samp>,
+              <samp class="ph codeph">"http://www.example.com#somefragment"</samp> or any other valid
+            URI</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference an element within a local map</td>
+
+          <td valign="top" headers="d32817e190" class="stentry">
+            <samp class="ph codeph">"filename.ditamap#elementid"</samp> (and a value of "ditamap" for the
+              <code class="xmlatt">@format</code> attribute)</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a local map </td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"filename.ditamap"</samp> (and a value of "ditamap" for the
+              <code class="xmlatt">@format</code> attribute)</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a local topic </td>
+
+          <td valign="top" headers="d32817e190" class="stentry"> Reference a local topic <samp class="ph codeph">"filename.dita"</samp> or
+              "<samp class="ph codeph">path/filename.dita"</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a specific topic in a local document </td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"filename.dita#topicid"</samp> or
+              <samp class="ph codeph">"path/filename.dita#topicid"</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a specific topic in the same file</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"#topicid"</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference  the same topic in the same XML document</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"#."</samp></td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d32817e187" class="stentry">Reference a peer map for cross-deliverable linking</td>
+
+          <td valign="top" headers="d32817e190" class="stentry"><samp class="ph codeph">"../book-b/book-b.ditamap"</samp> (and a value of "ditamap" for the
+              <code class="xmlatt">@format</code> attribute, a value of "peer" for the <code class="xmlatt">@scope</code>
+            attribute, and a value for the <code class="xmlatt">@keyscope</code> attribute) </td>
+
+        </tr>
+</table>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/ditaaddressing.html" title="DITA provides two addressing mechanisms. DITA addresses either are direct URI-based addresses, or they are indirect key-based addresses. Within DITA documents, individual elements are addressed by unique identifiers specified on the id attribute. DITA defines two fragment-identifier syntaxes; one is the full fragment-identifier syntax, and the other is an abbreviated fragment-identifier syntax that can be used when addressing non-topic elements from within the same topic.">2.3 DITA addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/dita-linking.html" title="DITA supports many different linking elements, but they all use the same set of attributes to describe relationships between content.">2.3.2 DITA linking</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#uri-based-addressing">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

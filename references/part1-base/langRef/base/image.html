@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="image"/>
+<meta name="abstract" content="Use the image element to include artwork or images in a DITA topic."/>
+<meta name="description" content="Use the image element to include artwork or images in a DITA topic."/>
+<meta name="DC.subject" content="accessibility, images, alternate text, overview, placement, size, elements, body, image"/>
+<meta name="keywords" content="accessibility, images, alternate text, overview, placement, size, elements, body, image"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/body-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/fn.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/keyword.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="image"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>image</title>
+</head>
+<body id="image">
+
+
+<h1 class="title topictitle1">3.2.2.17 <code class="xmlelement">&lt;image&gt;</code></h1>
+
+
+  
+<div class="body refbody"><p class="shortdesc">Use the <code class="xmlelement">&lt;image&gt;</code> element to include artwork or images in a DITA
+    topic.</p>
+
+    <div class="section" id="image__section-1">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;image&gt;</code> element has an optional <code class="xmlatt">@placement</code>
+        attribute that indicates whether the included graphic or artwork <span class="ph">is rendered inline</span> (a button or icon) or on a separate line for a larger image.
+        There also are attributes that indicate the size to which the included graphic or artwork
+          <span class="ph">is</span> scaled.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">An image element specifies an <code class="xmlatt">@href</code> attribute, a <code class="xmlatt">@keyref</code>
+        attribute, or both. When both <code class="xmlatt">@keyref</code> and <code class="xmlatt">@href</code> are
+        specified, the <code class="xmlatt">@href</code> is used as a fallback when the key reference cannot be
+        resolved. The image addressed by the <code class="xmlatt">@keyref</code> or <code class="xmlatt">@href</code> is
+        brought into the main flow of the content as rendered. </p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">To make the intent of the image more accessible for users using screen readers or text-only
+        readers, authors should include a description of the image content in the <code class="xmlelement">&lt;alt&gt;</code> element.</p>
+
+    </div>
+
+<div class="section" id="image__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasei.html#cmbasei__image">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="image__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/image </p>
+</div>
+
+<div class="example" id="image__example"><h2 class="title sectiontitle">Example</h2><pre class="pre codeblock">&lt;image href="bike.gif" placement="break"&gt;
+  &lt;alt&gt;Two-wheeled bicycle&lt;/alt&gt;
+&lt;/image&gt;</pre>
+</div>
+
+<div class="section" id="image__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, <a class="xref" href="../attributes/thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."><code class="xmlatt">@keyref</code></a>, and the
+        attributes defined below.</p>
+
+      <dl class="dl">
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@href</code></dt>
+                                        <dd class="dd">Provides a reference to the image. See <a class="xref" href="../attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">The href attribute</a> for detailed information on supported values and
+                                                processing implications.</dd>
+
+                                
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@scope</code></dt>
+                                        <dd class="dd">The <code class="xmlatt">@scope</code> attribute identifies the
+                                                closeness of the relationship between the current
+                                                document and the target resource. Allowable values
+                                                are local, peer, external, and <a class="xref" href="../attributes/ditauseconreftarget.html" title="The value -dita-use-conref-target is available on enumerated attributes and can also be specified on other attributes. When an element uses conref to pull in content, for any of its attributes assigned a value of &#34;-dita-use-conref-target&#34;, the resulting value for those attributes is also pulled in from the referenced element.">-dita-use-conref-target</a>. See <a class="xref" href="../attributes/thescopeattribute.html" title="The scope attribute identifies the closeness of the relationship between the current document and the target resource.">The scope attribute</a> for more
+                                                information on values.</dd>
+
+                                
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@height</code></dt>
+                                        <dd class="dd">Indicates the vertical dimension for the resulting image
+                                                display. If necessary, the image <dfn class="term RFC-2119">SHOULD</dfn> be scaled to the specified size.
+                                                  <span class="ph">The
+                                        value of this attribute is a real number (expressed in
+                                        decimal notation) optionally followed by a unit of measure
+                                        from the set of pc, pt, px, in, cm, mm, em (picas, points,
+                                        pixels, inches, centimeters, millimeters, and ems
+                                        respectively). The default unit is px (pixels). Possible
+                                        values include: "5", "5in", and "10.5cm".</span> If a height value is specified and no width value
+                                                is specified, the width <dfn class="term RFC-2119">SHOULD</dfn> be scaled by
+                                                the same factor as the height. <span class="ph">If both a height value and width
+                                        value are specified, implementations <dfn class="term RFC-2119">MAY</dfn> ignore one of the
+                                        two values when they are unable to scale to each direction
+                                        using different factors.</span></dd>
+
+                                
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@width</code></dt>
+                                        <dd class="dd">Indicates the horizontal dimension for the resulting
+                                                image display. If necessary, the image <dfn class="term RFC-2119">SHOULD</dfn> be scaled to the specified size.
+                                                  <span class="ph">The
+                                        value of this attribute is a real number (expressed in
+                                        decimal notation) optionally followed by a unit of measure
+                                        from the set of pc, pt, px, in, cm, mm, em (picas, points,
+                                        pixels, inches, centimeters, millimeters, and ems
+                                        respectively). The default unit is px (pixels). Possible
+                                        values include: "5", "5in", and "10.5cm".</span> If a width value is specified and no height value
+                                                is specified, the height <dfn class="term RFC-2119">SHOULD</dfn> be scaled by
+                                                the same factor as the width. <span class="ph">If both a height value and width
+                                        value are specified, implementations <dfn class="term RFC-2119">MAY</dfn> ignore one of the
+                                        two values when they are unable to scale to each direction
+                                        using different factors.</span></dd>
+
+                                
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@align</code></dt>
+                                        <dd class="dd">Controls the horizontal alignment of an image when
+                                                placement is specified as "break". Common
+                                                values include <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword">left</span>,
+                                                  <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword">right</span>, and
+                                                  <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword">center</span>.</dd>
+
+                                
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@scale</code></dt>
+                                        <dd class="dd">Specifies a percentage as an unsigned integer by which
+                                                to scale the image in the absence of any specified
+                                                image height or width; a value of 100 implies that
+                                                the image should be presented at its intrinsic size.
+                                                If a value has been specified for this image's
+                                                  <code class="xmlatt">@height</code> or <code class="xmlatt">@width</code>
+                                                attribute (or both), the <code class="xmlatt">@scale</code>
+                                                attribute is ignored.<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">It is an error if the value
+                                                  of this attribute is not an unsigned integer. In
+                                                  this case, the implementation <span class="ph">might</span> give an error
+                                                  message and <span class="ph">might</span>
+                                                  recover by ignoring this attribute. </p>
+
+                                        </dd>
+
+                                
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@scalefit</code></dt>
+                                        <dd class="dd">Allow an image to be scaled up or down to fit within
+                                                available space. Allowable values are yes, no, and
+                                                  <a class="xref" href="../attributes/ditauseconreftarget.html" title="The value -dita-use-conref-target is available on enumerated attributes and can also be specified on other attributes. When an element uses conref to pull in content, for any of its attributes assigned a value of &#34;-dita-use-conref-target&#34;, the resulting value for those attributes is also pulled in from the referenced element.">-dita-use-conref-target</a>. If, for a given
+                                                image, any one of <code class="xmlatt">@height</code>,
+                                                  <code class="xmlatt">@width</code>, or <code class="xmlatt">@scale</code>
+                                                is specified, those attributes determine the graphic
+                                                size, and any setting of <code class="xmlatt">@scalefit</code>
+                                                is ignored. If none of those attributes are
+                                                specified and <samp class="ph codeph">scalefit="yes"</samp>, then
+                                                the image is scaled (the same factor in both
+                                                dimensions) so that the graphic will just fit within
+                                                the available height or width (whichever is more
+                                                constraining). <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The available width would be the
+                                                  prevailing column (or table cell) width - that is,
+                                                  the width a paragraph of text would have if the
+                                                  graphic were a paragraph instead. The available
+                                                  height is implementation dependent, but if
+                                                  feasible, it is suggested to be the page (or table
+                                                  cell) height or some other reasonable value. </p>
+
+                                        </dd>
+
+                                
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@placement</code></dt>
+                                        <dd class="dd">Indicates whether an image should be displayed inline or
+                                                separated from the surrounding text. The default is
+                                                inline. Allowable values are: inline, break, or and
+                                                  <a class="xref" href="../attributes/ditauseconreftarget.html" title="The value -dita-use-conref-target is available on enumerated attributes and can also be specified on other attributes. When an element uses conref to pull in content, for any of its attributes assigned a value of &#34;-dita-use-conref-target&#34;, the resulting value for those attributes is also pulled in from the referenced element.">-dita-use-conref-target</a>.</dd>
+
+                                
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="image__alt"><!-- --></a><code class="xmlatt">@alt</code>
+            <span class="ph">(DEPRECATED)</span></dt>
+          <dd class="dd">Alternative text that describes the image to provide accessibility to page readers or
+            provides a text description when an image cannot be displayed by the user's
+            software. The <code class="xmlatt">@alt</code> attribute is deprecated; use the <a class="xref" href="alt.html" title="The alt element provides alternate text for an image. It is equivalent to the alt attribute on the image element; since the alt attribute is deprecated, use the alt element instead. The alt element can be more easily edited or translated than the alt attribute.">alt</a> element instead.</dd>
+
+        
+        
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@longdescref</code>
+                                                <span class="ph">(DEPRECATED)</span></dt>
+                                        <dd class="dd">A reference to a textual description of the graphic or
+                                                object. This attribute supports creating accessible
+                                                content. See <a class="xref" href="../attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">The href attribute</a> for detailed information on supported values and
+                                                processing implications. <span class="ph">For examples of how
+                                                  this attribute is used in output, see this topic
+                                                  on <a class="xref" href="http://www.w3.org/TR/WCAG10-HTML-TECHS/#long-descriptions" target="_blank">long descriptions</a>.</span>
+                                                NOTE: This attribute is deprecated in favor of the
+                                                  <a class="xref" href="longdescref.html" title="The longdescref element supports a reference to a text description of the graphic or object. This element replaces the deprecated longdescref attribute on image and object elements.">longdescref</a>
+                                                subelement to this element.</dd>
+
+                                
+      </dl>
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/body-elements.html" title="The body elements support the most common types of content authoring for topics: paragraphs, lists, phrases, figures, and other common types of exhibits in a document.">3.2.2 Body elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/fn.html" title="The fn element is a footnote used to annotate text with notes that are inappropriate for inline inclusion. It is also used to indicate the source for facts or other material used in the text.">3.2.2.16 fn</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/keyword.html" title="The keyword element identifies a keyword or token, such as a single value from an enumerated list, the name of a command or parameter, product name, or a lookup key for a message.">3.2.2.18 keyword</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#image">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

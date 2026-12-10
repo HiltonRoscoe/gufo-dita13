@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Branch filtering: Implications of processing order"/>
+<meta name="abstract" content="Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure."/>
+<meta name="description" content="Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/branch-filtering-resource-names.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="branch-filtering-implications-of-processing-order"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Branch filtering: Implications of processing order</title>
+</head>
+<body id="branch-filtering-implications-of-processing-order">
+
+
+ <h1 class="title topictitle1">2.4.4.5 Branch filtering: Implications of processing order</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Because the branch filtering process can result in new or renamed keys, key scopes, or
+    URIs, the full effects of the branch filtering process <dfn class="term RFC-2119">MUST</dfn> be calculated by processors before they construct the effective
+    map and key scope structure.</p>
+
+    <div class="note note"><span class="notetitle">Note:</span> The <code class="xmlatt">@keyref</code> attribute and related attributes are explicitly disallowed on
+        <code class="xmlelement">&lt;ditavalref&gt;</code>. This prevents any confusion resulting from a
+        <code class="xmlatt">@keyref</code> that resolves to additional key- or resource-renaming
+      metadata.</div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In general, the DITA specification refrains from mandating a processing order; thus publication
+      results can vary slightly depending on the order in which processes are run. With branch
+      filtering, processors are not required to apply filter conditions specified outside of the map
+      and filter conditions specified with <code class="xmlelement">&lt;ditavalref&gt;</code> at the same time in a
+      publishing process.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, a processor might use the following processing order:</p>
+
+    <ol class="ol">
+      <li class="li">Apply externally-specified filter conditions to maps</li>
+
+      <li class="li">Apply filtering  based on <code class="xmlelement">&lt;ditavalref&gt;</code> elements</li>
+
+    </ol>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because externally-specified "exclude" conditions always take precedence over
+      branch-specific conditions, content excluded based on external conditions will always be
+      removed, regardless of the order in which processors evaluate conditions.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Processors should consider the following points when determining a processing order:</p>
+
+    <ul class="ul">
+      <li class="li">If links are generated based on the map hierarchy, those links should be created using the
+        renamed keys and URIs that result from evaluating the <code class="xmlelement">&lt;ditavalref&gt;</code>
+        filter conditions, to ensure that the links are consistent within the modified branches. For
+        example, sequential links based on a map hierarchy should remain within the appropriate
+        modified branch.</li>
+
+      <li class="li">If conrefs are resolved in topics before the <code class="xmlelement">&lt;ditavalref&gt;</code> filtering
+        conditions are evaluated, content that applies to multiple audiences can be brought in and
+        (later in the process) selectively filtered by branch. For example, if a set of installation
+        steps is pulled in with conref (from outside the branch), it might contain information that
+        is later filtered by platform based on <code class="xmlelement">&lt;ditavalref&gt;</code>. This results in
+        copies of the steps that are specific to each operating system. If conref is processed after
+        the <code class="xmlelement">&lt;ditavalref&gt;</code>, content might be pulled in that has not been
+        appropriately filtered for the new context.</li>
+
+      <li class="li">The same scenario applies to conref values that push content into the branch.<ul class="ul">
+          <li class="li">Pushing content into a branch before resolving the <code class="xmlelement">&lt;ditavalref&gt;</code>
+            conditions allows content for multiple conditions to be pushed and then filtered by
+            branch based on the <code class="xmlelement">&lt;ditavalref&gt;</code> conditions.</li>
+
+          <li class="li">If the branch using <code class="xmlelement">&lt;ditavalref&gt;</code> pushes content elsewhere,
+            resolving <code class="xmlelement">&lt;ditavalref&gt;</code> first could result in multiple copies of
+            the content to be pushed (one for each branch), resulting in multiple potentially
+            conflicting copies pushed to the new destination.</li>
+
+        </ul>
+
+      </li>
+
+    </ul>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering.html" title="The branch filtering mechanism enables map authors to set filtering conditions for specific branches of a map. This makes it possible for multiple conditional-processing profiles to be applied within a single publication.">2.4.4 Branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/branch-filtering-resource-names.html" title="When map branches are cloned by a processor in order to support multiple condition sets, processors must manage conflicting resource and key names. The ditavalref domain includes metadata elements that authors can use to specify how resource and key names are renamed.">2.4.4.4 Branch filtering: Impact on resource and key names</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/examples-of-branch-filter.html" title="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements.">2.4.4.6 Examples of branch filtering</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#branch-filtering-implications-of-processing-order">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

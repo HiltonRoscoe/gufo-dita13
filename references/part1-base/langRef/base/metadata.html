@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="metadata"/>
+<meta name="abstract" content="The metadata section of the prolog contains information about a topic such as audience and product information. Metadata can be used by computational processes to select particular topics or to prepare search indexes or to customize navigation. Elements inside of metadata provide information about the content and subject of a topic; prolog elements outside of metadata provide lifecycle information for the content unit (such as the author or copyright), which are unrelated to the subject."/>
+<meta name="description" content="The metadata section of the prolog contains information about a topic such as audience and product information. Metadata can be used by computational processes to select particular topics or to prepare search indexes or to customize navigation. Elements inside of metadata provide information about the content and subject of a topic; prolog elements outside of metadata provide lifecycle information for the content unit (such as the author or copyright), which are unrelated to the subject."/>
+<meta name="DC.subject" content="metadata, prolog elements"/>
+<meta name="keywords" content="metadata, prolog elements"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/prolog-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/keywords.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/othermeta.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="metadata"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>metadata</title>
+</head>
+<body id="metadata">
+
+
+<h1 class="title topictitle1">3.4.1.14 <code class="xmlelement">&lt;metadata&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;metadata&gt;</code> section of the <code class="xmlelement">&lt;prolog&gt;</code>
+    contains information about a topic such as audience and product information. Metadata can be
+    used by computational processes to select particular topics or to prepare search indexes or to
+    customize navigation. Elements inside of <code class="xmlelement">&lt;metadata&gt;</code> provide information
+    about the content and subject of a topic; <code class="xmlelement">&lt;prolog&gt;</code> elements outside of
+      <code class="xmlelement">&lt;metadata&gt;</code> provide lifecycle information for the content unit (such
+    as the author or copyright), which are unrelated to the subject.</p>
+
+<div class="section" id="metadata__section-1">Beginning with DITA 1.2, the <code class="xmlelement">&lt;metadata&gt;</code> element is available inside
+        <code class="xmlelement">&lt;topicmeta&gt;</code> in maps, although the contents of
+        <code class="xmlelement">&lt;metadata&gt;</code> are still available directly inside
+        <code class="xmlelement">&lt;topicmeta&gt;</code>. As with the <code class="xmlelement">&lt;prolog&gt;</code>, the
+        <code class="xmlelement">&lt;metadata&gt;</code> element within <code class="xmlelement">&lt;topicmeta&gt;</code> allows
+      you to group elements that describe the content or subject of the target. The primary purpose
+      for enabling the <code class="xmlelement">&lt;metadata&gt;</code> element within maps is to allow easier
+      reuse between topics and maps.</div>
+
+<div class="section" id="metadata__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasem.html#cmbasem__metadata">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="metadata__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/metadata </p>
+</div>
+
+<div class="example" id="metadata__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Metadata within a topic:</p>
+<pre class="pre codeblock">&lt;prolog&gt;
+  <strong class="ph b">&lt;metadata&gt;</strong>
+    &lt;audience type="user" job="using" experiencelevel="novice"/&gt;
+  <strong class="ph b">&lt;/metadata&gt;</strong>
+&lt;/prolog&gt;</pre>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Metadata within a map:</p>
+<pre class="pre codeblock">&lt;topicref href="metadata.dita" navtitle="metadata element"&gt;
+  &lt;topicmeta&gt;
+    <strong class="ph b">&lt;metadata&gt;</strong>
+      &lt;keywords&gt;
+        &lt;indexterm&gt;metadata element&lt;/indexterm&gt;
+      &lt;/keywords&gt;
+    <strong class="ph b">&lt;/metadata&gt;</strong>
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;</pre>
+</div>
+
+<div class="section" id="metadata__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a> and <a class="xref" href="../attributes/commonAttributes.html#common-atts__mapkeyref">mapkeyref</a>.</p>
+
+      </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/prolog-elements.html" title="The prolog elements represent the metadata associated with a document. Most of the metadata in a topic prolog can also be authored in a DITA map, in the map's topicmeta element.">3.4.1 Prolog (metadata) elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/keywords.html" title="The keywords element contains a list of terms from a controlled or uncontrolled subject vocabulary that applies to the topic or map. The keywords can be used by a search engine. The keywords are marked up using the indexterm and/or keyword elements.">3.4.1.13 keywords</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/othermeta.html" title="The othermeta element can be used to identify properties not otherwise included in metadata and to assign name/content values to those properties. The name attribute identifies the property and the content attribute specifies the property's value. All othermeta elements are considered part of the topic's metadata and should be reflected in the output as appropriate for the output medium.">3.4.1.15 othermeta</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#metadata">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

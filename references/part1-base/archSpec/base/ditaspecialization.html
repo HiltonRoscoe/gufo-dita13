@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Overview of DITA extension facilities"/>
+<meta name="abstract" content="DITA provides three extension facilities: configuration, constraint, and specialization. In addition, generalization augments specialization."/>
+<meta name="description" content="DITA provides three extension facilities: configuration, constraint, and specialization. In addition, generalization augments specialization."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration-specialization-and-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration-specialization-and-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="ditaspecialization"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Overview of DITA extension facilities</title>
+</head>
+<body id="ditaspecialization">
+
+
+  <h1 class="title topictitle1">2.5.1 Overview of DITA extension facilities</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">DITA provides three extension facilities: configuration, constraint, and
+    specialization. In addition, generalization augments specialization.</p>
+
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Configuration</dt>
+        <dd class="dd">Configuration enables the definition of DITA document types that include only the
+          vocabulary modules that are required for a given set of documents. There is no need to
+          modify the vocabulary modules. Configurations are implemented as document type
+          shells.</dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Specialization</dt>
+        <dd class="dd"><span class="ph">Specialization enables the creation of new element types <span class="ph">in a way
+              that preserves the ability to interchange those new element types with conforming DITA
+              applications.</span> Specializations are implemented as vocabulary modules, which are
+            integrated into document-type shells.</span><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specializations are implemented as sets of
+            vocabulary modules, each of which declares the markup and entities that are unique to a
+            specialization. The separation of the vocabulary and its declarations into modules makes
+            it easy to extend existing modules, because new modules can be added without affecting
+            existing document types. It also makes it easy to assemble elements from different
+            sources into a single document-type shell and to reuse specific parts of the
+            specialization hierarchy in more than one document-type shell.</p>
+</dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Generalization</dt>
+        <dd class="dd">Generalization is the process of reversing a specialization. It converts specialized
+          elements or attributes into the original types from which they were derived.</dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Constraint</dt>
+        <dd class="dd">Constraint enables the <span class="ph">restriction</span> of content models and
+          attribute lists for individual elements. There is no need to modify the vocabulary
+          modules. Constraints are implemented as constraint modules, which are integrated into
+          document-type shells.</dd>
+
+      
+    </dl>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/configuration-specialization-and-constraints.html" title="The extension facilities of DITA allow existing vocabulary and constraint modules to be combined to create specific DITA document types. Vocabulary modules also can be specialized to meet requirements that are not satisfied by existing markup.">2.5 Configuration, specialization, generalization, and constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/configuration-specialization-and-constraints.html" title="The extension facilities of DITA allow existing vocabulary and constraint modules to be combined to create specific DITA document types. Vocabulary modules also can be specialized to meet requirements that are not satisfied by existing markup.">2.5 Configuration, specialization, generalization, and constraints</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/configuration.html" title="Configuration enables the definition of DITA document types that include only the vocabulary modules that are required for a given set of documents. There is no need to modify the vocabulary modules. Configurations are implemented as document-type shells.">2.5.2 Configuration</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#ditaspecialization">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Specialization rules for element types"/>
+<meta name="abstract" content="There are certain rules that apply to element type specializations."/>
+<meta name="description" content="There are certain rules that apply to element type specializations."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-vocabulary-modules.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-rules-attributes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="specialization-rules-elements"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Specialization rules for element types</title>
+</head>
+<body id="specialization-rules-elements">
+
+
+  <h1 class="title topictitle1">2.5.3.4 Specialization rules for element types</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">There are certain rules that apply to element type specializations.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A specialized element type has the following characteristics:</p>
+
+    <ul class="ul">
+      <li class="li">A properly-formed <code class="xmlatt">@class</code> attribute that specifies the specialization
+        hierarchy of the element</li>
+
+      <li class="li">A content model that is the same or less inclusive than that of the element from which it
+        was specialized</li>
+
+      <li class="li">A set of attributes that are the same or a subset of those of the element from which it
+        was specialized</li>
+
+      <li class="li">Values or value ranges of attributes that are the same or a subset of those of the element
+        from which it was specialized</li>
+
+    </ul>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">DITA elements are never in a namespace. Only the <code class="xmlatt">@DITAArchVersion</code> attribute
+      is in a DITA-defined namespace. All other attributes, except for those defined by the XML
+      standard, are in no namespace.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This limitation is imposed by the details of the <code class="xmlatt">@class</code> attribute syntax,
+      which makes it impractical to have namespace-qualified names for either vocabulary modules or
+      individual element types or attributes. Elements included as descendants of the DITA
+        <code class="xmlelement">&lt;foreign&gt;</code> element type can be in any namespace.</p>
+
+    <div class="note note"><span class="notetitle">Note:</span> Domain modules that are intended for wide use should define element type names that are
+      unlikely to conflict with names used in other domains, for example, by using a domain-specific
+      prefix on all names.</div>
+
+    
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/specialization.html" title="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing.">2.5.3 Specialization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/specialization-vocabulary-modules.html" title="A DITA element type or attribute is declared in exactly one vocabulary module.">2.5.3.3 Vocabulary modules</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/specialization-rules-attributes.html" title="There are certain rules that apply to attribute specializations.">2.5.3.5 Specialization rules for attributes</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#specialization-rules-elements">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

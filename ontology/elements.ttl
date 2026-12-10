@@ -1,0 +1,1151 @@
+@prefix dita: <https://hiltonroscoe.com/ns/gufo/dita13#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/dita13#elements> a owl:Ontology ;
+    dc:title "gUFO-DITA 1.3 elements"@en ;
+    rdfs:comment "Element classes of the base edition and the ditaval vocabulary. Each class is a dita:ElementType and a subclass of dita:Element. Content models stay in the pinned HTML because they are ordered grammars. This module does not import the spine. The gate unions the files. Definitions are original wording."@en .
+
+skos:definition a owl:AnnotationProperty .
+
+dita:AbstractElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "abstract"@en ;
+    skos:definition "The DITA element abstract, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AltElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "alt"@en ;
+    skos:definition "The DITA element alt, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AltTextElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "alt-text"@en ;
+    skos:definition "The DITA element alt-text, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AnchorElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "anchor"@en ;
+    skos:definition "The DITA element anchor, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AnchoridElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:KeywordElement ;
+    rdfs:label "anchorid"@en ;
+    skos:definition "The DITA element anchorid, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AnchorkeyElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:KeywordElement ;
+    rdfs:label "anchorkey"@en ;
+    skos:definition "The DITA element anchorkey, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AnchorrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "anchorref"@en ;
+    skos:definition "The DITA element anchorref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AreaElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:FiggroupElement ;
+    rdfs:label "area"@en ;
+    skos:definition "The DITA element area, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AttributedefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:DataElement ;
+    rdfs:label "attributedef"@en ;
+    skos:definition "The DITA element attributedef, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AudienceElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "audience"@en ;
+    skos:definition "The DITA element audience, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:AuthorElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "author"@en ;
+    skos:definition "The DITA element author, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:BElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "b"@en ;
+    skos:definition "The DITA element b, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:BodyElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "body"@en ;
+    skos:definition "The DITA element body, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:BodydivElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "bodydiv"@en ;
+    skos:definition "The DITA element bodydiv, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:BooleanElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "boolean"@en ;
+    skos:definition "The DITA element boolean, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:BrandElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "brand"@en ;
+    skos:definition "The DITA element brand, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:CategoryElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "category"@en ;
+    skos:definition "The DITA element category, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:CiteElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "cite"@en ;
+    skos:definition "The DITA element cite, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ColspecElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "colspec"@en ;
+    skos:definition "The DITA element colspec, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ComponentElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "component"@en ;
+    skos:definition "The DITA element component, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ConsequenceElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:LiElement ;
+    rdfs:label "consequence"@en ;
+    skos:definition "The DITA element consequence, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:CoordsElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "coords"@en ;
+    skos:definition "The DITA element coords, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:CopyrholderElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "copyrholder"@en ;
+    skos:definition "The DITA element copyrholder, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:CopyrightElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "copyright"@en ;
+    skos:definition "The DITA element copyright, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:CopyryearElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "copyryear"@en ;
+    skos:definition "The DITA element copyryear, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:CreatedElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "created"@en ;
+    skos:definition "The DITA element created, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:CritdatesElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "critdates"@en ;
+    skos:definition "The DITA element critdates, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DataAboutElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "data-about"@en ;
+    skos:definition "The DITA element data-about, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DataElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "data"@en ;
+    skos:definition "The DITA element data, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DdElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "dd"@en ;
+    skos:definition "The DITA element dd, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DdhdElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "ddhd"@en ;
+    skos:definition "The DITA element ddhd, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DefaultSubjectElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "defaultSubject"@en ;
+    skos:definition "The DITA element defaultSubject, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DescElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "desc"@en ;
+    skos:definition "The DITA element desc, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DitaElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "dita"@en ;
+    skos:definition "The DITA element dita, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DitavalmetaElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicmetaElement ;
+    rdfs:label "ditavalmeta"@en ;
+    skos:definition "The DITA element ditavalmeta, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DitavalrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "ditavalref"@en ;
+    skos:definition "The DITA element ditavalref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DivElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "div"@en ;
+    skos:definition "The DITA element div, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DlElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "dl"@en ;
+    skos:definition "The DITA element dl, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DlentryElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "dlentry"@en ;
+    skos:definition "The DITA element dlentry, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DlheadElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "dlhead"@en ;
+    skos:definition "The DITA element dlhead, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DraftCommentElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "draft-comment"@en ;
+    skos:definition "The DITA element draft-comment, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DtElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "dt"@en ;
+    skos:definition "The DITA element dt, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DthdElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "dthd"@en ;
+    skos:definition "The DITA element dthd, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DvrKeyscopePrefixElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:DataElement ;
+    rdfs:label "dvrKeyscopePrefix"@en ;
+    skos:definition "The DITA element dvrKeyscopePrefix, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DvrKeyscopeSuffixElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:DataElement ;
+    rdfs:label "dvrKeyscopeSuffix"@en ;
+    skos:definition "The DITA element dvrKeyscopeSuffix, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DvrResourcePrefixElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:DataElement ;
+    rdfs:label "dvrResourcePrefix"@en ;
+    skos:definition "The DITA element dvrResourcePrefix, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:DvrResourceSuffixElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:DataElement ;
+    rdfs:label "dvrResourceSuffix"@en ;
+    skos:definition "The DITA element dvrResourceSuffix, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ElementdefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:DataElement ;
+    rdfs:label "elementdef"@en ;
+    skos:definition "The DITA element elementdef, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:EndflagElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "endflag"@en ;
+    skos:definition "The DITA element endflag, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:EntryElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "entry"@en ;
+    skos:definition "The DITA element entry, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:EnumerationdefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "enumerationdef"@en ;
+    skos:definition "The DITA element enumerationdef, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ExampleElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "example"@en ;
+    skos:definition "The DITA element example, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ExportanchorsElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:KeywordsElement ;
+    rdfs:label "exportanchors"@en ;
+    skos:definition "The DITA element exportanchors, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:FeatnumElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "featnum"@en ;
+    skos:definition "The DITA element featnum, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:FigElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "fig"@en ;
+    skos:definition "The DITA element fig, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:FiggroupElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "figgroup"@en ;
+    skos:definition "The DITA element figgroup, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:FnElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "fn"@en ;
+    skos:definition "The DITA element fn, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ForeignElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "foreign"@en ;
+    skos:definition "The DITA element foreign, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:HasInstanceElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "hasInstance"@en ;
+    skos:definition "The DITA element hasInstance, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:HasKindElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "hasKind"@en ;
+    skos:definition "The DITA element hasKind, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:HasNarrowerElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "hasNarrower"@en ;
+    skos:definition "The DITA element hasNarrower, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:HasPartElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "hasPart"@en ;
+    skos:definition "The DITA element hasPart, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:HasRelatedElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "hasRelated"@en ;
+    skos:definition "The DITA element hasRelated, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:HazardstatementElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:NoteElement ;
+    rdfs:label "hazardstatement"@en ;
+    skos:definition "The DITA element hazardstatement, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:HazardsymbolElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:ImageElement ;
+    rdfs:label "hazardsymbol"@en ;
+    skos:definition "The DITA element hazardsymbol, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:HowtoavoidElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:LiElement ;
+    rdfs:label "howtoavoid"@en ;
+    skos:definition "The DITA element howtoavoid, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:IElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "i"@en ;
+    skos:definition "The DITA element i, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ImageElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "image"@en ;
+    skos:definition "The DITA element image, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ImagemapElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:FigElement ;
+    rdfs:label "imagemap"@en ;
+    skos:definition "The DITA element imagemap, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:IndexBaseElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "index-base"@en ;
+    skos:definition "The DITA element index-base, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:IndexSeeAlsoElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:IndexBaseElement ;
+    rdfs:label "index-see-also"@en ;
+    skos:definition "The DITA element index-see-also, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:IndexSeeElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:IndexBaseElement ;
+    rdfs:label "index-see"@en ;
+    skos:definition "The DITA element index-see, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:IndexSortAsElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:IndexBaseElement ;
+    rdfs:label "index-sort-as"@en ;
+    skos:definition "The DITA element index-sort-as, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:IndextermElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "indexterm"@en ;
+    skos:definition "The DITA element indexterm, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:IndextermrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "indextermref"@en ;
+    skos:definition "The DITA element indextermref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ItemgroupElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "itemgroup"@en ;
+    skos:definition "The DITA element itemgroup, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:KeydefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "keydef"@en ;
+    skos:definition "The DITA element keydef, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:KeywordElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "keyword"@en ;
+    skos:definition "The DITA element keyword, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:KeywordsElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "keywords"@en ;
+    skos:definition "The DITA element keywords, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LiElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "li"@en ;
+    skos:definition "The DITA element li, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LineThroughElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "line-through"@en ;
+    skos:definition "The DITA element line-through, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LinesElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "lines"@en ;
+    skos:definition "The DITA element lines, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LinkElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "link"@en ;
+    skos:definition "The DITA element link, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LinkinfoElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "linkinfo"@en ;
+    skos:definition "The DITA element linkinfo, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LinklistElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "linklist"@en ;
+    skos:definition "The DITA element linklist, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LinkpoolElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "linkpool"@en ;
+    skos:definition "The DITA element linkpool, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LinktextElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "linktext"@en ;
+    skos:definition "The DITA element linktext, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LongdescrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "longdescref"@en ;
+    skos:definition "The DITA element longdescref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LongquoterefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "longquoteref"@en ;
+    skos:definition "The DITA element longquoteref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:LqElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "lq"@en ;
+    skos:definition "The DITA element lq, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:MapElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "map"@en ;
+    skos:definition "The DITA element map, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:MaprefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "mapref"@en ;
+    skos:definition "The DITA element mapref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:MessagepanelElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:UlElement ;
+    rdfs:label "messagepanel"@en ;
+    skos:definition "The DITA element messagepanel, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:MetadataElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "metadata"@en ;
+    skos:definition "The DITA element metadata, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:NavrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "navref"@en ;
+    skos:definition "The DITA element navref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:NavtitleElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "navtitle"@en ;
+    skos:definition "The DITA element navtitle, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:NoTopicNestingElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "no-topic-nesting"@en ;
+    skos:definition "The DITA element no-topic-nesting, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:NoteElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "note"@en ;
+    skos:definition "The DITA element note, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ObjectElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "object"@en ;
+    skos:definition "The DITA element object, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:OlElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "ol"@en ;
+    skos:definition "The DITA element ol, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:OthermetaElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "othermeta"@en ;
+    skos:definition "The DITA element othermeta, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:OverlineElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "overline"@en ;
+    skos:definition "The DITA element overline, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "p"@en ;
+    skos:definition "The DITA element p, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ParamElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "param"@en ;
+    skos:definition "The DITA element param, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PermissionsElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "permissions"@en ;
+    skos:definition "The DITA element permissions, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PhElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "ph"@en ;
+    skos:definition "The DITA element ph, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PlatformElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "platform"@en ;
+    skos:definition "The DITA element platform, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PreElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "pre"@en ;
+    skos:definition "The DITA element pre, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ProdinfoElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "prodinfo"@en ;
+    skos:definition "The DITA element prodinfo, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ProdnameElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "prodname"@en ;
+    skos:definition "The DITA element prodname, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PrognumElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "prognum"@en ;
+    skos:definition "The DITA element prognum, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PrologElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "prolog"@en ;
+    skos:definition "The DITA element prolog, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PropElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "prop"@en ;
+    skos:definition "The DITA element prop, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:PublisherElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "publisher"@en ;
+    skos:definition "The DITA element publisher, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:QElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "q"@en ;
+    skos:definition "The DITA element q, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RelatedLinksElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "related-links"@en ;
+    skos:definition "The DITA element related-links, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RelatedSubjectsElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "relatedSubjects"@en ;
+    skos:definition "The DITA element relatedSubjects, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RelcellElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "relcell"@en ;
+    skos:definition "The DITA element relcell, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RelcolspecElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "relcolspec"@en ;
+    skos:definition "The DITA element relcolspec, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RelheaderElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "relheader"@en ;
+    skos:definition "The DITA element relheader, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RelrowElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "relrow"@en ;
+    skos:definition "The DITA element relrow, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ReltableElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "reltable"@en ;
+    skos:definition "The DITA element reltable, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RequiredCleanupElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "required-cleanup"@en ;
+    skos:definition "The DITA element required-cleanup, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ResourceidElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "resourceid"@en ;
+    skos:definition "The DITA element resourceid, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RevisedElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "revised"@en ;
+    skos:definition "The DITA element revised, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RevpropElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "revprop"@en ;
+    skos:definition "The DITA element revprop, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:RowElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "row"@en ;
+    skos:definition "The DITA element row, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SchemerefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "schemeref"@en ;
+    skos:definition "The DITA element schemeref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SearchtitleElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "searchtitle"@en ;
+    skos:definition "The DITA element searchtitle, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SectionElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "section"@en ;
+    skos:definition "The DITA element section, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SectiondivElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "sectiondiv"@en ;
+    skos:definition "The DITA element sectiondiv, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SeriesElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "series"@en ;
+    skos:definition "The DITA element series, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ShapeElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:KeywordElement ;
+    rdfs:label "shape"@en ;
+    skos:definition "The DITA element shape, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ShortdescElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "shortdesc"@en ;
+    skos:definition "The DITA element shortdesc, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SimpletableElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "simpletable"@en ;
+    skos:definition "The DITA element simpletable, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SlElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "sl"@en ;
+    skos:definition "The DITA element sl, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SliElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "sli"@en ;
+    skos:definition "The DITA element sli, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SortAsElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:DataElement ;
+    rdfs:label "sort-as"@en ;
+    skos:definition "The DITA element sort-as, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SourceElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "source"@en ;
+    skos:definition "The DITA element source, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:StartflagElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "startflag"@en ;
+    skos:definition "The DITA element startflag, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:StateElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "state"@en ;
+    skos:definition "The DITA element state, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:StentryElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "stentry"@en ;
+    skos:definition "The DITA element stentry, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:StheadElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "sthead"@en ;
+    skos:definition "The DITA element sthead, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:StrowElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "strow"@en ;
+    skos:definition "The DITA element strow, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:StyleConflictElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "style-conflict"@en ;
+    skos:definition "The DITA element style-conflict, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "sub"@en ;
+    skos:definition "The DITA element sub, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectCellElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:RelcellElement ;
+    rdfs:label "subjectCell"@en ;
+    skos:definition "The DITA element subjectCell, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectHeadElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "subjectHead"@en ;
+    skos:definition "The DITA element subjectHead, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectHeadMetaElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicmetaElement ;
+    rdfs:label "subjectHeadMeta"@en ;
+    skos:definition "The DITA element subjectHeadMeta, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectRelElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:RelrowElement ;
+    rdfs:label "subjectRel"@en ;
+    skos:definition "The DITA element subjectRel, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectRelHeaderElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:RelrowElement ;
+    rdfs:label "subjectRelHeader"@en ;
+    skos:definition "The DITA element subjectRelHeader, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectRelTableElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:ReltableElement ;
+    rdfs:label "subjectRelTable"@en ;
+    skos:definition "The DITA element subjectRelTable, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectRoleElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:RelcellElement ;
+    rdfs:label "subjectRole"@en ;
+    skos:definition "The DITA element subjectRole, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectSchemeElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:MapElement ;
+    rdfs:label "subjectScheme"@en ;
+    skos:definition "The DITA element subjectScheme, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectdefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "subjectdef"@en ;
+    skos:definition "The DITA element subjectdef, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SubjectrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "subjectref"@en ;
+    skos:definition "The DITA element subjectref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:SupElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "sup"@en ;
+    skos:definition "The DITA element sup, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TableElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "table"@en ;
+    skos:definition "The DITA element table, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TbodyElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "tbody"@en ;
+    skos:definition "The DITA element tbody, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TermElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "term"@en ;
+    skos:definition "The DITA element term, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TextElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "text"@en ;
+    skos:definition "The DITA element text, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TgroupElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "tgroup"@en ;
+    skos:definition "The DITA element tgroup, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TheadElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "thead"@en ;
+    skos:definition "The DITA element thead, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TitleElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "title"@en ;
+    skos:definition "The DITA element title, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TitlealtsElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "titlealts"@en ;
+    skos:definition "The DITA element titlealts, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TmElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "tm"@en ;
+    skos:definition "The DITA element tm, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicCellElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:RelcellElement ;
+    rdfs:label "topicCell"@en ;
+    skos:definition "The DITA element topicCell, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "topic"@en ;
+    skos:definition "The DITA element topic, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicSubjectHeaderElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:RelrowElement ;
+    rdfs:label "topicSubjectHeader"@en ;
+    skos:definition "The DITA element topicSubjectHeader, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicSubjectRowElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:RelrowElement ;
+    rdfs:label "topicSubjectRow"@en ;
+    skos:definition "The DITA element topicSubjectRow, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicSubjectTableElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:ReltableElement ;
+    rdfs:label "topicSubjectTable"@en ;
+    skos:definition "The DITA element topicSubjectTable, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicapplyElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "topicapply"@en ;
+    skos:definition "The DITA element topicapply, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicgroupElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "topicgroup"@en ;
+    skos:definition "The DITA element topicgroup, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicheadElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "topichead"@en ;
+    skos:definition "The DITA element topichead, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicmetaElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "topicmeta"@en ;
+    skos:definition "The DITA element topicmeta, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "topicref"@en ;
+    skos:definition "The DITA element topicref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicsetElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "topicset"@en ;
+    skos:definition "The DITA element topicset, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicsetrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "topicsetref"@en ;
+    skos:definition "The DITA element topicsetref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TopicsubjectElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:TopicrefElement ;
+    rdfs:label "topicsubject"@en ;
+    skos:definition "The DITA element topicsubject, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TtElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "tt"@en ;
+    skos:definition "The DITA element tt, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:TypeofhazardElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:LiElement ;
+    rdfs:label "typeofhazard"@en ;
+    skos:definition "The DITA element typeofhazard, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:UElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element, dita:PhElement ;
+    rdfs:label "u"@en ;
+    skos:definition "The DITA element u, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:UlElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "ul"@en ;
+    skos:definition "The DITA element ul, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:UnknownElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "unknown"@en ;
+    skos:definition "The DITA element unknown, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:UxWindowElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "ux-window"@en ;
+    skos:definition "The DITA element ux-window, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:ValElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "val"@en ;
+    skos:definition "The DITA element val, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:VrmElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "vrm"@en ;
+    skos:definition "The DITA element vrm, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:VrmlistElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "vrmlist"@en ;
+    skos:definition "The DITA element vrmlist, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+
+dita:XrefElement a owl:Class , owl:NamedIndividual , gufo:SubKind , dita:ElementType ;
+    rdfs:subClassOf dita:Element ;
+    rdfs:label "xref"@en ;
+    skos:definition "The DITA element xref, a functional complex that authors place in a DITA document."@en ;
+    rdfs:comment "Particular: object, through dita:Element. Stereotype: gufo:SubKind. Direct subclass of dita:Element, the base categorized by dita:ElementType."@en .
+

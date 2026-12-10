@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Conref compatibility with constraints"/>
+<meta name="abstract" content="To determine compatibility between two document instances, a conref processor checks the domains attribute to confirm whether the referencing document has a superset of the vocabulary modules in the referenced document. If one or both of the document instances are constrained, the conref processor checks to confirm the compatibility of the constraints."/>
+<meta name="description" content="To determine compatibility between two document instances, a conref processor checks the domains attribute to confirm whether the referencing document has a superset of the vocabulary modules in the referenced document. If one or both of the document instances are constrained, the conref processor checks to confirm the compatibility of the constraints."/>
+<meta name="DC.subject" content="conref, constraint modules and compatibility, constraints, conref compatibility, examples, constraint modules and conref compatibility"/>
+<meta name="keywords" content="conref, constraint modules and compatibility, constraints, conref compatibility, examples, constraint modules and conref compatibility"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-strong-and-weak.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-constraints.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="conref-compatibility-constraints"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Conref compatibility with constraints</title>
+</head>
+<body id="conref-compatibility-constraints">
+
+
+  <h1 class="title topictitle1">2.5.5.5 Conref compatibility with constraints</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">To determine compatibility between two document instances, a conref processor checks
+    the <code class="xmlatt">@domains</code> attribute to confirm whether the referencing document has a
+    superset of the vocabulary modules in the referenced document. If one or both of the document
+    instances are constrained, the conref processor checks to confirm the compatibility of the
+    constraints.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Conref processors take into account whether constraints are specified as strong. For strong
+      constraints, the following rules apply:</p>
+
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Conref pull</dt>
+        
+        <dd class="dd">For each vocabulary module used by both document types, the module in the document type
+          that contains the referencing element must be less (or equally) constrained than the same
+          module in the document type that contains the referenced element. <span class="ph">For example, if each document type uses the highlighting domain
+            module, that module must be less (or equally) constrained in the document type that
+            contains the referencing element.</span></dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Conref push</dt>
+        <dd class="dd">For each vocabulary module used by both document types, the module in the document type
+          that contains the referencing element must be more (or equally) constrained than the same
+          module in the document type that contains the referenced element. <span class="ph">For example, if each document type uses the highlighting domain
+            module, that module must be more (or equally) constrained in the document type that
+            contains the referencing element.</span></dd>
+
+      
+    </dl>
+
+    <div class="example" id="conref-compatibility-constraints__example-pull"><h2 class="title sectiontitle">Example: Conref pull and constraint compatibility</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following table contains scenarios where conref pull occurs
+        between constrained and unconstrained document instances. It assumes that the processor is
+          <strong class="ph b">not</strong> configured to treat all constraints as strong constraints.</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d6079e85" class="stentry" width="33.33333333333333%">Values of <code class="xmlatt">@domains</code> attribute in document type that contains the
+            referencing element</th>
+
+          <th valign="bottom" align="left" id="d6079e91" class="stentry" width="33.33333333333333%">Values of <code class="xmlatt">@domains</code> attribute in document type that contains the
+            referenced element</th>
+
+          <th valign="bottom" align="left" id="d6079e97" class="stentry" width="11.11111111111111%">Resolution</th>
+
+          <th valign="bottom" align="left" id="d6079e100" class="stentry" width="22.22222222222222%">Comments</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e85" class="stentry"><samp class="ph codeph">(topic)</samp></td>
+
+          <td valign="top" headers="d6079e91" class="stentry"><samp class="ph codeph">(topic shortdescReq-c)</samp></td>
+
+          <td valign="top" headers="d6079e97" class="stentry">Allowed </td>
+
+          <td valign="top" headers="d6079e100" class="stentry">The content model of the referenced topic is more constrained than the
+            referencing topic.</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e85" class="stentry"><samp class="ph codeph">s(topic shortdescReq-c)</samp></td>
+
+          <td valign="top" headers="d6079e91" class="stentry"><samp class="ph codeph">(topic)</samp></td>
+
+          <td valign="top" headers="d6079e97" class="stentry">Prevented</td>
+
+          <td valign="top" headers="d6079e100" class="stentry">The constraint is specified as a strong constraint, and the content model of the
+            referenced topic is less constrained than the referencing topic.</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e85" class="stentry"><samp class="ph codeph">(topic shortdescReq-c)</samp></td>
+
+          <td valign="top" headers="d6079e91" class="stentry"><samp class="ph codeph">(topic)</samp></td>
+
+          <td valign="top" headers="d6079e97" class="stentry">Allowed </td>
+
+          <td valign="top" headers="d6079e100" class="stentry">Although the content model of referenced topic is less constrained than the
+            referencing topic, this is a weak constraint and so permitted.</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e85" class="stentry"><samp class="ph codeph">(topic task) (topic hi-d) (topic hi-d
+            basicHighlightingDomain-c)</samp></td>
+
+          <td valign="top" headers="d6079e91" class="stentry"><samp class="ph codeph">(topic simpleSection-c) (topic task) (topic task
+            simpleStep-c)</samp></td>
+
+          <td valign="top" headers="d6079e97" class="stentry">Allowed </td>
+
+          <td valign="top" headers="d6079e100" class="stentry">The referenced topic has a subset of the vocabulary modules that are integrated
+            into the document-type shell for the referencing topic. Both document types integrate
+            constraints, but for modules used in both document types, the referencing topic is less
+            constrained than the referenced topic.</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e85" class="stentry"><samp class="ph codeph">(topic hi-d) (topic simpleSection-c) s(topic
+            simpleP-c)</samp></td>
+
+          <td valign="top" headers="d6079e91" class="stentry"><samp class="ph codeph">(topic simpleSection-c) (topic task) (topic hi-d) (topic hi-d
+              basicHighlightingDomain-c)</samp></td>
+
+          <td valign="top" headers="d6079e97" class="stentry">Prevented</td>
+
+          <td valign="top" headers="d6079e100" class="stentry">The referencing document has constraints that are not present in the referenced
+            document, including a strong constraint applied to the <code class="xmlelement">&lt;p&gt;</code>
+            element.</td>
+
+        </tr>
+</table>
+
+    </div>
+
+    <div class="example" id="conref-compatibility-constraints__example-push"><h2 class="title sectiontitle">Example: Conref push and constraint compatibility</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following table contains scenarios where conref push occurs
+        between constrained and unconstrained document instances. It assumes that the processor has
+          <strong class="ph b">not</strong> been configured to treat all constraints as strong constraints.</p>
+
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d6079e210" class="stentry" width="33.33333333333333%">Values of <code class="xmlatt">@domains</code> attribute in document type that contains the
+            referencing element</th>
+
+          <th valign="bottom" align="left" id="d6079e216" class="stentry" width="33.33333333333333%">Values of <code class="xmlatt">@domains</code> attribute in document type that contains the
+            referenced element</th>
+
+          <th valign="bottom" align="left" id="d6079e222" class="stentry" width="11.11111111111111%">Resolution</th>
+
+          <th valign="bottom" align="left" id="d6079e225" class="stentry" width="22.22222222222222%">Comments</th>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e210" class="stentry"><samp class="ph codeph">(topic)</samp></td>
+
+          <td valign="top" headers="d6079e216" class="stentry"><samp class="ph codeph">(topic shortdescReq-c)</samp></td>
+
+          <td valign="top" headers="d6079e222" class="stentry">Allowed</td>
+
+          <td valign="top" headers="d6079e225" class="stentry">Although the content model of the referenced topic is more constrained than the
+            referencing topic, this is a weak constraint and so permitted.</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e210" class="stentry"><samp class="ph codeph">(topic)</samp></td>
+
+          <td valign="top" headers="d6079e216" class="stentry"><samp class="ph codeph">s(topic shortdescReq-c)</samp></td>
+
+          <td valign="top" headers="d6079e222" class="stentry">Prevented</td>
+
+          <td valign="top" headers="d6079e225" class="stentry">The constraint is specified as a strong constraint, and the content model of the
+            referenced topic is more constrained than the referencing topic.</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e210" class="stentry"><samp class="ph codeph">(topic shortdescReq-c)</samp></td>
+
+          <td valign="top" headers="d6079e216" class="stentry"><samp class="ph codeph">(topic)</samp></td>
+
+          <td valign="top" headers="d6079e222" class="stentry">Allowed</td>
+
+          <td valign="top" headers="d6079e225" class="stentry">The content model of the referencing topic is more constrained than the
+            referenced topic.</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e210" class="stentry"><samp class="ph codeph">(topic task) (topic hi-d) (topic hi-d
+            basicHighlightingDomain-c)</samp></td>
+
+          <td valign="top" headers="d6079e216" class="stentry"><samp class="ph codeph">(topic simpleSection-c) (topic task) (topic task
+            simpleStep-c)</samp></td>
+
+          <td valign="top" headers="d6079e222" class="stentry">Allowed </td>
+
+          <td valign="top" headers="d6079e225" class="stentry">The referenced topic has a subset of the vocabulary modules that are integrated
+            into the document-type shell for the referencing topic. For modules used in both
+            document types, the referenced topic is more constrained than the referencing topic, but
+            this is a weak constraint and so permitted.</td>
+
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d6079e210" class="stentry"><samp class="ph codeph">(topic simpleSection-c) (topic task) (topic hi-d) (topic hi-d
+              basicHighlightingDomain-c)</samp></td>
+
+          <td valign="top" headers="d6079e216" class="stentry"><samp class="ph codeph">(topic hi-d) (topic simpleSection-c) s(topic
+            simpleP-c)</samp></td>
+
+          <td valign="top" headers="d6079e222" class="stentry">Prevented</td>
+
+          <td valign="top" headers="d6079e225" class="stentry">For the common topic module, the referenced document has more constraints than
+            the referencing document, including a strong constraint applied to the
+              <code class="xmlelement">&lt;p&gt;</code> element.</td>
+
+        </tr>
+</table>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/constraints.html" title="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types.">2.5.5 Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/constraints-strong-and-weak.html" title="Constraints can be classified into two categories: Weak and strong. This classification determines whether processors enforce strict compatibility during conref or conkeyref resolution.">2.5.5.4 Weak and strong constraints</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/examples-constraints.html" title="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells.">2.5.5.6 Examples: Constraints</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#conref-compatibility-constraints">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

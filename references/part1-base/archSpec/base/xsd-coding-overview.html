@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="XML Schema: Overview and limitations of coding requirements"/>
+<meta name="abstract" content="DITA coding practices for XML Schema rely on the XSD redefine facility in order to implement specializations or constraints. However, limitations in the redefine facility can present problems for some DITA modules implemented in XML Schema."/>
+<meta name="description" content="DITA coding practices for XML Schema rely on the XSD redefine facility in order to implement specializations or constraints. However, limitations in the redefine facility can present problems for some DITA modules implemented in XML Schema."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/xsd-coding-doctype-shell.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="xsd-requirements-overview"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>XML Schema: Overview and limitations of coding requirements</title>
+</head>
+<body id="xsd-requirements-overview">
+
+
+ <h1 class="title topictitle1">2.6.5.1 XML Schema: Overview and limitations of coding requirements</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">DITA coding practices for XML Schema rely on the XSD redefine facility in order to
+  implement specializations or constraints. However, limitations in the redefine facility can
+  present problems for some DITA modules implemented in XML Schema.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specializations and constraints in XML Schema are implemented using the XSD
+    <code class="xmlelement">&lt;xs:redefine&gt;</code> facility. However, this facility does not allow sequence
+   groups to be directly constrained. Thus, to support both specialization and constraints, it might
+   be necessary to refactor content models into named groups that can be redefined. In order to keep
+   the XSD, RELAX NG, and DTD implementations as consistent as possible, the DITA Technical
+   Committee only refactored those content models that were required for OASIS-provided <span class="ph">grammars, the strict task body and machinery-industry task</span>. The other DITA
+   content models distributed by OASIS have not been refactored.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">You <dfn class="term RFC-2119">MAY</dfn> modify OASIS-provided XSD modules
+   to refactor content models if required by your constraint. You <dfn class="term RFC-2119">SHOULD</dfn> notify the DITA Technical Committee (TC) of your constraint
+   requirements, so the TC can consider adding the required refactoring to the OASIS-provided
+   XSDs.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/xsd-requirements.html" title="This section explains how to implement XML Schema (XSD) based document-type shells, specializations, and constraints.">2.6.5 XML Schema coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/xsd-requirements.html" title="This section explains how to implement XML Schema (XSD) based document-type shells, specializations, and constraints.">2.6.5 XML Schema coding requirements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/xsd-coding-doctype-shell.html" title="XSD-based document-type shells are organized into sections; each section contains a specific type of declaration.">2.6.5.2 XML Schema: Coding requirements for document-type shells</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#xsd-requirements-overview">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

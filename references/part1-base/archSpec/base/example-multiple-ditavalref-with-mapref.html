@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Multiple ditavalref elements in a reference to a map"/>
+<meta name="abstract" content="Using multiple instances of the ditavalref element in a reference to a map is equivalent to referencing that map multiple times, with each reference nesting one of the ditavalref elements."/>
+<meta name="description" content="Using multiple instances of the ditavalref element in a reference to a map is equivalent to referencing that map multiple times, with each reference nesting one of the ditavalref elements."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-multiple-ditavalref-as-child-of-map.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-in-filtered-branch.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-multiple-ditavalref-with-mapref"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Multiple ditavalref elements in a reference to a map</title>
+</head>
+<body id="example-multiple-ditavalref-with-mapref">
+
+
+  <h1 class="title topictitle1">2.4.4.6.6 Example: Multiple <code class="xmlelement">&lt;ditavalref&gt;</code> elements in a reference to a
+    map</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Using multiple instances of the <code class="xmlelement">&lt;ditavalref&gt;</code> element in a
+    reference to a map is equivalent to referencing that map multiple times, with each reference
+    nesting one of the <code class="xmlelement">&lt;ditavalref&gt;</code> elements.</p>
+
+    <div class="example" id="example-multiple-ditavalref-with-mapref__multiple-ditavalref-in-reference-to-map">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, <span class="ph filepath">other.ditamap</span> is referenced by a root map.
+        The <code class="xmlelement">&lt;ditavalref&gt;</code> elements provide conflicting sets of filter
+        conditions.</p>
+
+      <div class="fig fignone" id="example-multiple-ditavalref-with-mapref__fragment"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Map fragment</span></div>
+        
+        <pre class="pre codeblock">&lt;topicref href="parent.dita"&gt;
+  &lt;topicref href="other.ditamap" format="ditamap"&gt;
+    &lt;ditavalref href="audienceA.ditaval"/&gt;
+    &lt;ditavalref href="audienceB.ditaval"/&gt;
+    &lt;ditavalref href="audienceC.ditaval"/&gt;
+  &lt;/topicref&gt;
+&lt;/topicref&gt;</pre>
+
+      </div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">This markup is functionally equivalent to referencing <span class="ph filepath">other.ditamap</span>
+        three times, with each reference including a single <code class="xmlelement">&lt;ditavalref&gt;</code>
+        elements. The fragment could be rewritten as:</p>
+
+      <div class="fig fignone" id="example-multiple-ditavalref-with-mapref__fig_szk_hhh_1r"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. Map fragment</span></div>
+        
+        <pre class="pre codeblock">&lt;topicref href="parent.dita"&gt;
+  &lt;topicref href="other.ditamap" format="ditamap"&gt;
+    &lt;ditavalref href="audienceA.ditaval"/&gt;
+  &lt;/topicref&gt;
+  &lt;topicref href="other.ditamap" format="ditamap"&gt;
+    &lt;ditavalref href="audienceB.ditaval"/&gt;
+  &lt;/topicref&gt;
+  &lt;topicref href="other.ditamap" format="ditamap"&gt;
+    &lt;ditavalref href="audienceC.ditaval"/&gt;
+  &lt;/topicref&gt;
+&lt;/topicref&gt;</pre>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-branch-filter.html" title="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements.">2.4.4.6 Examples of branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-multiple-ditavalref-as-child-of-map.html" title="Using multiple instances of the ditavalref element as direct children of the map element in a root map is equivalent to setting multiple sets of global filtering conditions for the root map.">2.4.4.6.5 Example: Multiple ditavalref elements as children of map in a root map</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-ditavalref-in-filtered-branch.html" title="When a branch is filtered because a ditavalref element is present, another ditavalref deeper within that branch can supply additional conditions for a subset of the branch.">2.4.4.6.7 Example: ditavalref within a branch that already uses ditavalref</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-multiple-ditavalref-with-mapref">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

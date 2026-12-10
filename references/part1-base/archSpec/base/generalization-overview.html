@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Overview of generalization"/>
+<meta name="abstract" content="Specialized content can be generalized to any ancestor type. The generalization process can preserve information about the former level of specialization to allow round-tripping between specialized and unspecialized forms of the same content."/>
+<meta name="description" content="Specialized content can be generalized to any ancestor type. The generalization process can preserve information about the former level of specialization to allow round-tripping between specialized and unspecialized forms of the same content."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-elements.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="generalization-overview"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Overview of generalization</title>
+</head>
+<body id="generalization-overview">
+
+
+ <h1 class="title topictitle1">2.5.4.1 Overview of generalization</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Specialized content can be generalized to any ancestor type. The generalization process
+  can preserve information about the former level of specialization to allow round-tripping between
+  specialized and unspecialized forms of the same content.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">All DITA documents contain a mix of markup from at least one structural type and zero or more
+   domains. When generalizing the document, any individual structural type or domain can be left
+   as-is, or it can be generalized to any of its ancestors. If the document will be edited or
+   processed in generalized form, it might be necessary to have a document-type shell that includes
+   all non-generalized modules from the original document-type shell.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Generalization serves several purposes:</p>
+
+  <ul class="ul" id="generalization-overview__purposes">
+   <li class="li">It can be used to migrate content. For example, if a specialization is unsuccessful or is no
+    longer needed, the content can be generalized back to a less specialized form.</li>
+
+   <li class="li">It can be used for temporary round-tripping. For example, if content is shared with a process
+    that is not specialization aware, it can be temporarily generalized for that process and then
+    returned to specialized form.</li>
+
+   <li class="li">It can allow reuse of specialized content in an enviroment that does not support the
+    specialization. Similar to round-tripping, content can be generalized for sharing, without the
+    need to re-specialize.</li>
+
+  </ul>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When generalizing for migration, the <code class="xmlatt">@class</code> attribute and
+    <code class="xmlatt">@domains</code> attribute should be absent from the generalized instance document, so
+   that the default values in the document-type shell are used. When generalizing for
+   round-tripping, the <code class="xmlatt">@class</code> attribute and <code class="xmlatt">@domains</code> attribute <dfn class="term RFC-2119">SHOULD</dfn> retain the original specialized values in
+   the generalized instance document.</p>
+
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note that when using constraints, a document instance can always be converted from a constrained
+document type to an unconstrained document type merely by switching the binding of the document
+instance to the less restricted document type shell (which would also have a different
+<code class="xmlatt">@domains</code> attribute declaration). No renaming of elements is needed to remove
+constraints.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/generalization.html" title="Generalization is the process of reversing a specialization. It converts specialized elements or attributes into the original types from which they were derived.">2.5.4 Generalization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/generalization.html" title="Generalization is the process of reversing a specialization. It converts specialized elements or attributes into the original types from which they were derived.">2.5.4 Generalization</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/generalization-elements.html" title="Elements are generalized by examining the class attribute. When a generalization process detects that an element belongs to one of the modules that is being generalized, the element is renamed to a more general form.">2.5.4.2 Element generalization</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#generalization-overview">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

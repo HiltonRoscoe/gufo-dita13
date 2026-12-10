@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Generalization"/>
+<meta name="abstract" content="Generalization is the process of reversing a specialization. It converts specialized elements or attributes into the original types from which they were derived."/>
+<meta name="description" content="Generalization is the process of reversing a specialization. It converts specialized elements or attributes into the original types from which they were derived."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration-specialization-and-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-sharing-elements-across-modules.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-processor-expectations.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization-w-cross-specialization-dependencies.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="generalization"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Generalization</title>
+</head>
+<body id="generalization">
+
+
+  <h1 class="title topictitle1">2.5.4 Generalization</h1>
+
+  <p class="shortdesc">Generalization is the process of reversing a specialization. It converts specialized
+    elements or attributes into the original types from which they were derived.</p>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/generalization-overview.html">2.5.4.1 Overview of generalization</a></strong><br/>
+Specialized content can be generalized to any ancestor type. The generalization process   can preserve information about the former level of specialization to allow round-tripping between   specialized and unspecialized forms of the same content.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/generalization-elements.html">2.5.4.2 Element generalization</a></strong><br/>
+Elements are generalized by examining the <code class="xmlatt">@class</code> attribute. When a     generalization process detects that an element belongs to one of the modules that is being     generalized, the element is renamed to a more general form.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/generalization-processor-expectations.html">2.5.4.3 Processor expectations when generalizing elements</a></strong><br/>
+Generalization processors convert elements from one or more modules into their less   specialized form. The list of modules <span class="ph">can be supplied to a    generalization processor</span>, or it can be inferred based on knowledge of a target document-type   shell.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/generalization-attributes.html">2.5.4.4 Attribute generalization</a></strong><br/>
+DITA provides a syntax to generalize attributes that have been specialized from the       <code class="xmlatt">@props</code> or <code class="xmlatt">@base</code> attribute. Specialization-aware processors       <dfn class="term RFC-2119">SHOULD</dfn> process both the specialized and     generalized forms of an attribute as equivalent in their values.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/generalization-w-cross-specialization-dependencies.html">2.5.4.5 Generalization with cross-specialization dependencies</a></strong><br/>
+Dependencies across specializations limit generalization targets to those that either   preserve the dependency or eliminate them. Some generalization targets will not be valid and   should be detected before generalization occurs.</li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/configuration-specialization-and-constraints.html" title="The extension facilities of DITA allow existing vocabulary and constraint modules to be combined to create specific DITA document types. Vocabulary modules also can be specialized to meet requirements that are not satisfied by existing markup.">2.5 Configuration, specialization, generalization, and constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/specialization-sharing-elements-across-modules.html" title="Specialization enables easy reuse of elements from ancestor specializations. However, it is also possible to reuse elements from non-ancestor specializations, as long as the dependency is properly declared in order to prevent invalid generalization or conref processing.">2.5.3.9 Sharing elements across specializations</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/generalization-overview.html" title="Specialized content can be generalized to any ancestor type. The generalization process can preserve information about the former level of specialization to allow round-tripping between specialized and unspecialized forms of the same content.">2.5.4.1 Overview of generalization</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#generalization">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

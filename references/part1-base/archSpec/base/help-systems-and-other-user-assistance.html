@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Context hooks and window metadata for user assistance"/>
+<meta name="abstract" content="Context hook information specified in the resourceid element in the DITA map or in a DITA topic enables processors to generate the header, map, alias and other types of support files that are required to integrate the user assistance with the application. Some user assistance topics might need to be displayed in a specific window or viewport, and this windowing metadata can be defined in the DITA map within the ux-window element."/>
+<meta name="description" content="Context hook information specified in the resourceid element in the DITA map or in a DITA topic enables processors to generate the header, map, alias and other types of support files that are required to integrate the user assistance with the application. Some user assistance topics might need to be displayed in a specific window or viewport, and this windowing metadata can be defined in the DITA map within the ux-window element."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dita-metadata.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/cascading-of-roles-in-specialized-maps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditaaddressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/resourceid.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/ux-window.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="help-systems-and-other-user-assistance"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Context hooks and window metadata for user assistance</title>
+</head>
+<body id="help-systems-and-other-user-assistance">
+
+
+ <h1 class="title topictitle1">2.2.4.7 Context hooks and window metadata for user assistance</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Context hook information specified in the <code class="xmlelement">&lt;resourceid&gt;</code> element in
+    the DITA map or in a DITA topic enables processors to generate the header, map, alias and other
+    types of support files that are required to integrate the user assistance with the application.
+    Some user assistance topics might need to be displayed in a specific window or viewport, and
+    this windowing metadata can be defined in the DITA map within the
+      <code class="xmlelement">&lt;ux-window&gt;</code> element.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Context hook and windowing information is ignored if the processor does not support this
+      metadata.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">User interfaces for software application often are linked to user assistance (such as help
+systems and tool tips) through <dfn class="term">context hooks</dfn>. Context hooks are identifiers that
+associate a part of the user interface with the location of a help topic. Context hooks can be
+direct links to URIs, but more often they are indirect links (numeric context identifiers and
+context strings) that can processed into external resource files. These external resource and
+mapping files are then used directly by context-sensitive help systems and other downstream
+applications.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Context hooks can define either one-to-one or one-to-many relationships between user interface
+      controls and target help content.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The metadata that is available in <code class="xmlelement">&lt;resourceid&gt;</code> and
+        <code class="xmlelement">&lt;ux-window&gt;</code> provides flexibility for content developers: </p>
+
+    <ul class="ul">
+      <li class="li">You can overload maps and topics with all the metadata needed to support multiple target
+        help systems. This supports single-sourcing of help content and help metadata.</li>
+
+      <li class="li">You can choose whether to add <code class="xmlelement">&lt;resourceid&gt;</code> metadata to
+          <code class="xmlelement">&lt;topicref&gt;</code> elements, <code class="xmlelement">&lt;prolog&gt;</code> elements, or
+        both. Context-dependent metadata might be best be kept with maps, while persistent,
+        context-independent metadata might best stay with topics in <code class="xmlelement">&lt;prolog&gt;</code>
+        elements</li>
+
+    </ul>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Context hook information is defined within DITA topics and DITA maps through attributes of
+the <code class="xmlelement">&lt;resourceid&gt;</code> element.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In some help systems, a topic might need to be displayed in a specifically sized or featured
+      window. For example, a help topic might need to be displayed immediately adjacent to the user
+      interface control that it supports in a window of a specific size that always remains on top,
+      regardless of the focus within the operating system. Windowing metadata can be defined in the
+      DITA map within the <code class="xmlelement">&lt;ux-window&gt;</code> element.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;ux-window&gt;</code> element provides the <code class="xmlatt">@top</code>,
+        <code class="xmlatt">@left</code>, <code class="xmlatt">@height</code>, <code class="xmlatt">@width</code>,
+        <code class="xmlatt">@on-top</code>, <code class="xmlatt">@features</code>, <code class="xmlatt">@relative</code>, and
+        <code class="xmlatt">@full-screen</code> attributes.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dita-metadata.html" title="Metadata can be applied in both DITA topics and DITA maps. Metadata that is assigned in DITA topics can be supplemented or overridden by metadata that is assigned in a DITA map; this design facilitates the reuse of DITA topics in different DITA maps and use-specific contexts.">2.2.4 DITA metadata</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/cascading-of-roles-in-specialized-maps.html" title="When specialized topicref elements (such as chapter or mapref) reference a map, they typically imply a semantic role for the referenced content.">2.2.4.6.3 Cascading of roles from map to map</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/ditaaddressing.html" title="DITA provides two addressing mechanisms. DITA addresses either are direct URI-based addresses, or they are indirect key-based addresses. Within DITA documents, individual elements are addressed by unique identifiers specified on the id attribute. DITA defines two fragment-identifier syntaxes; one is the full fragment-identifier syntax, and the other is an abbreviated fragment-identifier syntax that can be used when addressing non-topic elements from within the same topic.">2.3 DITA addressing</a></div>
+</div>
+<div class="relinfo relref"><strong>Related reference</strong><br/>
+<div><a class="link" href="../../langRef/base/resourceid.html" title="The resourceid element provides an identifier for applications that must use their own identifier scheme, such as context-sensitive help systems and databases.">3.4.1.22 resourceid</a></div>
+<div><a class="link" href="../../langRef/base/ux-window.html" title="Use the ux-window element to provide specifications for a window or viewport in which a user assistance topic or Web page can be displayed. The window or viewport can be referenced by the resourceid element associated with a topic or topicref element.">3.3.1.11 ux-window</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#help-systems-and-other-user-assistance">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

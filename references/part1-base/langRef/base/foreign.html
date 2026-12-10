@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="foreign"/>
+<meta name="abstract" content="The foreign element allows the introduction of non-DITA content, for example, MathML, SVG, or Rich Text Format (RTF). The foreign element or a specialization can contain more than one type of non-DITA content or a mix of DITA and non-DITA content. Specialization of the foreign element generally is implemented as a domain, but architects looking for more control over the content can implement foreign vocabularies as structural specializations."/>
+<meta name="description" content="The foreign element allows the introduction of non-DITA content, for example, MathML, SVG, or Rich Text Format (RTF). The foreign element or a specialization can contain more than one type of non-DITA content or a mix of DITA and non-DITA content. Specialization of the foreign element generally is implemented as a domain, but architects looking for more control over the content can implement foreign vocabularies as structural specializations."/>
+<meta name="DC.subject" content="foreign, specialization elements, foreign vocabularies, including"/>
+<meta name="keywords" content="foreign, specialization elements, foreign vocabularies, including"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/specialization-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/data-about.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/index-base.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="foreign"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>foreign</title>
+</head>
+<body id="foreign">
+
+
+<h1 class="title topictitle1">3.7.4 <code class="xmlelement">&lt;foreign&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;foreign&gt;</code> element allows the introduction of non-DITA content,
+    for example, MathML, SVG, or Rich Text Format (RTF). The <code class="xmlelement">&lt;foreign&gt;</code>
+    element or a specialization <span class="ph">can</span> contain more than one type of
+    non-DITA content or a mix of DITA and non-DITA content. Specialization of the
+      <code class="xmlelement">&lt;foreign&gt;</code> element generally is implemented as a domain, but architects
+    looking for more control over the content <span class="ph">can</span> implement foreign
+    vocabularies as structural specializations.</p>
+
+<div class="section" id="foreign__section-1">       <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Processors should attempt to display <code class="xmlelement">&lt;foreign&gt;</code> content unless
+        otherwise instructed. If the processor cannot render the content, it <dfn class="term RFC-2119">MAY</dfn> issue a warning.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The enabler of the foreign vocabulary must provide the processing and override the base
+        processing for <code class="xmlelement">&lt;foreign&gt;</code>. </p>
+<ul class="ul">
+<li class="li">If <code class="xmlelement">&lt;foreign&gt;</code> contains more than one alternative content element, they
+          should all be processed. In the case of <code class="xmlelement">&lt;desc&gt;</code> they should be
+          concatenated in a similar way to <code class="xmlelement">&lt;section&gt;</code>, but with no title
+          (analogous to <code class="xmlelement">&lt;div&gt;</code> in HTML). </li>
+
+<li class="li">If alternate content is desired, specialize the <code class="xmlelement">&lt;desc&gt;</code> element to contain
+          it. This specialization of <code class="xmlelement">&lt;desc&gt;</code> should be used within the element
+          specialized from <code class="xmlelement">&lt;foreign&gt;</code>. Such alternate content must of course
+          be valid wherever the <code class="xmlelement">&lt;foreign&gt;</code> specialization is valid.</li>
+
+<li class="li"> If no <code class="xmlelement">&lt;desc&gt;</code>, <code class="xmlelement">&lt;object&gt;</code>, or
+            <code class="xmlelement">&lt;image&gt;</code> element is found within an instance of the
+            <code class="xmlelement">&lt;foreign&gt;</code> element, the base processing <span class="ph">can</span> emit a warning about the absence of processable content.</li>
+
+<li class="li">The base processing for <code class="xmlelement">&lt;object&gt;</code>
+          <span class="ph">might</span> emit the content of <code class="xmlelement">&lt;foreign&gt;</code>
+          as a file at the location specified by the <code class="xmlatt">@data</code> attribute of the
+            <code class="xmlelement">&lt;object&gt;</code> element. The <code class="xmlelement">&lt;object&gt;</code> element
+          should have a data attribute or a <code class="xmlelement">&lt;foreign&gt;</code> sub-element but not
+          both. In the event that an <code class="xmlelement">&lt;object&gt;</code> element contains both a data
+          attribute and an <code class="xmlelement">&lt;foreign&gt;</code> sub-element the processing system should
+          ignore one of them.</li>
+
+</ul>
+     </div>
+
+<div class="section" id="foreign__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasef.html#cmbasef__foreign">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="foreign__inheritance"><h2 class="title sectiontitle">Inheritance</h2>        
+     <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">- topic/foreign </p>
+     </div>
+
+<div class="example" id="foreign__example"><h2 class="title sectiontitle">SVG Example within a <code class="xmlelement">&lt;p&gt;</code> element</h2>       <pre class="pre codeblock">&lt;p&gt;... as in the formula 
+  &lt;svg&gt;
+    &lt;svg:svg width="100%" height="100%" version="1.1"
+xmlns="http://www.w3.org/2000/svg"&gt;
+
+&lt;ellipse cx="300" cy="150" rx="200" ry="80"
+style="fill:rgb(200,100,50);
+stroke:rgb(0,0,100);stroke-width:2"/&gt;
+
+    &lt;/svg:svg&gt;    
+  &lt;/svg&gt;.
+&lt;/p&gt; </pre>
+     </div>
+
+<div class="example" id="foreign__example-math"><h2 class="title sectiontitle">MathML Example within an <code class="xmlelement">&lt;object&gt;</code> element</h2>
+      
+      <pre class="pre codeblock">&lt;p&gt;... as in the formula 
+&lt;object&gt;
+  &lt;desc&gt;4 + x&lt;/desc&gt;
+  &lt;mathml&gt;
+    &lt;m:math display="block"&gt;
+      &lt;m:mrow&gt;
+        &lt;m:mo&gt;sum&lt;/m:mo&gt;
+        &lt;m:mn&gt;4&lt;/m:mn&gt;
+        &lt;m:mo&gt;+&lt;/m:mo&gt;
+        &lt;m:mi&gt;x&lt;/m:mi&gt;
+      &lt;/m:mrow&gt;
+    &lt;/m:math&gt;    
+  &lt;/mathml&gt;
+ &lt;/object&gt;.
+&lt;/p&gt; </pre>
+
+    </div>
+
+<div class="section" id="foreign__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are
+                                available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a> and
+                                        <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>.</p>
+
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/specialization-elements.html" title="Several DITA elements exist either for architectural reasons or for support of specialized markup yet to be designed. Although there is little need to use these elements unless you are directed to, some of them, such as state, can be used if your content makes use of these semantic distinctions. For example, a discussion of signals on a gate of an integrated logic circuit might use the state element to represent either on or off conditions of that gate.">3.7 Specialization elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/data-about.html" title="The data-about element identifies the subject of a property when the subject isn't associated with the context in which the property is specified. The property itself is expressed by the data element. The data-about element handles exception cases where a property must be expressed somewhere other than inside the actual subject of the property. The data-about element is particularly useful as a basis for specialization in combination with the data element.">3.7.3 data-about</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/index-base.html" title="The index-base element allows indexing extensions to be added by specializing this element.">3.7.5 index-base</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#foreign">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

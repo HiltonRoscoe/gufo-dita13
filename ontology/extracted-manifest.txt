@@ -1,0 +1,3776 @@
+FILE references/part0-overview/dita-v1.3-os-part0-overview.html
+SECTIONS
+document		document
+PRODUCTIONS
+PROVISIONS
+FILE references/part0-overview/introduction/about-the-dita-specification.html
+SECTIONS
+about-the-dita-specification		1.1 About the DITA specification: Overview
+about-the-dita-specification__editions	about-the-dita-specification	Editions
+about-the-dita-specification__grammarfiles	about-the-dita-specification	XML grammar files
+about-the-dita-specification__source	about-the-dita-specification	DITA written specification
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/acknowledgments/acknowledgments.html
+SECTIONS
+r-acknowledgments		Appendix A Acknowledgments
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/archSpec-base.html
+SECTIONS
+archspec-base		2 Architectural Specification: Base edition
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/architectural-attributes.html
+SECTIONS
+architectural-attributes		2.2.4.2.3 Architectural attributes
+PRODUCTIONS
+PROVISIONS
+architectural-attributes	MUST	Every DITA element (except the <dita> element that is used as the root of a ditabase document) MUST declare a @class attribute.
+architectural-attributes	MUST	The root element of every topic and map MUST declare a @domains attribute.
+architectural-attributes	MUST	The root element of every topic and map MUST declare a @DITAArchVersion attribute.
+FILE references/part1-base/archSpec/base/basic-concepts.html
+SECTIONS
+conover		2.1.2 Basic concepts
+PRODUCTIONS
+PROVISIONS
+conover	SHOULD	DITA maps SHOULD have .ditamap as the file extension.
+FILE references/part1-base/archSpec/base/behaviors.html
+SECTIONS
+behaviors		2.4 DITA processing
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/binding-controlled-values-to-attribute.html
+SECTIONS
+concept_fpj_jlx_54		2.2.3.3 Binding controlled values to an attribute
+concept_fpj_jlx_54__example-binding-values	concept_fpj_jlx_54	Example: Binding a list of controlled values to the  @audience                  attribute
+concept_fpj_jlx_54__example-binding-empty-set	concept_fpj_jlx_54	Example: Binding an attribute to an empty set
+PRODUCTIONS
+PROVISIONS
+concept_fpj_jlx_54	SHOULD	If an enumeration is bound, processors SHOULD validate attribute values against the controlled values that are defined in the subject scheme map.
+FILE references/part1-base/archSpec/base/branch-filtering-implications-of-processing-order.html
+SECTIONS
+branch-filtering-implications-of-processing-order		2.4.4.5 Branch filtering: Implications of processing order
+PRODUCTIONS
+PROVISIONS
+branch-filtering-implications-of-processing-order	MUST	Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure.
+FILE references/part1-base/archSpec/base/branch-filtering-multiple-sets.html
+SECTIONS
+branch-filter-multiple-sets		2.4.4.3 Branch filtering: Multiple condition sets for a branch
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/branch-filtering-overview.html
+SECTIONS
+branch-filter-overview		2.4.4.1 Overview of branch filtering
+PRODUCTIONS
+PROVISIONS
+branch-filter-overview	MAY	In addition to filtering, applications MAY support flagging at the branch level based on conditions that are specified in referenced DITAVAL documents.
+FILE references/part1-base/archSpec/base/branch-filtering-resource-names.html
+SECTIONS
+resource-names		2.4.4.4 Branch filtering: Impact on resource and key names
+resource-names__metadata-elements	resource-names	Metadata elements in the DITAVAL reference domain
+resource-names__ditavalref-on-subbranch	resource-names	Renaming based on multiple  <ditavalref>  elements
+resource-names__conflicts	resource-names	Handling resource name conflicts
+PRODUCTIONS
+PROVISIONS
+resource-names__conflicts	SHOULD	Processors SHOULD report an error in such cases.
+resource-names__conflicts	MAY	Processors MAY recover by using an alternate naming scheme for the conflicting topics.
+resource-names__conflicts	MAY	A processor MAY consider this form of equivalence when determining if two references to the same resource should be reported as an error.
+FILE references/part1-base/archSpec/base/branch-filtering-single-set.html
+SECTIONS
+branch-filter-single-set		2.4.4.2 Branch filtering: Single condition set for a branch
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/branch-filtering.html
+SECTIONS
+branch-filter		2.4.4 Branch filtering
+PRODUCTIONS
+PROVISIONS
+branch-filter	MUST	2.4.4.5 Branch filtering: Implications of processing order Because the branch filtering process can result in new or renamed keys, key scopes, or URIs, the full effects of the branch filtering process MUST be calculated by processors before they construct the effective map and key scope structure.
+FILE references/part1-base/archSpec/base/cascading-in-a-ditamap.html
+SECTIONS
+cascading-in-a-ditamap		2.2.4.4  Cascading of metadata attributes in a DITA map 
+cascading-in-a-ditamap__merging-of-cascaded-attrs	cascading-in-a-ditamap	Merging of cascading attributes
+cascading-in-a-ditamap__cascade-att-examples	cascading-in-a-ditamap	Examples of the  @cascade  attribute in use
+cascading-in-a-ditamap__cascade-att-algorithm	cascading-in-a-ditamap	Order for processing cascading attributes in a map
+PRODUCTIONS
+PROVISIONS
+cascading-in-a-ditamap__merging-of-cascaded-attrs	MAY	Implementers MAY define their own custom, implementation-specific tokens.
+cascading-in-a-ditamap__merging-of-cascaded-attrs	SHOULD	To avoid name conflicts between implementations or with future additions to the standard, implementation-specific tokens SHOULD consist of a prefix that gives the name or an abbreviation for the implementation followed by a colon followed by the token or method name.
+cascading-in-a-ditamap__merging-of-cascaded-attrs	MUST	The following rules apply: The predefined values for the @cascade attribute MUST precede any implementation-specific tokens, for example, cascade="merge appToken:audience" .
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	When determining the value of an attribute, processors MUST evaluate each attribute on each individual element in a specific order; this order is specified in the following list.
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	Applications MUST continue through the list until a value is established or until the end of the list is reached (at which point no value is established for the attribute).
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	For example, in the case of <topicref toc="yes"> , applications MUST stop at item 2 in the list; a value is specified for @toc in the document instance, so @toc values from containing elements will not cascade to that specific <topicref> element.
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	For attributes within a map, the following processing order MUST occur: The @conref and @keyref attributes are evaluated.
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	However, a processor-supplied default of toc="yes" MUST not override a value of toc="no" that is set on a referenced map.
+cascading-in-a-ditamap__cascade-att-algorithm	MUST	If the toc="yes" value is explicitly specified, is given as a default through a DTD, XSD, RNG, or controlled values file, or cascades from a containing element in the map, it MUST override a toc="no" setting on the referenced map.
+FILE references/part1-base/archSpec/base/cascading-of-attributes-from-map-to-map.html
+SECTIONS
+cascading-of-attributes-from-map-to-map		2.2.4.6.1 Cascading of attributes from map to map
+cascading-of-attributes-from-map-to-map__example	cascading-of-attributes-from-map-to-map	Example of attributes cascading between maps
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/cascading-of-metadata-elements-from-map-to-map.html
+SECTIONS
+cascading-of-metadata-elements-from-map-to-map		2.2.4.6.2 Cascading of metadata elements from map to map
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/cascading-of-roles-in-specialized-maps.html
+SECTIONS
+cascading-of-roles-in-specialized-maps		2.2.4.6.3 Cascading of roles from map to map
+cascading-of-roles-in-specialized-maps__example	cascading-of-roles-in-specialized-maps	Example of cascading roles between maps
+PRODUCTIONS
+PROVISIONS
+cascading-of-roles-in-specialized-maps	MUST NOT	Alternatively, the <mapref> element in the mapgroup domain is a convenience element; the top-level <topicref> elements in the map referenced by a <mapref> element MUST NOT be processed as if they are <mapref> elements.
+cascading-of-roles-in-specialized-maps	MAY	The result is implementation specific; processors MAY choose to treat this as an error, issue a warning, or simply assign new roles to the problematic elements.
+cascading-of-roles-in-specialized-maps__example	MAY	Nested <chapter> elements might not be understandable by processors; applications MAY recover as described above.
+FILE references/part1-base/archSpec/base/chunking.html
+SECTIONS
+chunking		2.4.5 Chunking
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/chunkingdetails.html
+SECTIONS
+chunkingdetails		2.4.5.1 Using the  @chunk  attribute
+chunkingdetails__implementation-tokens	chunkingdetails	Implementation-specific tokens and future considerations 
+PRODUCTIONS
+PROVISIONS
+chunkingdetails	MUST	When specified on a <topicref> that contains a title but no target, this indicates that processors MUST generate a title-only topic in the rendered result, along with any topics referenced by child <topicref> elements of this <topicref> .
+chunkingdetails	SHOULD	When unsupported or conflicting tokens are encountered during output processing, processors SHOULD produce warning or error messages.
+chunkingdetails	SHOULD	When chunk processing results in new documents, the resource name or identifier for the new document (if relevant) is determined as follows: If an entire map is used to generate a single chunk (by placing to-content on the <map> element), the resource name SHOULD be taken from the resource name of the map.
+chunkingdetails	MUST	If the @copy-to attribute is specified, the resource name MUST taken from the @copy-to attribute.
+chunkingdetails	SHOULD	If the @copy-to attribute is not specified and one or more keys are specified on the <topicref> , the resource name SHOULD be constructed using one of the keys.
+chunkingdetails	SHOULD	If @copy-to and @keys are not specified and the by-topic policy is in effect, the resource name SHOULD be taken from the @id attribute of the topic.
+chunkingdetails	SHOULD	If @copy-to and @keys are not specified and the by-document policy is in effect, the resource name SHOULD be taken from the resource name of the referenced document.
+chunkingdetails	MAY	When following these steps results in resource name clashes, processors MAY recover by generating alternate resource identifiers.
+chunkingdetails__implementation-tokens	MAY	Implementers MAY define their own custom, implementation-specific tokens.
+chunkingdetails__implementation-tokens	SHOULD	To avoid name conflicts between implementations or with future additions to the standard, implementation-specific tokens SHOULD consist of a prefix that gives the name or an abbreviation for the implementation followed by a colon followed by the token or method name.
+FILE references/part1-base/archSpec/base/chunkingexamples.html
+SECTIONS
+chunkingexamples		2.4.5.2 Chunking examples
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/classification-maps.html
+SECTIONS
+concept_wjd_q55_fq		2.2.3.7 Classification maps
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/coding-requirements.html
+SECTIONS
+coding-practices		2.6 Coding practices for DITA grammar files
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/conditional-processing-attributes.html
+SECTIONS
+conditional-processing-attributes		2.2.4.2.1 Conditional processing attributes
+conditional-processing-attributes__filtering-and-flagging-attributes	conditional-processing-attributes	Filtering and flagging attributes
+conditional-processing-attributes__other-metadata-attributes	conditional-processing-attributes	Other metadata attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/conditional-processing-for-specific-output-types.html
+SECTIONS
+printing		2.4.3.4 Conditional processing to generate multiple deliverable types
+printing__deliveryTarget	printing	 @deliveryTarget  attribute
+printing__print	printing	 @print  attribute
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/condproc.html
+SECTIONS
+condproc		2.4.3 Conditional processing (profiling)
+PRODUCTIONS
+PROVISIONS
+condproc	SHOULD	Processors SHOULD be able to perform filtering and flagging using the attributes listed above.
+condproc	SHOULD	The @props attribute can be specialized to create new attributes, and processors SHOULD be able to perform conditional processing on specializations of @props .
+FILE references/part1-base/archSpec/base/configuration-specialization-and-constraints.html
+SECTIONS
+configuration-specialization-and-constraints		2.5 Configuration, specialization, generalization, and constraints 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/configuration.html
+SECTIONS
+concept_fgy_hbp_wr		2.5.2 Configuration
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/conref-attributes-specified-on-elements.html
+SECTIONS
+concept_m3j_jvb_lq		2.4.2.3  Processing attributes when resolving conrefs 
+PRODUCTIONS
+PROVISIONS
+concept_m3j_jvb_lq	MUST	If the final resolved element (after the complete resolution of any conref chain, as explained below) has an attribute with the "-dita-use-conref-target" value, that element MUST be treated as equivalent to having that attribute unspecified.
+FILE references/part1-base/archSpec/base/conref-overview.html
+SECTIONS
+conref		2.4.2.1  Conref overview 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/conref-processing.html
+SECTIONS
+concept_wf2_3sb_lq		2.4.2.2  Processing conrefs 
+PRODUCTIONS
+PROVISIONS
+concept_wf2_3sb_lq	MUST NOT	Except where allowed by weak constraints, a conref processor MUST NOT permit resolution of a reuse relationship that could be rendered invalid under the rules of either the reused or reusing content.
+concept_wf2_3sb_lq	SHOULD	In both cases, processors resolving conrefs SHOULD tolerate specializations of valid elements and generalize elements in the pushed or pulled content fragment as needed for the resolving context.
+FILE references/part1-base/archSpec/base/conref.html
+SECTIONS
+conref		2.4.2 Content  reference  (conref)
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/constraint-rules.html
+SECTIONS
+concept_ycp_3jm_vp		2.5.5.2 Constraint rules
+PRODUCTIONS
+PROVISIONS
+concept_ycp_3jm_vp	MUST	Contribution to the @domains attribute Each constraint that is integrated into a DITA document type MUST be declared in the @domains attribute for each structural type that is integrated into the document type.
+FILE references/part1-base/archSpec/base/constraints-conref-compatibility.html
+SECTIONS
+conref-compatibility-constraints		2.5.5.5 Conref compatibility with constraints
+conref-compatibility-constraints__example-pull	conref-compatibility-constraints	Example: Conref pull and constraint compatibility
+conref-compatibility-constraints__example-push	conref-compatibility-constraints	Example: Conref push and constraint compatibility
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/constraints-overview.html
+SECTIONS
+concept_sv4_2gm_vp		2.5.5.1 Overview of constraints
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/constraints-processing-interoperability.html
+SECTIONS
+concept_nqd_ys5_kq		2.5.5.3 Constraints, processing, and interoperability
+PRODUCTIONS
+PROVISIONS
+concept_nqd_ys5_kq	MUST	Thus, for a processor to determine whether a document instance is compatible with another document type, the document instance MUST declare any constraints on the document type.
+FILE references/part1-base/archSpec/base/constraints-strong-and-weak.html
+SECTIONS
+concept_ofy_pmz_vq		2.5.5.4 Weak and strong constraints
+PRODUCTIONS
+PROVISIONS
+concept_ofy_pmz_vq	MAY	The following behavior is expected of processors: Processors MAY perform constraint compatibility checking.
+concept_ofy_pmz_vq	SHOULD	If processors perform constraint compatibility checking, they SHOULD enforce strict compatibility for strong constraints.
+concept_ofy_pmz_vq	MAY	Processors MAY have an option for configuring whether all constraints are treated as strong constraints.
+FILE references/part1-base/archSpec/base/constraints.html
+SECTIONS
+concept_sv4_2gm_vp		2.5.5 Constraints
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/controlled-values-for-attributes.html
+SECTIONS
+controlled-values-for-attributes		2.2.3.2  Defining  controlled values for attributes
+controlled-values-for-attributes__example	controlled-values-for-attributes	Example: Controlled values that provide additional information about the                 subject
+PRODUCTIONS
+PROVISIONS
+controlled-values-for-attributes	SHOULD	The following behavior is expected of processors: Authoring tools SHOULD use these lists of controlled values to provide lists from which authors can select values when they specify attribute values.
+controlled-values-for-attributes	MAY	Authoring tools MAY give an organization a list of readable labels, a hierarchy of values to simplify selection, and a shared definition of the value.
+controlled-values-for-attributes	MAY	An editor MAY support accessing and displaying the content of the subject definition resource in order to provide users with a detailed explanation of the subject.
+controlled-values-for-attributes	MAY	Tools MAY produce a help file, PDF, or other readable catalog to help authors better understand the controlled values.
+FILE references/part1-base/archSpec/base/definition-of-ditamaps.html
+SECTIONS
+definition-of-ditamaps		2.2.2.1 Definition of DITA maps
+PRODUCTIONS
+PROVISIONS
+definition-of-ditamaps	SHOULD	DITA maps SHOULD have .ditamap as the file extension.
+FILE references/part1-base/archSpec/base/diratt.html
+SECTIONS
+diratt		2.4.6.2 The  @dir  attribute
+diratt__recommended-usage	diratt	Recommended usage
+diratt__processing-expectations	diratt	Processing expectations
+PRODUCTIONS
+PROVISIONS
+diratt__recommended-usage	SHOULD	If used, the @dir attribute SHOULD be specified on the highest level element in the topic or document element of the map.
+diratt__processing-expectations	SHOULD	Applications that process DITA documents, whether at the authoring, translation, publishing, or any other stage, SHOULD fully support the Unicode bidirectional algorithm to correctly implement the script and directionality for each language that is used in the document.
+diratt__processing-expectations	SHOULD	Applications SHOULD ensure that the root element in every topic document and the root element in the root map has values for the @dir and @xml:lang attributes.
+FILE references/part1-base/archSpec/base/dita-linking.html
+SECTIONS
+dita-linking		2.3.2 DITA linking
+dita-linking__uri	dita-linking	URI-based addressing
+dita-linking__keys	dita-linking	Indirect key-based addressing
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dita-metadata.html
+SECTIONS
+dita-metadata		2.2.4 DITA metadata
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dita-terminology.html
+SECTIONS
+terminology		2.1.1 DITA terminology and notation
+terminology__notation	terminology	Notation
+terminology__normative	terminology	 Normative and non-normative information 
+terminology__basic-terminology	terminology	Basic DITA terminology
+terminology__specialization-terminology	terminology	Specialization terminology
+terminology__modules	terminology	DITA modules
+terminology__linking-and-addressing	terminology	Linking and addressing terms
+terminology__keys	terminology	Terminology related to keys
+terminology__map-terms	terminology	Map terms
+PRODUCTIONS
+PROVISIONS
+terminology__basic-terminology	MUST	A DITA document MUST have as its root element one of the following elements: <map> or a specialization of the <map> element <topic> or a specialization of the <topic> element <dita> , which cannot be specialized, but which allows documents with multiple sibling topics DITA document type A unique set of structural modules, domain modules, and constraint modules that taken together provide the XML element and attribute declarations that define the structure of DITA documents.
+FILE references/part1-base/archSpec/base/ditaaddressing.html
+SECTIONS
+id		2.3 DITA addressing
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/ditamap-attributes.html
+SECTIONS
+ditamap-attributes		2.2.2.4  DITA map attributes 
+PRODUCTIONS
+PROVISIONS
+ditamap-attributes	MAY	In addition to the following specified values, processors also MAY define additional values.
+FILE references/part1-base/archSpec/base/ditamap-elements.html
+SECTIONS
+ditamap-elements		2.2.2.3 DITA map elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/ditamaps.html
+SECTIONS
+ditamaps		2.2.2 DITA maps
+PRODUCTIONS
+PROVISIONS
+ditamaps	SHOULD	DITA maps SHOULD have .ditamap as the file extension.
+FILE references/part1-base/archSpec/base/ditamarkup.html
+SECTIONS
+ditamarkup		2.2 DITA markup 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/ditaspecialization.html
+SECTIONS
+ditaspecialization		2.5.1 Overview of DITA extension facilities
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/document-type-shells-conformance.html
+SECTIONS
+document-type-shells-conformance		2.5.2.4 Conformance of document-type shells
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/document-type-shells-equivalence.html
+SECTIONS
+document-type-shells-equivalence		2.5.2.3 Equivalence of document-type shells
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/document-type-shells.html
+SECTIONS
+createCustomDocType		2.5.2.1 Overview of document-type shells
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dtd-coding-attribute-domains.html
+SECTIONS
+attdomain		2.6.3.6 DTD: Coding requirements for attribute domain modules
+attdomain__example	attdomain	Example
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dtd-coding-constraint-modules.html
+SECTIONS
+constraintsDomainDesignPattern-dtd		2.6.3.7 DTD: Coding requirements for constraint modules
+constraintsDomainDesignPattern-dtd__structural	constraintsDomainDesignPattern-dtd	Structural constraint modules
+constraintsDomainDesignPattern-dtd__domain	constraintsDomainDesignPattern-dtd	Domain constraint modules
+constraintsDomainDesignPattern-dtd__remove-base-element	constraintsDomainDesignPattern-dtd	Constraining to replace a base element with domain extensions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dtd-coding-doctype-shell.html
+SECTIONS
+shell-dtd-coding-reqs		2.6.3.2 DTD: Coding requirements for document-type shells
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dtd-coding-element-domains.html
+SECTIONS
+domainpattern		2.6.3.5 DTD: Coding requirements for element domain modules
+domainpattern__example	domainpattern	Example
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dtd-coding-element-types.html
+SECTIONS
+general-coding-requirements		2.6.3.3 DTD: Coding requirements for element type declarations
+general-coding-requirements__domains-contribution	general-coding-requirements	 @domains  attribute contribution
+general-coding-requirements__element-definitions	general-coding-requirements	Element definitions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dtd-coding-overview.html
+SECTIONS
+dtd-requirements-overview		2.6.3.1 DTD: Overview of coding requirements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/dtd-coding-structural-modules.html
+SECTIONS
+dtdStructuralCoding		2.6.3.4 DTD: Coding requirements for structural modules
+dtdStructuralCoding__architectural-attributes	dtdStructuralCoding	Required topic and map element attributes
+dtdStructuralCoding__topic-nesting	dtdStructuralCoding	Controlling nesting in topic types
+PRODUCTIONS
+PROVISIONS
+dtdStructuralCoding__topic-nesting	SHOULD	The following example shows a structural module that uses %info-types; for default topic nesting: <!ENTITY % concept-info-types "%info-types;"> Content model of the root element The last position in the content model defined for the root element of a topic type SHOULD be the topictype -info-types parameter entity.
+FILE references/part1-base/archSpec/base/dtd-requirements.html
+SECTIONS
+dtd-requirements		2.6.3 DTD coding requirements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/evaluating-conditional-processing-attributes.html
+SECTIONS
+evaluating-conditional-processing-attributes		2.4.3.5.2 Example: Filtering and flagging topic content
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-collection-type-and-linking-atts.html
+SECTIONS
+concept_czm_brv_vr		2.2.2.5.3 Example: How the  @collection-type  and  @linking  attributes     determine links
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-contraints-apply-multiple-constraints.html
+SECTIONS
+reference_cfb_ck4_5p		2.5.5.6.5 Example: Apply multiple constraints to a single document-type shell
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-contraints-redefine-content-model-attributes.html
+SECTIONS
+reference_cfb_ck4_5p		2.5.5.6.2 Example: Constrain attributes for the  <section>  element
+PRODUCTIONS
+PROVISIONS
+reference_cfb_ck4_5p	REQUIRED	--> <!ENTITY % section.attributes "id CDATA #REQUIRED %conref-atts; %select-atts; %localization-atts; outputclass CDATA #IMPLIED"> Note: The information architect had to declare all the parameter entities that are referenced in the redefined attributes for <section> .
+FILE references/part1-base/archSpec/base/example-contraints-redefine-content-model.html
+SECTIONS
+reference_cfb_ck4_5p		2.5.5.6.1 Example: Redefine the content model for the  <topic>  element
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-contraints-replace-base-element-w-domain-extensions.html
+SECTIONS
+reference_cfb_ck4_5p		2.5.5.6.4 Example: Replace a base element with the domain extensions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-contraints-subset-domain.html
+SECTIONS
+reference_cfb_ck4_5p		2.5.5.6.3 Example: Constrain a domain module
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-ditamaps.html
+SECTIONS
+concept_lnh_zs5_qp		2.2.2.5 Examples of DITA maps
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-ditavalref-as-child-of-map.html
+SECTIONS
+example-ditavalref-as-child-of-map		2.4.4.6.3 Example: Single  <ditavalref>  as a child of        <map> 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-ditavalref-error-conditions.html
+SECTIONS
+example-ditavalref-error-conditions		2.4.4.6.8 Example:  <ditavalref>  error conditions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-ditavalref-in-filtered-branch.html
+SECTIONS
+example-ditavalref-in-filtered-branch		2.4.4.6.7 Example:  <ditavalref>  within a branch that already uses        <ditavalref> 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-ditavalref-with-mapref.html
+SECTIONS
+example-ditavalref-with-mapref		2.4.4.6.4 Example: Single  <ditavalref>  in a reference to a map
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-how-cascade-att-functions.html
+SECTIONS
+concept_efq_qrv_vr		2.2.2.5.4 Example: How the  @cascade  attribute functions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-key-definition-for-variable-text.html
+SECTIONS
+concept_g5x_y2z_lp		2.3.4.10.2 Examples: Key definitions for variable text
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-key-definition.html
+SECTIONS
+concept_ahg_25y_lp		2.3.4.10.1 Examples: Key definition
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-key-scopes-omnibus-publications.html
+SECTIONS
+concept_bgq_np2_mp		2.3.4.10.13 Example: Key scopes and omnibus publications
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-key-use-for-link-redirection.html
+SECTIONS
+concept_qz4_35z_lp		2.3.4.10.9 Example: Link redirection
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-keydef-with-keyref.html
+SECTIONS
+concept_zpw_51z_lp		2.3.4.10.6 Example: Key definition with key reference
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-keys-conref-redirection.html
+SECTIONS
+concept_cw3_cl1_mp		2.3.4.10.12 Example: conref redirection
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-keys-links-to-terms.html
+SECTIONS
+concept_fwk_bhf_mp		2.3.4.10.11 Example: Links from  <term>  or  <keyword>    elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-keys-removing-link.html
+SECTIONS
+concept_gtj_df1_mp		2.3.4.10.10 Example: Link modification or removal
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-keys-scope-defining-precedence.html
+SECTIONS
+example-key-precedence-with-scopes		2.3.4.10.14 Example: How key scopes affect key precedence
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-keys-splitting-combining-targets.html
+SECTIONS
+concept_yj5_d4f_mp		2.3.4.10.15 Example: Keys and collaboration
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-multiple-ditavalref-as-child-of-map.html
+SECTIONS
+example-multiple-ditavalref-as-child-of-map		2.4.4.6.5 Example: Multiple  <ditavalref>  elements as children of        <map>  in a root map
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-multiple-ditavalref-with-mapref.html
+SECTIONS
+example-multiple-ditavalref-with-mapref		2.4.4.6.6 Example: Multiple  <ditavalref>  elements in a reference to a     map
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-multiple-ditavalref.html
+SECTIONS
+example-multiple-ditavalref		2.4.4.6.2 Example: Multiple  <ditavalref>  elements on a branch
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-nested-key-scopes.html
+SECTIONS
+concept_myc_r2g_mp		2.3.4.10.8 Example: Key definitions in nested key scopes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-resolution-of-duplicate-key-definitions-multiple-maps.html
+SECTIONS
+concept_zpw_51z_lp		2.3.4.10.5 Example: Duplicate key definitions across multiple maps
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-resolution-of-duplicate-key-definitions.html
+SECTIONS
+concept_cmm_rwy_lp		2.3.4.10.4 Example: Duplicate key definitions within a single map
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-scoped-key-references.html
+SECTIONS
+concept_zms_tw1_mp		2.3.4.10.7 Example:  References to scoped keys 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-scoped-keys-for-variable-text.html
+SECTIONS
+concept_b1c_mn1_mp		2.3.4.10.3 Example: Scoped key definitions for variable text
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-setting-condproc-values.html
+SECTIONS
+example-condproc-values		2.4.3.5.1 Example: Setting conditional processing values and groups
+example-condproc-values__example	example-condproc-values	Example: Simple product values
+example-condproc-values__groupexample	example-condproc-values	Example: Grouped values on an attribute
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-simple-map-w-reltable.html
+SECTIONS
+concept_e5c_3t5_qp		2.2.2.5.2 Example: DITA map with a simple relationship table
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-simple-map-w-submap.html
+SECTIONS
+concept_xxv_rt5_qp		2.2.2.5.1 Example: DITA map that references a subordinate map
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-single-ditavalref-on-branch.html
+SECTIONS
+example-single-ditavalref		2.4.4.6.1 Example: Single  <ditavalref>  on a branch
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-subjectScheme-extension-upwards.dita.html
+SECTIONS
+concept_uny_kjz_vp		2.2.3.8.3 Example: Extending a subject scheme upwards
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-subjectScheme-extension.html
+SECTIONS
+concept_mgb_f5n_wp		2.2.3.8.2 Example: Extending a subject scheme
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-subjectScheme-filtering.html
+SECTIONS
+concept_hxl_2sz_vp		2.2.3.8.1 Example: How hierarchies defined in a subject scheme map affect filtering
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/example-subjectScheme-values-for-deliveryTarget.html
+SECTIONS
+example-deliveryTarget		2.2.3.8.4  Example: Defining values for      @deliveryTarget  
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/examples-constraints.html
+SECTIONS
+concept_ghv_45r_5p		2.5.5.6 Examples: Constraints
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/examples-of-branch-filter.html
+SECTIONS
+examples-of-branch-filter		2.4.4.6 Examples of branch filtering
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/examples-of-conditional-processing.html
+SECTIONS
+examples-of-condproc		2.4.3.5 Examples of conditional processing
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/examples-of-keys.html
+SECTIONS
+examples_of_keys		2.3.4.10 Examples of keys
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/examples-subjectScheme-maps.html
+SECTIONS
+concept_fl2_3rz_vp		2.2.3.8 Examples of subject scheme maps
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/extending-a-subject-scheme.html
+SECTIONS
+concept_bxc_hmj_zq		2.2.3.5 Extending subject schemes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/fileext.html
+SECTIONS
+fileext		2.1.3 File extensions
+PRODUCTIONS
+PROVISIONS
+fileext	SHOULD	Files that contain DITA content SHOULD use the following file extensions: DITA topics *.dita (preferred) *.xml DITA maps *.ditamap Conditional processing profiles *.ditaval Parent topic: 2.1 Introduction to DITA Previous topic: 2.1.2 Basic concepts Next topic: 2.1.4 Producing different deliverables from a single source Return to main page .
+FILE references/part1-base/archSpec/base/filtering.html
+SECTIONS
+filtering		2.4.3.2 Filtering
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/flagging.html
+SECTIONS
+flagging		2.4.3.3 Flagging
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/generalization-attributes.html
+SECTIONS
+attributegeneralize		2.5.4.4 Attribute generalization
+PRODUCTIONS
+PROVISIONS
+attributegeneralize	SHOULD	Specialization-aware processors SHOULD process both the specialized and generalized forms of an attribute as equivalent in their values.
+attributegeneralize	MUST NOT	A single element MUST NOT contain both generalized and specialized values for the same attribute.
+FILE references/part1-base/archSpec/base/generalization-elements.html
+SECTIONS
+generalize		2.5.4.2 Element generalization
+generalize__generalization-and-conref	generalize	Generalization and conref
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/generalization-overview.html
+SECTIONS
+generalization-overview		2.5.4.1 Overview of generalization
+PRODUCTIONS
+PROVISIONS
+generalization-overview	SHOULD	When generalizing for round-tripping, the @class attribute and @domains attribute SHOULD retain the original specialized values in the generalized instance document.
+FILE references/part1-base/archSpec/base/generalization-processor-expectations.html
+SECTIONS
+generalization-processor-expectations		2.5.4.3 Processor expectations when generalizing elements
+PRODUCTIONS
+PROVISIONS
+generalization-processor-expectations	SHOULD	A generalization processor SHOULD be able to handle cases where it is given: Only source modules for generalization (in which case the designated source types are generalized to topic or map) Only target modules for generalization (in which case all descendants of each target are generalized to that target) Both (in which case only the specified descendants of each target are generalized to that target) For each structural type instance, the generalization processor checks whether the structural type instance is a candidate for generalization, or whether it has domains that are candidates for generalization.
+generalization-processor-expectations	SHOULD	When renaming elements during round-trip generalization, the generalization processor SHOULD preserve the values of all attributes.
+generalization-processor-expectations	SHOULD	When renaming elements during one-way or migration generalization, the process SHOULD preserve the values of all attributes except the @class and @domains attribute, both of which should be supplied by the target document type.
+FILE references/part1-base/archSpec/base/generalization-w-cross-specialization-dependencies.html
+SECTIONS
+generalization-w-cross-specialization-dependencies		2.5.4.5 Generalization with cross-specialization dependencies
+PRODUCTIONS
+PROVISIONS
+generalization-w-cross-specialization-dependencies	SHOULD	When possible, generalizing processes SHOULD detect invalid generalization target combinations and report them as errors.
+FILE references/part1-base/archSpec/base/generalization.html
+SECTIONS
+generalization		2.5.4 Generalization
+PRODUCTIONS
+PROVISIONS
+generalization	SHOULD	Specialization-aware processors SHOULD process both the specialized and generalized forms of an attribute as equivalent in their values.
+FILE references/part1-base/archSpec/base/generictopics.html
+SECTIONS
+generictopics		2.2.1.5 Generic topics
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/handling-xref-and-conref-within-topics.html
+SECTIONS
+handling-xref-and-conref-within-topics		2.4.2.4  Processing  xrefs and conrefs within a conref
+handling-xref-and-conref-within-topics__example	handling-xref-and-conref-within-topics	Example: Resolving conrefs to elements that contain cross references
+handling-xref-and-conref-within-topics__example-w-scoped-keys	handling-xref-and-conref-within-topics	Example: Resolving conrefs to elements that contain key-based cross references 
+PRODUCTIONS
+PROVISIONS
+handling-xref-and-conref-within-topics	MUST	Direct URI reference (but not a same-topic fragment identifier ) When the address is a direct URI reference of any form other than a same-topic fragment identifier, processors MUST resolve it relative to the source document that contains the original URI reference .
+handling-xref-and-conref-within-topics	MUST	Same-topic fragment identifier When the address is a same-topic fragment identifier, processors MUST resolve it relative to the location of the content reference (referencing context).
+handling-xref-and-conref-within-topics	MUST	Key reference When the address is a key reference, processors MUST resolve it relative to the location of the content reference (referencing context).
+FILE references/part1-base/archSpec/base/help-systems-and-other-user-assistance.html
+SECTIONS
+help-systems-and-other-user-assistance		2.2.4.7 Context hooks and window metadata for user assistance
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/id.html
+SECTIONS
+id		2.3.1 ID attribute
+PRODUCTIONS
+PROVISIONS
+id	SHOULD	Within a map document, the values of the @id attributes for all elements SHOULD be unique.
+id	MUST	When two elements within a map have the same value for the @id attribute, processors MUST resolve references to that ID to the first element with the given ID value in document order.
+FILE references/part1-base/archSpec/base/indexes.html
+SECTIONS
+indexes		2.4.1.2 Indexes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/information-typing.html
+SECTIONS
+information-typing		2.2.1.4 Information typing
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/introduction-to-dita.html
+SECTIONS
+introduction-to-dita		2.1 Introduction to DITA
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/key-based-addressing.html
+SECTIONS
+key-based_addressing		2.3.4 Indirect key-based addressing
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/keyScopes.html
+SECTIONS
+concept_nsb_nv4_3q		2.3.4.2 Key scopes
+concept_nsb_nv4_3q__example-1	concept_nsb_nv4_3q	Example: Key scopes specified on both the map reference and the root element of the         submap
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/keys-core-concepts.html
+SECTIONS
+concept_igf_3c4_kn		2.3.4.1 Core concepts for working with keys
+concept_igf_3c4_kn__definitions	concept_igf_3c4_kn	Definitions related to keys
+concept_igf_3c4_kn__key-definition-full	concept_igf_3c4_kn	Key definitions
+concept_igf_3c4_kn__key-scope-full	concept_igf_3c4_kn	Key scopes
+concept_igf_3c4_kn__key-space-full	concept_igf_3c4_kn	Key spaces
+concept_igf_3c4_kn__effective-key-definition-full	concept_igf_3c4_kn	Effective key definitions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/links-between-maps.html
+SECTIONS
+links-between-maps		2.3.4.5  Cross-deliverable addressing and linking 
+links-between-maps__example-root-declares-peer	links-between-maps	Example: A root map that declares a peer map
+links-between-maps__example-peer-keyscope	links-between-maps	Example: Key resolution in a peer map that contains a  @keyscope                  attribute on the root element
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/map-to-map-cascading-of-metadata.html
+SECTIONS
+map-to-map-cascading-of-metadata		2.2.4.6 Map-to-map cascading behaviors
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/metadata-attributes.html
+SECTIONS
+metadata-attributes		2.2.4.2 Metadata attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/metadata-elements.html
+SECTIONS
+metadata-elements		2.2.4.1 Metadata elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/metadata-in-maps-and-topics.html
+SECTIONS
+metadata-in-maps-and-topics		2.2.4.3 Metadata in maps and topics
+metadata-in-maps-and-topics__where-specified	metadata-in-maps-and-topics	 Where metadata about topics can be specified 
+metadata-in-maps-and-topics__topic-map-intersection	metadata-in-maps-and-topics	How metadata set at both the map and topic level intersects
+PRODUCTIONS
+PROVISIONS
+metadata-in-maps-and-topics__where-specified	MAY	The short description in the map MAY override the short description in the topic if the <topicref> element specifies a @copy-to attribute.
+FILE references/part1-base/archSpec/base/module-compatibility.html
+SECTIONS
+module-compatibility		2.4.7  Processing documents with different values of the      @domains  attribute 
+PRODUCTIONS
+PROVISIONS
+module-compatibility	SHOULD	When copying content from one DITA document to another, processors SHOULD determine if the data being copied (the copy source) requires modules that are not required by the document into which the data is to be copied (the copy target).
+module-compatibility	MAY	When a copy operation is unsafe, processors MAY compare the copy source to the copy target to determine if the copy source satisfies the constraints of the copy target.
+module-compatibility	SHOULD	Processors SHOULD issue a warning that the copy was allowed but the constraints are not compatible.
+module-compatibility	MAY	If the copy source does not meet the constraints of the copy target, processors MAY apply generalization until the generalized result either satisfies the copy target constraints or no further generalization can be performed.
+module-compatibility	SHOULD	If the copy operation can be performed following generalization, the processor SHOULD issue a warning that the constraints are not compatible and generalization had to be performed in order to complete the copy operation.
+FILE references/part1-base/archSpec/base/navigation.html
+SECTIONS
+navigation		2.4.1 Navigation
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/processing-controlled-attribute-values.html
+SECTIONS
+concept_afh_lx1_wp		2.2.3.4 Processing controlled attribute values
+concept_afh_lx1_wp__example-hierarchy	concept_afh_lx1_wp	Example: A hierarchy of controlled values and conditional processing
+PRODUCTIONS
+PROVISIONS
+concept_afh_lx1_wp	SHOULD	The following behavior is expected of processors: Processors SHOULD be aware of the hierarchies of attribute values that are defined in subject scheme maps for purposes of filtering, flagging, or other metadata-based categorization.
+concept_afh_lx1_wp	SHOULD	Processors SHOULD validate that the values of attributes that are bound to controlled values contain only valid values from those sets.
+concept_afh_lx1_wp	SHOULD	Processors SHOULD check that all values listed for an attribute in a DITAVAL file are bound to the attribute by the subject scheme before filtering or flagging.
+concept_afh_lx1_wp	SHOULD	If a processor encounters values that are not included in the subject scheme, it SHOULD issue a warning.
+FILE references/part1-base/archSpec/base/processing-key-references-general.html
+SECTIONS
+processing_key_references		2.3.4.6 Processing key references
+processing_key_references__processing-undefined-keys	processing_key_references	Processing of undefined keys
+processing_key_references__combining-attributes	processing_key_references	Determining effective attributes on the key-referencing element
+processing_key_references__keys-and-condproc	processing_key_references	Keys and conditional processing
+processing_key_references__reusing-topic-across-scopes	processing_key_references	Reusing a topic in multiple key scopes
+processing_key_references__error-conditions	processing_key_references	Error conditions
+PRODUCTIONS
+PROVISIONS
+processing_key_references__processing-undefined-keys	MUST	If both @keyref and @href attributes are specified on an element, the @href value MUST be used as a fallback address when the key name is undefined.
+processing_key_references__processing-undefined-keys	MUST	If both @conkeyref and @conref attributes are specified on an element, the @conref value MUST be used as a fallback address when the key name is undefined.
+processing_key_references__keys-and-condproc	SHOULD	Processors SHOULD perform conditional processing before determining the effective key definitions.
+processing_key_references__reusing-topic-across-scopes	MUST	If a topic that contains key references is reused in multiple key scopes within a given root map such that its references resolve differently in each use context, processors MUST produce multiple copies of the source topic in resolved output for each distinct set of effective key definitions that are referenced by the topic.
+processing_key_references__error-conditions	MAY	If it is an error for the element to be empty, an implementation MAY give an error message; it also MAY recover from this error condition by leaving the key reference element empty.
+FILE references/part1-base/archSpec/base/processing-keyref-for-links.html
+SECTIONS
+processing_key_references		2.3.4.7  Processing key references for navigation links and images 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/processing-keyref-for-text.html
+SECTIONS
+processing_key_references		2.3.4.9 Processing key references to generate text or link text
+PRODUCTIONS
+PROVISIONS
+processing_key_references	SHOULD	When the effective content for a key reference element results in invalid elements, those elements SHOULD be generalized to produce a valid result.
+FILE references/part1-base/archSpec/base/processing-keyref-on-topicref.html
+SECTIONS
+processing-keyref-on-topicref		2.3.4.8 Processing key references on  <topicref>  elements
+PRODUCTIONS
+PROVISIONS
+processing-keyref-on-topicref	MAY	Processors MAY impose reasonable limits on the number of intermediate key references that they will resolve.
+processing-keyref-on-topicref	SHOULD	Processors SHOULD support at least three levels of key references.
+FILE references/part1-base/archSpec/base/purpose-of-ditamaps.html
+SECTIONS
+purpose-of-ditamaps		2.2.2.2  Purpose of DITA maps 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/recognizedconstraintmechanisms.html
+SECTIONS
+recognizedconstraintmechanisms		2.6.1 Recognized XML-document grammar mechanisms
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/reconciling-topic-and-map-metadata.html
+SECTIONS
+reconciling-topic-and-map-metadata		2.2.4.5  Reconciling topic and map metadata elements 
+reconciling-topic-and-map-metadata__attr-cascade-example	reconciling-topic-and-map-metadata	Example of metadata elements cascading in a DITA map
+PRODUCTIONS
+PROVISIONS
+reconciling-topic-and-map-metadata	MAY	Note: Processors MAY or MAY NOT implement this behavior.
+FILE references/part1-base/archSpec/base/relax-ng-coding-attribute-domains.html
+SECTIONS
+relax-ng-attribute-domain-module-coding-requirements		2.6.4.6 RELAX NG: Coding requirements for  attribute domain modules 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/relax-ng-coding-constraint-modules.html
+SECTIONS
+relax-ng-constraint-module-coding-requirements		2.6.4.7 RELAX NG: Coding requirements for constraint modules
+relax-ng-constraint-module-coding-requirements__structural-constraint-contribution	relax-ng-constraint-module-coding-requirements	Example: contribution to the  @domains  attribute for structural         constraint module
+relax-ng-constraint-module-coding-requirements__domain-constraint-contribution	relax-ng-constraint-module-coding-requirements	Example: contribution to the  @domains  attribute for domain constraint         module
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/relax-ng-coding-doctype-shell.html
+SECTIONS
+concept_rrq_p45_dn		2.6.4.2 RELAX NG: Coding requirements for document-type shells
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/relax-ng-coding-element-domains.html
+SECTIONS
+relax-ng-element-domain-module-coding-requirements		2.6.4.5 RELAX NG: Coding requirements for element domain modules
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/relax-ng-coding-element-types.html
+SECTIONS
+concept_yvl_ncv_dn		2.6.4.3 RELAX NG: Coding requirements for element type declarations
+concept_yvl_ncv_dn__section_AF5B8ABA77DA4474A0AF0DF0AFD8E018	concept_yvl_ncv_dn	Element definitions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/relax-ng-coding-overview.html
+SECTIONS
+rng-requirements-overview		2.6.4.1 RELAX NG: Overview of coding requirements
+rng-requirements-overview__complex-vs-xml-syntax	rng-requirements-overview	Syntax for RELAX NG grammars
+PRODUCTIONS
+PROVISIONS
+rng-requirements-overview	MAY	RELAX NG grammars for DITA document-type shells, vocabulary modules, and constraint modules MAY do the following: Use the <a:documentation> element anywhere that foreign elements are allowed by RELAX NG.
+rng-requirements-overview	MAY	Processors MAY ignore any foreign vocabularies within DITA grammars that are not in the http://relaxng.org/ns/compatibility/annotations/1.0 or http://dita.oasis-open.org/architecture/2005/ namespaces.
+rng-requirements-overview__complex-vs-xml-syntax	MAY	Conforming RELAX NG-based DITA modules MAY omit the annotations and foreign elements that are used in the OASIS grammar files to enable generation of other XML grammars, such as DTDs and XML Schema.
+FILE references/part1-base/archSpec/base/relax-ng-coding-structural-modules.html
+SECTIONS
+relax-ng-structural-module-coding-requirements		2.6.4.4 RELAX NG: Coding requirements for structural modules
+relax-ng-structural-module-coding-requirements__architectural-attributes	relax-ng-structural-module-coding-requirements	Required topic and map element attributes
+relax-ng-structural-module-coding-requirements__topic-nesting	relax-ng-structural-module-coding-requirements	Controlling nesting in topic types
+PRODUCTIONS
+PROVISIONS
+relax-ng-structural-module-coding-requirements__topic-nesting	SHOULD	--> </div> Content model of the root element In the declaration of the root element of a topic type, the last position in the content model SHOULD be the topictype -info-types pattern.
+FILE references/part1-base/archSpec/base/relax-ng-requirements.html
+SECTIONS
+rng-requirements		2.6.4 RELAX NG coding requirements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/rules-document-type-shells.html
+SECTIONS
+concept_vrp_lzb_wr		2.5.2.2 Rules for document-type shells
+PRODUCTIONS
+PROVISIONS
+concept_vrp_lzb_wr	MAY	While the DITA specification only defines coding requirements for DTD, RELAX NG, and XML Schema documents, conforming DITA documents MAY use other document-type constraint languages, such as Schematron.
+concept_vrp_lzb_wr	MUST NOT	With two exceptions, a document-type shell MUST NOT directly define element or attribute types; it only includes and configures vocabulary and constraint modules.
+concept_vrp_lzb_wr	MUST	Document type shells that are not provided by OASIS MUST have a unique public identifier, if public identifiers are used.
+concept_vrp_lzb_wr	MUST NOT	Document type shells that are not provided by OASIS MUST NOT indicate OASIS as the owner; the public identifier or URN for such document-type shells SHOULD reflect the owner or creator of the document-type shell.
+FILE references/part1-base/archSpec/base/scaling-controlled-values-to-define-a-taxonomy.html
+SECTIONS
+concept_m1h_t3x_54		2.2.3.6 Scaling a list of controlled values to define a taxonomy
+concept_m1h_t3x_54__example-taxonomy	concept_m1h_t3x_54	Example: A taxonomy defined using subject scheme elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/single-sourcing.html
+SECTIONS
+single_sourcing		2.1.4 Producing different deliverables from a single source
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/sort-as-processing.html
+SECTIONS
+sort-as-processing		2.4.8 Sorting
+PRODUCTIONS
+PROVISIONS
+sort-as-processing	SHOULD	Processors that perform sorting SHOULD explicitly document how the base sort phrase is determined for a given element.
+sort-as-processing	MUST	When a <sort-as> element is specified, processors that sort the containing element MUST construct the effective sort phrase by prepending the content of the <sort-as> element to the base sort phrase.
+FILE references/part1-base/archSpec/base/specialization-class-attribute.html
+SECTIONS
+classatt		2.5.3.6  @class  attribute rules and syntax
+classatt__syntax	classatt	Syntax
+classatt__rules	classatt	Rules
+classatt__example	classatt	Example: DTD declaration for  @class  attribute for the            <step>  element
+classatt__example2	classatt	Example: Element with  @class  attribute made explicit
+classatt__example3	classatt	Example:  @class  attribute with intermediate value
+PRODUCTIONS
+PROVISIONS
+classatt__rules	MUST	When the @class attribute is declared in an XML grammar , it MUST be declared with a default value.
+classatt__rules	MUST NOT	In order to support generalization round-tripping (generalizing specialized content into a generic form and then returning it to the specialized form) the default value MUST NOT be fixed.
+classatt__rules	MUST NOT	A vocabulary module MUST NOT change the @class attribute for elements that it does not specialize, but simply reuses by reference from more generic levels.
+classatt__rules	MUST NOT	For example, if <task> , <bctask> , and <guitask> use the <p> element without specializing it, they MUST NOT declare mappings for it.
+classatt__rules	SHOULD NOT	Authors SHOULD NOT modify the @class attribute.
+FILE references/part1-base/archSpec/base/specialization-domains-attribute.html
+SECTIONS
+domainsatt		2.5.3.7  @domains  attribute rules and syntax
+domainsatt__syntax	domainsatt	Syntax and rules
+domainsatt__example	domainsatt	Example: Task with multiple domains
+PRODUCTIONS
+PROVISIONS
+domainsatt__syntax	MUST	Each domain and constraint module MUST provide a value for use by the @domains attribute.
+domainsatt__syntax	SHOULD	Each structural vocabulary module SHOULD provide a value for use by the @domains attribute, and it MUST do so when it has a dependency on elements from any module that is not part of its specialization ancestry.
+domainsatt__syntax	MUST	In these cases the structural module has a dependency on the non-ancestor module, and the structural module contribution to the value of the @domains attribute MUST include the names of each dependent, non-ancestor module.
+FILE references/part1-base/archSpec/base/specialization-including-non-dita-content.html
+SECTIONS
+concept-1		2.5.3.8 Specializing to include non-DITA content
+concept-1__example-svgDomain	concept-1	Example: Creating an element domain specialization for SVG
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/specialization-modularization.html
+SECTIONS
+modularization		2.5.3.2 Modularization
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/specialization-overview.html
+SECTIONS
+specialization-overview		2.5.3.1 Overview of specialization
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/specialization-rules-attributes.html
+SECTIONS
+specialization-rules-attributes		2.5.3.5 Specialization rules for attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/specialization-rules-elements.html
+SECTIONS
+specialization-rules-elements		2.5.3.4 Specialization rules for element types
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/specialization-sharing-elements-across-modules.html
+SECTIONS
+topic_nt3_b12_zl		2.5.3.9 Sharing elements across specializations
+topic_nt3_b12_zl__conceptexample	topic_nt3_b12_zl	Example: A specialization of  <concept>  reuses an element from         the task module
+topic_nt3_b12_zl__referenceexample	topic_nt3_b12_zl	Example: A specialization of  <reference>  reuses an element from         the programming domain
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/specialization-vocabulary-modules.html
+SECTIONS
+vocabularymodules		2.5.3.3 Vocabulary modules
+PRODUCTIONS
+PROVISIONS
+vocabularymodules	MAY	Structural modules based on topic MAY define additional topic types that are then allowed to occur as subordinate topics within the top-level topic.
+vocabularymodules	MAY	However, such subordinate topic types MAY NOT be used as the root elements of conforming DITA documents.
+vocabularymodules	MUST	Domain elements intended for use in topics MUST ultimately be specialized from elements that are defined in the topic module.
+vocabularymodules	MUST	Domain elements intended for use in maps MUST ultimately be specialized from elements defined by or used in the map module.
+FILE references/part1-base/archSpec/base/specialization.html
+SECTIONS
+specialize		2.5.3 Specialization
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/subject-scheme-maps-and-usage.html
+SECTIONS
+concept_gfn_skx_54		2.2.3 Subject scheme maps and their usage
+PRODUCTIONS
+PROVISIONS
+concept_gfn_skx_54	MAY	Processors also MAY provide parameters by which subject scheme maps are referenced.
+FILE references/part1-base/archSpec/base/subjectSchema.html
+SECTIONS
+subjectSchema		2.2.3.1 Subject scheme maps
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/table-of-contents.html
+SECTIONS
+table-of-contents		2.4.1.1 Table of contents
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/topicbenefits.html
+SECTIONS
+benefitsoftopics		2.2.1.2 The benefits of a topic-based architecture
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/topiccontent.html
+SECTIONS
+topiccontent		2.2.1.7 Topic content
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/topicdefined.html
+SECTIONS
+topicdefined		2.2.1.1 The topic as the basic unit of information
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/topicorientation.html
+SECTIONS
+topicorientedwriting		2.2.1.3 Disciplined, topic-oriented writing
+topicorientedwriting__concise	topicorientedwriting	Conciseness and appropriateness
+topicorientedwriting__location	topicorientedwriting	Locational independence
+topicorientedwriting__navigation	topicorientedwriting	Navigational independence
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/topicover.html
+SECTIONS
+topicsoverview		2.2.1 DITA topics
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/topicstructure.html
+SECTIONS
+topicstructure		2.2.1.6 Topic structure
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/translation-and-localization-attributes.html
+SECTIONS
+translation-and-localization-attributes		2.2.4.2.2 Translation and localization attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/translation.html
+SECTIONS
+translation		2.4.6 Translation and localization
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/uri-based-addressing.html
+SECTIONS
+uri-based-addressing		2.3.3 URI-based (direct) addressing
+uri-based-addressing__URIs	uri-based-addressing	URIs and fragment identifiers
+uri-based-addressing__non-dita	uri-based-addressing	Addressing non-DITA targets using a URI
+uri-based-addressing__elements-within-maps	uri-based-addressing	Addressing elements within maps using a URI
+uri-based-addressing__topics-with-uri	uri-based-addressing	Addressing topics using a URI
+uri-based-addressing__non-topic-with-uri	uri-based-addressing	Addressing non-topic elements using a URI
+uri-based-addressing__example-uri-references	uri-based-addressing	Examples: URI reference syntax
+PRODUCTIONS
+PROVISIONS
+uri-based-addressing__URIs	MAY	DITA processors MAY ignore queries on URI references to DITA resources.
+uri-based-addressing__URIs	MAY	URI references that address components in the same document MAY consist of just the fragment identifier.
+FILE references/part1-base/archSpec/base/usage-of-conditional-processing-attributes.html
+SECTIONS
+usage-of-conditional-processing-attributes		2.4.3.1 Conditional processing values and groups
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/using-keys-for-addressing.html
+SECTIONS
+using-keys-for-addressing		2.3.4.3  Using keys for addressing 
+using-keys-for-addressing__syntax	using-keys-for-addressing	Syntax
+using-keys-for-addressing__example	using-keys-for-addressing	Example
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/using-keys-to-address-keys-across-scopes.html
+SECTIONS
+concept_art_5ps_sr		2.3.4.4 Addressing keys across scopes
+concept_art_5ps_sr__keys-in-parent-key-scope	concept_art_5ps_sr	Keys that are defined in parent key scopes
+concept_art_5ps_sr__keys-in-child-key-scope	concept_art_5ps_sr	Keys that are defined in child key scopes
+concept_art_5ps_sr__keys-in-sibling-key-scope	concept_art_5ps_sr	Keys that are defined in sibling key scopes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/using-relax-ng.html
+SECTIONS
+using-relax-ng		2.6.2 Normative versions of DITA grammar files
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/xmllang.html
+SECTIONS
+xmllang		2.4.6.1 The  @xml:lang  attribute
+xmllang__recommended-use-topics	xmllang	Recommended use in topics
+xmllang__recommended-use-maps	xmllang	Recommended use in maps
+xmllang__recommended-use-with-conref	xmllang	Recommended use with the  @conref  or  @conkeyref      attribute
+PRODUCTIONS
+PROVISIONS
+xmllang	SHOULD	The @xml:lang attribute SHOULD be explicitly set on the root element of each map and topic.
+xmllang	MUST	When the @xml:lang attribute is specified for a document, DITA processors MUST use the specified value to determine the language of the document.
+xmllang	SHOULD	If the root element of a map or a top-level topic has no value for the @xml:lang attribute , a processor SHOULD assume a default value.
+xmllang__recommended-use-topics	SHOULD	Processors SHOULD style each element in a way that is appropriate for its language as identified by the @xml:lang attribute.
+xmllang__recommended-use-maps	SHOULD	The primary language for the map SHOULD be set on the <map> element.
+xmllang__recommended-use-with-conref	MUST	When a @conref or @conkeyref attribute is used to include content from one element into another, the processor MUST use the effective value of the @xml:lang attribute from the referenced element, that is, the element that contains the content.
+xmllang__recommended-use-with-conref	SHOULD	If the referenced element does not have an explicit value for the @xml:lang attribute, the processor SHOULD default to using the same value that is used for topics that do not set the @xml:lang attribute.
+FILE references/part1-base/archSpec/base/xsd-coding-attribute-domains.html
+SECTIONS
+schemaattdomain		2.6.5.5 XML Schema: Coding requirements for attribute domain modules
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/xsd-coding-constraint-modules.html
+SECTIONS
+constraintsDomainDesignPattern-xsd		2.6.5.6 XML Schema: Coding requirements for constraint modules
+constraintsDomainDesignPattern-xsd__example-structural-constraint	constraintsDomainDesignPattern-xsd	Example: Structural constraint module
+constraintsDomainDesignPattern-xsd__example-domain-constraint	constraintsDomainDesignPattern-xsd	Example: Domain constraint module
+PRODUCTIONS
+PROVISIONS
+constraintsDomainDesignPattern-xsd	SHOULD	The group name SHOULD be named " qualifier domain -c- tagname " where qualifier is a description for the constraint module , domain is the name of the domain, map, or topic being constrained, and tagname is the name of the extension element being restricted.
+FILE references/part1-base/archSpec/base/xsd-coding-doctype-shell.html
+SECTIONS
+topicShellPattern		2.6.5.2 XML Schema: Coding requirements for document-type shells
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/xsd-coding-element-types.html
+SECTIONS
+xsdGeneralCodingReq		2.6.5.3 XML Schema: Coding requirements for element type declarations
+xsdGeneralCodingReq__element-definitions	xsdGeneralCodingReq	Element definitions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/xsd-coding-overview.html
+SECTIONS
+xsd-requirements-overview		2.6.5.1 XML Schema: Overview and limitations of coding requirements
+PRODUCTIONS
+PROVISIONS
+xsd-requirements-overview	MAY	You MAY modify OASIS-provided XSD modules to refactor content models if required by your constraint.
+xsd-requirements-overview	SHOULD	You SHOULD notify the DITA Technical Committee (TC) of your constraint requirements, so the TC can consider adding the required refactoring to the OASIS-provided XSDs.
+FILE references/part1-base/archSpec/base/xsd-coding-structural-modules.html
+SECTIONS
+xsdStructuralSpecializationReqs		2.6.5.4 XML Schema: Coding requirements for structural modules
+xsdStructuralSpecializationReqs__module-files	xsdStructuralSpecializationReqs	Module files
+xsdStructuralSpecializationReqs__requried-atts	xsdStructuralSpecializationReqs	Required topic and map element attributes
+xsdStructuralSpecializationReqs__topic-nesting	xsdStructuralSpecializationReqs	Controlling nesting in topic types
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/archSpec/base/xsd-requirements.html
+SECTIONS
+xsd-requirements		2.6.5 XML Schema coding requirements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/conformance/conformance.html
+SECTIONS
+conformance		4 Conformance
+conformance__implementations	conformance	4.1 Conformance of DITA implementations
+conformance__documents	conformance	4.2 Conformance of DITA documents
+conformance__processors	conformance	4.3 Conformance of DITA processors
+PRODUCTIONS
+PROVISIONS
+conformance__implementations	MUST	Conforming DITA implementations MUST include a conformance statement that gives the version of the DITA specification that is supported.
+conformance__implementations	MUST	An implementation that does not include a particular optional feature MUST be prepared to interoperate with other implementations that do include the feature, though perhaps with reduced functionality.
+conformance__implementations	MUST	An implementation that does include a particular optional feature MUST be prepared to interoperate with other implementations that do not include the feature.
+conformance__documents	MUST NOT	If using non-DITA-conforming grammar files for conforming DITA documents, those grammar files MUST NOT be structured in a way that affects the ability of processors to process those documents.
+conformance__processors	MUST	A DITA-aware processor MUST support at least one map or topic type, whether defined by the DITA standard or defined as a custom vocabulary module.
+conformance__processors	MUST	For processors that produce final form output, all features that are relevant to the type of processing that the processor performs MUST be implemented, with the exception of features that are vocabulary-specific.
+conformance__processors	MUST	In particular, such processors MUST implement address resolution and content reference resolution.
+conformance__processors	SHOULD	Such processors SHOULD implement filtering.
+conformance__processors	MUST	However, such processors MUST enable the creation or storage of DITA documents that use all DITA features, even if the processor is not aware of the DITA semantics for those features.
+FILE references/part1-base/contentmodels/cmbase.html
+SECTIONS
+cmbase		Appendix C Content models: Base edition
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasea.html
+SECTIONS
+cmbasea		C.1 A elements
+cmbasea__abstract	cmbasea	Content models for    <abstract>   
+cmbasea__alt	cmbasea	Content models for    <alt>   
+cmbasea__anchor	cmbasea	Content models for    <anchor>   
+cmbasea__anchorid	cmbasea	Content models for    <anchorid>   
+cmbasea__anchorkey	cmbasea	Content models for    <anchorkey>   
+cmbasea__anchorref	cmbasea	Content models for    <anchorref>   
+cmbasea__area	cmbasea	Content models for    <area>   
+cmbasea__attributedef	cmbasea	Content models for    <attributedef>   
+cmbasea__audience	cmbasea	Content models for    <audience>   
+cmbasea__author	cmbasea	Content models for    <author>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbaseb.html
+SECTIONS
+cmbaseb		C.2 B elements
+cmbaseb__b	cmbaseb	Content models for    <b>   
+cmbaseb__body	cmbaseb	Content models for    <body>   
+cmbaseb__bodydiv	cmbaseb	Content models for    <bodydiv>   
+cmbaseb__boolean	cmbaseb	Content models for    <boolean>   
+cmbaseb__brand	cmbaseb	Content models for    <brand>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasec.html
+SECTIONS
+cmbasec		C.3 C elements
+cmbasec__category	cmbasec	Content models for    <category>   
+cmbasec__cite	cmbasec	Content models for    <cite>   
+cmbasec__colspec	cmbasec	Content models for    <colspec>   
+cmbasec__component	cmbasec	Content models for    <component>   
+cmbasec__consequence	cmbasec	Content models for    <consequence>   
+cmbasec__coords	cmbasec	Content models for    <coords>   
+cmbasec__copyrholder	cmbasec	Content models for    <copyrholder>   
+cmbasec__copyright	cmbasec	Content models for    <copyright>   
+cmbasec__copyryear	cmbasec	Content models for    <copyryear>   
+cmbasec__created	cmbasec	Content models for    <created>   
+cmbasec__critdates	cmbasec	Content models for    <critdates>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbased.html
+SECTIONS
+cmbased		C.4 D elements
+cmbased__data	cmbased	Content models for    <data>   
+cmbased__data-about	cmbased	Content models for    <data-about>   
+cmbased__dd	cmbased	Content models for    <dd>   
+cmbased__ddhd	cmbased	Content models for    <ddhd>   
+cmbased__defaultSubject	cmbased	Content models for    <defaultSubject>   
+cmbased__desc	cmbased	Content models for    <desc>   
+cmbased__dita	cmbased	Content models for    <dita>   
+cmbased__ditavalmeta	cmbased	Content models for    <ditavalmeta>   
+cmbased__ditavalref	cmbased	Content models for    <ditavalref>   
+cmbased__div	cmbased	Content models for    <div>   
+cmbased__dl	cmbased	Content models for    <dl>   
+cmbased__dlentry	cmbased	Content models for    <dlentry>   
+cmbased__dlhead	cmbased	Content models for    <dlhead>   
+cmbased__draft-comment	cmbased	Content models for    <draft-comment>   
+cmbased__dt	cmbased	Content models for    <dt>   
+cmbased__dthd	cmbased	Content models for    <dthd>   
+cmbased__dvrKeyscopePrefix	cmbased	Content models for    <dvrKeyscopePrefix>   
+cmbased__dvrKeyscopeSuffix	cmbased	Content models for    <dvrKeyscopeSuffix>   
+cmbased__dvrResourcePrefix	cmbased	Content models for    <dvrResourcePrefix>   
+cmbased__dvrResourceSuffix	cmbased	Content models for    <dvrResourceSuffix>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasee.html
+SECTIONS
+cmbasee		C.5 E elements
+cmbasee__elementdef	cmbasee	Content models for    <elementdef>   
+cmbasee__entry	cmbasee	Content models for    <entry>   
+cmbasee__enumerationdef	cmbasee	Content models for    <enumerationdef>   
+cmbasee__example	cmbasee	Content models for    <example>   
+cmbasee__exportanchors	cmbasee	Content models for    <exportanchors>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasef.html
+SECTIONS
+cmbasef		C.6 F elements
+cmbasef__featnum	cmbasef	Content models for    <featnum>   
+cmbasef__fig	cmbasef	Content models for    <fig>   
+cmbasef__figgroup	cmbasef	Content models for    <figgroup>   
+cmbasef__fn	cmbasef	Content models for    <fn>   
+cmbasef__foreign	cmbasef	Content models for    <foreign>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbaseh.html
+SECTIONS
+cmbaseh		C.7 H elements
+cmbaseh__hasInstance	cmbaseh	Content models for    <hasInstance>   
+cmbaseh__hasKind	cmbaseh	Content models for    <hasKind>   
+cmbaseh__hasNarrower	cmbaseh	Content models for    <hasNarrower>   
+cmbaseh__hasPart	cmbaseh	Content models for    <hasPart>   
+cmbaseh__hasRelated	cmbaseh	Content models for    <hasRelated>   
+cmbaseh__hazardstatement	cmbaseh	Content models for    <hazardstatement>   
+cmbaseh__hazardsymbol	cmbaseh	Content models for    <hazardsymbol>   
+cmbaseh__howtoavoid	cmbaseh	Content models for    <howtoavoid>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasei.html
+SECTIONS
+cmbasei		C.8 I elements
+cmbasei__i	cmbasei	Content models for    <i>   
+cmbasei__image	cmbasei	Content models for    <image>   
+cmbasei__imagemap	cmbasei	Content models for    <imagemap>   
+cmbasei__index-base	cmbasei	Content models for    <index-base>   
+cmbasei__index-see	cmbasei	Content models for    <index-see>   
+cmbasei__index-see-also	cmbasei	Content models for    <index-see-also>   
+cmbasei__index-sort-as	cmbasei	Content models for    <index-sort-as>   
+cmbasei__indexterm	cmbasei	Content models for    <indexterm>   
+cmbasei__indextermref	cmbasei	Content models for    <indextermref>   
+cmbasei__itemgroup	cmbasei	Content models for    <itemgroup>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasek.html
+SECTIONS
+cmbasek		C.9 K elements
+cmbasek__keydef	cmbasek	Content models for    <keydef>   
+cmbasek__keyword	cmbasek	Content models for    <keyword>   
+cmbasek__keywords	cmbasek	Content models for    <keywords>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasel.html
+SECTIONS
+cmbasel		C.10 L elements
+cmbasel__li	cmbasel	Content models for    <li>   
+cmbasel__line-through	cmbasel	Content models for    <line-through>   
+cmbasel__lines	cmbasel	Content models for    <lines>   
+cmbasel__link	cmbasel	Content models for    <link>   
+cmbasel__linkinfo	cmbasel	Content models for    <linkinfo>   
+cmbasel__linklist	cmbasel	Content models for    <linklist>   
+cmbasel__linkpool	cmbasel	Content models for    <linkpool>   
+cmbasel__linktext	cmbasel	Content models for    <linktext>   
+cmbasel__longdescref	cmbasel	Content models for    <longdescref>   
+cmbasel__longquoteref	cmbasel	Content models for    <longquoteref>   
+cmbasel__lq	cmbasel	Content models for    <lq>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasem.html
+SECTIONS
+cmbasem		C.11 M elements
+cmbasem__map	cmbasem	Content models for    <map>   
+cmbasem__mapref	cmbasem	Content models for    <mapref>   
+cmbasem__messagepanel	cmbasem	Content models for    <messagepanel>   
+cmbasem__metadata	cmbasem	Content models for    <metadata>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasen.html
+SECTIONS
+cmbasen		C.12 N elements
+cmbasen__navref	cmbasen	Content models for    <navref>   
+cmbasen__navtitle	cmbasen	Content models for    <navtitle>   
+cmbasen__no-topic-nesting	cmbasen	Content models for    <no-topic-nesting>   
+cmbasen__note	cmbasen	Content models for    <note>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbaseo.html
+SECTIONS
+cmbaseo		C.13 O elements
+cmbaseo__object	cmbaseo	Content models for    <object>   
+cmbaseo__ol	cmbaseo	Content models for    <ol>   
+cmbaseo__othermeta	cmbaseo	Content models for    <othermeta>   
+cmbaseo__overline	cmbaseo	Content models for    <overline>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasep.html
+SECTIONS
+cmbasep		C.14 P elements
+cmbasep__p	cmbasep	Content models for    <p>   
+cmbasep__param	cmbasep	Content models for    <param>   
+cmbasep__permissions	cmbasep	Content models for    <permissions>   
+cmbasep__ph	cmbasep	Content models for    <ph>   
+cmbasep__platform	cmbasep	Content models for    <platform>   
+cmbasep__pre	cmbasep	Content models for    <pre>   
+cmbasep__prodinfo	cmbasep	Content models for    <prodinfo>   
+cmbasep__prodname	cmbasep	Content models for    <prodname>   
+cmbasep__prognum	cmbasep	Content models for    <prognum>   
+cmbasep__prolog	cmbasep	Content models for    <prolog>   
+cmbasep__publisher	cmbasep	Content models for    <publisher>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbaseq.html
+SECTIONS
+cmbaseq		C.15 Q elements
+cmbaseq__q	cmbaseq	Content models for    <q>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbaser.html
+SECTIONS
+cmbaser		C.16 R elements
+cmbaser__related-links	cmbaser	Content models for    <related-links>   
+cmbaser__relatedSubjects	cmbaser	Content models for    <relatedSubjects>   
+cmbaser__relcell	cmbaser	Content models for    <relcell>   
+cmbaser__relcolspec	cmbaser	Content models for    <relcolspec>   
+cmbaser__relheader	cmbaser	Content models for    <relheader>   
+cmbaser__relrow	cmbaser	Content models for    <relrow>   
+cmbaser__reltable	cmbaser	Content models for    <reltable>   
+cmbaser__required-cleanup	cmbaser	Content models for    <required-cleanup>   
+cmbaser__resourceid	cmbaser	Content models for    <resourceid>   
+cmbaser__revised	cmbaser	Content models for    <revised>   
+cmbaser__row	cmbaser	Content models for    <row>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbases.html
+SECTIONS
+cmbases		C.17 S elements
+cmbases__schemeref	cmbases	Content models for    <schemeref>   
+cmbases__searchtitle	cmbases	Content models for    <searchtitle>   
+cmbases__section	cmbases	Content models for    <section>   
+cmbases__sectiondiv	cmbases	Content models for    <sectiondiv>   
+cmbases__series	cmbases	Content models for    <series>   
+cmbases__shape	cmbases	Content models for    <shape>   
+cmbases__shortdesc	cmbases	Content models for    <shortdesc>   
+cmbases__simpletable	cmbases	Content models for    <simpletable>   
+cmbases__sl	cmbases	Content models for    <sl>   
+cmbases__sli	cmbases	Content models for    <sli>   
+cmbases__sort-as	cmbases	Content models for    <sort-as>   
+cmbases__source	cmbases	Content models for    <source>   
+cmbases__state	cmbases	Content models for    <state>   
+cmbases__stentry	cmbases	Content models for    <stentry>   
+cmbases__sthead	cmbases	Content models for    <sthead>   
+cmbases__strow	cmbases	Content models for    <strow>   
+cmbases__sub	cmbases	Content models for    <sub>   
+cmbases__subjectCell	cmbases	Content models for    <subjectCell>   
+cmbases__subjectHead	cmbases	Content models for    <subjectHead>   
+cmbases__subjectHeadMeta	cmbases	Content models for    <subjectHeadMeta>   
+cmbases__subjectRel	cmbases	Content models for    <subjectRel>   
+cmbases__subjectRelHeader	cmbases	Content models for    <subjectRelHeader>   
+cmbases__subjectRelTable	cmbases	Content models for    <subjectRelTable>   
+cmbases__subjectRole	cmbases	Content models for    <subjectRole>   
+cmbases__subjectScheme	cmbases	Content models for    <subjectScheme>   
+cmbases__subjectdef	cmbases	Content models for    <subjectdef>   
+cmbases__subjectref	cmbases	Content models for    <subjectref>   
+cmbases__sup	cmbases	Content models for    <sup>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbaset.html
+SECTIONS
+cmbaset		C.18 T elements
+cmbaset__table	cmbaset	Content models for    <table>   
+cmbaset__tbody	cmbaset	Content models for    <tbody>   
+cmbaset__term	cmbaset	Content models for    <term>   
+cmbaset__text	cmbaset	Content models for    <text>   
+cmbaset__tgroup	cmbaset	Content models for    <tgroup>   
+cmbaset__thead	cmbaset	Content models for    <thead>   
+cmbaset__title	cmbaset	Content models for    <title>   
+cmbaset__titlealts	cmbaset	Content models for    <titlealts>   
+cmbaset__tm	cmbaset	Content models for    <tm>   
+cmbaset__topic	cmbaset	Content models for    <topic>   
+cmbaset__topicapply	cmbaset	Content models for    <topicapply>   
+cmbaset__topicCell	cmbaset	Content models for    <topicCell>   
+cmbaset__topicgroup	cmbaset	Content models for    <topicgroup>   
+cmbaset__topichead	cmbaset	Content models for    <topichead>   
+cmbaset__topicmeta	cmbaset	Content models for    <topicmeta>   
+cmbaset__topicref	cmbaset	Content models for    <topicref>   
+cmbaset__topicset	cmbaset	Content models for    <topicset>   
+cmbaset__topicsetref	cmbaset	Content models for    <topicsetref>   
+cmbaset__topicsubject	cmbaset	Content models for    <topicsubject>   
+cmbaset__topicSubjectHeader	cmbaset	Content models for    <topicSubjectHeader>   
+cmbaset__topicSubjectRow	cmbaset	Content models for    <topicSubjectRow>   
+cmbaset__topicSubjectTable	cmbaset	Content models for    <topicSubjectTable>   
+cmbaset__tt	cmbaset	Content models for    <tt>   
+cmbaset__typeofhazard	cmbaset	Content models for    <typeofhazard>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbaseu.html
+SECTIONS
+cmbaseu		C.19 U elements
+cmbaseu__u	cmbaseu	Content models for    <u>   
+cmbaseu__ul	cmbaseu	Content models for    <ul>   
+cmbaseu__unknown	cmbaseu	Content models for    <unknown>   
+cmbaseu__ux-window	cmbaseu	Content models for    <ux-window>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasev.html
+SECTIONS
+cmbasev		C.20 V elements
+cmbasev__vrm	cmbasev	Content models for    <vrm>   
+cmbasev__vrmlist	cmbasev	Content models for    <vrmlist>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/contentmodels/cmbasex.html
+SECTIONS
+cmbasex		C.21 X elements
+cmbasex__xref	cmbasex	Content models for    <xref>   
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/dita-v1.3-os-part1-base.html
+SECTIONS
+document		document
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/introduction/about-the-dita-specification-base.html
+SECTIONS
+about-the-dita-specification		1.1 About the DITA specification: Base edition
+about-the-dita-specification__package	about-the-dita-specification	Base edition
+about-the-dita-specification__grammarfiles	about-the-dita-specification	XML grammar files
+about-the-dita-specification__source	about-the-dita-specification	DITA written specification
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/introduction/dita-release-overview.html
+SECTIONS
+ditaspec		1 Introduction to DITA 1.3
+PRODUCTIONS
+PROVISIONS
+ditaspec	MUST	1.2 Terminology The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT, "RECOMMEND", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119] .
+FILE references/part1-base/introduction/formatting-conventions-xhtml-output.html
+SECTIONS
+formatting-conventions-xhtml-output		1.5 Formatting conventions in the XHTML version of the   specification
+formatting-conventions-xhtml-output__link-previews	formatting-conventions-xhtml-output	Link previews
+formatting-conventions-xhtml-output__navigation-links	formatting-conventions-xhtml-output	Navigation links
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/introduction/non-normative-references.html
+SECTIONS
+non-normative-references		1.4 Non-normative references
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/introduction/normative-references.html
+SECTIONS
+normative-references		1.3 Normative references
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/introduction/terminology.html
+SECTIONS
+terminology		1.2 Terminology
+PRODUCTIONS
+PROVISIONS
+terminology	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT, "RECOMMEND", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119] .
+terminology	MUST	MUST This word, or the terms "REQUIRED" or "SHALL", mean that the definition is an absolute requirement of the specification.
+terminology	MUST NOT	MUST NOT This phrase, or the phrase "SHALL NOT", means that the definition is an absolute prohibition of the specification.
+terminology	SHOULD	SHOULD This word, or the adjective "RECOMMENDED", means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.
+terminology	SHOULD NOT	SHOULD NOT This phrase, or the phrase "NOT RECOMMENDED", means that there may exist valid reasons in particular circumstances when the particular behavior is acceptable or even useful, but the full implications should be understood and the case carefully weighed before implementing any behavior described with this label.
+terminology	MAY	MAY This word, or the adjective "OPTIONAL", means that an item is truly optional.
+FILE references/part1-base/langRef/attributes/architecturalAttributes.html
+SECTIONS
+arch-atts		3.10.2 Architectural attribute group
+PRODUCTIONS
+PROVISIONS
+arch-atts	SHOULD	This attribute is defined with the XML data type CDATA, and each new document type SHOULD specify a default.
+FILE references/part1-base/langRef/attributes/attributes.html
+SECTIONS
+attributes		3.10 Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/calsTableAttributes.html
+SECTIONS
+oet-atts		3.10.4 Complex-table attribute group
+PRODUCTIONS
+PROVISIONS
+oet-atts	SHOULD	@rowheader Indicates whether the entries in the respective column SHOULD be considered row headers.
+FILE references/part1-base/langRef/attributes/commonAttributes.html
+SECTIONS
+common-atts		3.10.9 Other common attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/commonMapAttributes.html
+SECTIONS
+topicref-atts		3.10.3 Attributes common to many map elements
+PRODUCTIONS
+PROVISIONS
+topicref-atts	SHOULD	If no value is set, and no value cascades from an ancestor element, processors SHOULD assume a default of "merge".
+FILE references/part1-base/langRef/attributes/complexattributedefinitions.html
+SECTIONS
+complexattributedefinitions		3.10.13 Complex attribute definitions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/dataElementAttributes.html
+SECTIONS
+data-element-atts		3.10.5 Data element attributes group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/dateAttributes.html
+SECTIONS
+date-atts		3.10.6 Date attributes group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/debugAttributes.html
+SECTIONS
+global-atts		3.10.1.4 Debug attribute group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/displayAttributes.html
+SECTIONS
+display-atts		3.10.7 Display attribute group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/ditauseconreftarget.html
+SECTIONS
+usingthe-dita-use-conref-targetvalue		3.10.13.5.1 Using the -dita-use-conref-target value
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/idAttributes.html
+SECTIONS
+id-atts		3.10.1.1 ID attribute group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/linkRelationshipAttributes.html
+SECTIONS
+relational-atts		3.10.8 Link relationship attribute group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/localizationAttributes.html
+SECTIONS
+localization-atts		3.10.1.3 Localization attribute group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/metadataAttributes.html
+SECTIONS
+select-atts		3.10.1.2 Metadata attribute group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/simpletableAttributes.html
+SECTIONS
+simpletable-atts		3.10.10 Simpletable attribute group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/specializationAttributes.html
+SECTIONS
+specialization-atts		3.10.11 Specialization attributes group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/the-key-scope-attribute.html
+SECTIONS
+keyscope-attribute		3.10.13.4 The  @keyscope  attribute
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/theconactionattribute.html
+SECTIONS
+theconactionattribute		3.10.13.6 The  @conaction  attribute
+theconactionattribute__replacing-content	theconactionattribute	Replacing content in another topic
+theconactionattribute__pushing-content	theconactionattribute	Pushing content before or after another element
+theconactionattribute__example-pushbefore	theconactionattribute	Example: pushing an element before the target
+theconactionattribute__example-pushafter	theconactionattribute	Example: pushing an element after the target
+theconactionattribute__combining-conref-actions	theconactionattribute	Combining  @conaction  with  @conkeyref  or            @conrefend 
+PRODUCTIONS
+PROVISIONS
+theconactionattribute__replacing-content	MAY	Applications MAY warn users if more than one element attempts to replace a single target.
+FILE references/part1-base/langRef/attributes/theconkeyrefattribute.html
+SECTIONS
+theconkeyrefattribute		3.10.13.8 The  @conkeyref  attribute
+PRODUCTIONS
+PROVISIONS
+theconkeyrefattribute	SHOULD	Processors SHOULD issue a warning when a @conkeyref reference cannot be resolved and there is no @conref attribute to use as a fallback.
+theconkeyrefattribute	MAY	Processors MAY issue a warning when a @conkeyref cannot be resolved to an element and a specified @conref is used as a fallback.
+FILE references/part1-base/langRef/attributes/theconrefattribute.html
+SECTIONS
+theconrefattribute		3.10.13.5 The  @conref  attribute
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/theconrefendattribute.html
+SECTIONS
+theconrefendattribute		3.10.13.7 The  @conrefend  attribute
+theconrefendattribute__section-1	theconrefendattribute	Using  @conref  together with  @conrefend 
+theconrefendattribute__example-reuse-li	theconrefendattribute	Example: reusing a set of list items
+theconrefendattribute__example-reuse-blocks	theconrefendattribute	Example: Reusing a set of blocks
+theconrefendattribute__conkeyref	theconrefendattribute	Using  @conrefend  together with  @conkeyref 
+theconrefendattribute__conrefend-with-conkeyref	theconrefendattribute	Example: Combining  @conrefend  with  @conkeyref 
+theconrefendattribute__error-conditions	theconrefendattribute	Error conditions
+PRODUCTIONS
+PROVISIONS
+theconrefendattribute__section-1	MUST	The start and end elements of a range MUST be of the same type as the referencing element or generalizable to the referencing element.
+theconrefendattribute__section-1	MUST	The start and end elements in a range MUST share the same parent, and the start element MUST precede the end element in document order.
+theconrefendattribute__section-1	MUST	The parent of the referencing element MUST be the same as the parent of the referenced range or generalizable to the parent of the referencing element.
+FILE references/part1-base/langRef/attributes/theformatattribute.html
+SECTIONS
+theformatattribute		3.10.13.10 The  @format  attribute
+PRODUCTIONS
+PROVISIONS
+theformatattribute	MAY	If the actual format of the referenced content differs from the effective value of the @format attribute, and a processor is capable of identifying such cases, it MAY recover gracefully and treat the content as its actual format, but SHOULD also issue a message.
+FILE references/part1-base/langRef/attributes/thehrefattribute.html
+SECTIONS
+thehrefattribute		3.10.13.1 The  @href  attribute
+thehrefattribute__example	thehrefattribute	Example: Common syntax for the  @href  attribute
+PRODUCTIONS
+PROVISIONS
+thehrefattribute	MAY	An implementation MAY generate an error message; it MAY recover from this error condition by attempting to convert the value to a valid URI reference.
+FILE references/part1-base/langRef/attributes/thekeyrefattribute.html
+SECTIONS
+thekeyrefattribute		3.10.13.3 The  @keyref  attribute
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/thekeysattribute.html
+SECTIONS
+thekeysattribute		3.10.13.2 The  @keys  attribute
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/theroleattribute.html
+SECTIONS
+theroleattribute		3.10.13.12 The  @role  and  @otherrole  attributes
+theroleattribute__section-1	theroleattribute	Supported values for  @role 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/attributes/thescopeattribute.html
+SECTIONS
+thescopeattribute		3.10.13.11 The  @scope  attribute
+PRODUCTIONS
+PROVISIONS
+thescopeattribute	MUST	Processors MUST always consider relative URIs as "local" by default.
+FILE references/part1-base/langRef/attributes/thetypeattribute.html
+SECTIONS
+thetypeattribute		3.10.13.9 The  @type  attribute
+thetypeattribute__linking	thetypeattribute	Using  @type  on a linking element
+thetypeattribute__type-note	thetypeattribute	Using  @type  in a  <note>  element
+PRODUCTIONS
+PROVISIONS
+thetypeattribute__linking	MAY	In this case, an implementation MAY give an error message, and MAY recover from this error condition by using the @type attribute value.
+thetypeattribute__linking	MAY	When a referencing element is first added to or updated in a document, DITA aware editors MAY set the @type attribute value based on the actual type of a referenced DITA topic.
+thetypeattribute__linking	MAY	Applications MAY issue a warning when the specified or inherited @type attribute value does not match the target (or a specialization ancestor of the target).
+FILE references/part1-base/langRef/attributes/topicrefElementAttributes.html
+SECTIONS
+topicref-element-atts		3.10.12 Topicref element attributes group
+PRODUCTIONS
+PROVISIONS
+topicref-element-atts	MAY	Applications MAY support @copy-to for references to local non-DITA resources.
+FILE references/part1-base/langRef/attributes/universalAttributes.html
+SECTIONS
+univ-atts		3.10.1 Universal attribute group
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/abstract.html
+SECTIONS
+abstract		3.2.1.7  <abstract> 
+abstract__contains	abstract	Content models
+abstract__inheritance	abstract	Inheritance
+abstract__example	abstract	Example:  <abstract>  with phrase-level short description
+abstract__example2	abstract	Example:  <abstract>  with block-level short description
+abstract__example3	abstract	Example:  <abstract>  with multiple short descriptions
+abstract__attributes	abstract	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/alt.html
+SECTIONS
+alt		3.2.2.1  <alt> 
+alt__contains	alt	Content models
+alt__inheritance	alt	Inheritance
+alt__example	alt	Example
+alt__attributes	alt	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/anchor.html
+SECTIONS
+anchor		3.3.1.4  <anchor> 
+anchor__contains	anchor	Content models
+anchor__inheritance	anchor	Inheritance
+anchor__example	anchor	Example
+anchor__attributes	anchor	Attributes
+PRODUCTIONS
+PROVISIONS
+anchor__attributes	REQUIRED	@id (REQUIRED) Provides an integration point that another map can reference in order to insert its navigation into the current navigation tree.
+FILE references/part1-base/langRef/base/anchorid.html
+SECTIONS
+anchorid		3.4.3.2  <anchorid> 
+anchorid__syntax-differences	anchorid	Why not use topicid/elementid?
+anchorid__contains	anchorid	Content models
+anchorid__inheritance	anchorid	Inheritance
+anchorid__example	anchorid	Example
+anchorid__example2	anchorid	Example
+anchorid__attributes	anchorid	Attributes
+PRODUCTIONS
+PROVISIONS
+anchorid__attributes	REQUIRED	@id (REQUIRED) Indicates an ID within the specific topic that will be preserved during processing.
+FILE references/part1-base/langRef/base/anchorkey.html
+SECTIONS
+anchorkey		3.4.3.3  <anchorkey> 
+anchorkey__contains	anchorkey	Content models
+anchorkey__inheritance	anchorkey	Inheritance
+anchorkey__example	anchorkey	Example
+anchorkey__attributes	anchorkey	Attributes
+PRODUCTIONS
+PROVISIONS
+anchorkey__attributes	REQUIRED	@keyref (REQUIRED) Defines a key that, when possible, is preserved in content generated from the DITA source material.
+FILE references/part1-base/langRef/base/anchorref.html
+SECTIONS
+anchorref		3.3.2.1  <anchorref> 
+anchorref__contains	anchorref	Content models
+anchorref__inheritance	anchorref	Inheritance
+anchorref__example	anchorref	Example
+anchorref__attributes	anchorref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/area.html
+SECTIONS
+area		3.5.3.1  <area> 
+area__contains	area	Content models
+area__inheritance	area	Inheritance
+area__example	area	Example
+area__attributes	area	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/attributedef.html
+SECTIONS
+attributedef		3.6.1.10  <attributedef> 
+attributedef__contains	attributedef	Content models
+attributedef__inheritance	attributedef	Inheritance
+attributedef__example	attributedef	Example
+attributedef__attributes	attributedef	Attributes
+PRODUCTIONS
+PROVISIONS
+attributedef__attributes	REQUIRED	@name (REQUIRED) Defines an attribute that will take a set of enumerated values.
+FILE references/part1-base/langRef/base/audience.html
+SECTIONS
+audience		3.4.1.2  <audience> 
+audience__contains	audience	Content models
+audience__inheritance	audience	Inheritance
+audience__example	audience	Example
+audience__attributes	audience	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/author.html
+SECTIONS
+author		3.4.1.3  <author> 
+author__contains	author	Content models
+author__inheritance	author	Inheritance
+author__example	author	Example
+author__attributes	author	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/b.html
+SECTIONS
+b		3.5.2.1  <b> 
+b__contains	b	Content models
+b__inheritance	b	Inheritance
+b__example	b	Example
+b__attributes	b	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/body.html
+SECTIONS
+body		3.2.1.8  <body> 
+body__contains	body	Content models
+body__inheritance	body	Inheritance
+body__example	body	Example
+body__attributes	body	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/bodydiv.html
+SECTIONS
+bodydiv		3.2.1.9  <bodydiv> 
+bodydiv__contains	bodydiv	Content models
+bodydiv__inheritance	bodydiv	Inheritance
+bodydiv__example	bodydiv	Example
+bodydiv__attributes	bodydiv	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/boolean.html
+SECTIONS
+boolean		3.7.1  <boolean> 
+boolean__contains	boolean	Content models
+boolean__inheritance	boolean	Inheritance
+boolean__example	boolean	Example
+boolean__attributes	boolean	Attributes
+PRODUCTIONS
+PROVISIONS
+boolean__attributes	REQUIRED	@state (REQUIRED) The state of the <boolean> element.
+FILE references/part1-base/langRef/base/brand.html
+SECTIONS
+brand		3.4.1.4  <brand> 
+brand__contains	brand	Content models
+brand__inheritance	brand	Inheritance
+brand__example	brand	Example
+brand__attributes	brand	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/category.html
+SECTIONS
+category		3.4.1.5  <category> 
+category__contains	category	Content models
+category__inheritance	category	Inheritance
+category__example	category	Example
+category__attributes	category	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/cite.html
+SECTIONS
+cite		3.2.2.2  <cite> 
+cite__contains	cite	Content models
+cite__inheritance	cite	Inheritance
+cite__example	cite	Example
+cite__attributes	cite	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/colspec.html
+SECTIONS
+colspec		3.2.3.3  <colspec> 
+colspec__contains	colspec	Content models
+colspec__inheritance	colspec	Inheritance
+colspec__example	colspec	Example
+colspec__attributes	colspec	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/component.html
+SECTIONS
+component		3.4.1.6  <component> 
+component__contains	component	Content models
+component__inheritance	component	Inheritance
+component__example	component	Example
+component__attributes	component	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/consequence.html
+SECTIONS
+consequence		3.5.1.2  <consequence> 
+consequence__contains	consequence	Content models
+consequence__inheritance	consequence	Inheritance
+consequence__example	consequence	Example
+consequence__attributes	consequence	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/coords.html
+SECTIONS
+coords		3.5.3.2  <coords> 
+coords__contains	coords	Content models
+coords__inheritance	coords	Inheritance
+coords__example	coords	Example
+coords__attributes	coords	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/copyrholder.html
+SECTIONS
+copyrholder		3.4.1.8  <copyrholder> 
+copyrholder__contains	copyrholder	Content models
+copyrholder__inheritance	copyrholder	Inheritance
+copyrholder__example	copyrholder	Example
+copyrholder__attributes	copyrholder	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/copyright.html
+SECTIONS
+copyright		3.4.1.7  <copyright> 
+copyright__contains	copyright	Content models
+copyright__inheritance	copyright	Inheritance
+copyright__example	copyright	Example
+copyright__attributes	copyright	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/copyryear.html
+SECTIONS
+copyryear		3.4.1.9  <copyryear> 
+copyryear__contains	copyryear	Content models
+copyryear__inheritance	copyryear	Inheritance
+copyryear__example	copyryear	Example
+copyryear__attributes	copyryear	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/created.html
+SECTIONS
+created		3.4.1.10  <created> 
+created__contains	created	Content models
+created__inheritance	created	Inheritance
+created__example	created	Example
+created__attributes	created	Attributes
+PRODUCTIONS
+PROVISIONS
+created__attributes	REQUIRED	@date (REQUIRED) The document creation date.
+FILE references/part1-base/langRef/base/critdates.html
+SECTIONS
+critdates		3.4.1.11  <critdates> 
+critdates__contains	critdates	Content models
+critdates__inheritance	critdates	Inheritance
+critdates__example	critdates	Example
+critdates__attributes	critdates	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/data-about.html
+SECTIONS
+data-about		3.7.3  <data-about> 
+data-about__contains	data-about	Content models
+data-about__inheritance	data-about	Inheritance
+data-about__example	data-about	Example
+data-about__attributes	data-about	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/data.html
+SECTIONS
+data		3.7.2  <data> 
+data__contains	data	Content models
+data__inheritance	data	Inheritance
+data__example	data	Example
+data__attributes	data	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dd.html
+SECTIONS
+dd		3.2.2.3  <dd> 
+dd__contains	dd	Content models
+dd__inheritance	dd	Inheritance
+dd__example	dd	Example
+dd__attributes	dd	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/ddhd.html
+SECTIONS
+ddhd		3.2.2.5  <ddhd> 
+ddhd__contains	ddhd	Content models
+ddhd__inheritance	ddhd	Inheritance
+ddhd__example	ddhd	Example
+ddhd__attributes	ddhd	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/defaultSubject.html
+SECTIONS
+defaultSubject		3.6.1.11  <defaultSubject> 
+defaultSubject__contains	defaultSubject	Content models
+defaultSubject__inheritance	defaultSubject	Inheritance
+defaultSubject__example	defaultSubject	Example
+defaultSubject__attributes	defaultSubject	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/desc.html
+SECTIONS
+desc		3.2.2.4  <desc> 
+desc__contains	desc	Content models
+desc__inheritance	desc	Inheritance
+desc__example	desc	Example
+desc__attributes	desc	Attributes
+PRODUCTIONS
+PROVISIONS
+desc	MAY	<xref> and <link> Provides a description of the target; processors MAY choose to display this text as hover help for a link.
+FILE references/part1-base/langRef/base/dita.html
+SECTIONS
+dita		3.2.1.11  <dita> 
+dita__contains	dita	Content models
+dita__inheritance	dita	Inheritance
+dita__example	dita	Example
+dita__attributes	dita	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/ditavalmeta.html
+SECTIONS
+ditavalmeta		3.5.4.2  <ditavalmeta> 
+ditavalmeta__contains	ditavalmeta	Content models
+ditavalmeta__inheritance	ditavalmeta	Inheritance
+ditavalmeta__example	ditavalmeta	Example
+ditavalmeta__attributes	ditavalmeta	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/ditavalref.html
+SECTIONS
+ditavalref		3.5.4.1  <ditavalref> 
+ditavalref__limitations	ditavalref	Limitations
+ditavalref__contains	ditavalref	Content models
+ditavalref__inheritance	ditavalref	Inheritance
+ditavalref__example	ditavalref	Example
+ditavalref__attributes	ditavalref	Attributes
+PRODUCTIONS
+PROVISIONS
+ditavalref__limitations	MAY	For example, the following map fragment would result in two distinct copies of the c.dita topic with the same file name: <topicref href="c.dita"> <ditavalref href="one.ditaval"/> <ditavalref href="two.ditaval"/> </topicref> Processors MAY recover by using an alternate naming scheme for the conflicting copies.
+ditavalref__attributes	MUST	@format Format of the target document, which MUST be a DITAVAL document.
+FILE references/part1-base/langRef/base/div.html
+SECTIONS
+div		3.2.2.6  <div> 
+div__contains	div	Content models
+div__inheritance	div	Inheritance
+div__example	div	Example
+div__attributes	div	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dl.html
+SECTIONS
+dl		3.2.2.7  <dl> 
+dl__contains	dl	Content models
+dl__inheritance	dl	Inheritance
+dl__example	dl	Examples
+dl__attributes	dl	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dlentry.html
+SECTIONS
+dlentry		3.2.2.8  <dlentry> 
+dlentry__contains	dlentry	Content models
+dlentry__inheritance	dlentry	Inheritance
+dlentry__example	dlentry	Example
+dlentry__attributes	dlentry	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dlhead.html
+SECTIONS
+dlhead		3.2.2.9  <dlhead> 
+dlhead__contains	dlhead	Content models
+dlhead__inheritance	dlhead	Inheritance
+dlhead__example	dlhead	Example
+dlhead__attributes	dlhead	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/draft-comment.html
+SECTIONS
+draft-comment		3.2.2.11  <draft-comment> 
+draft-comment__contains	draft-comment	Content models
+draft-comment__inheritance	draft-comment	Inheritance
+draft-comment__example	draft-comment	Example
+draft-comment__attributes	draft-comment	Attributes
+PRODUCTIONS
+PROVISIONS
+draft-comment	SHOULD	Processing systems SHOULD provide a mechanism that causes the content of this element to be rendered in draft output only.
+draft-comment	SHOULD	By default, processors SHOULD strip them out to prevent publishing internal comments by mistake.
+FILE references/part1-base/langRef/base/dt.html
+SECTIONS
+dt		3.2.2.10  <dt> 
+dt__contains	dt	Content models
+dt__inheritance	dt	Inheritance
+dt__example	dt	Example
+dt__attributes	dt	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dthd.html
+SECTIONS
+dthd		3.2.2.12  <dthd> 
+dthd__contains	dthd	Content models
+dthd__inheritance	dthd	Inheritance
+dthd__example	dthd	Example
+dthd__attributes	dthd	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dvrKeyscopePrefix.html
+SECTIONS
+dvrKeyscopePrefix		3.5.4.5  <dvrKeyscopePrefix> 
+dvrKeyscopePrefix__contains	dvrKeyscopePrefix	Content models
+dvrKeyscopePrefix__inheritance	dvrKeyscopePrefix	Inheritance
+dvrKeyscopePrefix__example	dvrKeyscopePrefix	Example
+dvrKeyscopePrefix__attributes	dvrKeyscopePrefix	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dvrKeyscopeSuffix.html
+SECTIONS
+dvrKeyscopeSuffix		3.5.4.6  <dvrKeyscopeSuffix> 
+dvrKeyscopeSuffix__contains	dvrKeyscopeSuffix	Content models
+dvrKeyscopeSuffix__inheritance	dvrKeyscopeSuffix	Inheritance
+dvrKeyscopeSuffix__example	dvrKeyscopeSuffix	Example
+dvrKeyscopeSuffix__attributes	dvrKeyscopeSuffix	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dvrResourcePrefix.html
+SECTIONS
+dvrResourcePrefix		3.5.4.3  <dvrResourcePrefix> 
+dvrResourcePrefix__contains	dvrResourcePrefix	Content models
+dvrResourcePrefix__inheritance	dvrResourcePrefix	Inheritance
+dvrResourcePrefix__example	dvrResourcePrefix	Example
+dvrResourcePrefix__attributes	dvrResourcePrefix	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/dvrResourceSuffix.html
+SECTIONS
+dvrResourceSuffix		3.5.4.4  <dvrResourceSuffix> 
+dvrResourceSuffix__contains	dvrResourceSuffix	Content models
+dvrResourceSuffix__inheritance	dvrResourceSuffix	Inheritance
+dvrResourceSuffix__example	dvrResourceSuffix	Example
+dvrResourceSuffix__attributes	dvrResourceSuffix	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/elementdef.html
+SECTIONS
+elementdef		3.6.1.9  <elementdef> 
+elementdef__contains	elementdef	Content models
+elementdef__inheritance	elementdef	Inheritance
+elementdef__example	elementdef	Example
+elementdef__attributes	elementdef	Attributes
+PRODUCTIONS
+PROVISIONS
+elementdef__attributes	REQUIRED	@name (REQUIRED) Defines the element for which an attribute enumeration is defined.
+FILE references/part1-base/langRef/base/entry.html
+SECTIONS
+entry		3.2.3.7  <entry> 
+entry__contains	entry	Content models
+entry__inheritance	entry	Inheritance
+entry__example	entry	Example
+entry__attributes	entry	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/enumerationdef.html
+SECTIONS
+enumerationdef		3.6.1.8  <enumerationdef> 
+enumerationdef__contains	enumerationdef	Content models
+enumerationdef__inheritance	enumerationdef	Inheritance
+enumerationdef__example	enumerationdef	Example
+enumerationdef__attributes	enumerationdef	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/example.html
+SECTIONS
+example		3.2.2.13  <example> 
+example__contains	example	Content models
+example__inheritance	example	Inheritance
+example__example	example	Example
+example__attributes	example	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/exportanchors.html
+SECTIONS
+exportanchors		3.4.3.1  <exportanchors> 
+exportanchors__contains	exportanchors	Content models
+exportanchors__inheritance	exportanchors	Inheritance
+exportanchors__example	exportanchors	Example
+exportanchors__example2	exportanchors	Example
+exportanchors__attributes	exportanchors	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/featnum.html
+SECTIONS
+featnum		3.4.1.12  <featnum> 
+featnum__contains	featnum	Content models
+featnum__inheritance	featnum	Inheritance
+featnum__example	featnum	Example
+featnum__attributes	featnum	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/fig.html
+SECTIONS
+fig		3.2.2.14  <fig> 
+fig__contains	fig	Content models
+fig__inheritance	fig	Inheritance
+fig__example	fig	Example
+fig__attributes	fig	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/figgroup.html
+SECTIONS
+figgroup		3.2.2.15  <figgroup> 
+figgroup__contains	figgroup	Content models
+figgroup__inheritance	figgroup	Inheritance
+figgroup__example	figgroup	Example
+figgroup__attributes	figgroup	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/fn.html
+SECTIONS
+fn		3.2.2.16  <fn> 
+fn__contains	fn	Content models
+fn__inheritance	fn	Inheritance
+fn__example	fn	Example
+fn__attributes	fn	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/foreign.html
+SECTIONS
+foreign		3.7.4  <foreign> 
+foreign__contains	foreign	Content models
+foreign__inheritance	foreign	Inheritance
+foreign__example	foreign	SVG Example within a  <p>  element
+foreign__example-math	foreign	MathML Example within an  <object>  element
+foreign__attributes	foreign	Attributes
+PRODUCTIONS
+PROVISIONS
+foreign	MAY	If the processor cannot render the content, it MAY issue a warning.
+FILE references/part1-base/langRef/base/hasInstance.html
+SECTIONS
+hasInstance		3.6.1.3  <hasInstance> 
+hasInstance__contains	hasInstance	Content models
+hasInstance__inheritance	hasInstance	Inheritance
+hasInstance__example	hasInstance	Example
+hasInstance__attributes	hasInstance	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/hasKind.html
+SECTIONS
+hasKind		3.6.1.4  <hasKind> 
+hasKind__contains	hasKind	Content models
+hasKind__inheritance	hasKind	Inheritance
+hasKind__example	hasKind	Example
+hasKind__attributes	hasKind	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/hasNarrower.html
+SECTIONS
+hasNarrower		3.6.1.5  <hasNarrower> 
+hasNarrower__contains	hasNarrower	Content models
+hasNarrower__inheritance	hasNarrower	Inheritance
+hasNarrower__example	hasNarrower	Example
+hasNarrower__attributes	hasNarrower	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/hasPart.html
+SECTIONS
+hasPart		3.6.1.6  <hasPart> 
+hasPart__contains	hasPart	Content models
+hasPart__inheritance	hasPart	Inheritance
+hasPart__example	hasPart	Example
+hasPart__attributes	hasPart	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/hasRelated.html
+SECTIONS
+hasRelated		3.6.1.7  <hasRelated> 
+hasRelated__contains	hasRelated	Content models
+hasRelated__inheritance	hasRelated	Inheritance
+hasRelated__example	hasRelated	Example
+hasRelated__attributes	hasRelated	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/hazardstatement.html
+SECTIONS
+hazardstatement		3.5.1.1  <hazardstatement> 
+hazardstatement__contains	hazardstatement	Content models
+hazardstatement__inheritance	hazardstatement	Inheritance
+hazardstatement__example	hazardstatement	Example
+hazardstatement__attributes	hazardstatement	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/hazardsymbol.html
+SECTIONS
+hazardsymbol		3.5.1.3  <hazardsymbol> 
+hazardsymbol__contains	hazardsymbol	Content models
+hazardsymbol__inheritance	hazardsymbol	Inheritance
+hazardsymbol__example	hazardsymbol	Example
+hazardsymbol__attributes	hazardsymbol	Attributes
+PRODUCTIONS
+PROVISIONS
+hazardsymbol__attributes	SHOULD	If necessary, the image SHOULD be scaled to the specified size.
+hazardsymbol__attributes	SHOULD	If a height value is specified and no width value is specified, the width SHOULD be scaled by the same factor as the height.
+hazardsymbol__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+hazardsymbol__attributes	SHOULD	If necessary, the image SHOULD be scaled to the specified size.
+hazardsymbol__attributes	SHOULD	If a width value is specified and no height value is specified, the height SHOULD be scaled by the same factor as the width.
+hazardsymbol__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+FILE references/part1-base/langRef/base/howtoavoid.html
+SECTIONS
+howtoavoid		3.5.1.4  <howtoavoid> 
+howtoavoid__contains	howtoavoid	Content models
+howtoavoid__inheritance	howtoavoid	Inheritance
+howtoavoid__example	howtoavoid	Example
+howtoavoid__attributes	howtoavoid	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/i.html
+SECTIONS
+i		3.5.2.2  <i> 
+i__contains	i	Content models
+i__inheritance	i	Inheritance
+i__example	i	Example
+i__attributes	i	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/image.html
+SECTIONS
+image		3.2.2.17  <image> 
+image__contains	image	Content models
+image__inheritance	image	Inheritance
+image__example	image	Example
+image__attributes	image	Attributes
+PRODUCTIONS
+PROVISIONS
+image__attributes	SHOULD	If necessary, the image SHOULD be scaled to the specified size.
+image__attributes	SHOULD	If a height value is specified and no width value is specified, the width SHOULD be scaled by the same factor as the height.
+image__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+image__attributes	SHOULD	If necessary, the image SHOULD be scaled to the specified size.
+image__attributes	SHOULD	If a width value is specified and no height value is specified, the height SHOULD be scaled by the same factor as the width.
+image__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+FILE references/part1-base/langRef/base/imagemap.html
+SECTIONS
+imagemap		3.5.3.3  <imagemap> 
+imagemap__contains	imagemap	Content models
+imagemap__inheritance	imagemap	Inheritance
+imagemap__example	imagemap	Example
+imagemap__attributes	imagemap	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/index-base.html
+SECTIONS
+index-base		3.7.5  <index-base> 
+index-base__contains	index-base	Content models
+index-base__inheritance	index-base	Inheritance
+index-base__example	index-base	Example
+index-base__attributes	index-base	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/index-see-also.html
+SECTIONS
+index-see-also		3.4.2.4  <index-see-also> 
+index-see-also__contains	index-see-also	Content models
+index-see-also__inheritance	index-see-also	Inheritance
+index-see-also__attributes	index-see-also	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/index-see.html
+SECTIONS
+index-see		3.4.2.3  <index-see> 
+index-see__contains	index-see	Content models
+index-see__inheritance	index-see	Inheritance
+index-see__example	index-see	Example
+index-see__attributes	index-see	Attributes
+PRODUCTIONS
+PROVISIONS
+index-see	MAY	This is to prevent index entries that are both a redirect and a page reference, such as: * Memory stick     42, 106      * See USB drive An implementation MAY give an error message when it encounters this condition, and MAY recover from this error condition by treating the <index-see> as an <index-see-also> .
+FILE references/part1-base/langRef/base/index-sort-as.html
+SECTIONS
+index-sort-as		3.4.2.5  <index-sort-as> 
+index-sort-as__contains	index-sort-as	Content models
+index-sort-as__inheritance	index-sort-as	Inheritance
+index-sort-as__attributes	index-sort-as	Attributes
+PRODUCTIONS
+PROVISIONS
+index-sort-as	MUST	When an <index-sort-as> element is specified, processors that sort the containing index term MUST construct the effective sort phrase by prepending the content of the <index-sort-as> element to the textual content of its parent <indexterm> element.
+FILE references/part1-base/langRef/base/indexterm.html
+SECTIONS
+indexterm		3.4.2.1  <indexterm> 
+indexterm__contains	indexterm	Content models
+indexterm__inheritance	indexterm	Inheritance
+indexterm__example	indexterm	Example
+indexterm__attributes	indexterm	Attributes
+PRODUCTIONS
+PROVISIONS
+indexterm	MAY	(Note: <index-see> and <index-see-also> elements within <indexterm> elements that do contain <indexterm> children are ignored.) In the case of this error condition, an implementation MAY give an error message, and might recover by treating all such <index-see> elements as <index-see-also> elements.
+FILE references/part1-base/langRef/base/indextermref.html
+SECTIONS
+indextermref		3.4.2.2  <indextermref> 
+indextermref__contains	indextermref	Content models
+indextermref__inheritance	indextermref	Inheritance
+indextermref__example	indextermref	Example
+indextermref__attributes	indextermref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/itemgroup.html
+SECTIONS
+itemgroup		3.7.6  <itemgroup> 
+itemgroup__contains	itemgroup	Content models
+itemgroup__inheritance	itemgroup	Inheritance
+itemgroup__example	itemgroup	Example
+itemgroup__attributes	itemgroup	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/keydef.html
+SECTIONS
+keydef		3.3.2.2  <keydef> 
+keydef__contains	keydef	Content models
+keydef__inheritance	keydef	Inheritance
+keydef__example	keydef	Example
+keydef__attributes	keydef	Attributes
+PRODUCTIONS
+PROVISIONS
+keydef__attributes	REQUIRED	@keys (REQUIRED) On this element the @keys attribute is required, because the purpose of the element is to define a key.
+FILE references/part1-base/langRef/base/keyword.html
+SECTIONS
+keyword		3.2.2.18  <keyword> 
+keyword__contains	keyword	Content models
+keyword__inheritance	keyword	Inheritance
+keyword__attributes	keyword	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/keywords.html
+SECTIONS
+keywords		3.4.1.13  <keywords> 
+keywords__contains	keywords	Content models
+keywords__inheritance	keywords	Inheritance
+keywords__example	keywords	Example
+keywords__attributes	keywords	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/li.html
+SECTIONS
+li		3.2.2.19  <li> 
+li__contains	li	Content models
+li__inheritance	li	Inheritance
+li__example	li	Example
+li__attributes	li	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/line-through.html
+SECTIONS
+line-through		3.5.2.7  <line-through> 
+line-through__contains	line-through	Content models
+line-through__inheritance	line-through	Inheritance
+line-through__example	line-through	Example
+line-through__attributes	line-through	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/lines.html
+SECTIONS
+lines		3.2.2.20  <lines> 
+lines__contains	lines	Content models
+lines__inheritance	lines	Inheritance
+lines__example	lines	Example
+lines__attributes	lines	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/link.html
+SECTIONS
+link		3.2.4.1  <link> 
+link__contains	link	Content models
+link__inheritance	link	Inheritance
+link__example	link	Example
+link__attributes	link	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/linkinfo.html
+SECTIONS
+linkinfo		3.2.4.5  <linkinfo> 
+linkinfo__contains	linkinfo	Content models
+linkinfo__inheritance	linkinfo	Inheritance
+linkinfo__example	linkinfo	Example
+linkinfo__attributes	linkinfo	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/linklist.html
+SECTIONS
+linklist		3.2.4.2  <linklist> 
+linklist__contains	linklist	Content models
+linklist__inheritance	linklist	Inheritance
+linklist__example	linklist	Example
+linklist__attributes	linklist	Attributes
+PRODUCTIONS
+PROVISIONS
+linklist	SHOULD	When rendering the links, processors SHOULD preserve the order of links specified within a <linklist> element.
+FILE references/part1-base/langRef/base/linkpool.html
+SECTIONS
+linkpool		3.2.4.3  <linkpool> 
+linkpool__contains	linkpool	Content models
+linkpool__inheritance	linkpool	Inheritance
+linkpool__example	linkpool	Example
+linkpool__attributes	linkpool	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/linktext.html
+SECTIONS
+linktext		3.2.4.4  <linktext> 
+linktext__contains	linktext	Content models
+linktext__inheritance	linktext	Inheritance
+linktext__example	linktext	Example
+linktext__attributes	linktext	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/longdescref.html
+SECTIONS
+longdescref		3.2.2.21  <longdescref> 
+longdescref__contains	longdescref	Content models
+longdescref__inheritance	longdescref	Inheritance
+longdescref__example	longdescref	Example
+longdescref__attributes	longdescref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/longquoteref.html
+SECTIONS
+longquoteref		3.2.2.22  <longquoteref> 
+longquoteref__contains	longquoteref	Content models
+longquoteref__inheritance	longquoteref	Inheritance
+longquoteref__example	longquoteref	Example
+longquoteref__attributes	longquoteref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/lq.html
+SECTIONS
+lq		3.2.2.23  <lq> 
+lq__contains	lq	Content models
+lq__inheritance	lq	Inheritance
+lq__example	lq	Example
+lq__attributes	lq	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/map.html
+SECTIONS
+map		3.3.1.1  <map> 
+map__contains	map	Content models
+map__inheritance	map	Inheritance
+map__example	map	Example
+map__attributes	map	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/mapref.html
+SECTIONS
+mapref		3.3.2.3  <mapref> 
+mapref__contains	mapref	Content models
+mapref__inheritance	mapref	Inheritance
+mapref__example	mapref	Example
+mapref__attributes	mapref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/messagepanel.html
+SECTIONS
+messagepanel		3.5.1.5  <messagepanel> 
+messagepanel__contains	messagepanel	Content models
+messagepanel__inheritance	messagepanel	Inheritance
+messagepanel__example	messagepanel	Example
+messagepanel__attributes	messagepanel	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/metadata.html
+SECTIONS
+metadata		3.4.1.14  <metadata> 
+metadata__contains	metadata	Content models
+metadata__inheritance	metadata	Inheritance
+metadata__example	metadata	Example
+metadata__attributes	metadata	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/navref.html
+SECTIONS
+navref		3.3.1.5  <navref> 
+navref__contains	navref	Content models
+navref__inheritance	navref	Inheritance
+navref__example	navref	Example
+navref__attributes	navref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/navtitle.html
+SECTIONS
+navtitle		3.2.1.5  <navtitle> 
+navtitle__contains	navtitle	Content models
+navtitle__inheritance	navtitle	Inheritance
+navtitle__example	navtitle	Example
+navtitle__attributes	navtitle	Attributes
+PRODUCTIONS
+PROVISIONS
+navtitle	SHOULD	When both a <navtitle> element and a @navtitle attribute are specified, the <navtitle> element SHOULD be used.
+FILE references/part1-base/langRef/base/no-topic-nesting.html
+SECTIONS
+no-topic-nesting		3.7.7  <no-topic-nesting> 
+no-topic-nesting__contains	no-topic-nesting	Content models
+no-topic-nesting__inheritance	no-topic-nesting	Inheritance
+no-topic-nesting__example	no-topic-nesting	Example
+no-topic-nesting__attributes	no-topic-nesting	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/note.html
+SECTIONS
+note		3.2.2.24  <note> 
+note__contains	note	Content models
+note__inheritance	note	Inheritance
+note__example	note	Example
+note__attributes	note	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/object.html
+SECTIONS
+object		3.2.2.25  <object> 
+object__contains	object	Content models
+object__inheritance	object	Inheritance
+object__example	object	Example
+object__attributes	object	Attributes
+PRODUCTIONS
+PROVISIONS
+object__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+object__attributes	MAY	If both a height value and width value are specified, implementations MAY ignore one of the two values when they are unable to scale to each direction using different factors.
+FILE references/part1-base/langRef/base/ol.html
+SECTIONS
+ol		3.2.2.26  <ol> 
+ol__contains	ol	Content models
+ol__inheritance	ol	Inheritance
+ol__example	ol	Example
+ol__attributes	ol	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/othermeta.html
+SECTIONS
+othermeta		3.4.1.15  <othermeta> 
+othermeta__contains	othermeta	Content models
+othermeta__inheritance	othermeta	Inheritance
+othermeta__example	othermeta	Example
+othermeta__attributes	othermeta	Attributes
+PRODUCTIONS
+PROVISIONS
+othermeta__attributes	REQUIRED	@name (REQUIRED) The name of the metadata property.
+othermeta__attributes	REQUIRED	@content (REQUIRED) The value for the property named in the @name attribute.
+FILE references/part1-base/langRef/base/overline.html
+SECTIONS
+overline		3.5.2.8  <overline> 
+overline__contains	overline	Content models
+overline__inheritance	overline	Inheritance
+overline__example	overline	Example
+overline__attributes	overline	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/p.html
+SECTIONS
+p		3.2.2.27  <p> 
+p__contains	p	Content models
+p__inheritance	p	Inheritance
+p__example	p	Example
+p__attributes	p	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/param.html
+SECTIONS
+param		3.2.2.28  <param> 
+param__contains	param	Content models
+param__inheritance	param	Inheritance
+param__example	param	Example
+param__attributes	param	Attributes
+PRODUCTIONS
+PROVISIONS
+param__attributes	REQUIRED	@name (REQUIRED) The name of the parameter.
+FILE references/part1-base/langRef/base/permissions.html
+SECTIONS
+permissions		3.4.1.16  <permissions> 
+permissions__contains	permissions	Content models
+permissions__inheritance	permissions	Inheritance
+permissions__example	permissions	Example
+permissions__attributes	permissions	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/ph.html
+SECTIONS
+ph		3.2.2.29  <ph> 
+ph__contains	ph	Content models
+ph__inheritance	ph	Inheritance
+ph__example	ph	Example
+ph__attributes	ph	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/platform.html
+SECTIONS
+platform		3.4.1.17  <platform> 
+platform__contains	platform	Content models
+platform__inheritance	platform	Inheritance
+platform__example	platform	Example
+platform__attributes	platform	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/pre.html
+SECTIONS
+pre		3.2.2.30  <pre> 
+pre__contains	pre	Content models
+pre__inheritance	pre	Inheritance
+pre__example	pre	Example
+pre__attributes	pre	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/prodinfo.html
+SECTIONS
+prodinfo		3.4.1.18  <prodinfo> 
+prodinfo__contains	prodinfo	Content models
+prodinfo__inheritance	prodinfo	Inheritance
+prodinfo__example	prodinfo	Example
+prodinfo__attributes	prodinfo	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/prodname.html
+SECTIONS
+prodname		3.4.1.19  <prodname> 
+prodname__contains	prodname	Content models
+prodname__inheritance	prodname	Inheritance
+prodname__example	prodname	Example
+prodname__attributes	prodname	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/prognum.html
+SECTIONS
+prognum		3.4.1.20  <prognum> 
+prognum__contains	prognum	Content models
+prognum__inheritance	prognum	Inheritance
+prognum__example	prognum	Example
+prognum__attributes	prognum	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/prolog.html
+SECTIONS
+prolog		3.4.1.1  <prolog> 
+prolog__contains	prolog	Content models
+prolog__inheritance	prolog	Inheritance
+prolog__example	prolog	Example
+prolog__attributes	prolog	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/publisher.html
+SECTIONS
+publisher		3.4.1.21  <publisher> 
+publisher__contains	publisher	Content models
+publisher__inheritance	publisher	Inheritance
+publisher__example	publisher	Example
+publisher__attributes	publisher	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/q.html
+SECTIONS
+q		3.2.2.31  <q> 
+q__contains	q	Content models
+q__inheritance	q	Inheritance
+q__example	q	Example
+q__attributes	q	Attributes
+PRODUCTIONS
+PROVISIONS
+q	SHOULD	Processors that render the <q> element SHOULD add appropriate styling, such as locale-specific quotation marks.
+FILE references/part1-base/langRef/base/related-links.html
+SECTIONS
+related-links		3.2.1.10  <related-links> 
+related-links__contains	related-links	Content models
+related-links__inheritance	related-links	Inheritance
+related-links__example	related-links	Example
+related-links__attributes	related-links	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/relatedSubjects.html
+SECTIONS
+relatedSubjects		3.6.1.15  <relatedSubjects> 
+relatedSubjects__contains	relatedSubjects	Content models
+relatedSubjects__inheritance	relatedSubjects	Inheritance
+relatedSubjects__example	relatedSubjects	Example
+relatedSubjects__attributes	relatedSubjects	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/relcell.html
+SECTIONS
+relcell		3.3.1.8  <relcell> 
+relcell__contains	relcell	Content models
+relcell__inheritance	relcell	Inheritance
+relcell__example	relcell	Example
+relcell__attributes	relcell	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/relcolspec.html
+SECTIONS
+relcolspec		3.3.1.10  <relcolspec> 
+relcolspec__contains	relcolspec	Content models
+relcolspec__inheritance	relcolspec	Inheritance
+relcolspec__example	relcolspec	Example
+relcolspec__example-with-titles	relcolspec	Example with column titles
+relcolspec__attributes	relcolspec	Attributes
+PRODUCTIONS
+PROVISIONS
+relcolspec__example-with-titles	MAY	An application MAY render the link with a language-appropriate heading such as "Related reference", indicating that the target of the link is a reference topic.
+FILE references/part1-base/langRef/base/relheader.html
+SECTIONS
+relheader		3.3.1.9  <relheader> 
+relheader__contains	relheader	Content models
+relheader__inheritance	relheader	Inheritance
+relheader__example	relheader	Example
+relheader__attributes	relheader	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/relrow.html
+SECTIONS
+relrow		3.3.1.7  <relrow> 
+relrow__contains	relrow	Content models
+relrow__inheritance	relrow	Inheritance
+relrow__example	relrow	Example
+relrow__attributes	relrow	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/reltable.html
+SECTIONS
+reltable		3.3.1.6  <reltable> 
+reltable__contains	reltable	Content models
+reltable__inheritance	reltable	Inheritance
+reltable__example	reltable	Example
+reltable__attributes	reltable	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/required-cleanup.html
+SECTIONS
+required-cleanup		3.8.1  <required-cleanup> 
+required-cleanup__contains	required-cleanup	Content models
+required-cleanup__inheritance	required-cleanup	Inheritance
+required-cleanup__example	required-cleanup	Example
+required-cleanup__attributes	required-cleanup	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/resourceid.html
+SECTIONS
+resourceid		3.4.1.22  <resourceid> 
+resourceid__contains	resourceid	Content models
+resourceid__inheritance	resourceid	Inheritance
+resourceid__example	resourceid	Example
+resourceid__attributes	resourceid	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/revised.html
+SECTIONS
+revised		3.4.1.23  <revised> 
+revised__contains	revised	Content models
+revised__inheritance	revised	Inheritance
+revised__example	revised	Example
+revised__attributes	revised	Attributes
+PRODUCTIONS
+PROVISIONS
+revised__attributes	REQUIRED	@modified (REQUIRED) The last modification date, entered as YYYY-MM-DD, where YYYY is the year, MM is the month from 01 to 12, and DD is the day from 01-31.
+FILE references/part1-base/langRef/base/row.html
+SECTIONS
+row		3.2.3.6  <row> 
+row__contains	row	Content models
+row__inheritance	row	Inheritance
+row__example	row	Example
+row__attributes	row	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/schemeref.html
+SECTIONS
+schemeref		3.6.1.2  <schemeref> 
+schemeref__contains	schemeref	Content models
+schemeref__inheritance	schemeref	Inheritance
+schemeref__attributes	schemeref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/searchtitle.html
+SECTIONS
+searchtitle		3.2.1.4  <searchtitle> 
+searchtitle__contains	searchtitle	Content models
+searchtitle__inheritance	searchtitle	Inheritance
+searchtitle__example	searchtitle	Example
+searchtitle__attributes	searchtitle	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/section.html
+SECTIONS
+section		3.2.2.32  <section> 
+section__contains	section	Content models
+section__inheritance	section	Inheritance
+section__example	section	Example
+section__attributes	section	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/sectiondiv.html
+SECTIONS
+sectiondiv		3.2.2.33  <sectiondiv> 
+sectiondiv__contains	sectiondiv	Content models
+sectiondiv__inheritance	sectiondiv	Inheritance
+sectiondiv__example	sectiondiv	Example
+sectiondiv__attributes	sectiondiv	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/series.html
+SECTIONS
+series		3.4.1.24  <series> 
+series__contains	series	Content models
+series__inheritance	series	Inheritance
+series__example	series	Example
+series__attributes	series	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/shape.html
+SECTIONS
+shape		3.5.3.4  <shape> 
+shape__contains	shape	Content models
+shape__inheritance	shape	Inheritance
+shape__example	shape	Example
+shape__attributes	shape	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/shortdesc.html
+SECTIONS
+shortdesc		3.2.1.6  <shortdesc> 
+shortdesc__section-2	shortdesc	Short descriptions in topics
+shortdesc__section-3	shortdesc	Short descriptions in maps
+shortdesc__contains	shortdesc	Content models
+shortdesc__inheritance	shortdesc	Inheritance
+shortdesc__example	shortdesc	Examples
+shortdesc__example-shortdesc-in-map	shortdesc	Example: short description within a map
+shortdesc__example-shortdesc-in-abstract	shortdesc	Example:  <abstract>  with phrase-level short description
+shortdesc__example-shortdesc-in-abstract2	shortdesc	Example:  <abstract>  with block-level short description
+shortdesc__example-shortdesc-in-abstract3	shortdesc	Example:  <abstract>  with multiple short descriptions
+shortdesc__attributes	shortdesc	Attributes
+PRODUCTIONS
+PROVISIONS
+shortdesc__section-2	SHOULD	The content of the <shortdesc> element SHOULD be rendered as the initial paragraph of the topic.
+shortdesc__section-3	SHOULD	When processors generate link previews that are based on the map context, they SHOULD use the content of the <shortdesc> that is located in the map rather than the <shortdesc> that is located in the DITA topic.
+shortdesc__section-3	SHOULD	However, processors SHOULD use the content of the <shortdesc> element in the DITA topic when they render the topic itself, unless the @copy-to attribute is specified on the topic reference to the element.
+FILE references/part1-base/langRef/base/simpletable.html
+SECTIONS
+simpletable		3.2.3.8  <simpletable> 
+simpletable__contains	simpletable	Content models
+simpletable__inheritance	simpletable	Inheritance
+simpletable__example	simpletable	Example
+simpletable__example2	simpletable	Example using  @keycol 
+simpletable__attributes	simpletable	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/sl.html
+SECTIONS
+sl		3.2.2.34  <sl> 
+sl__contains	sl	Content models
+sl__inheritance	sl	Inheritance
+sl__example	sl	Example
+sl__attributes	sl	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/sli.html
+SECTIONS
+sli		3.2.2.35  <sli> 
+sli__contains	sli	Content models
+sli__inheritance	sli	Inheritance
+sli__example	sli	Example
+sli__attributes	sli	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/sort-as.html
+SECTIONS
+sort-as		3.5.3.5  <sort-as> 
+sort-as__contains	sort-as	Content models
+sort-as__inheritance	sort-as	Inheritance
+sort-as__example	sort-as	Example
+sort-as__attributes	sort-as	Attributes
+PRODUCTIONS
+PROVISIONS
+sort-as__contains	SHOULD	Processors SHOULD expect to encounter <sort-as> elements in the above locations.
+sort-as__contains	SHOULD	Processors that sort SHOULD use the following precedence rules: A <sort-as> element that is specified in a title takes precedence over a <sort-as> element that is specified as a child of the topic prolog.
+sort-as__contains	MUST	When a <sort-as> element is specified, processors that sort the containing element MUST construct the effective sort phrase by prepending the content of the <sort-as> element to the base sort phrase.
+FILE references/part1-base/langRef/base/source.html
+SECTIONS
+source		3.4.1.25  <source> 
+source__contains	source	Content models
+source__inheritance	source	Inheritance
+source__example	source	Example
+source__attributes	source	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/state.html
+SECTIONS
+state		3.7.8  <state> 
+state__contains	state	Content models
+state__inheritance	state	Inheritance
+state__example	state	Example
+state__attributes	state	Attributes
+PRODUCTIONS
+PROVISIONS
+state__attributes	REQUIRED	@name (REQUIRED) The name of the property whose state is being described.
+state__attributes	REQUIRED	@value (REQUIRED) The state of the property identified by the @name attribute.
+FILE references/part1-base/langRef/base/stentry.html
+SECTIONS
+stentry		3.2.3.11  <stentry> 
+stentry__contains	stentry	Content models
+stentry__inheritance	stentry	Inheritance
+stentry__example	stentry	Example
+stentry__attributes	stentry	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/sthead.html
+SECTIONS
+sthead		3.2.3.9  <sthead> 
+sthead__contains	sthead	Content models
+sthead__inheritance	sthead	Inheritance
+sthead__example	sthead	Example
+sthead__attributes	sthead	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/strow.html
+SECTIONS
+strow		3.2.3.10  <strow> 
+strow__contains	strow	Content models
+strow__inheritance	strow	Inheritance
+strow__example	strow	Example
+strow__attributes	strow	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/sub.html
+SECTIONS
+sub		3.5.2.4  <sub> 
+sub__contains	sub	Content models
+sub__inheritance	sub	Inheritance
+sub__example	sub	Example
+sub__attributes	sub	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectCell.html
+SECTIONS
+subjectCell		3.6.2.8  <subjectCell> 
+subjectCell__contains	subjectCell	Content models
+subjectCell__inheritance	subjectCell	Inheritance
+subjectCell__example	subjectCell	Example
+subjectCell__attributes	subjectCell	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectHead.html
+SECTIONS
+subjectHead		3.6.1.12  <subjectHead> 
+subjectHead__contains	subjectHead	Content models
+subjectHead__inheritance	subjectHead	Inheritance
+subjectHead__example	subjectHead	Example
+subjectHead__attributes	subjectHead	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectHeadMeta.html
+SECTIONS
+subjectHeadMeta		3.6.1.13  <subjectHeadMeta> 
+subjectHeadMeta__contains	subjectHeadMeta	Content models
+subjectHeadMeta__inheritance	subjectHeadMeta	Inheritance
+subjectHeadMeta__example	subjectHeadMeta	Example
+subjectHeadMeta__attributes	subjectHeadMeta	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectRel.html
+SECTIONS
+subjectRel		3.6.1.18  <subjectRel> 
+subjectRel__contains	subjectRel	Content models
+subjectRel__inheritance	subjectRel	Inheritance
+subjectRel__example	subjectRel	Example
+subjectRel__attributes	subjectRel	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectRelHeader.html
+SECTIONS
+subjectRelHeader		3.6.1.17  <subjectRelHeader> 
+subjectRelHeader__contains	subjectRelHeader	Content models
+subjectRelHeader__inheritance	subjectRelHeader	Inheritance
+subjectRelHeader__example	subjectRelHeader	Example
+subjectRelHeader__attributes	subjectRelHeader	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectRelTable.html
+SECTIONS
+subjectRelTable		3.6.1.16  <subjectRelTable> 
+subjectRelTable__contains	subjectRelTable	Content models
+subjectRelTable__inheritance	subjectRelTable	Inheritance
+subjectRelTable__example	subjectRelTable	Example
+subjectRelTable__attributes	subjectRelTable	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectRole.html
+SECTIONS
+subjectRole		3.6.1.19  <subjectRole> 
+subjectRole__contains	subjectRole	Content models
+subjectRole__inheritance	subjectRole	Inheritance
+subjectRole__example	subjectRole	Example
+subjectRole__attributes	subjectRole	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectScheme.html
+SECTIONS
+subjectScheme		3.6.1.1  <subjectScheme> 
+subjectScheme__contains	subjectScheme	Content models
+subjectScheme__inheritance	subjectScheme	Inheritance
+subjectScheme__example	subjectScheme	Example
+subjectScheme__attributes	subjectScheme	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectdef.html
+SECTIONS
+subjectdef		3.6.1.14  <subjectdef> 
+subjectdef__contains	subjectdef	Content models
+subjectdef__inheritance	subjectdef	Inheritance
+subjectdef__example	subjectdef	Example
+subjectdef__attributes	subjectdef	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/subjectref.html
+SECTIONS
+subjectref		3.6.2.1  <subjectref> 
+subjectref__contains	subjectref	Content models
+subjectref__inheritance	subjectref	Inheritance
+subjectref__example	subjectref	Example
+subjectref__attributes	subjectref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/sup.html
+SECTIONS
+sup		3.5.2.3  <sup> 
+sup__contains	sup	Content models
+sup__inheritance	sup	Inheritance
+sup__example	sup	Example
+sup__attributes	sup	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/table.html
+SECTIONS
+table		3.2.3.1  <table> 
+table__contains	table	Content models
+table__inheritance	table	Inheritance
+table__example	table	Example
+table__implied-accessibility	table	Example: Complex table with implied accessibility markup
+table__accessibility-manual	table	Complex table with some manually specified accessibility markup
+table__complex-manual-accessibility	table	Example: complex table with manual accessibility markup
+table__attributes	table	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/tbody.html
+SECTIONS
+tbody		3.2.3.5  <tbody> 
+tbody__contains	tbody	Content models
+tbody__inheritance	tbody	Inheritance
+tbody__example	tbody	Example
+tbody__attributes	tbody	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/term.html
+SECTIONS
+term		3.2.2.36  <term> 
+term__contains	term	Content models
+term__inheritance	term	Inheritance
+term__example	term	Example
+term__attributes	term	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/text.html
+SECTIONS
+text		3.2.2.37  <text> 
+text__contains	text	Content models
+text__inheritance	text	Inheritance
+text__example	text	Example
+text__attributes	text	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/tgroup.html
+SECTIONS
+tgroup		3.2.3.2  <tgroup> 
+tgroup__contains	tgroup	Content models
+tgroup__inheritance	tgroup	Inheritance
+tgroup__example	tgroup	Example
+tgroup__attributes	tgroup	Attributes
+PRODUCTIONS
+PROVISIONS
+tgroup__attributes	REQUIRED	@cols (REQUIRED) Indicates the number of columns in a <tgroup> .
+FILE references/part1-base/langRef/base/thead.html
+SECTIONS
+thead		3.2.3.4  <thead> 
+thead__contains	thead	Content models
+thead__inheritance	thead	Inheritance
+thead__example	thead	Example
+thead__attributes	thead	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/title.html
+SECTIONS
+title		3.2.1.2  <title> 
+title__contains	title	Content models
+title__inheritance	title	Inheritance
+title__example	title	Example
+title__attributes	title	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/titlealts.html
+SECTIONS
+titlealts		3.2.1.3  <titlealts> 
+titlealts__contains	titlealts	Content models
+titlealts__inheritance	titlealts	Inheritance
+titlealts__example	titlealts	Example
+titlealts__attributes	titlealts	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/tm.html
+SECTIONS
+tm		3.2.2.38  <tm> 
+tm__contains	tm	Content models
+tm__inheritance	tm	Inheritance
+tm__example	tm	Example
+tm__attributes	tm	Attributes
+PRODUCTIONS
+PROVISIONS
+tm__attributes	REQUIRED	@tmtype (REQUIRED) Specifies the trademark type.
+FILE references/part1-base/langRef/base/topic.html
+SECTIONS
+topic		3.2.1.1  <topic> 
+topic__contains	topic	Content models
+topic__inheritance	topic	Inheritance
+topic__example	topic	Example
+topic__attributes	topic	Attributes
+PRODUCTIONS
+PROVISIONS
+topic__attributes	REQUIRED	@id (REQUIRED) An anchor point.
+FILE references/part1-base/langRef/base/topicCell.html
+SECTIONS
+topicCell		3.6.2.7  <topicCell> 
+topicCell__contains	topicCell	Content models
+topicCell__inheritance	topicCell	Inheritance
+topicCell__example	topicCell	Example
+topicCell__attributes	topicCell	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/topicSubjectHeader.html
+SECTIONS
+topicSubjectHeader		3.6.2.5  <topicSubjectHeader> 
+topicSubjectHeader__contains	topicSubjectHeader	Content models
+topicSubjectHeader__inheritance	topicSubjectHeader	Inheritance
+topicSubjectHeader__example	topicSubjectHeader	Example
+topicSubjectHeader__attributes	topicSubjectHeader	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/topicSubjectRow.html
+SECTIONS
+topicSubjectRow		3.6.2.6  <topicSubjectRow> 
+topicSubjectRow__contains	topicSubjectRow	Content models
+topicSubjectRow__inheritance	topicSubjectRow	Inheritance
+topicSubjectRow__example	topicSubjectRow	Example
+topicSubjectRow__attributes	topicSubjectRow	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/topicSubjectTable.html
+SECTIONS
+topicSubjectTable		3.6.2.4  <topicSubjectTable> 
+topicSubjectTable__contains	topicSubjectTable	Content models
+topicSubjectTable__inheritance	topicSubjectTable	Inheritance
+topicSubjectTable__example	topicSubjectTable	Example
+topicSubjectTable__attributes	topicSubjectTable	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/topicapply.html
+SECTIONS
+topicapply		3.6.2.2  <topicapply> 
+topicapply__contains	topicapply	Content models
+topicapply__inheritance	topicapply	Inheritance
+topicapply__example	topicapply	Example
+topicapply__attributes	topicapply	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/topicgroup.html
+SECTIONS
+topicgroup		3.3.2.4  <topicgroup> 
+topicgroup__contains	topicgroup	Content models
+topicgroup__inheritance	topicgroup	Inheritance
+topicgroup__example	topicgroup	Example
+topicgroup__attributes	topicgroup	Attributes
+PRODUCTIONS
+PROVISIONS
+topicgroup	MUST	The <topicgroup> element is meant as a non-titled grouping element, so adding a <navtitle> element to the <topicgroup> element has no defined purpose, and processors MUST ignore the title.
+topicgroup	MAY	Processors MAY issue a message when ignoring the title.
+FILE references/part1-base/langRef/base/topichead.html
+SECTIONS
+topichead		3.3.2.5  <topichead> 
+topichead__contains	topichead	Content models
+topichead__inheritance	topichead	Inheritance
+topichead__example	topichead	Example
+topichead__attributes	topichead	Attributes
+PRODUCTIONS
+PROVISIONS
+topichead	SHOULD	DITA processors SHOULD generate a warning if a navigation title is not specified.
+FILE references/part1-base/langRef/base/topicmeta.html
+SECTIONS
+topicmeta		3.3.1.3  <topicmeta> 
+topicmeta__contains	topicmeta	Content models
+topicmeta__inheritance	topicmeta	Inheritance
+topicmeta__example	topicmeta	Example
+topicmeta__attributes	topicmeta	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/topicref.html
+SECTIONS
+topicref		3.3.1.2  <topicref> 
+topicref__contains	topicref	Content models
+topicref__inheritance	topicref	Inheritance
+topicref__example	topicref	Example
+topicref__attributes	topicref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/topicset.html
+SECTIONS
+topicset		3.3.2.6  <topicset> 
+topicset__contains	topicset	Content models
+topicset__inheritance	topicset	Inheritance
+topicset__example	topicset	Example
+topicset__attributes	topicset	Attributes
+PRODUCTIONS
+PROVISIONS
+topicset__attributes	REQUIRED	@id (REQUIRED) This ID is the target for references by to the current set of information.
+FILE references/part1-base/langRef/base/topicsetref.html
+SECTIONS
+topicsetref		3.3.2.7  <topicsetref> 
+topicsetref__contains	topicsetref	Content models
+topicsetref__inheritance	topicsetref	Inheritance
+topicsetref__example	topicsetref	Example
+topicsetref__attributes	topicsetref	Attributes
+PRODUCTIONS
+PROVISIONS
+topicsetref	MAY	For situations that do not support reusing a topic set as an independent unit, such as a rendered PDF, applications MAY resolve the <topicsetref> element as for other <topicset> (or <topicref> ) elements that have the @format attribute set to "ditamap".
+FILE references/part1-base/langRef/base/topicsubject.html
+SECTIONS
+topicsubject		3.6.2.3  <topicsubject> 
+topicsubject__contains	topicsubject	Content models
+topicsubject__inheritance	topicsubject	Inheritance
+topicsubject__example	topicsubject	Example
+topicsubject__attributes	topicsubject	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/tt.html
+SECTIONS
+tt		3.5.2.5  <tt> 
+tt__contains	tt	Content models
+tt__inheritance	tt	Inheritance
+tt__example	tt	Example
+tt__attributes	tt	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/typeofhazard.html
+SECTIONS
+typeofhazard		3.5.1.6  <typeofhazard> 
+typeofhazard__contains	typeofhazard	Content models
+typeofhazard__inheritance	typeofhazard	Inheritance
+typeofhazard__example	typeofhazard	Example
+typeofhazard__attributes	typeofhazard	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/u.html
+SECTIONS
+u		3.5.2.6  <u> 
+u__contains	u	Content models
+u__inheritance	u	Inheritance
+u__example	u	Example
+u__attributes	u	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/ul.html
+SECTIONS
+ul		3.2.2.39  <ul> 
+ul__contains	ul	Content models
+ul__inheritance	ul	Inheritance
+ul__example	ul	Example
+ul__attributes	ul	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/unknown.html
+SECTIONS
+unknown		3.7.9  <unknown> 
+unknown__contains	unknown	Content models
+unknown__inheritance	unknown	Inheritance
+unknown__example	unknown	Example
+unknown__attributes	unknown	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/ux-window.html
+SECTIONS
+ux-window		3.3.1.11  <ux-window> 
+ux-window__contains	ux-window	Content models
+ux-window__inheritance	ux-window	Inheritance
+ux-window__example	ux-window	Example
+ux-window__attributes	ux-window	Attributes
+PRODUCTIONS
+PROVISIONS
+ux-window__attributes	REQUIRED	@name (REQUIRED) The value used to refer to this window definition.
+FILE references/part1-base/langRef/base/vrm.html
+SECTIONS
+vrm		3.4.1.27  <vrm> 
+vrm__contains	vrm	Content models
+vrm__inheritance	vrm	Inheritance
+vrm__example	vrm	Example
+vrm__attributes	vrm	Attributes
+PRODUCTIONS
+PROVISIONS
+vrm__attributes	REQUIRED	@version (REQUIRED) Indicates the released version number of the product(s) that the document describes.
+FILE references/part1-base/langRef/base/vrmlist.html
+SECTIONS
+vrmlist		3.4.1.26  <vrmlist> 
+vrmlist__contains	vrmlist	Content models
+vrmlist__inheritance	vrmlist	Inheritance
+vrmlist__example	vrmlist	Example
+vrmlist__attributes	vrmlist	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/base/xref.html
+SECTIONS
+xref		3.2.2.40  <xref> 
+xref__contains	xref	Content models
+xref__inheritance	xref	Inheritance
+xref__example	xref	Examples
+xref__attributes	xref	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/basic-map-elements.html
+SECTIONS
+body2map2		3.3.1 Basic map elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/basic-topic-elements.html
+SECTIONS
+topic2		3.2.1 Basic topic elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/body-elements.html
+SECTIONS
+body2		3.2.2 Body elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/classification-elements.html
+SECTIONS
+classification_elements		3.6 Classification elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/classify-d.html
+SECTIONS
+classd		3.6.2 Classification domain elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/delayconref-d.html
+SECTIONS
+delayconref		3.4.3 Delayed conref resolution elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/ditaval-d.html
+SECTIONS
+ditaval-d		3.5.4 DITAVAL reference domain
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/ditaval-elements.html
+SECTIONS
+ditaval		3.9 DITAVAL elements
+ditaval__section-2	ditaval	Notes on ditaval messages
+ditaval__section-3	ditaval	Note on ditaval flagging of images
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/domain-elements.html
+SECTIONS
+domain_elements		3.5 Domain elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/hazard-d.html
+SECTIONS
+hazard		3.5.1 Hazard statement elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/hi-d.html
+SECTIONS
+highld		3.5.2  Highlighting  elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/indexing-d.html
+SECTIONS
+indexingdgroup		3.4.2 Indexing group elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/legacy-conversion-elements.html
+SECTIONS
+legacy_conversion_elements		3.8 Legacy conversion elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/map-elements.html
+SECTIONS
+map_elements		3.3 Map elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/mapgroup-d.html
+SECTIONS
+mapgroup		3.3.2 Map group elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/metadata-elements.html
+SECTIONS
+metadata_elements		3.4 Metadata elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/prolog-elements.html
+SECTIONS
+prolog2		3.4.1 Prolog (metadata) elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/related-links-elements.html
+SECTIONS
+relatedl		3.2.4 Related links elements
+PRODUCTIONS
+PROVISIONS
+relatedl	SHOULD	When rendering the links, processors SHOULD preserve the order of links specified within a <linklist> element.
+FILE references/part1-base/langRef/containers/specialization-elements.html
+SECTIONS
+special		3.7 Specialization elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/subjectScheme.html
+SECTIONS
+subjectscheme		3.6.1  Subject scheme elements 
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/table-elements.html
+SECTIONS
+table2		3.2.3 Table elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/topic-elements.html
+SECTIONS
+topic_elements		3.2 Topic elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/containers/ut-d.html
+SECTIONS
+utilities		3.5.3 Utilities elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/ditaval/ditaval-alt-text.html
+SECTIONS
+ditaval-alt-text		3.9.7  <alt-text> 
+ditaval-alt-text__contains	ditaval-alt-text	Contains
+ditaval-alt-text__containedby	ditaval-alt-text	Contained by
+ditaval-alt-text__example	ditaval-alt-text	Example
+ditaval-alt-text__attributes	ditaval-alt-text	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/ditaval/ditaval-endflag.html
+SECTIONS
+ditaval-endflag		3.9.6  <endflag> 
+ditaval-endflag__contains	ditaval-endflag	Contains
+ditaval-endflag__containedby	ditaval-endflag	Contained by
+ditaval-endflag__example	ditaval-endflag	Example
+ditaval-endflag__attributes	ditaval-endflag	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/ditaval/ditaval-prop.html
+SECTIONS
+ditaval-prop		3.9.3  <prop> 
+ditaval-prop__contains	ditaval-prop	Contains
+ditaval-prop__containedby	ditaval-prop	Contained by
+ditaval-prop__example	ditaval-prop	Example
+ditaval-prop__attributes	ditaval-prop	Attributes
+PRODUCTIONS
+PROVISIONS
+ditaval-prop	MAY	Recovery from this error is implementation dependent; in such cases processors MAY provide an error or warning message.
+ditaval-prop	MAY	Recovery from this error is implementation dependent; in such cases processors MAY provide an error or warning message.
+ditaval-prop	MAY	Recovery from this error is implementation dependent; in such cases processors MAY provide an error or warning message.
+ditaval-prop__attributes	REQUIRED	@action (REQUIRED) The action to be taken.
+ditaval-prop__attributes	SHOULD	Processors SHOULD support the color names listed under the heading "<color>" in http://www.w3.org/TR/2006/REC-xsl11-20061205/#datatype and for the 6 digit hex code form (#rrggbb, case insensitive).
+ditaval-prop__attributes	SHOULD	The following tokens SHOULD be processed by all DITAVAL processors: underline double-underline italics overline bold In addition, processors might support other proprietary tokens for different types of styling.
+ditaval-prop__attributes	SHOULD	Such tokens SHOULD have a processor-specific prefix to identify them as proprietary.
+ditaval-prop__attributes	MAY	If a processor encounters an unsupported style token, it MAY issue a warning, and MAY render content flagged with such a style token using some default formatting.
+FILE references/part1-base/langRef/ditaval/ditaval-revprop.html
+SECTIONS
+ditaval-revprop		3.9.4  <revprop> 
+ditaval-revprop__contains	ditaval-revprop	Contains
+ditaval-revprop__containedby	ditaval-revprop	Contained by
+ditaval-revprop__example	ditaval-revprop	Example
+ditaval-revprop__attrs	ditaval-revprop	Attributes
+PRODUCTIONS
+PROVISIONS
+ditaval-revprop	MAY	Recovery from this error is implementation dependent; in such cases processors MAY provide an error or warning message.
+ditaval-revprop__attrs	REQUIRED	@action (REQUIRED) The action to be taken.
+ditaval-revprop__attrs	SHOULD	Processors SHOULD support the color names listed under the heading "<color>" in http://www.w3.org/TR/2006/REC-xsl11-20061205/#datatype and for the 6 digit hex code form (#rrggbb, case insensitive).
+ditaval-revprop__attrs	SHOULD	The following tokens SHOULD be processed by all DITAVAL processors: underline double-underline italics overline bold In addition, processors might support other proprietary tokens for different types of styling.
+ditaval-revprop__attrs	SHOULD	Such tokens SHOULD have a processor-specific prefix to identify them as proprietary.
+ditaval-revprop__attrs	MAY	If a processor encounters an unsupported style token, it MAY issue a warning, and MAY render content flagged with such a style token using some default formatting.
+FILE references/part1-base/langRef/ditaval/ditaval-startflag.html
+SECTIONS
+ditaval-startflag		3.9.5  <startflag> 
+ditaval-startflag__contains	ditaval-startflag	Contains
+ditaval-startflag__containedby	ditaval-startflag	Contained by
+ditaval-startflag__example	ditaval-startflag	Example
+ditaval-startflag__attributes	ditaval-startflag	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/ditaval/ditaval-style-conflict.html
+SECTIONS
+ditaval-style-conflict		3.9.2  <style-conflict> 
+ditaval-style-conflict__contains	ditaval-style-conflict	Contains
+ditaval-style-conflict__containedby	ditaval-style-conflict	Contained by
+ditaval-style-conflict__example	ditaval-style-conflict	Example
+ditaval-style-conflict__attributes	ditaval-style-conflict	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/ditaval/ditaval-val.html
+SECTIONS
+ditaval-val		3.9.1  <val> 
+ditaval-val__contains	ditaval-val	Contains
+ditaval-val__example	ditaval-val	Example
+ditaval-val__attributes	ditaval-val	Attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/langRef-base.html
+SECTIONS
+langRef-base		3 Language Reference: Base edition
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/langRef/quick-reference/base-elements-a-to-z.html
+SECTIONS
+alphalist		3.1 Base DITA elements, A to Z
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/about-specification-source.html
+SECTIONS
+about-the-spec		B.1 About the specification source
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/basedoctypes.html
+SECTIONS
+oasisdomains		B.9.3 Base document types: Included domains
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/basedomains.html
+SECTIONS
+basedomains		B.9.2 Base domains: Where they are used
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/changes-from-previous-versions.html
+SECTIONS
+changes-from-previous-versions		B.2 Changes from previous versions
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/domainscontainer.html
+SECTIONS
+domainscontainer		B.9 Domains and constraints in the OASIS specification
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/dtd-public-identifiers.html
+SECTIONS
+dtd-public-identifiers		B.7 DTD public identifiers
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/elementsMerged.html
+SECTIONS
+elements		B.6 Element-by-element recommendations for translators:  Base       edition 
+elements__notes	elements	Notes on the tables below
+elements__section_topic	elements	topic elements
+elements__base_map	elements	map elements
+elements__section_BA888B8F9FFD4526AD402A2181A5D349	elements	hi-d elements (highlight domain)
+elements__section_677C81D1DF0A4D0F90624981D69DF788	elements	indexing-d elements (indexing domain)  (new in DITA 1.1) 
+elements__section_58A0DC39BCD744E7A8478C5C84E66A8B	elements	ut-d elements (Utilities domain)
+elements__section_FB702013840E4227AB9F6C02B1F35D64	elements	mapgroup-d elements (mapgroup domain)
+elements__ditavalref-d	elements	ditavalref-d elements (ditavalref domain)  (new in DITA 1.3) 
+elements__section_delayresolution	elements	Delayed Conref Resolution domain elements  (new in DITA 1.2) 
+elements__section_hazard	elements	Hazard Statement Domain  (new in DITA 1.2) 
+elements__section_classify	elements	classification domain elements  (new in DITA 1.2) 
+elements__section_subjectscheme	elements	subject scheme elements  (new in DITA 1.2) 
+elements__section_ditaval	elements	DITAVAL elements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/file-naming-conventions.html
+SECTIONS
+file-naming-conventions		B.3 File naming conventions
+file-naming-conventions__unique-identifiers	file-naming-conventions	Globally unique identifiers
+file-naming-conventions__document-type-shells	file-naming-conventions	Document type shells
+file-naming-conventions__module-names	file-naming-conventions	Module names
+file-naming-conventions__dtd-specialization-modules	file-naming-conventions	DTD-based specialization modules
+file-naming-conventions__relax-ng-modules	file-naming-conventions	RELAX NG-based specialization modules
+file-naming-conventions__xsd-modules	file-naming-conventions	XSD-based specialization modules
+file-naming-conventions__constraint-modules	file-naming-conventions	Constraint modules
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/foreigngeneralization.html
+SECTIONS
+foreigngeneralization		B.5 Considerations for generalizing  <foreign>  elements
+foreigngeneralization__example-simple	foreigngeneralization	Example: Simple object generalization
+foreigngeneralization__example-multiple	foreigngeneralization	Example: Multiple object generalization
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/interoperability-considerations.html
+SECTIONS
+nteroperability-considerations		B.10 Processing interoperability considerations
+nteroperability-considerations__filtering-and-conref-resolution	nteroperability-considerations	Filtering and content reference resolution
+nteroperability-considerations__filtering-and-key-space-resolution	nteroperability-considerations	Filtering and key space resolution
+nteroperability-considerations__link-resolution	nteroperability-considerations	Link resolution
+nteroperability-considerations__topicref-resolution	nteroperability-considerations	Topicref resolution
+nteroperability-considerations__copy-to-processing	nteroperability-considerations	Copy-to processing
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/migration-1.1-to-1.2.html
+SECTIONS
+migrating_from_1.1_to_1.2		B.4.2 Migrating from DITA 1.1 to 1.2
+migrating_from_1.1_to_1.2__task-migration	migrating_from_1.1_to_1.2	Migration of task specializations
+migrating_from_1.1_to_1.2__glossary-doctype-shell	migrating_from_1.1_to_1.2	Use of glossary document type shell and module files
+migrating_from_1.1_to_1.2__section-1	migrating_from_1.1_to_1.2	Migration of specializations to reflect new implementation patterns
+migrating_from_1.1_to_1.2__section-2	migrating_from_1.1_to_1.2	Update of domains attributes for specializations
+migrating_from_1.1_to_1.2__section-3	migrating_from_1.1_to_1.2	XML Schema declaration of domains attribute
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/migration-1.2-to-1.3.html
+SECTIONS
+migrating_from_1.2_to_1.3		B.4.1 Migrating from DITA 1.2 to 1.3
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/migration-to-new-version.html
+SECTIONS
+migrating		B.4 Migrating to new versions of DITA
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/new-in-1.1.html
+SECTIONS
+new-in_1_1		B.2.3 Changes from DITA 1.0 to DITA 1.1
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/new-in-1.2.html
+SECTIONS
+new-in_1_2		B.2.2 Changes from DITA 1.1 to DITA 1.2
+new-in_1_2__new-features	new-in_1_2	New features
+new-in_1_2__new-element-types	new-in_1_2	New element types
+new-in_1_2__refinements-to-maps	new-in_1_2	Refinements to maps
+new-in_1_2__refinements-to-conref	new-in_1_2	Refinements to content references
+new-in_1_2__refinements-to-topic-elements	new-in_1_2	Refinements to topic elements
+new-in_1_2__refinements-to-specialization	new-in_1_2	Refinements to specialization
+new-in_1_2__other	new-in_1_2	Other refinements
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/new-in-1.3.html
+SECTIONS
+new-in-1.3		B.2.1 Changes from DITA 1.2 to DITA 1.3
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/non-normative-information.html
+SECTIONS
+non-normative-information		Appendix B Non-normative information
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/oasisdomains.html
+SECTIONS
+oasisdomains		B.9.1 Domains and constraints in the OASIS specification
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/speclimits.html
+SECTIONS
+speclimits		B.11 Specialization design, customization, and the limits of specialization
+speclimits__section-1	speclimits	Optimizing document types
+speclimits__creating-custom-doctypes	speclimits	Creating custom document types for non-standard markup
+speclimits__specialization-considerations	speclimits	Specialization design considerations
+speclimits__specialization-from-generic	speclimits	Specialize from generic elements or attributes
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/non-normative/xml-schema-catalog-identifiers.html
+SECTIONS
+xml-schema-catalog-identifiers		B.8 XML Schema catalog identifiers
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/resources/oasis-cover-base.html
+SECTIONS
+Cover		Specification URIs
+Cover__section-1	Cover	This version
+Cover__section-2	Cover	Previous version
+Cover__section-3	Cover	Latest version
+Cover__section-4	Cover	Technical Committee
+Cover__section-5	Cover	Chair
+Cover__section-6	Cover	Editors
+Cover__section-7	Cover	Additional artifacts
+Cover__section-8	Cover	Abstract
+Cover__section-9	Cover	Status
+Cover__section-10	Cover	Citation format
+PRODUCTIONS
+PROVISIONS
+FILE references/part1-base/resources/oasis-notices.html
+SECTIONS
+Notices		Notices
+PRODUCTIONS
+PROVISIONS

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Single ditavalref as a child of map"/>
+<meta name="abstract" content="Using a ditavalref element as a direct child of the map element is equivalent to setting global filtering conditions for the map."/>
+<meta name="description" content="Using a ditavalref element as a direct child of the map element is equivalent to setting global filtering conditions for the map."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-multiple-ditavalref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-with-mapref.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-ditavalref-as-child-of-map"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Single ditavalref as a child of map</title>
+</head>
+<body id="example-ditavalref-as-child-of-map">
+
+
+  <h1 class="title topictitle1">2.4.4.6.3 Example: Single <code class="xmlelement">&lt;ditavalref&gt;</code> as a child of
+      <code class="xmlelement">&lt;map&gt;</code></h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Using a <code class="xmlelement">&lt;ditavalref&gt;</code> element as a direct child of the
+      <code class="xmlelement">&lt;map&gt;</code> element is equivalent to setting global filtering conditions for
+    the map.</p>
+
+    <div class="example" id="example-ditavalref-as-child-of-map__ditavalref-as-child-of-map">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following map is equivalent to processing all the contents of the map with the
+        conditions in the <span class="ph filepath">novice.ditaval</span> document. If additional conditions are
+        provided externally (for example, as a parameter to the publishing process), <span class="ph">those conditions</span> take precedence.</p>
+
+      <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;Sample map&lt;/title&gt;
+  &lt;ditavalref href="novice.ditaval"/&gt;
+  &lt;!-- lots of content --&gt;
+&lt;/map&gt;</pre>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-branch-filter.html" title="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements.">2.4.4.6 Examples of branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-multiple-ditavalref.html" title="Multiple ditavalref elements can be used on a single map branch to create multiple distinct copies of the branch.">2.4.4.6.2 Example: Multiple ditavalref elements on a branch</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-ditavalref-with-mapref.html" title="Using a ditavalref element in a reference to a map is equivalent to setting filtering conditions for the referenced map.">2.4.4.6.4 Example: Single ditavalref in a reference to a map</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-ditavalref-as-child-of-map">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

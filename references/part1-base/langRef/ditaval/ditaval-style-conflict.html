@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="style-conflict"/>
+<meta name="abstract" content="The style-conflict element declares behavior to be used when one or more flagging methods collide on a single content element."/>
+<meta name="description" content="The style-conflict element declares behavior to be used when one or more flagging methods collide on a single content element."/>
+<meta name="DC.subject" content="DITAVAL elements, style-conflict"/>
+<meta name="keywords" content="DITAVAL elements, style-conflict"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/ditaval-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-val.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/ditaval/ditaval-prop.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="ditaval-style-conflict"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>style-conflict</title>
+</head>
+<body id="ditaval-style-conflict">
+
+
+<h1 class="title topictitle1">3.9.2 <code class="xmlelement">&lt;style-conflict&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;style-conflict&gt;</code> element declares behavior to be used when one
+  or more flagging methods collide on a single content element. </p>
+
+<div class="section" id="ditaval-style-conflict__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In case of conflicts between flagging methods at different
+levels (for example, a section is flagged green and a paragraph within
+the section is flagged red), the most deeply nested flagging method
+applies. </p>
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In case of conflicts between flagging methods on the
+same element (for example, a single element is being flagged with
+both green and red color), it is recommended that the conflicts be
+resolved as follows:<dl class="dl">
+
+<dt class="dthd"><strong>Flagging method</strong></dt>
+<dd class="ddhd"><strong>Conflict behavior</strong></dd>
+
+
+
+<dt class="dt dlterm"><code class="xmlelement">&lt;startflag&gt;</code> / <code class="xmlelement">&lt;endflag&gt;</code></dt>
+<dd class="dd">Add all flags that apply.</dd>
+
+
+<dt class="dt dlterm">color</dt>
+<dd class="dd">Follow the <code class="xmlelement">&lt;style-conflict&gt;</code>
+       <code class="xmlatt">@foreground-conflict-color</code> setting, or use an output-appropriate default
+       color if no conflict color is set.</dd>
+
+
+<dt class="dt dlterm">backcolor</dt>
+<dd class="dd">Follow the <code class="xmlelement">&lt;style-conflict&gt;</code>
+       <code class="xmlatt">@background-conflict-color</code> setting, or use an output-appropriate default
+       color if no conflict color is set.</dd>
+
+
+<dt class="dt dlterm">style</dt>
+<dd class="dd">Add all font styles that apply. If two different kinds of underline are used, default to the
+       heaviest (double underline) and use the <code class="xmlatt">@foreground-conflict-color</code>.</dd>
+
+
+<dt class="dt dlterm">changebar</dt>
+<dd class="dd">Add all change bars that apply.</dd>
+
+</dl>
+</div>
+</div>
+
+<div class="section" id="ditaval-style-conflict__contains"><h2 class="title sectiontitle">Contains</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><em class="ph i">(empty)</em></p>
+</div>
+
+<div class="section" id="ditaval-style-conflict__containedby"><h2 class="title sectiontitle">Contained by</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><a class="xref" href="ditaval-val.html" title="The val element is the root element of a DITAVAL file.">val</a></p>
+</div>
+
+<div class="example" id="ditaval-style-conflict__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See the example
+in the <a class="xref" href="ditaval-val.html" title="The val element is the root element of a DITAVAL file.">&lt;val&gt;</a> description.</p>
+</div>
+
+<div class="section" id="ditaval-style-conflict__attributes"><h2 class="title sectiontitle">Attributes</h2>
+   <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <dl class="dl">
+     
+      <dt class="dt dlterm"><code class="xmlatt">@foreground-conflict-color</code></dt>
+      <dd class="dd">The color to be used when more than one flagging color applies to a single content
+              element.</dd>
+
+     
+     
+      <dt class="dt dlterm"><code class="xmlatt">@background-conflict-color</code></dt>
+      <dd class="dd">The color to be used when more than one flagging background color applies to a single
+              content element.</dd>
+
+     
+    </dl>
+</div>
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/ditaval-elements.html" title="A conditional processing profile (DITAVAL file) is used to identify which values are to be used for conditional processing during a particular output, build, or some other purpose. The profile should have an extension of .ditaval.">3.9 DITAVAL elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/ditaval/ditaval-val.html" title="The val element is the root element of a DITAVAL file.">3.9.1 val</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/ditaval/ditaval-prop.html" title="The prop element identifies an attribute, and usually values in the attribute, to take an action on. The attribute either must be a conditional-processing attribute (platform, product, audience, deliveryTarget, props, and otherprops) or a specialization of the props attribute.">3.9.3 prop</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#ditaval-style-conflict">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

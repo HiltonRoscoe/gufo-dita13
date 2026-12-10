@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Related links elements"/>
+<meta name="abstract" content="The related-links section of DITA topics is a special structure that contains links. Links support navigation from a topic to other related topics or resources."/>
+<meta name="description" content="The related-links section of DITA topics is a special structure that contains links. Links support navigation from a topic to other related topics or resources."/>
+<meta name="DC.subject" content="best practices, links, element groups, related links, embedded in topics"/>
+<meta name="keywords" content="best practices, links, element groups, related links, embedded in topics"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/topic-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/stentry.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/link.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/link.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/linklist.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/linkpool.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/linktext.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/linkinfo.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="relatedl"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Related links elements</title>
+</head>
+<body id="relatedl">
+
+
+<h1 class="title topictitle1">3.2.4 Related links elements</h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The related-links section of DITA topics is a special structure
+that contains links. Links support navigation from a topic to other
+related topics or resources.</p>
+
+<div class="section" id="relatedl__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Links are different from cross-references. While cross-references occur only within the body of a
+                topic and can target any element in this or other topics, links only represent
+                topic-to-topic connections, or connections to non-DITA resources. Links occur after
+                the body of a topic, in the <a class="xref" href="../base/related-links.html" title="The related information links of a topic (related-links element) are stored in a special section following the body of the topic. After a topic is processed into its final output form, the related links are usually displayed at the end of the topic, although some Web-based help systems might display them in a separate navigation frame.">related-links</a> element.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Links can also be managed indirectly using DITA maps, which provide a more efficient way to
+                manage links. Using maps to define links avoids embedded pointers in each topic.
+                This helps keep topics free from specific contexts, and makes it easier to reuse
+                those topics in new locations.</p>
+</div>
+
+</div>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../langRef/base/link.html">3.2.4.1 link</a></strong><br/>
+The <code class="xmlelement">&lt;link&gt;</code> element defines a relationship to another topic or     non-DITA resource. <span class="ph">When displayed, links are typically sorted based on their attributes,       which define the type or role of the link's target in relation to the current     topic.</span></li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/linklist.html">3.2.4.2 linklist</a></strong><br/>
+The <code class="xmlelement">&lt;linklist&gt;</code> element defines an author-arranged group of links.     When rendering the links, processors <dfn class="term RFC-2119">SHOULD</dfn> preserve the order of links specified within a       <code class="xmlelement">&lt;linklist&gt;</code> element.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/linkpool.html">3.2.4.3 linkpool</a></strong><br/>
+The <code class="xmlelement">&lt;linkpool&gt;</code> element defines a group of links that have common characteristics, such as type or audience or source. When links are in <code class="xmlelement">&lt;related-links&gt;</code> or <code class="xmlelement">&lt;linkpool&gt;</code> elements, the organization of links on final output is determined by the output process, not by the order that the links actually occur in the DITA topic.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/linktext.html">3.2.4.4 linktext</a></strong><br/>
+The <code class="xmlelement">&lt;linktext&gt;</code> element provides the literal label or line of text for a link. For links to local DITA topics, the text of a link can typically be resolved during processing. Use the <code class="xmlelement">&lt;linktext&gt;</code> element only when the target cannot be reached, such as when it is a peer or external link, or when the target is local but not in DITA format. <span class="ph">When used inside a topic, <code class="xmlelement">&lt;linktext&gt;</code> is used as the text for the specified link; when used within a map, <code class="xmlelement">&lt;linktext&gt;</code> is used as the text for generated links that point to the specified topic.</span></li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/linkinfo.html">3.2.4.5 linkinfo</a></strong><br/>
+The <code class="xmlelement">&lt;linkinfo&gt;</code> element allows you to place a descriptive paragraph after the links that are contained in a <code class="xmlelement">&lt;linklist&gt;</code> element. </li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/topic-elements.html" title="The base topic elements include elements that make up the core building blocks of the DITA topic, such as topic, body, and related-links, as well as elements like p and ph that are used in many topic specializations. Some of these elements are also available inside the topicmeta map element.">3.2 Topic elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/stentry.html" title="The stentry element represents a single cell within a simpletable element. You can place any number of stentry cells in either an sthead element (for headings) or strow element (for rows of data).">3.2.3.11 stentry</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/link.html" title="The link element defines a relationship to another topic or non-DITA resource. When displayed, links are typically sorted based on their attributes, which define the type or role of the link's target in relation to the current topic.">3.2.4.1 link</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#relatedl">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

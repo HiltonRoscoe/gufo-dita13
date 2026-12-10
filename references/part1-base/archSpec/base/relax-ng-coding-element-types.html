@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="RELAX NG: Coding requirements for element type declarations"/>
+<meta name="abstract" content="Structural and domain vocabulary modules have the same coding requirements for element type declarations. Each RELAX NG vocabulary module consists of a single module file."/>
+<meta name="description" content="Structural and domain vocabulary modules have the same coding requirements for element type declarations. Each RELAX NG vocabulary module consists of a single module file."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-coding-doctype-shell.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-coding-structural-modules.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_yvl_ncv_dn"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>RELAX NG: Coding requirements for element type declarations</title>
+</head>
+<body id="concept_yvl_ncv_dn">
+
+
+ <h1 class="title topictitle1">2.6.4.3 RELAX NG: Coding requirements for element type declarations</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Structural and domain vocabulary modules have the same coding requirements for element
+    type declarations. Each RELAX NG vocabulary module consists of a single module file.</p>
+
+  <div class="section" id="concept_yvl_ncv_dn__section_AF5B8ABA77DA4474A0AF0DF0AFD8E018"><h2 class="title sectiontitle">Element definitions</h2>
+   
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A structural or element-domain vocabulary module must contain a declaration for each
+        specialized element type that is named in the module. While the XML standard allows content
+        models to refer to undeclared element types, all element types that are named in content
+        models or attribute list declarations within a vocabulary module must have a RELAX NG
+        element declaration. The RELAX NG element declaration can occur in one of the following:</p>
+
+      <ul class="ul">
+        <li class="li">The vocabulary module</li>
+
+        <li class="li">A base module of which the vocabulary module is a direct or indirect specialization</li>
+
+        <li class="li">(If the vocabulary module is a structural module) A required domain or structural
+          module</li>
+
+      </ul>
+
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The element type patterns are organized into the following sections:</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Element type name patterns</dt>
+          <dd class="dd">
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For each element type that is declared in the vocabulary module, there must be a
+              pattern whose name is the element type name and whose content is a reference to the
+              element type <samp class="ph codeph"><span class="keyword varname">tagname</span>.element</samp> pattern. For
+              example:<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;ELEMENT TYPE NAME PATTERNS&lt;/a:documentation&gt;
+  &lt;define name="b"&gt;
+    &lt;ref name="b.element"/&gt;
+  &lt;/define&gt;
+  &lt;!-- ... --&gt;
+&lt;/div&gt;</pre>
+</div>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The element-type name pattern provides a layer of abstraction that facilitates
+              redefinition. The element-type name patterns are referenced from content model and
+              domain extension patterns. Specialization modules can re-declare the patterns to
+              include specializations of the type, allowing the specialized types in all contexts
+              where the base type is allowed.</p>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The declarations can occur in any order.</p>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Common content-model patterns</dt>
+          <dd class="dd">Structural and element-domain modules can include a section that defines the patterns
+            that contribute to the content models of the element types that are defined in the
+            module.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Common attribute sets</dt>
+          <dd class="dd">Structural and element-domain modules can include a section that defines patterns for
+            attribute sets that are common to one or more of the element types that are defined in
+            the module.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Element type declarations</dt>
+          <dd class="dd">For each element type that is declared in the vocabulary module, the following set of
+            patterns must be used to define the content model and attributes for the element type.
+            Each set of patterns is typically grouped within a <code class="xmlelement">&lt;div&gt;</code> element
+            for clarity.<ul class="ul">
+              <li class="li"><samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.content</samp> defines the complete content
+                model for the element <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>. The content model pattern <span class="ph">can</span> be overridden in constraint modules to further constrain
+                the content model for the element type.</li>
+
+              <li class="li"><samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attributes</samp> defines the complete
+                attribute list for the element <span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>, except for
+                  <code class="xmlatt">@class</code> and the attributes provided by the
+                  <samp class="ph codeph">global-atts</samp> pattern. The attribute list declaration <span class="ph">can</span> be overridden in constraint modules to further constrain
+                the attribute list for the element type.</li>
+
+              <li class="li"><samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attlist</samp> is an additional attribute
+                list pattern with a <code class="xmlatt">@combine</code> attribute set to the value
+                "interleave". This pattern contains only a reference to the
+                    <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attributes</samp> pattern.</li>
+
+              <li class="li"><samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.element</samp> is the actual element type
+                definition. It contains an <code class="xmlelement">&lt;element&gt;</code> element whose
+                  <code class="xmlatt">@name</code> value is the element type name and whose content is a
+                reference to the <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.content</samp> and
+                    <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attlist</samp> patterns. In OASIS grammar
+                files, the <code class="xmlatt">@longName</code> attribute in the DITA architecture namespace is
+                also used to help enable generation of DTD and XSD grammar files.</li>
+
+            </ul>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example shows the
+              declaration for the <code class="xmlelement">&lt;topichead&gt;</code> element, including the
+              definition for each pattern described
+            above.</p>
+<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;LONG NAME: Topic Head&lt;/a:documentation&gt;
+  &lt;define name="topichead.content"&gt;
+    &lt;optional&gt;
+      &lt;ref name="topicmeta"/&gt;
+    &lt;/optional&gt;
+    &lt;zeroOrMore&gt;
+      &lt;choice&gt;
+        &lt;ref name="anchor"/&gt;
+        &lt;ref name="data.elements.incl"/&gt;
+        &lt;ref name="navref"/&gt;
+        &lt;ref name="topicref"/&gt;
+      &lt;/choice&gt;
+    &lt;/zeroOrMore&gt;
+  &lt;/define&gt;
+  &lt;define name="topichead.attributes"&gt;
+    &lt;optional&gt;
+      &lt;attribute name="navtitle"/&gt;
+    &lt;/optional&gt;
+    &lt;optional&gt;
+      &lt;attribute name="outputclass"/&gt;
+    &lt;/optional&gt;
+    &lt;optional&gt;
+      &lt;attribute name="keys"/&gt;
+    &lt;/optional&gt;
+    &lt;optional&gt;
+      &lt;attribute name="copy-to"/&gt;
+    &lt;/optional&gt;
+    &lt;ref name="topicref-atts"/&gt;
+    &lt;ref name="univ-atts"/&gt;
+  &lt;/define&gt;
+  &lt;define name="topichead.element"&gt;
+    &lt;element name="topichead" ditaarch:longName="Topic head"&gt;
+      &lt;a:documentation&gt;The &amp;lt;topichead&gt; element provides a title-only entry in a navigation map,
+        as an alternative to the fully-linked title provided by the &amp;lt;topicref&gt; element. 
+        Category: Mapgroup elements&lt;/a:documentation&gt;
+      &lt;ref name="topichead.attlist"/&gt;
+      &lt;ref name="topichead.content"/&gt;
+    &lt;/element&gt;
+  &lt;/define&gt;
+  &lt;define name="topichead.attlist" combine="interleave"&gt;
+    &lt;ref name="topichead.attributes"/&gt;
+  &lt;/define&gt;
+&lt;/div&gt;</pre>
+</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">idElements pattern contribution</dt>
+          <dd class="dd">Element types that declare the <code class="xmlatt">@id</code> attribute as type "ID", including
+            all topic and map element types, must provide a declaration for the
+              <samp class="ph codeph">idElements</samp> pattern. This is needed to correctly configure the "any"
+            pattern override in document-type shells and avoid errors from RELAX NG parsers. The
+            declaration is specified with a <code class="xmlatt">@combine</code> attribute set to the value
+            "choice". For
+            example:<pre class="pre codeblock">&lt;div&gt;
+  &lt;a:documentation&gt;LONG NAME: Map&lt;/a:documentation&gt;
+  &lt;!-- ... --&gt;
+  &lt;define name="idElements" combine="choice"&gt;
+    &lt;ref name="map.element"/&gt;
+  &lt;/define&gt;
+&lt;/div&gt;</pre>
+</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Specialization attribute declarations</dt>
+          <dd class="dd">
+            A vocabulary module must define a <code class="xmlatt">@class</code> attribute for every
+              specialized element. This is done in a section at the end of each module that includes
+              a <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attlist</samp> pattern for each element type
+              that is defined in the module. The declarations can occur in any order.
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <samp class="ph codeph"><span class="keyword varname">tagname</span>.attlist</samp> pattern for each element
+              defines that element's <code class="xmlatt">@class</code> attribute, and also includes a reference
+              to the <samp class="ph codeph">global-atts</samp> attribute list pattern. <code class="xmlatt">@class</code> is
+              declared as an optional attribute; the default value is declared using the
+                <code class="xmlatt">@a:defaultValue</code> attribute, and the value of the attribute is
+              constructed according to the rules in <a class="xref" href="specialization-class-attribute.html" title="The specialization hierarchy of each DITA element is declared as the value of the class attribute. The class attribute provides a mapping from the current name of the element to its more general equivalents, but it also can provide a mapping from the current name to more specialized equivalents. All specialization-aware processing can be defined in terms of class attribute values.">class attribute rules and syntax</a>.</p>
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+              example:<pre class="pre codeblock">&lt;define name="anchorref.attlist" combine="interleave"&gt;
+  &lt;ref name="global-atts"/&gt;
+  &lt;optional&gt;
+    &lt;attribute name="class" 
+        a:defaultValue="+ map/topicref mapgroup-d/anchorref "
+    /&gt;
+  &lt;/optional&gt;
+&lt;/define&gt;</pre>
+</div>
+
+          </dd>
+
+        
+      </dl>
+
+  </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-requirements.html" title="This section explains how to implement RELAX NG based document-type shells, specializations, and constraints.">2.6.4 RELAX NG coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-coding-doctype-shell.html" title="A document-type shell integrates one or more topic type or map type modules, zero or more domain modules, and zero or more constraint modules.">2.6.4.2 RELAX NG: Coding requirements for document-type shells</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-coding-structural-modules.html" title="A structural vocabulary module defines a new topic or map type as a specialization of a topic or map type.">2.6.4.4 RELAX NG: Coding requirements for structural modules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_yvl_ncv_dn">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

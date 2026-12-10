@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: ditavalref within a branch that already uses ditavalref"/>
+<meta name="abstract" content="When a branch is filtered because a ditavalref element is present, another ditavalref deeper within that branch can supply additional conditions for a subset of the branch."/>
+<meta name="description" content="When a branch is filtered because a ditavalref element is present, another ditavalref deeper within that branch can supply additional conditions for a subset of the branch."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-branch-filter.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-multiple-ditavalref-with-mapref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditavalref-error-conditions.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-ditavalref-in-filtered-branch"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: ditavalref within a branch that already uses ditavalref</title>
+</head>
+<body id="example-ditavalref-in-filtered-branch">
+
+
+  <h1 class="title topictitle1">2.4.4.6.7 Example: <code class="xmlelement">&lt;ditavalref&gt;</code> within a branch that already uses
+      <code class="xmlelement">&lt;ditavalref&gt;</code></h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">When a branch is filtered because a <code class="xmlelement">&lt;ditavalref&gt;</code> element is
+    present, another <code class="xmlelement">&lt;ditavalref&gt;</code> deeper within that branch can supply
+    additional conditions for a subset of the branch.</p>
+
+    <div class="example" id="example-ditavalref-in-filtered-branch__ditavalref-in-branch-with-ditavalref">
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following map fragment, a set of operating system conditions applies to installation
+        instructions. Within that common branch, a subset of content applies to different
+        audiences.<pre class="pre codeblock">&lt;topicref href="install.dita"&gt;
+  &lt;ditavalref href="linux.ditaval"/&gt;
+  &lt;ditavalref href="mac.ditaval"&gt;
+    &lt;ditavalmeta&gt;
+      &lt;dvrResourceSuffix&gt;-mac&lt;/dvrResourceSuffix&gt;
+    &lt;/ditavalmeta&gt;
+  &lt;/ditavalref&gt;
+  &lt;ditavalref href="win.ditaval"&gt;
+    &lt;ditavalmeta&gt;
+      &lt;dvrResourceSuffix&gt;-win&lt;/dvrResourceSuffix&gt;
+    &lt;/ditavalmeta&gt;
+  &lt;/ditavalref&gt;
+  &lt;topicref href="perform-install.dita"&gt;
+    &lt;!-- other topics--&gt;
+  &lt;/topicref&gt;
+  <strong class="ph b">&lt;!-- Begin configuration sub-branch --&gt;</strong>
+  &lt;topicref href="configure.dita"&gt;
+    &lt;ditavalref href="novice.ditaval"&gt;
+      &lt;ditavalmeta&gt;
+        &lt;dvrResourceSuffix&gt;-novice&lt;/dvrResourceSuffix&gt;
+      &lt;/ditavalmeta&gt;
+    &lt;/ditavalref&gt;
+    &lt;ditavalref href="advanced.ditaval"&gt;
+      &lt;ditavalmeta&gt;
+        &lt;dvrResourceSuffix&gt;-admin&lt;/dvrResourceSuffix&gt;
+      &lt;/ditavalmeta&gt;
+    &lt;/ditavalref&gt;
+    &lt;!-- Other config topics --&gt;
+  &lt;/topicref&gt;
+  <strong class="ph b">&lt;!-- End configuration sub-branch --&gt;</strong>
+&lt;/topicref&gt;</pre>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this case, the effective map contains three copies of the complete
+        branch. The branches are filtered by operating system. Because topics in the branch are
+        filtered in different ways, processors are effectively required to handle three copies of
+        the entire branch. The map author uses the <code class="xmlelement">&lt;dvrResourceSuffix&gt;</code>
+        elements to control naming for each copy. The Linux branch does not specify a
+          <code class="xmlelement">&lt;dvrResourceSuffix&gt;</code> element, because it is the default copy of the
+        branch; this allows documents such as <span class="ph filepath">install.dita</span> to retain their
+        original names. </p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Within each operating system instance, the configuration sub-branch
+        is repeated; it is filtered once for novice users and then again for advanced users. As a
+        result, there are actually six instances of the configuration sub-branch. Additional
+          <code class="xmlelement">&lt;dvrResourceSuffix&gt;</code> elements are used to control naming for each
+        instance.</p>
+
+      <ol class="ol">
+        <li class="li">The first instance is filtered using the conditions in
+            <span class="ph filepath">linux.ditaval</span> and <span class="ph filepath">novice.ditaval</span>. For this
+          instance, the resource <span class="ph filepath">configure.dita</span> is treated as the resource
+            <span class="ph filepath">configure-novice.dita</span>. There is no renaming based on
+            <span class="ph filepath">linux.ditaval</span>, and the <code class="xmlelement">&lt;ditavalref&gt;</code> the
+          references <span class="ph filepath">novice.ditaval</span> adds the <samp class="ph codeph">suffix -novice</samp>. </li>
+
+        <li class="li">The second instance is filtered using the conditions in
+            <span class="ph filepath">linux.ditaval</span> and <span class="ph filepath">advanced.ditaval</span>. For this
+          instance, the resource <span class="ph filepath">configure.dita</span> is treated as the resource
+            <span class="ph filepath">configure-admin.dita</span>. There is no renaming based on
+            <span class="ph filepath">linux.ditaval</span>, and the <code class="xmlelement">&lt;ditavalref&gt;</code> that
+          references <span class="ph filepath">advanced.ditaval</span> adds the suffix <samp class="ph codeph">-admin</samp>. </li>
+
+        <li class="li">The third instance is filtered using the conditions in <span class="ph filepath">mac.ditaval</span>
+          and <span class="ph filepath">novice.ditaval</span>. For this instance, the resource
+            <span class="ph filepath">configure.dita</span> is treated as the resource
+            <span class="ph filepath">configure-novice-mac.dita</span>. The <code class="xmlelement">&lt;ditavalref&gt;</code>
+          that references <span class="ph filepath">novice.ditaval</span> adds the suffix
+            <samp class="ph codeph">-novice</samp>, resulting in <span class="ph filepath">configure-novice.dita</span>, and
+          then the <code class="xmlelement">&lt;ditavalref&gt;</code> that references
+            <span class="ph filepath">mac.ditaval</span> adds the additional suffix <samp class="ph codeph">-mac</samp>. </li>
+
+        <li class="li">The fourth instance is filtered using the conditions in <span class="ph filepath">mac.ditaval</span>
+          and <span class="ph filepath">advanced.ditaval</span>. For this instance, the resource
+            <span class="ph filepath">configure.dita</span> is treated as the resource
+            <span class="ph filepath">configure-admin-mac.dita</span>. The <code class="xmlelement">&lt;ditavalref&gt;</code>
+          that references <span class="ph filepath">admin.ditaval</span> adds the suffix
+          <samp class="ph codeph">-admin</samp>, resulting in <span class="ph filepath">configure-admin.dita</span>, and then
+          the <code class="xmlelement">&lt;ditavalref&gt;</code> that references <span class="ph filepath">mac.ditaval</span>
+          adds the additional suffix <samp class="ph codeph">-mac</samp>. </li>
+
+        <li class="li">The fifth instance is filtered using the conditions in <span class="ph filepath">win.ditaval</span>
+          and <span class="ph filepath">novice.ditaval</span>. For this instance, the resource
+            <span class="ph filepath">configure.dita</span> is treated as the resource
+            <span class="ph filepath">configure-novice-win.dita</span>. The <code class="xmlelement">&lt;ditavalref&gt;</code>
+          that references <span class="ph filepath">novice.ditaval</span> adds the suffix
+            <samp class="ph codeph">-novice</samp>, resulting in <span class="ph filepath">configure-novice.dita</span>, and
+          then the <code class="xmlelement">&lt;ditavalref&gt;</code> that references
+            <span class="ph filepath">win.ditaval</span> adds the additional suffix <samp class="ph codeph">-win</samp>. </li>
+
+        <li class="li">The sixth instance is filtered using the conditions in <span class="ph filepath">win.ditaval</span>
+          and <span class="ph filepath">advanced.ditaval</span>. For this instance, the resource
+            <span class="ph filepath">configure.dita</span> is treated as the resource
+            <span class="ph filepath">configure-admin-win.dita</span>. The <code class="xmlelement">&lt;ditavalref&gt;</code>
+          that references <span class="ph filepath">admin.ditaval</span> adds the suffix
+          <samp class="ph codeph">-admin</samp>, resulting in <span class="ph filepath">configure-admin.dita</span>, and then
+          the <code class="xmlelement">&lt;ditavalref&gt;</code> that references <span class="ph filepath">win.ditaval</span>
+          adds the additional suffix <samp class="ph codeph">-win</samp>. </li>
+
+      </ol>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-branch-filter.html" title="The branch filtering examples illustrate the processing expectations for various scenarios that involve ditavalref elements. Processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the ditavalref elements.">2.4.4.6 Examples of branch filtering</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-multiple-ditavalref-with-mapref.html" title="Using multiple instances of the ditavalref element in a reference to a map is equivalent to referencing that map multiple times, with each reference nesting one of the ditavalref elements.">2.4.4.6.6 Example: Multiple ditavalref elements in a reference to a map</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-ditavalref-error-conditions.html" title="It is an error condition when multiple, non-equivalent copies of the same file are created with the same resource name.">2.4.4.6.8 Example: ditavalref error conditions</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-ditavalref-in-filtered-branch">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

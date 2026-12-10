@@ -1,0 +1,148 @@
+@prefix dita: <https://hiltonroscoe.com/ns/gufo/dita13#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation bookkeeping. Not a reasoned module. The gate does not load this file.
+# T2 records cite a modeled ontology. T4 records have no modeledBy.
+# gUFO and markup are not rows. Grove, XDM, XPath functions, and serialization
+# are not dependencies.
+
+<https://hiltonroscoe.com/ns/gufo/dita13#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-DITA 1.3 citations"@en ;
+    rdfs:comment "Bibliographic individuals for DITA 1.3. Edition labels are the bibliography's labels. This module is not loaded by the gate."@en .
+
+dita:rfc2119 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "Requirement keywords. The modeled edition is BCP 14 as clarified by RFC 8174. The strings differ. Not an import."@en .
+dita:rfc2119 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> .
+<https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> cit:modeledEdition "BCP 14 (RFC 2119 as clarified by RFC 8174)" .
+
+dita:rfc3986 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3986, STD 66, January 2005" ;
+    rdfs:label "RFC 3986"@en ;
+    rdfs:comment "URI syntax. The edition string matches, and a relative or key address makes the generic-URI axiom false. Not an import and not a subclass."@en .
+dita:rfc3986 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> .
+<https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+
+dita:rfc5646 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 5646, September 2009" ;
+    rdfs:label "RFC 5646"@en ;
+    rdfs:comment "Language tags. The modeled edition also includes RFC 4647. Not an import and not a subclass."@en .
+dita:rfc5646 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+<https://hiltonroscoe.com/ns/gufo/bcp47#> cit:modeledEdition "RFC 5646 (September 2009) and RFC 4647 (September 2006)" .
+
+dita:xml10 a markup:ReferencedPublication ;
+    cit:citedEdition "XML 1.0 (Fifth Edition), W3C Recommendation, 26 November 2008" ;
+    rdfs:label "XML 1.0 Fifth Edition"@en ;
+    rdfs:comment "One of two normative XML editions. Fifth Edition character rules are not true of every DITA document. Not an import and not a subclass."@en .
+dita:xml10 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+dita:xml11 a markup:ReferencedPublication ;
+    cit:citedEdition "XML 1.1 (Second Edition), W3C Recommendation, 16 August 2006" ;
+    rdfs:label "XML 1.1 Second Edition"@en ;
+    rdfs:comment "One of two normative XML editions. XML 1.1 character rules are not true of every DITA document. Not an import and not a subclass."@en .
+dita:xml11 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#> .
+<https://hiltonroscoe.com/ns/gufo/xml11#> cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+dita:namespaces10 a markup:ReferencedPublication ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009" ;
+    rdfs:label "namespaces10"@en ;
+    rdfs:comment "Non-normative. DITA elements are not in a namespace. No class."@en .
+
+dita:namespaces11 a markup:ReferencedPublication ;
+    cit:citedEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006" ;
+    rdfs:label "namespaces11"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:xsdStructures a markup:ReferencedPublication ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    rdfs:label "xsdStructures"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:xsdDatatypes a markup:ReferencedPublication ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    rdfs:label "xsdDatatypes"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:iso8601 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO 8601, 3rd edition, 12 December 2004" ;
+    rdfs:label "iso8601"@en ;
+    rdfs:comment "Non-normative date format. No class. The edition is cited and not axiomatized."@en .
+
+dita:mathml3 a markup:ReferencedPublication ;
+    cit:citedEdition "MathML 3.0 2nd Edition, 10 April 2014" ;
+    rdfs:label "mathml3"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:schematron a markup:ReferencedPublication ;
+    cit:citedEdition "ISO/IEC 19757-3, 1 June 2006" ;
+    rdfs:label "schematron"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:ciq30 a markup:ReferencedPublication ;
+    cit:citedEdition "OASIS CIQ Version 3.0 Committee Specification 02, 20 September 2008" ;
+    rdfs:label "ciq30"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:relaxNg a markup:ReferencedPublication ;
+    cit:citedEdition "RELAX NG, OASIS Committee Specification, 3 December 2001" ;
+    rdfs:label "relaxNg"@en ;
+    rdfs:comment "Non-normative grammar syntax. No class."@en .
+
+dita:oasisTable a markup:ReferencedPublication ;
+    cit:citedEdition "OASIS XML Exchange Table Model, 1999" ;
+    rdfs:label "oasisTable"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:svg11 a markup:ReferencedPublication ;
+    cit:citedEdition "SVG 1.1 (Second Edition), 16 August 2011" ;
+    rdfs:label "svg11"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:xhtml10 a markup:ReferencedPublication ;
+    cit:citedEdition "XHTML 1.0 (Second Edition), 1 August 2002" ;
+    rdfs:label "xhtml10"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:xhtml11 a markup:ReferencedPublication ;
+    cit:citedEdition "XHTML 1.1 (Second Edition), 23 November 2010" ;
+    rdfs:label "xhtml11"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:xpointer a markup:ReferencedPublication ;
+    cit:citedEdition "XPointer, W3C Working Draft, 16 August 2002" ;
+    rdfs:label "xpointer"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:xsl10 a markup:ReferencedPublication ;
+    cit:citedEdition "XSL 1.0, 15 October 2001" ;
+    rdfs:label "xsl10"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:xsl11 a markup:ReferencedPublication ;
+    cit:citedEdition "XSL 1.1, 5 December 2006" ;
+    rdfs:label "xsl11"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:xslt20 a markup:ReferencedPublication ;
+    cit:citedEdition "XSLT 2.0, 23 January 2007" ;
+    rdfs:label "xslt20"@en ;
+    rdfs:comment "Non-normative. No class."@en .
+
+dita:part2 a markup:ReferencedPublication ;
+    cit:citedEdition "DITA Version 1.3 Part 2: Technical Content, OASIS Standard, 17 December 2015" ;
+    rdfs:label "part2"@en ;
+    rdfs:comment "Another edition, not a corrigendum. markup:amends is not used. No technical-content element class."@en .
+
+dita:part3 a markup:ReferencedPublication ;
+    cit:citedEdition "DITA Version 1.3 Part 3: All-Inclusive Edition, OASIS Standard, 17 December 2015" ;
+    rdfs:label "part3"@en ;
+    rdfs:comment "Another edition, not a corrigendum. markup:amends is not used. No learning-and-training class."@en .
+

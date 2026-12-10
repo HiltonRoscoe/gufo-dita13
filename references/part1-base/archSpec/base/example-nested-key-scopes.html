@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Key definitions in nested key scopes"/>
+<meta name="abstract" content="In this scenario, the root map contains nested key scopes, each of which contain duplicate key definitions. The effective key definition depends on key-scope precedence rules."/>
+<meta name="description" content="In this scenario, the root map contains nested key scopes, each of which contain duplicate key definitions. The effective key definition depends on key-scope precedence rules."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-scoped-key-references.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-use-for-link-redirection.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_myc_r2g_mp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Key definitions in nested key scopes</title>
+</head>
+<body id="concept_myc_r2g_mp">
+
+ 
+  <h1 class="title topictitle1">2.3.4.10.8 Example: Key definitions in nested key scopes</h1>
+ 
+   
+  <div class="body conbody"><p class="shortdesc">In this scenario, the root map contains nested key scopes, each of
+	 which contain duplicate key definitions. The effective key definition depends
+	 on key-scope precedence rules. 
+  </p>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the following DITA map: 
+	 </p>
+ 
+	 <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;Root map&lt;/title&gt;
+  &lt;!-- Root scope --&gt;
+  &lt;keydef keys="a" <span class="ph">href="topic-1.dita"</span>/&gt;
+  
+  &lt;!-- Key scope A --&gt;
+  &lt;topicgroup keyscope="A"&gt;
+    &lt;keydef keys="b" <span class="ph">href="topic-2.dita"</span>/&gt;
+    
+    &lt;!-- Key scope A-1 --&gt;
+    &lt;topicgroup keyscope="A-1"&gt;
+      &lt;keydef keys="c" <span class="ph">href="topic-3.dita"</span>/&gt;
+    &lt;/topicgroup&gt;
+
+    &lt;!-- Key scope A-2 --&gt;    
+    &lt;topicgroup keyscope="A-2"&gt;
+      &lt;keydef keys="d" <span class="ph">href="topic-4.dita"</span>/&gt;
+    &lt;/topicgroup&gt;
+  &lt;/topicgroup&gt; 
+
+  &lt;!-- Key scope B --&gt;  
+  &lt;topicgroup keyscope="B"&gt;
+    &lt;keydef keys="a" <span class="ph">href="topic-5.dita"</span>/&gt;
+    &lt;keydef keys="e" <span class="ph">href="topic-6.dita"</span>/&gt;
+
+    &lt;!-- Key scope B-1 --&gt;     
+    &lt;topicgroup keyscope="B-1"&gt;
+      &lt;keydef keys="f" <span class="ph">href="topic-7.dita"</span>/&gt;
+    &lt;/topicgroup&gt;
+
+    &lt;!-- Key scope B-2 --&gt;
+    &lt;topicgroup keyscope="B-2"&gt;
+      &lt;keydef keys="g" <span class="ph">href="topic-8.dita"</span>/&gt;
+    &lt;/topicgroup&gt;
+  &lt;/topicgroup&gt;
+&lt;/map&gt;</pre>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The key scopes in this map form a tree structure. 
+	 </p>
+ 
+	 <div class="fig fignone" id="concept_myc_r2g_mp__fig_2C67D2280ED94B8DA88A95CB5E0D4E07"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Graphical representation of the key scopes</span></div> 
+		 
+		<br/><img class="image" id="concept_myc_r2g_mp__image_5994A3EF3B084E39A0079A383684F481" src="../../images/Keyscopes-Illustrated.png" alt="Tree structure diagram showing example references to key scope names relative to other key scopes. The tree has a root node labeled 'Root' with two children 'A' and 'B', which in turn have children 'A-1', 'A-2', 'B-1', and 'B-2'. Every node has a list of one or more key scope names with different typographic styling. In the root node the name 'A' appears with no style, and the following labels appear with parentheses: 'A.b', 'A.A-1.c', 'A.A-2.d', 'B.a', 'B.e', 'B.B-1.f', 'B.B-2.g'. In the A node the name 'b' has no style, and the following labels appear with parentheses: 'A-1.c', 'A-2.d'. In the A-1 node the label 'c' appears with no style. In the A-2 node the label 'd' appears with no style. In the B node the label 'a' appears with square brackets; the label 'e' appears with no style; and the following labels appear with parentheses: 'B-1.f', 'B-2.g'. In the B-1 node the label 'f' appears with no style. In the B-2 node the label 'g' appears with no style."/><br/> 
+	 </div>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each box in the diagram represents a key scope; the name of the key
+		scope is indicated in bold with upper-case letters. Below the name of the key
+		scope, the key definitions that are present in the scope are listed. Different
+		typographic conventions are used to indicate where the key definition occurs: 
+	 </p>
+ 
+	 <dl class="dl"> 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">No styling 
+		  </dt> 
+		  <dd class="dd">The key definition occurs in the immediate key scope and is not
+			 overridden by a key definition in a parent scope. For example, key "a" in the
+			 root map. 
+		  </dd>
+ 
+		 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Parentheses 
+		  </dt> 
+		  <dd class="dd">The key definition occurs in a child scope. For example, keys
+			 "A-1.c" and "A-2.d" in key scope A. 
+		  </dd>
+ 
+		 
+		 
+		  <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Brackets 
+		  </dt> 
+		  <dd class="dd">The key definition occurs in the immediate key scope, but it is
+			 overridden by a key definition in 
+			 <span class="ph">an ancestor</span> scope. For example, key "a" in key scope B. 
+		  </dd>
+ 
+		 
+	 </dl>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Arrows point from child to parent scopes. 
+	 </p>
+ 
+	 <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Assume that each key scope contains numerous key references. The
+		following tables demonstrate how key references resolve in key scopes A-2 and
+		B. 
+		<span class="ph">The first column shows the value used in key references; the second
+		  column shows the resource to which the key resolves.</span> 
+	 </p>
+ 
+	 
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" id="concept_myc_r2g_mp__table_99F850BB562848A4BBC99B080F11DA33" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 1. Key scope A-2</span></caption> 
+		 
+		 
+		<thead class="thead" align="left"> 
+		  <tr class="row"> 
+			 <th class="entry" valign="top" width="50%" id="d16332e122">Key reference 
+			 </th>
+ 
+			 <th class="entry" valign="top" width="50%" id="d16332e125">Resource to which the key resolves 
+			 </th>
+ 
+		  </tr>
+ 
+		</thead>
+ 
+		<tbody class="tbody"> 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e122 ">a 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e125 ">"a", defined in the root map<span class="ph">: 
+				  <span class="ph filepath">topic-1.dita</span></span> 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e122 ">d 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e125 ">"d", as defined in the immediate key scope<span class="ph">: 
+				  <span class="ph filepath">topic-4.dita</span></span> 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e122 ">A-2.d 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e125 ">"d", as defined in the immediate key scope<span class="ph">: 
+				  <span class="ph filepath">topic-4.dita</span></span> 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e122 ">c 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e125 ">Undefined 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e122 ">A-1.c 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e125 ">"A-1.c", as defined in key scope A-1. This key name is
+				available because it exists in the parent scope, key scope A. 
+				<span class="ph">The key name resolves to 
+				  <span class="ph filepath">topic-3.dita</span></span> 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e122 ">A.A-1.c 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e125 ">"A-1.c", as defined in key scope A-1. This key name is
+				available because it exists in the root key scope. 
+				<span class="ph">The key name resolves to 
+				  <span class="ph filepath">topic-3.dita</span></span> 
+			 </td>
+ 
+		  </tr>
+ 
+		</tbody>
+ 
+	 </table>
+</div>
+ 
+	 
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" id="concept_myc_r2g_mp__table_2CA6C4CCD0654D109142758C928A237E" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 2. Key scope B</span></caption> 
+		 
+		 
+		<thead class="thead" align="left"> 
+		  <tr class="row"> 
+			 <th class="entry" valign="top" width="50%" id="d16332e230">Key reference 
+			 </th>
+ 
+			 <th class="entry" valign="top" width="50%" id="d16332e233">Resource to which the key resolves 
+			 </th>
+ 
+		  </tr>
+ 
+		</thead>
+ 
+		<tbody class="tbody"> 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e230 ">e 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e233 ">"e", defined in the immediate key scope<span class="ph">: 
+				  <span class="ph filepath">topic-6.dita</span></span> 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e230 ">a 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e233 ">"a", as defined in the 
+				<em class="ph i">root key scope</em>. (While a key definition for "a" exists in
+				the immediate key scope, it is overridden by the key definition that occurs in
+				the parent key scope.) 
+				<span class="ph">The key name resolves to 
+				  <span class="ph filepath">topic-1.dita</span></span> 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e230 ">B.a 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e233 "> 
+				<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">"a", as defined in the <em class="ph i">immediate key scope</em>. Because the key reference uses the
+								scope-qualified names, it resolves to the key "a" in scope B. <span class="ph">The key name resolves to
+										<span class="ph filepath">topic-5.dita</span></span>
+							</p>
+ 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e230 ">g 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e233 ">Undefined. 
+				<span class="ph">The key "g" is defined only in key scope B-2, so no unqualified
+				  key named "g" is defined in scope B.</span> 
+			 </td>
+ 
+		  </tr>
+ 
+		  <tr class="row"> 
+			 <td class="entry" valign="top" width="50%" headers="d16332e230 ">B-2.g 
+			 </td>
+ 
+			 <td class="entry" valign="top" width="50%" headers="d16332e233 ">"g", as defined in key scope B-2<span class="ph">: 
+				  <span class="ph filepath">topic-8.dita</span></span>. 
+			 </td>
+ 
+		  </tr>
+ 
+		</tbody>
+ 
+	 </table>
+</div>
+ 
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-scoped-key-references.html" title="You can address scoped keys from outside the key scope in which the keys are defined.">2.3.4.10.7 Example: References to scoped keys</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-key-use-for-link-redirection.html" title="This scenario outlines how different authors can redirect links to a common topic by using key definitions. This could apply to xref, link, or any elements (such as keyword or term) that become navigation links.">2.3.4.10.9 Example: Link redirection</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_myc_r2g_mp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

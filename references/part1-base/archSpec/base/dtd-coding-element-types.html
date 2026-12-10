@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DTD: Coding requirements for element type declarations"/>
+<meta name="abstract" content="This topic covers general coding requirements for defining element types in both structural and element-domain vocabulary modules. In addition, it covers how to create the domains attribute contribution for these modules."/>
+<meta name="description" content="This topic covers general coding requirements for defining element types in both structural and element-domain vocabulary modules. In addition, it covers how to create the domains attribute contribution for these modules."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-doctype-shell.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-structural-modules.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="general-coding-requirements"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DTD: Coding requirements for element type declarations</title>
+</head>
+<body id="general-coding-requirements">
+
+
+  <h1 class="title topictitle1">2.6.3.3 DTD: Coding requirements for element type declarations</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">This topic covers general coding requirements for defining element types in both
+    structural and element-domain vocabulary modules. In addition, it covers how to create the
+      <code class="xmlatt">@domains</code> attribute contribution for these modules.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A vocabulary module that defines a structural or element domain specialization is composed of
+      two files:</p>
+
+    <ul class="ul">
+      <li class="li">An entity declaration (<span class="ph filepath">.ent</span>) file, which declares the text entities
+        that are used to integrate the vocabulary module into a document-type shell</li>
+
+      <li class="li">A definition module (<span class="ph filepath">.mod</span>) file, which declares the <span class="ph">element names, content models, and attribute lists</span> for the
+        element types that are defined in the vocabulary module</li>
+
+    </ul>
+
+    <div class="section" id="general-coding-requirements__domains-contribution"><h2 class="title sectiontitle"><code class="xmlatt">@domains</code> attribute contribution</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A domain declaration entity is used to construct the effective value of the
+          <code class="xmlatt">@domains</code> attribute for a map or topic type.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Text entity name</dt>
+          <dd class="dd">
+            The name of the text entity is the structural type name or the domain abbreviation,
+              followed by a hyphen ("-") and the literal <samp class="ph codeph">att</samp>.
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Text entity values</dt>
+          <dd class="dd">
+            The value of the text entity is the <code class="xmlatt">@domains</code> attribute contribution
+              for the current module. See <a class="xref" href="specialization-domains-attribute.html#domainsatt" title="The domains attribute enables processors to determine whether two elements or two documents use compatible domains. The attribute is declared on the root element for each topic or map type. Each structural, domain, and constraint module defines its ancestry as a parenthesized sequence of space-separated module names; the effective value of the domains attribute is composed of these parenthesized sequences.">domains attribute rules and syntax</a> for details on how to
+              construct this value.
+
+          </dd>
+
+        
+      </dl>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the <code class="xmlatt">@domains</code> attribute contributions for
+        the concept structural module and the highlighting domain module are are constructed as
+        follows.</p>
+
+      <ul class="ul">
+        <li class="li">
+          <samp class="ph codeph">&lt;!ENTITY concept-att "(topic concept)"&gt;</samp></li>
+
+        <li class="li"><samp class="ph codeph">&lt;!ENTITY hi-d-att "(topic hi-d)"&gt;</samp>.</li>
+
+      </ul>
+
+    </div>
+
+    <div class="section" id="general-coding-requirements__element-definitions"><h2 class="title sectiontitle">Element definitions</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A structural or domain vocabulary module must contain a declaration for each element type
+        that is named by the module. While the XML standard allows content models to refer to
+        undeclared element types, the DITA standard does not permit this. All element types or
+        attribute lists that are named within a vocabulary module must be declared in one of the
+        following objects:</p>
+
+      <ul class="ul">
+        <li class="li">The vocabulary module</li>
+
+        <li class="li">A base module of which the vocabulary module is a direct or indirect specialization</li>
+
+        <li class="li">(If the vocabulary module is a structural module) A required domain module</li>
+
+      </ul>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following components make up a single element definition in a DITA DTD-based vocabulary
+        module.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Element name entities</dt>
+          <dd class="dd">
+            For each element type, there must be a parameter entity with a name that matches the
+              element type name. The default value is the element type name. This parameter entity
+              provides a layer of abstraction when setting up content models; it can be redefined in
+              a document-type shell in order to create domain extensions or constraints. Element
+              name entities for a single vocabulary module are typically grouped together at the top
+              of the vocabulary module.
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example:
+                <samp class="ph codeph">&lt;!ENTITY % topichead "topichead"&gt;</samp></p>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Content-model parameter entity</dt>
+          <dd class="dd">
+            For each element type, there must be a parameter entity that defines the content
+              model. The name of the parameter entity is
+                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.content</samp>, and the value is the content
+              model definition. Consistent use and naming of the
+                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.content</samp> parameter entity enables the use
+              of constraint modules to restrict the content model.
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+              example:<pre class="pre codeblock">&lt;!ENTITY % topichead.content
+  "((%topicmeta;)?, 
+    (%anchor; | 
+     %data.elements.incl; | 
+     %navref; | 
+     %topicref;)*)
+"&gt;</pre>
+</div>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Attribute-list parameter entity</dt>
+          <dd class="dd">
+            For each element type, there must be a parameter entity that declares the attributes
+              that are available on the element. The name of the parameter entity is
+                  <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attributes</samp>, and the value is a list of
+              the attributes that are used by the element type (except for <code class="xmlatt">@class</code>
+              and the attributes provided by the <samp class="ph codeph">global-atts</samp>
+              parameter entity). Consistent use and naming of the
+                <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">tagname</span>.attributes</samp> parameter entity enables the
+              use of constraint modules to restrict attributes.
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+              example:<pre class="pre codeblock">&lt;!ENTITY % topichead.attributes
+ "navtitle CDATA #IMPLIED
+  outputclass CDATA #IMPLIED
+  keys CDATA #IMPLIED
+  copy-to CDATA #IMPLIED
+  %topicref-atts;
+  %univ-atts;"
+&gt;</pre>
+</div>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Element declaration</dt>
+          <dd class="dd">
+            For each element type, there must be an element declaration that consists of a
+              reference to the content-model parameter entity.
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+              example:<pre class="pre codeblock">&lt;!ELEMENT topichead    %topichead.content;&gt;</pre>
+</div>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Attribute list declaration</dt>
+          <dd class="dd">
+            For each element type, there must be an attribute list declaration that consists of a
+              reference to the attribute-list parameter entity.
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For
+              example:<pre class="pre codeblock">&lt;!ATTLIST topichead    %topichead.attributes;&gt;</pre>
+</div>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Specialization attribute declarations</dt>
+          <dd class="dd">
+            A vocabulary module must define a <code class="xmlatt">@class</code> attribute for every <span class="ph">element that is </span>declared in the module. The value of the
+              attribute is constructed according to the rules in <a class="xref" href="specialization-class-attribute.html" title="The specialization hierarchy of each DITA element is declared as the value of the class attribute. The class attribute provides a mapping from the current name of the element to its more general equivalents, but it also can provide a mapping from the current name to more specialized equivalents. All specialization-aware processing can be defined in terms of class attribute values.">class attribute rules and syntax</a>. The <samp class="ph codeph">ATTLIST</samp>
+              declaration for the <code class="xmlatt">@class</code> attribute should also include a reference
+              to the <samp class="ph codeph">global-atts</samp> parameter entity.
+
+            <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the <samp class="ph codeph">ATTLIST</samp>
+              definition for the <code class="xmlelement">&lt;topichead&gt;</code> element (a specialization of the
+                <code class="xmlelement">&lt;topicref&gt;</code> element in the base map type) includes global
+              attributes with an entity, then the definition of the <code class="xmlatt">@class</code>
+              attribute, as
+              follows:<pre class="pre codeblock">&lt;!ATTLIST topichead  %global-atts;  class CDATA "+ map/topicref  mapgroup-d/topichead "&gt;</pre>
+</div>
+
+          </dd>
+
+        
+      </dl>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-doctype-shell.html" title="A DTD-based document-type shell is organized into sections; each section contains entity declarations that follow specific coding rules.">2.6.3.2 DTD: Coding requirements for document-type shells</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-structural-modules.html" title="A structural vocabulary module defines a new topic or map type as a specialization of a topic or map type.">2.6.3.4 DTD: Coding requirements for structural modules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#general-coding-requirements">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

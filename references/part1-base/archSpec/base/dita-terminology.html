@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DITA terminology and notation"/>
+<meta name="abstract" content="The DITA specification uses specific notation and terms to define the components of the DITA standard."/>
+<meta name="description" content="The DITA specification uses specific notation and terms to define the components of the DITA standard."/>
+<meta name="DC.subject" content="notation, attribute types, element types, terminology, addressing and linking, basic concepts, modules, non-normative information, normative information, specialization"/>
+<meta name="keywords" content="notation, attribute types, element types, terminology, addressing and linking, basic concepts, modules, non-normative information, normative information, specialization"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/introduction-to-dita.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/introduction-to-dita.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/basic-concepts.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="terminology"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DITA terminology and notation</title>
+</head>
+<body id="terminology">
+
+
+<h1 class="title topictitle1">2.1.1 DITA terminology and notation</h1>
+
+
+  
+<div class="body conbody"><p class="shortdesc">The DITA specification uses specific notation and terms to define the components of the
+    DITA standard. </p>
+
+<div class="section" id="terminology__notation"><h2 class="title sectiontitle">Notation</h2>
+                      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p"><span class="ph">The
+following conventions are used throughout the                    
+     specification:</span><dl class="dl">
+<dt class="dt dlterm">attribute types</dt>
+<dd class="dd">Attribute names are preceded by @ to distinguish them from elements or surrounding text, for
+              example, the <code class="xmlatt">@props</code> or the <code class="xmlatt">@class</code> attribute.</dd>
+
+
+<dt class="dt dlterm">element types</dt>
+<dd class="dd">Element names are delimited with angle brackets (&lt; and &gt;) to distinguish them from
+surrounding text, for example, the <code class="xmlelement">&lt;keyword&gt;</code> or the
+<code class="xmlelement">&lt;prolog&gt;</code> element.</dd>
+
+</dl>
+</div>
+                <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In general, the unqualified use of the term <dfn class="term">map</dfn> or
+          <dfn class="term">topic</dfn> can be interpreted to mean "a <code class="xmlelement">&lt;map&gt;</code> element and
+        any specialization of a <code class="xmlelement">&lt;map&gt;</code> element " or "a
+          <code class="xmlelement">&lt;topic&gt;</code> element or any specialization of a
+          <code class="xmlelement">&lt;topic&gt;</code> element." <span class="ph">Similarly, the unqualified use
+          of an element type name (for example, <code class="xmlelement">&lt;p&gt;</code>) can be interpreted to
+          mean the element type or any specialization of the element type.</span></p>
+ 
+         </div>
+
+<div class="section" id="terminology__normative"><h2 class="title sectiontitle"><span class="ph">Normative and non-normative information</span></h2> 
+              <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DITA specification contains normative and non-normative
+information:<dl class="dl">
+<dt class="dt dlterm">Normative information</dt>
+<dd class="dd">Normative information is the formal portion of the specification
+                                   that describes the rules and requirements
+that make up the DITA                                    standard
+and which must be followed.</dd>
+
+
+<dt class="dt dlterm">Non-normative information</dt>
+<dd class="dd">Non-normative information includes descriptions that provide background, examples, notes, and
+other useful information that are not formal requirements or rules that must be followed.</dd>
+
+</dl>
+</div>
+                <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">All information in the specification should be considered normative unless it is
+an example, a note, an appendix, or is explicitly labeled as non-normative. The DITA specification
+contains examples to help clarify or illustrate specific aspects of the specification. Because
+examples are specific rather than general, they might not illustrate all aspects or be the only way
+to accomplish or implement an aspect of the specification. Therefore all examples are
+non-normative.</p>
+ 
+         </div>
+
+<div class="section" id="terminology__basic-terminology"><h2 class="title sectiontitle">Basic DITA terminology</h2>   
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following terminology is used to discuss basic
+DITA concepts:</p>
+                <dl class="dl">
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">DITA document</dt>
+<dd class="dd">An XML document that conforms to the requirements of this specification. A DITA document <dfn class="term RFC-2119">MUST</dfn> have as its root element one of the following elements:<ul class="ul">
+              <li class="li"><code class="xmlelement">&lt;map&gt;</code> or a specialization of the
+                  <code class="xmlelement">&lt;map&gt;</code> element</li>
+
+              <li class="li"><code class="xmlelement">&lt;topic&gt;</code> or a specialization of the
+                  <code class="xmlelement">&lt;topic&gt;</code> element</li>
+
+              <li class="li"><code class="xmlelement">&lt;dita&gt;</code>, which cannot be specialized, but which allows
+                documents with multiple sibling topics</li>
+
+            </ul>
+</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">DITA document type</dt>
+<dd class="dd">A unique set of structural modules, domain modules, and constraint modules that taken together
+provide the XML element and attribute declarations that define the structure of DITA documents. </dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">DITA document-type shell</dt>
+<dd class="dd">A set of <span class="ph">DTD, XSD, or RELAX NG</span> declarations that implement
+            a DITA document type by using the rules and design patterns that are included in the
+            DITA specification. A DITA document-type shell includes and configures one or more
+            structural modules, zero or more domain modules, and zero or more constraint modules.
+            With the exception of the optional declarations for the <code class="xmlelement">&lt;dita&gt;</code>
+            element and its attributes, DITA document-type shells do not declare any element or
+            attribute types directly.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">DITA element</dt>
+<dd class="dd">An XML element instance whose type is a DITA element type. DITA elements must exhibit a
+              <code class="xmlatt">@class</code> attribute that has a value that conforms to the rules for
+            specialization hierarchy specifications.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">DITA element type</dt>
+<dd class="dd">An element type that is either one of the base element types that are defined by the DITA
+specification, or a specialization of one of the base element types.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">map instance</dt>
+<dd class="dd">An occurrence of a map type in a DITA document.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">map type</dt>
+          <dd class="dd">A map or a specialization of map that defines a set of relationships among topic
+            instances.</dd>
+
+          
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">structural type instance</dt>
+<dd class="dd">An occurrence of a topic type or a map type in a DITA document.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">topic instance </dt>
+<dd class="dd">An occurrence of a topic type in a DITA document.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">topic type</dt>
+          <dd class="dd">A topic or a specialization of topic that defines a complete unit of content.</dd>
+
+          
+</dl>
+           </div>
+
+<div class="section" id="terminology__specialization-terminology"><h2 class="title sectiontitle">Specialization terminology</h2> 
+              <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following terminology is used to discuss DITA
+specialization:</p>
+                <dl class="dl">
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">base type</dt>
+<dd class="dd">An element or attribute type that is not a specialization. All
+base                               types are defined by the DITA specification.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">extension element</dt>
+<dd class="dd">Within a vocabulary module, an element type that can be extended,
+                              replaced, or constrained for use in
+a DITA document type.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">generalization</dt>
+<dd class="dd">The process by which a specialized element is transformed into a less-specialized ancestor
+element or a specialized attribute is transformed into a less-specialized ancestor attribute. The
+original specialization-hierarchy information can be preserved in the generalized instance; this
+allows the original specialized type to be recreated from the generalized instance.</dd>
+
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">specialization</dt>
+<dd class="dd">(1) The act of defining new element or attribute types as a semantic
+                              refinement of existing element or attribute
+types</dd>
+
+<dd class="dd">(2) An element or attribute type that is a specialization of a
+base                               type</dd>
+
+<dd class="dd">(3) A process by which a generalized element is transformed into
+one of                               its more specialized element
+types or a generalized attribute is                              
+transformed into a more specialized attribute.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">specialization hierarchy</dt>
+<dd class="dd">The sequence of element or attribute types, from the most general
+to                               most specialized, from which a given
+element or attribute type is                               specialized.
+The specialization hierarchy for a DITA element is               
+               formally declared through its <code class="xmlatt">@class</code> attribute.</dd>
+
+
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">structural type</dt>
+<dd class="dd">A topic type or map type.</dd>
+
+</dl>
+           </div>
+
+<div class="section" id="terminology__modules"><h2 class="title sectiontitle">DITA modules</h2>             
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following terminology is used to discuss DITA modules:</p>
+ 
+              <dl class="dl">
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">attribute domain module</dt>
+<dd class="dd">A domain module that defines a specialization of either the <code class="xmlatt">@base</code> or
+<code class="xmlatt">@props</code> attribute.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">constraint module</dt>
+<dd class="dd">A set of declarations that imposes additional constraints onto
+the                               element or attribute types that
+are defined in a specific vocabulary                             
+ module.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">domain module</dt>
+<dd class="dd">A vocabulary module that defines a set of element types or an attribute type that supports a
+specific subject or functional area.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">element domain module</dt>
+<dd class="dd">A domain module that defines one or more element types for use
+within                               maps or topics.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">structural module</dt>
+<dd class="dd">A vocabulary module that defines a top-level map type or topic type.</dd>
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">vocabulary module</dt>
+<dd class="dd">A set of element or attribute declarations.</dd>
+
+</dl>
+           </div>
+
+<div class="section" id="terminology__linking-and-addressing"><h2 class="title sectiontitle">Linking and addressing terms</h2>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following terminology is used to discuss linking and addressing terms:</p>
+
+<dl class="dl">
+
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="terminology__referenced-element"><!-- --></a>referenced element</dt>
+          <dd class="dd">An element that is referenced by another DITA element. See also <dfn class="term">referencing
+              element</dfn>.</dd>
+
+          <dd class="dd"><strong class="ph b">Example</strong><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the following code sample from a
+                <span class="ph filepath">installation-reuse.dita</span> topic. The
+                <code class="xmlelement">&lt;step&gt;</code> element that it contains is a referenced element;
+              other DITA topics reference the <code class="xmlelement">&lt;step&gt;</code> element by using the
+                <code class="xmlatt">@conref</code>
+              attribute.<pre class="pre codeblock">&lt;step id="run-startcmd-script"&gt;
+	&lt;cmd&gt;Run the startcmd script that is applicable to your operating-system environment.&lt;/cmd&gt;
+&lt;/step&gt;</pre>
+</div>
+</dd>
+
+        
+
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="terminology__referencing-element"><!-- --></a>referencing element</dt>
+          <dd class="dd">An element that references another DITA element by specifying an addressing attribute.
+            See also <dfn class="term">referenced element</dfn> and <dfn class="term">addressing attribute</dfn></dd>
+
+          <dd class="dd"><strong class="ph b">Example</strong><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following <code class="xmlelement">&lt;step&gt;</code> element is a referencing
+              element. It uses the <code class="xmlatt">@conref</code> attribute to reference a
+                <code class="xmlelement">&lt;step&gt;</code> element in the
+                <span class="ph filepath">installation-reuse.dita</span>
+              topic.<pre class="pre codeblock">&lt;step conref="installation-reuse.dita#reuse/run-startcmd-script"&gt;
+	&lt;cmd/&gt;
+&lt;/step&gt;</pre>
+</div>
+</dd>
+
+        
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">addressing attribute</dt>
+<dd class="dd">An attribute, such as <code class="xmlatt">@conref</code>, <code class="xmlatt">@conkeyref</code>,
+<code class="xmlatt">@keyref</code>, and <code class="xmlatt">@href</code>, that specifies an address.</dd>
+
+
+</dl>
+
+</div>
+
+<div class="section" id="terminology__keys"><h2 class="title sectiontitle">Terminology related to keys</h2>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following terminology is used to discuss keys:</p>
+
+<dl class="dl">
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">resource</dt>
+<dd class="dd">For the purposes of keys and key resolution, one of the following:<ul class="ul">
+<li class="li">An object addressed by URI</li>
+
+<li class="li">Metadata specified on a resource, such as a <code class="xmlatt">@scope</code> or <code class="xmlatt">@format</code>
+attribute</li>
+
+<li class="li">Text or metadata located within a <code class="xmlelement">&lt;topicmeta&gt;</code> element</li>
+
+</ul>
+</dd>
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">key</dt>
+<dd class="dd">A name for a resource. <span class="ph">See <a class="xref" href="using-keys-for-addressing.html" title="For topic references, image references, and other link relationships, resources can be indirectly addressed by using the keyref attribute. For content reference relationships, resources can be indirectly addressed by using the conkeyref attribute.">Using keys for addressing</a> for
+more information.</span></dd>
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">key definition</dt>
+<dd class="dd">A <code class="xmlelement">&lt;topicref&gt;</code> element that binds one or more key names to <span class="ph">zero or more</span> resources.</dd>
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">key reference</dt>
+<dd class="dd">An attribute that references a key, such as <code class="xmlatt">@keyref</code> or
+<code class="xmlatt">@conkeyref</code>.</dd>
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">key space</dt>
+<dd class="dd">A list of key definitions that are used to resolve key references.</dd>
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">effective key definition</dt>
+<dd class="dd">The definition for a key within a key space that is used to resolve references to that key. A
+key might have multiple definitions within a key space, but only one of those definitions is
+effective.</dd>
+
+
+
+<dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">key scope</dt>
+<dd class="dd">A map or section of a map that defines its own key space and serves as the resolution context
+for its key references.</dd>
+
+
+</dl>
+
+</div>
+
+    <div class="section" id="terminology__map-terms"><h2 class="title sectiontitle">Map terms</h2>
+      
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">root map</dt>
+          <dd class="dd">The DITA map that is provided as input for a processor.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">submap</dt>
+          <dd class="dd">A DITA map that is referenced with a <code class="xmlatt">@scope</code> attribute that evaluates
+            as "local". The value of the scope attribute might be explicitly set, be defaulted, or
+            cascade from another element.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">peer map</dt>
+          <dd class="dd">A DITA map that is referenced with a <code class="xmlatt">@scope</code> attribute that evaluates
+            as "peer". The value of the scope attribute might be explicitly set, be defaulted, or
+            cascade from another element.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">map branch</dt>
+          <dd class="dd">A <code class="xmlelement">&lt;topicref&gt;</code> element or a specialization of
+              <code class="xmlelement">&lt;topicref&gt;</code>, along with any child elements and all resources
+            that are referenced by the original element or its children.</dd>
+
+        
+        
+      </dl>
+
+    </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/introduction-to-dita.html" title="The Darwin Information Typing Architecture (DITA) is an XML-based architecture for authoring, producing, and delivering topic-oriented, information-typed content that can be reused and single-sourced in a variety of ways. While DITA historically has been driven by the requirements of large-scale technical documentation authoring, management, and delivery, it is a standard that is applicable to any kind of publication or information that might be presented to readers, including interactive training and educational materials, standards, reports, business documents, trade books, travel and nature guides, and more.">2.1 Introduction to DITA</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/introduction-to-dita.html" title="The Darwin Information Typing Architecture (DITA) is an XML-based architecture for authoring, producing, and delivering topic-oriented, information-typed content that can be reused and single-sourced in a variety of ways. While DITA historically has been driven by the requirements of large-scale technical documentation authoring, management, and delivery, it is a standard that is applicable to any kind of publication or information that might be presented to readers, including interactive training and educational materials, standards, reports, business documents, trade books, travel and nature guides, and more.">2.1 Introduction to DITA</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/basic-concepts.html" title="DITA has been designed to satisfy requirements for information typing, semantic markup, modularity, reuse, interchange, and production of different deliverable forms from a single source. These topics provide an overview of the key DITA features and facilities that serve to satisfy these requirements.">2.1.2 Basic concepts</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#terminology">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

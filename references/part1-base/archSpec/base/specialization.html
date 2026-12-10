@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Specialization"/>
+<meta name="abstract" content="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing."/>
+<meta name="description" content="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/configuration-specialization-and-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/document-type-shells-conformance.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-overview.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-modularization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-vocabulary-modules.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-rules-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-rules-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-class-attribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-domains-attribute.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-including-non-dita-content.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-sharing-elements-across-modules.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="specialize"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Specialization</title>
+</head>
+<body id="specialize">
+
+
+  <h1 class="title topictitle1">2.5.3 Specialization</h1>
+
+  <p class="shortdesc">
+    <span class="ph">The specialization feature of DITA
+          allows for the creation of new element types and attributes that are explicitly and
+          formally derived from existing types. This facilitates interchange of conforming DITA
+          content and ensures a minimum level of common processing for all DITA content. It also
+          allows specialization-aware processors to add specialization-specific processing to
+          existing base processing. </span></p>
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-overview.html">2.5.3.1 Overview of specialization</a></strong><br/>
+Specialization allows information architects to define new kinds of information (new   structural types or new domains of information), while reusing as much of existing design and code   as possible, and minimizing or eliminating the costs of interchange, migration, and   maintenance.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-modularization.html">2.5.3.2 Modularization</a></strong><br/>
+Modularization is at the core of DITA design and implementation. It enables reuse and   extension of the DITA specialization hierarchy.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-vocabulary-modules.html">2.5.3.3 Vocabulary modules</a></strong><br/>
+A DITA element type     or attribute is declared in exactly one vocabulary module.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-rules-elements.html">2.5.3.4 Specialization rules for element types</a></strong><br/>
+There are certain rules that apply to element type specializations.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-rules-attributes.html">2.5.3.5 Specialization rules for attributes</a></strong><br/>
+There are certain rules that apply to attribute specializations.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-class-attribute.html">2.5.3.6 class attribute rules and syntax</a></strong><br/>
+The specialization hierarchy of each DITA element is declared as the value of the       <code class="xmlatt">@class</code> attribute. The <code class="xmlatt">@class</code> attribute provides a mapping from     the current name of the element to its more general equivalents, but it also can provide a     mapping from the current name to more specialized equivalents. All specialization-aware     processing can be defined in terms of <code class="xmlatt">@class</code> attribute values.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-domains-attribute.html">2.5.3.7 domains attribute rules and syntax</a></strong><br/>
+The <code class="xmlatt">@domains</code> attribute enables processors to     determine whether two elements or two documents use compatible domains. The attribute is     declared on the root element for each topic or map type. Each structural, domain, and constraint     module defines its ancestry as a parenthesized sequence of space-separated module names; the     effective value of the <code class="xmlatt">@domains</code> attribute is composed of these parenthesized     sequences.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-including-non-dita-content.html">2.5.3.8 Specializing to include non-DITA content</a></strong><br/>
+You can extend DITA to incorporate standard vocabularies for non-textual content, such     as MathML and SVG, <span class="ph">as markup within DITA documents.</span> This     is done by specializing the <code class="xmlelement">&lt;foreign&gt;</code> or <code class="xmlelement">&lt;unknown&gt;</code>     elements.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/specialization-sharing-elements-across-modules.html">2.5.3.9 Sharing elements across specializations</a></strong><br/>
+Specialization enables easy reuse of elements from ancestor specializations. However,     it is also possible to reuse elements from non-ancestor specializations, as long as the     dependency is properly declared in order to prevent invalid generalization or conref     processing.</li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/configuration-specialization-and-constraints.html" title="The extension facilities of DITA allow existing vocabulary and constraint modules to be combined to create specific DITA document types. Vocabulary modules also can be specialized to meet requirements that are not satisfied by existing markup.">2.5 Configuration, specialization, generalization, and constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/document-type-shells-conformance.html" title="DITA documents typically are governed by a conforming DITA document-type shell. However, the conformance of a DITA document is a function of the document instance, not its governing grammar. Conforming DITA documents are not required to use a conforming document-type shell.">2.5.2.4 Conformance of document-type shells</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/specialization-overview.html" title="Specialization allows information architects to define new kinds of information (new structural types or new domains of information), while reusing as much of existing design and code as possible, and minimizing or eliminating the costs of interchange, migration, and maintenance.">2.5.3.1 Overview of specialization</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#specialize">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DTD: Coding requirements for element domain modules"/>
+<meta name="abstract" content="The vocabulary modules that define element domains have an additional coding requirement. The entity declaration file must include a parameter entity for each element that the domain extends."/>
+<meta name="description" content="The vocabulary modules that define element domains have an additional coding requirement. The entity declaration file must include a parameter entity for each element that the domain extends."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-structural-modules.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-attribute-domains.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="domainpattern"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DTD: Coding requirements for element domain modules</title>
+</head>
+<body id="domainpattern">
+
+
+  <h1 class="title topictitle1">2.6.3.5 DTD: Coding requirements for element domain modules</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">The vocabulary modules that define element domains have an additional coding
+    requirement. The entity declaration file must include a parameter entity for each element <span class="ph">that the domain extends</span>.</p>
+
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Parameter entity name</dt>
+        <dd class="dd">
+          The name of the parameter entity is the abbreviation for the domain, followed by a
+            hyphen ("-"), and the name of the element that is extended.
+
+        </dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Parameter entity value</dt>
+        <dd class="dd">
+          The value of the parameter entity is a list of the specialized elements that can occur
+            in the same locations as the extended element. Each element must be separated by the
+            vertical line ( | ) symbol.
+
+        </dd>
+
+      
+    </dl>
+
+    <div class="example" id="domainpattern__example"><h2 class="title sectiontitle">Example</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Because the highlighting domain extends the
+          <code class="xmlelement">&lt;ph&gt;</code> element, the entity declaration file for that domain must
+        include a parameter entity corresponding to the <code class="xmlelement">&lt;ph&gt;</code> element. The
+        name of the entity uses the short name of the domain (<samp class="ph codeph">hi-d</samp>) followed by the
+        name of the base element. The value includes each specialization of
+          <code class="xmlelement">&lt;ph&gt;</code> in the domain.</p>
+
+      <pre class="pre codeblock">&lt;!ENTITY % hi-d-ph "b | u | i | <span class="ph">line-through | overline |</span> tt | sup | sub"&gt;</pre>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-structural-modules.html" title="A structural vocabulary module defines a new topic or map type as a specialization of a topic or map type.">2.6.3.4 DTD: Coding requirements for structural modules</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-attribute-domains.html" title="The vocabulary modules that define attribute domains have additional coding requirements. The module must include a parameter entity for the new attribute, which can be referenced in document-type shells, as well as a text entity that specifies the contribution to the domains attribute for the attribute domain.">2.6.3.6 DTD: Coding requirements for attribute domain modules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#domainpattern">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

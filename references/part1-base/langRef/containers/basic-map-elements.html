@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Basic map elements"/>
+<meta name="abstract" content="DITA maps are built from a few core elements that are used for referencing and organizing topics. The topicmeta element is also available to specify metadata for the map, for individual topics, or for groups of topics. Many elements inside topicmeta are also available inside the topic prolog."/>
+<meta name="description" content="DITA maps are built from a few core elements that are used for referencing and organizing topics. The topicmeta element is also available to specify metadata for the map, for individual topics, or for groups of topics. Many elements inside topicmeta are also available inside the topic prolog."/>
+<meta name="DC.subject" content="maps, elements"/>
+<meta name="keywords" content="maps, elements"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/map-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/map-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/map.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/map.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topicref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topicmeta.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/anchor.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/navref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/reltable.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/relrow.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/relcell.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/relheader.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/relcolspec.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/ux-window.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="body2map2"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Basic map elements</title>
+</head>
+<body id="body2map2">
+
+
+<h1 class="title topictitle1">3.3.1 Basic map elements</h1>
+
+<p class="shortdesc">DITA maps are built from a few core elements that are used
+for referencing and organizing topics. The <code class="xmlelement">&lt;topicmeta&gt;</code> element
+is also available to specify metadata for the map, for individual
+topics, or for groups of topics. Many elements inside <code class="xmlelement">&lt;topicmeta&gt;</code>
+are also available inside the topic prolog.</p>
+
+
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../langRef/base/map.html">3.3.1.1 map</a></strong><br/>
+The <code class="xmlelement">&lt;map&gt;</code> element describes the relationships among a set of resources, such as DITA topics. Maps consist of references to topics, maps, and other resources organized into hierarchies, groups, and tables. Maps express these relationships in a single common format that can be used for different outputs. </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/topicref.html">3.3.1.2 topicref</a></strong><br/>
+The <code class="xmlelement">&lt;topicref&gt;</code> element identifies a topic (such as a concept, task, or reference) or other resource. A <code class="xmlelement">&lt;topicref&gt;</code> can contain other <code class="xmlelement">&lt;topicref&gt;</code> elements, allowing you to express navigation or table-of-contents hierarchies, as well as implying relationships between a containing (parent) <code class="xmlelement">&lt;topicref&gt;</code> and its children. You can set the collection type of a parent <code class="xmlelement">&lt;topicref&gt;</code> to determine how its children are related to each other. You can also express relationships among <code class="xmlelement">&lt;topicref&gt;</code> elements by using group and table structures (such as <code class="xmlelement">&lt;topicgroup&gt;</code> and <code class="xmlelement">&lt;reltable&gt;</code>). Relationships are expressed as links in the output; by default, each participant in a relationship has links to the other participants in that relationship. </li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/topicmeta.html">3.3.1.3 topicmeta</a></strong><br/>
+The <code class="xmlelement">&lt;topicmeta&gt;</code> element defines the metadata that applies to a     topic when it appears in a map. When appropriate, that metadata also applies to the other topics     in the map that are contained by the same element that contains the <code class="xmlelement">&lt;topicmeta&gt;</code> element.     When creating links, <code class="xmlelement">&lt;topicmeta&gt;</code> content can also be used to override the title and short     description that are used for the link. In addition, it can be used to add index entries to     referenced content using the <code class="xmlelement">&lt;keywords&gt;</code> element.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/anchor.html">3.3.1.4 anchor</a></strong><br/>
+<span class="ph">The <code class="xmlelement">&lt;anchor&gt;</code> element provides an integration point that another map can reference in order to insert its navigation into the referenced map's navigation tree. For those familiar with Eclipse help systems, this serves the same purpose as the <code class="xmlelement">&lt;anchor&gt;</code> element in that system. It might not be supported for all output formats.</span></li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/navref.html">3.3.1.5 navref</a></strong><br/>
+<span class="ph">The <code class="xmlelement">&lt;navref&gt;</code>  element represents a pointer to another map which <span class="ph">is</span> preserved     as a transcluding link in the result deliverable rather than resolved when the deliverable is produced. Output formats that support such linking can integrate the referenced resource when displaying the referencing map to an end user. </span></li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/reltable.html">3.3.1.6 reltable</a></strong><br/>
+The <code class="xmlelement">&lt;reltable&gt;</code> element is a relationship table that specifies     relationships among topics, based on the familiar table model of rows       (<code class="xmlelement">&lt;relrow&gt;</code>), columns (<code class="xmlelement">&lt;relheader&gt;</code>), and cells       (<code class="xmlelement">&lt;relcell&gt;</code>).</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/relrow.html">3.3.1.7 relrow</a></strong><br/>
+The <code class="xmlelement">&lt;relrow&gt;</code> element defines a row in the relationship table          (<code class="xmlelement">&lt;reltable&gt;</code>). It creates a relationship between the cells in the       row, which is expressed in output as links between the topics or resources referenced in those       cells.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/relcell.html">3.3.1.8 relcell</a></strong><br/>
+The <code class="xmlelement">&lt;relcell&gt;</code> element defines a cell in the relationship table       (<code class="xmlelement">&lt;reltable&gt;</code>). The <code class="xmlelement">&lt;topicref&gt;</code> elements that it     contains are related to the <code class="xmlelement">&lt;topicref&gt;</code> elements in other cells of the     same row. By default, topics or resources that are referenced in the same cell are not related     to each other, unless you change the <code class="xmlatt">@collection-type</code> attribute of the       <code class="xmlelement">&lt;relcell&gt;</code> to indicate that they are related.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/relheader.html">3.3.1.9 relheader</a></strong><br/>
+The <code class="xmlelement">&lt;relheader&gt;</code> element is a row in a relationship table that   contains column definitions (<code class="xmlelement">&lt;relcolspec&gt;</code> elements). Each table can have   only one set of column definitions.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/relcolspec.html">3.3.1.10 relcolspec</a></strong><br/>
+The <code class="xmlelement">&lt;relcolspec&gt;</code> element is used to define a column in a     relationship table. The <code class="xmlelement">&lt;relcolspec&gt;</code> element <span class="ph">can</span> be used to set default attribute values for the <code class="xmlelement">&lt;topicref&gt;</code>     elements in the column.</li>
+<li class="link ulchildlink"><strong><a href="../../langRef/base/ux-window.html">3.3.1.11 ux-window</a></strong><br/>
+Use the <code class="xmlelement">&lt;ux-window&gt;</code> element to provide specifications for a     window or viewport in which a user assistance topic or Web page can be displayed. The window or     viewport can be referenced by the <code class="xmlelement">&lt;resourceid&gt;</code> element associated with a     topic or <code class="xmlelement">&lt;topicref&gt;</code> element.</li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/map-elements.html" title="Map elements include the core components of DITA maps, such as topicref and reltable, as well as general purpose map specializations in the map group domain.">3.3 Map elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/containers/map-elements.html" title="Map elements include the core components of DITA maps, such as topicref and reltable, as well as general purpose map specializations in the map group domain.">3.3 Map elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/map.html" title="The map element describes the relationships among a set of resources, such as DITA topics. Maps consist of references to topics, maps, and other resources organized into hierarchies, groups, and tables. Maps express these relationships in a single common format that can be used for different outputs.">3.3.1.1 map</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#body2map2">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

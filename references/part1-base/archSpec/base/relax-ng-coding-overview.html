@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="RELAX NG: Overview of coding requirements"/>
+<meta name="abstract" content="RELAX NG modules are self-integrating, which means that they automatically add to the content models and attribute sets they extend. This means that information architects do not have much work to do when assembling vocabulary modules and constraints into document type shells."/>
+<meta name="description" content="RELAX NG modules are self-integrating, which means that they automatically add to the content models and attribute sets they extend. This means that information architects do not have much work to do when assembling vocabulary modules and constraints into document type shells."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/relax-ng-coding-doctype-shell.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="rng-requirements-overview"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>RELAX NG: Overview of coding requirements</title>
+</head>
+<body id="rng-requirements-overview">
+
+
+ <h1 class="title topictitle1">2.6.4.1 RELAX NG: Overview of coding requirements</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">RELAX NG modules are self-integrating, which means that they automatically add to the
+  content models and attribute sets they extend. This means that information architects do not have
+  much work to do when assembling vocabulary modules and constraints into document type
+  shells.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In addition to simplifying document-type shells, the self-integrating aspect of RELAX NG
+   results in the following coding practices:</p>
+
+  <ul class="ul">
+   <li class="li">Each specialized vocabulary module consists of a single file, unlike the two required for
+    DTDs.</li>
+
+   <li class="li">Domain modules directly extend elements, unlike DTDs, which rely on an extra file and
+    extensions within the document-type shell.</li>
+
+   <li class="li">Constraint modules directly include the modules that they extend, which means that just by
+    referencing a constraint module, the document-type shell gets everything it needs to both define
+    and constrain a vocabulary module.</li>
+
+  </ul>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">RELAX NG grammars for DITA document-type shells, vocabulary modules, and constraint modules
+    <dfn class="term RFC-2119">MAY</dfn> do the following:</p>
+
+  <ul class="ul">
+   <li class="li">Use the <code class="xmlelement">&lt;a:documentation&gt;</code> element anywhere that foreign elements are
+    allowed by RELAX NG. The <code class="xmlelement">&lt;a:documentation&gt;</code> element refers to the
+     <code class="xmlelement">&lt;documentation&gt;</code> element type from the
+     <code class="xsdsimpletype">http://relaxng.org/ns/compatibility/annotations/1.0</code> as defined by the
+    DTD compatibility specification. The prefix "a" is used by convention.</li>
+
+   <li class="li">Use <code class="xmlelement">&lt;div&gt;</code> to group pattern declarations.</li>
+
+   <li class="li">Include embedded Schematron rules or any other foreign vocabulary. Processors <dfn class="term RFC-2119">MAY</dfn> ignore any foreign vocabularies within DITA
+    grammars that are not in the
+     <code class="xsdsimpletype">http://relaxng.org/ns/compatibility/annotations/1.0</code> or
+     <code class="xsdsimpletype">http://dita.oasis-open.org/architecture/2005/</code> namespaces.</li>
+
+  </ul>
+
+  <div class="section" id="rng-requirements-overview__complex-vs-xml-syntax"><h2 class="title sectiontitle">Syntax for RELAX NG grammars</h2>
+   
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The RELAX NG specification defines two syntaxes for RELAX NG grammars: the XML syntax and the
+    compact syntax. The two syntaxes are functionally equivalent, and either syntax can be reliably
+    converted into the other by using, for example, the open-source Trang tool. </p>
+
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">DITA practitioners can author DITA modules using one RELAX NG syntax, and then use tools to
+    generate modules in the other syntax. The resulting RELAX NG modules are conforming if there is
+    a one-to-one file correspondence. Conforming RELAX NG-based DITA modules <dfn class="term RFC-2119">MAY</dfn> omit the annotations and foreign elements
+    that are used in the OASIS grammar files to enable generation of other XML grammars, such as
+    DTDs and XML Schema. When such annotations are used, conversion from one RELAX NG syntax to the
+    other might lose the information, as processors are not required to process the annotations and
+    information from foreign vocabularies. </p>
+
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DITA coding requirements are defined for the RELAX NG XML syntax. Document type shells,
+    vocabulary modules, and constraint modules that use the RELAX NG compact syntax can use the same
+    organization requirements as those defined for the RELAX NG XML syntax. </p>
+
+  </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-requirements.html" title="This section explains how to implement RELAX NG based document-type shells, specializations, and constraints.">2.6.4 RELAX NG coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-requirements.html" title="This section explains how to implement RELAX NG based document-type shells, specializations, and constraints.">2.6.4 RELAX NG coding requirements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/relax-ng-coding-doctype-shell.html" title="A document-type shell integrates one or more topic type or map type modules, zero or more domain modules, and zero or more constraint modules.">2.6.4.2 RELAX NG: Coding requirements for document-type shells</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#rng-requirements-overview">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

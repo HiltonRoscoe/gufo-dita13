@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Table of contents"/>
+<meta name="abstract" content="Processors can generate a table of contents (TOC) based on the hierarchy of the elements in a DITA map. By default, each topicref element in a map represents a node in the TOC. These topic references define a navigation tree."/>
+<meta name="description" content="Processors can generate a table of contents (TOC) based on the hierarchy of the elements in a DITA map. By default, each topicref element in a map represents a node in the TOC. These topic references define a navigation tree."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/navigation.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/navigation.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/indexes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="table-of-contents"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Table of contents</title>
+</head>
+<body id="table-of-contents">
+
+
+ <h1 class="title topictitle1">2.4.1.1 Table of contents</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">Processors can generate a table of contents (TOC) based on the hierarchy of the elements
+  in a DITA map. By default, each <code class="xmlelement">&lt;topicref&gt;</code> element in a map represents a
+  node in the TOC. These topic references define a navigation tree.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When a map contains a topic reference to a map (often called a map reference), processors
+   should integrate the navigation tree of the referenced map with the navigation tree of the
+   referencing map at the point of reference. In this way, a deliverable can be compiled from
+   multiple DITA maps.</p>
+
+    <div class="note note"><span class="notetitle">Note:</span> If a <code class="xmlelement">&lt;topicref&gt;</code>
+                                element that references a map contains child
+                                        <code class="xmlelement">&lt;topicref&gt;</code> elements, the processing
+                                behavior regarding the child <code class="xmlelement">&lt;topicref&gt;</code>
+                                elements is undefined.</div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The effective navigation title is used for the value of the TOC node. A TOC node is generated
+   for every <code class="xmlelement">&lt;topicref&gt;</code> element that references a topic or specifies a
+   navigation title, except in the following cases:</p>
+
+  <ul class="ul">
+   <li class="li">The <code class="xmlatt">@processing-role</code> attribute that is specified on the
+     <code class="xmlelement">&lt;topicref&gt;</code> element or an ancestor element is set to
+    "resource-only".</li>
+
+   <li class="li">Conditional processing is used to filter out the node or an ancestor node.</li>
+
+   <li class="li">The <code class="xmlatt">@print</code> attribute is specified on the <code class="xmlelement">&lt;topicref&gt;</code>
+    element or an ancestor element, and the current processing does not match the value set by the
+     <code class="xmlatt">@print</code> attribute. For example, <samp class="ph codeph">print="printonly"</samp> and the
+    output format is XHTML-based, or <samp class="ph codeph">print="no"</samp> and the output format is PDF. <span class="ph">(Note that the <code class="xmlatt">@print</code> attribute is deprecated in DITA 1.3; it is
+     replaced by the <code class="xmlatt">@deliveryTarget</code> attribute.)</span></li>
+
+   <li class="li">There is no information from which a TOC entry can be constructed; there is no referenced
+    resource or navigation title.</li>
+
+   <li class="li">The node is a <code class="xmlelement">&lt;topicgroup&gt;</code> element, even if it specifies a navigation
+    title.</li>
+
+  </ul>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">To suppress a <code class="xmlelement">&lt;topicref&gt;</code> element from appearing in the TOC, set the
+    <code class="xmlatt">@toc</code> attribute to "no". The value of the <code class="xmlatt">@toc</code> attribute cascades
+   to child <code class="xmlelement">&lt;topicref&gt;</code> elements, so if <code class="xmlatt">@toc</code> is set to "no" on
+   a particular <code class="xmlelement">&lt;topicref&gt;</code>, all children of the
+    <code class="xmlelement">&lt;topicref&gt;</code> element are also excluded from the TOC. If a child
+    <code class="xmlelement">&lt;topicref&gt;</code> overrides the cascading operation by specifying
+    <samp class="ph codeph">toc="yes"</samp>, then the node that specifies <samp class="ph codeph">toc="yes"</samp> appears in
+   the TOC (minus the intermediate nodes that set <code class="xmlatt">@toc</code> to "no").</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/navigation.html" title="DITA includes markup that processors can use to generate reader navigation to or across DITA topics. Such navigation behaviors include table of contents (TOCs) and indexes.">2.4.1 Navigation</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/navigation.html" title="DITA includes markup that processors can use to generate reader navigation to or across DITA topics. Such navigation behaviors include table of contents (TOCs) and indexes.">2.4.1 Navigation</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/indexes.html" title="An index can be generated from index entries that occur in topic bodies, topic prologs, or DITA maps.">2.4.1.2 Indexes</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#table-of-contents">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

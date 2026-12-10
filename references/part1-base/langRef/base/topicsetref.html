@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="topicsetref"/>
+<meta name="abstract" content="The topicsetref element references a topicset element. The referenced topicset element can be defined in the current map or in another map."/>
+<meta name="description" content="The topicsetref element references a topicset element. The referenced topicset element can be defined in the current map or in another map."/>
+<meta name="DC.subject" content="elements, mapgroup, topicsetref, processing expectations, and, topicset"/>
+<meta name="keywords" content="elements, mapgroup, topicsetref, processing expectations, and, topicset"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/mapgroup-d.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/topicset.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/metadata-elements.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="topicsetref"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>topicsetref</title>
+</head>
+<body id="topicsetref">
+
+
+<h1 class="title topictitle1">3.3.2.7 <code class="xmlelement">&lt;topicsetref&gt;</code></h1>
+
+
+  
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;topicsetref&gt;</code> element references a
+      <code class="xmlelement">&lt;topicset&gt;</code> element. The referenced <code class="xmlelement">&lt;topicset&gt;</code>
+    element can be defined in the current map or in another map.</p>
+
+<div class="section" id="topicsetref__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When possible, applications should treat the referenced <code class="xmlelement">&lt;topicset&gt;</code> as an
+        independent unit. For example, an application that renders DITA for a dynamic navigation
+        platform <span class="ph">might</span> generate a reusable navigation structure for
+        each <code class="xmlelement">&lt;topicset&gt;</code>, and each <code class="xmlelement">&lt;topicsetref&gt;</code> is
+        retained as a reference to that structure. This differs slightly from the processing of the
+          <code class="xmlatt">@conref</code> attribute, which results in a literal copy of the referenced
+        content.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For situations that do not support reusing a topic set as an independent unit, such as a rendered
+        PDF, applications <dfn class="term RFC-2119">MAY</dfn> resolve the
+          <code class="xmlelement">&lt;topicsetref&gt;</code> element as for other
+          <code class="xmlelement">&lt;topicset&gt;</code> (or <code class="xmlelement">&lt;topicref&gt;</code>) elements that
+        have the <code class="xmlatt">@format</code> attribute set to "ditamap".</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">As with other cases where the attribute <samp class="ph codeph">format="ditamap"</samp> is specified or
+        used as a default, the use of topic references nested inside of
+          <code class="xmlelement">&lt;topicsetref&gt;</code> is undefined.</p>
+</div>
+
+<div class="section" id="topicsetref__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbaset.html#cmbaset__topicsetref">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="topicsetref__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">+
+map/topicref mapgroup-d/topicsetref </p>
+</div>
+
+<div class="example" id="topicsetref__example"><h2 class="title sectiontitle">Example</h2>
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <span class="ph filepath">sql-tutorial.ditamap</span> file contains a
+          <code class="xmlelement">&lt;topicset&gt;</code> element that groups together several topics that
+        collectively comprise an overview of SQL.<div class="fig fignone"><div class="figcapblock"><span class="figcap">Figure 1. DITA map that contains a <code class="xmlelement">&lt;topicset&gt;</code> element</span></div>
+          
+          <pre class="pre codeblock">&lt;!-- Excerpt from sql-tutorial.ditamap --&gt;
+&lt;topicset id="sqlbasics" href="sqlOverview.dita"&gt;
+  &lt;topicref href="sqlSelection.dita"/&gt;
+  &lt;topicref href="sqlJoin.dita"/&gt;
+  &lt;topicref href="sqlFilter.dita"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/topicset&gt;</pre>
+
+        </div>
+</div>
+
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Another map can include that topic set, in addition to content related to
+        programming with JDBC.<div class="fig fignone"><div class="figcapblock"><span class="figcap">Figure 2. DITA map that contains a <code class="xmlelement">&lt;topicsetref&gt;</code> element</span></div>
+          
+          <pre class="pre codeblock">&lt;topichead navtitle="Mastering JDBC"&gt;
+  <strong class="ph b">&lt;topicsetref href="sql-tutorial.ditamap#sqlbasics"/&gt;</strong>
+  &lt;topicref href="jdbcPrepare.dita"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/topichead&gt;</pre>
+
+        </div>
+</div>
+
+<div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A reader of the JDBC information will see the content integrated as a single unit.<div class="fig fignone"><div class="figcapblock"><span class="figcap">Figure 3. Result of the reuse</span></div>
+
+<pre class="pre codeblock">&lt;topichead navtitle="Mastering JDBC"&gt;
+  &lt;topicset id="sqlbasics" href="sqlOverview.dita"&gt;
+    &lt;topicref href="sqlSelection.dita"/&gt;
+    &lt;topicref href="sqlJoin.dita"/&gt;
+    &lt;topicref href="sqlFilter.dita"/&gt;
+    &lt;!-- ... --&gt;
+  &lt;/topicset&gt;
+  &lt;topicref href="jdbcPrepare.dita"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/topichead&gt;</pre>
+
+</div>
+</div>
+</div>
+
+<div class="section" id="topicsetref__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/linkRelationshipAttributes.html" title="The link relationship attribute group includes attributes whose values can be used for representing navigational relationships. These attributes occur only on elements that represent relationships among DITA elements or between DITA elements and non-DITA resources.">Link relationship attribute group</a> (with narrowed definitions
+        of <code class="xmlatt">@href</code>, <code class="xmlatt">@format</code>, and <code class="xmlatt">@type</code>, given below),
+          <a class="xref" href="../attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">Attributes common to many map elements</a>, <a class="xref" href="../attributes/topicrefElementAttributes.html" title="The topicref element attributes group includes attributes that are defined for the topicref element, and are reused on most or all specializations of the topicref element.">Topicref element attributes group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>, <a class="xref" href="../attributes/thekeysattribute.html" title="A keys attribute consists of one or more space-separated keys. Map authors define keys using a topicref or topicref specialization that contains the keys attribute. Each key definition introduces an identifier for a resource referenced from a map. Keys resolve to the resources given as the href value on the key definition topicref element, to content contained within the key definition topicref element, or both."><code class="xmlatt">@keys</code></a>, and <a class="xref" href="../attributes/thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."><code class="xmlatt">@keyref</code></a>.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm" id="topicsetref__href-on-topicsetref"><code class="xmlatt">@href</code></dt>
+          <dd class="dd">A pointer to the <code class="xmlelement">&lt;topicset&gt;</code> represented by
+              <code class="xmlelement">&lt;topicsetref&gt;</code>. See <a class="xref" href="../attributes/thehrefattribute.html" title="The href attribute is used to reference another DITA topic or map, a specific element inside a DITA topic or map, an external Web page, or another non-DITA resource.">The href attribute</a> for detailed information on
+            syntax.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm" id="topicsetref__format-on-topicsetref"><code class="xmlatt">@format</code></dt>
+          <dd class="dd">The <code class="xmlatt">@format</code> attribute identifies the format of the resource being
+            referenced. For the <code class="xmlelement">&lt;topicsetref&gt;</code> element, this attribute
+            defaults to "ditamap", because the element typically references a branch of a map. See
+              <a class="xref" href="../attributes/theformatattribute.html" title="The format attribute identifies the format of the resource that is referenced. If no value is specified, but the attribute is specified on an ancestor within a map or within the related-links section, the value will cascade from the closest ancestor.">The format attribute</a> for details on other supported
+            values.</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm" id="topicsetref__type-on-topicsetref"><code class="xmlatt">@type</code></dt>
+          <dd class="dd">Describes the target of a reference. For the <code class="xmlelement">&lt;topicsetref&gt;</code>
+            element, this attribute defaults to "topicset". See <a class="xref" href="../attributes/thetypeattribute.html" title="The type attribute is used on linking elements to describe the target of a cross-reference. It also is used on the note element to describe the note type, as well as on several other elements for varying purposes.">The type attribute</a> for detailed information on other
+            supported values and processing implications.</dd>
+
+        
+      </dl>
+
+    </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/mapgroup-d.html" title="The map group domain elements define, group, or reference content. Many of the map group elements are convenience elements, which means that they simply make it easier for an author to make use of existing functions.">3.3.2 Map group elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/topicset.html" title="The topicset element defines a complete unit of content that can be reused in other DITA maps or other topicset elements. Unlike the base topicref element, the topicset is explicitly intended to define a set of topics that are often or always used as a unit; it can be especially useful for task composition in which larger tasks are composed of smaller tasks. The id attribute on a topicset is required, which ensures that the complete unit is available for reuse in other contexts.">3.3.2.6 topicset</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/containers/metadata-elements.html" title="Metadata elements include information that is located within the topicmeta element (in maps) or prolog element (in topics), as well as indexing elements that can be placed in additional locations within topic content.">3.4 Metadata elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#topicsetref">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

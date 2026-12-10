@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Cross-deliverable addressing and linking"/>
+<meta name="abstract" content="A map can use scoped keys to reference keys that are defined in a different root map. This cross-deliverable addressing can support the production of deliverables that contain working links to other deliverables."/>
+<meta name="description" content="A map can use scoped keys to reference keys that are defined in a different root map. This cross-deliverable addressing can support the production of deliverables that contain working links to other deliverables."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/using-keys-to-address-keys-across-scopes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/processing-key-references-general.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="links-between-maps"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Cross-deliverable addressing and linking</title>
+</head>
+<body id="links-between-maps">
+
+
+ <h1 class="title topictitle1">2.3.4.5 <span class="ph">Cross-deliverable addressing and linking</span></h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">A map can use scoped keys to reference keys that are defined in a different root map.
+        This cross-deliverable addressing can support the production of deliverables that contain
+        working links to other deliverables.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When maps are referenced and the value of the
+                <code class="xmlatt">@scope</code> attribute is set to "peer", the implications are that the two
+            maps are managed in tandem, and that the author of the referencing map might have access
+            to the referenced map. Adding a key scope to the reference indicates that the peer map
+            should be treated as a separate deliverable for the purposes of linking.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The keys that are defined by the peer map belong to <span class="ph">any key scopes
+                that are</span> declared on the <code class="xmlelement">&lt;topicref&gt;</code> element that
+            references that map. Such keys can be referenced from content in the referencing map by
+            using scope-qualified key names. However, processors handle references to keys that are
+            defined in peer maps differently from how they handle references to keys that are
+            defined in submaps.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">DITA processors are not required to resolve key references to peer maps. However, if all
+            resources are available in the same processing or management context, processors have
+            the potential to resolve key references to peer maps. There might be performance, scale,
+            and user interface challenges in implementing such systems, but the ability to resolve
+            any given reference is ensured when the source files are physically accessible.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Note the inverse implication; if the peer map is not available, then it is impossible to
+            resolve the key reference. Processors that resolve key references to peer maps should
+            provide appropriate messages when a reference to a peer map cannot be resolved.
+            Depending on how DITA resources are authored, managed, and processed, references to peer
+            maps might not be resolvable at certain points in the content life cycle.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The peer map might specify <code class="xmlatt">@keyscope</code> on its root element. In that case, the
+                <code class="xmlatt">@keyscope</code> on the peer map is ignored for the purpose of resolving
+            scoped key references from the referencing map. This avoids the need for processors to
+            have access to the peer map in order to determine whether a given key definition comes
+            from the peer map.</p>
+
+        <div class="example" id="links-between-maps__example-root-declares-peer"><h2 class="title sectiontitle">Example: A root map that declares a peer map</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the DITA maps <span class="ph filepath">map-a.ditamap</span> and
+                    <span class="ph filepath">map-b.ditamap</span>. Map A designates Map B as a peer map by
+                using the following markup:</p>
+
+            <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;Map A&lt;/title&gt;
+  &lt;topicref 
+    scope="peer"
+    format="ditamap"
+    keyscope="map-b"
+    href="../map-b/map-b.ditamap"
+    processing-role="resource-only"
+  /&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, <span class="ph filepath">map-b.ditamap</span> is not a submap of Map A; it is a
+                peer map.</p>
+
+        </div>
+
+        <div class="example" id="links-between-maps__example-peer-keyscope"><h2 class="title sectiontitle">Example: Key resolution in a peer map that contains a <code class="xmlatt">@keyscope</code>
+                attribute on the root element</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Consider the map reference in map Map A:</p>
+
+            <pre class="pre codeblock">&lt;mapref 
+  keyscope="scope-b"
+  scope="peer"  
+  href="map-b.ditamap"
+/&gt; </pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">where <span class="ph filepath">map-b.ditamap</span> contains the following markup:</p>
+
+            <pre class="pre codeblock">&lt;map keyscope="product-x"&gt;
+ &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">From the context of Map A, key references of the form "scope-b.somekey" are resolved
+                to keys that are defined in the global scope of map B, but key references of the
+                form "product-x.somekey" are not. The presence of a <code class="xmlatt">@keyscope</code>
+                attribute on the <code class="xmlelement">&lt;map&gt;</code> element in Map B has no effect. A key
+                reference to the scope "scope-b.somekey" is equivalent to the unscoped reference
+                "somekey" when processed in the context of Map B as the root map. In both cases, the
+                presence of <code class="xmlatt">@keyscope</code> on the root element of Map B has no effect; in
+                the first case it is explicitly ignored, and in the second case the key reference is
+                within the scope "product-x" and so does not need to be scope qualified.</p>
+
+        </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/using-keys-to-address-keys-across-scopes.html" title="When referencing key definitions that are defined in a different key scope, key names might need to be qualified with key scope names.">2.3.4.4 Addressing keys across scopes</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/processing-key-references-general.html" title="Key references can resolve as links, as text, or as both. Within a map, they also can be used to create or supplement information on a topic reference. This topic covers information that is common to all key processing, regardless of how the key is used.">2.3.4.6 Processing key references</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#links-between-maps">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

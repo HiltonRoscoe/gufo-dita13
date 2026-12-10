@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: conref redirection"/>
+<meta name="abstract" content="The conkeyref attribute enables authors to share DITA topics that reuse content. It also enables map authors to specify different key definitions for common keys."/>
+<meta name="description" content="The conkeyref attribute enables authors to share DITA topics that reuse content. It also enables map authors to specify different key definitions for common keys."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-links-to-terms.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-scopes-omnibus-publications.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_cw3_cl1_mp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: conref redirection</title>
+</head>
+<body id="concept_cw3_cl1_mp">
+
+
+ <h1 class="title topictitle1">2.3.4.10.12 Example: conref redirection</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">The <code class="xmlatt">@conkeyref</code> attribute enables authors to share DITA topics that reuse
+    content. It also enables <span class="ph">map authors</span> to specify different key
+    definitions for common keys. </p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this scenario, Acme produces content for a product that is also resold through a business
+      partner. When the DITA content is published for the partner, several items must be different,
+      including the following:</p>
+
+  <ul class="ul">
+   <li class="li">Product names</li>
+
+   <li class="li">Standard notes that contain admonitions</li>
+
+  </ul>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Simply using the <code class="xmlatt">@conref</code> attribute would not be possible for teams that use a
+      component content management system where every DITA topic is addressed by a globally-unique
+      identifier (GUID).</p>
+
+  <ol class="ol">
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Authors reference the reusable content in their topics by using the
+      <code class="xmlatt">@conkeyref</code> attribute, for example:</p>
+
+    <pre class="pre codeblock">&lt;task id="reusable-product-content"&gt;
+  &lt;title&gt;&lt;keyword conkeyref="reuse/product-name"/&gt; prerequisites&lt;/title&gt;
+  &lt;taskbody&gt;
+    &lt;prereq&gt;&lt;note conkeyref="reuse/warning-1"/&gt;&lt;/prereq&gt;
+    &lt;!-- ... --&gt;
+  &lt;/taskbody&gt;
+&lt;/task&gt;
+</pre>
+
+   </li>
+
+   <li class="li">
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Authors create two different topics; one topic contains elements appropriate for Acme,
+          and the other topic contains elements appropriate for the partner. Note that each reuse
+          topic must use the <span class="ph">same element types (or compatible
+            specializations)</span> and values for the <code class="xmlatt">@id</code> attribute. For example, the
+          following reuse file is appropriate for use by Acme:</p>
+
+        <pre class="pre codeblock">&lt;topic id="acme-reuse"&gt;
+  &lt;title&gt;Reuse topic for Acme&lt;/title&gt;
+  &lt;body&gt;
+    &lt;note <strong class="ph b">id="warning-1"</strong>&gt;Admonitions for Acme&lt;/note&gt;
+    &lt;p&gt;&lt;keyword <strong class="ph b">id="product-name"</strong>&gt;Acme product name&lt;/keyword&gt;&lt;/p&gt;
+    &lt;!-- ... --&gt;
+  &lt;/body&gt;
+&lt;/topic&gt;</pre>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following reuse file is appropriate for use by the OEM partner:</p>
+
+        <pre class="pre codeblock">&lt;topic id="oem-reuse"&gt;
+  &lt;title&gt;Reuse topic for OEM partner&lt;/title&gt;
+  &lt;body&gt;
+    &lt;note <strong class="ph b">id="warning-1"</strong>&gt;Admonitions for partner&lt;/note&gt;
+    &lt;p&gt;&lt;keyword <strong class="ph b">id="product-name"</strong>&gt;OEM product name&lt;/keyword&gt;&lt;/p&gt;
+    &lt;!-- ... --&gt;
+  &lt;/body&gt;
+&lt;/topic&gt;</pre>
+
+      </li>
+
+   <li class="li">
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The two versions of the DITA maps each contain different key definitions for the key name
+          "reuse". (This associates a key with the topic that contains the appropriate reusable
+          elements.) For example:</p>
+
+    <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. DITA map for Acme</span></div>
+     
+     <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- ... --&gt;
+  &lt;keydef keys="reuse" href="acme-reuse.dita"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+    </div>
+
+    <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. DITA map for OEM partner</span></div>
+     
+     <pre class="pre codeblock">&lt;map&gt;
+  &lt;!-- ... --&gt;
+  &lt;keydef keys="reuse" href="oem-reuse.dita"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+    </div>
+
+   </li>
+
+  </ol>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When each of the DITA maps is published, the elements that are referenced by
+        <code class="xmlatt">@conkeyref</code> will use the reuse topic that is referenced by the
+        <code class="xmlelement">&lt;keydef&gt;</code> element in the map. The product names and warnings will be
+      different in the output.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-keys-links-to-terms.html" title="The keyref attribute enables authors to specify that references to keywords or terms in a DITA topic can be rendered as a link to an associated resource.">2.3.4.10.11 Example: Links from term or keyword elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-key-scopes-omnibus-publications.html" title="Key scopes enable you to create omnibus publications that include multiple submaps that define the same key names for common items, such as product names or common topic clusters.">2.3.4.10.13 Example: Key scopes and omnibus publications</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_cw3_cl1_mp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

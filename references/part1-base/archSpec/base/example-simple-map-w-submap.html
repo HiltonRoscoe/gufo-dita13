@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: DITA map that references a subordinate map"/>
+<meta name="abstract" content="This example illustrates how one map can reference a subordinate map using either mapref or the basic topicref element."/>
+<meta name="description" content="This example illustrates how one map can reference a subordinate map using either mapref or the basic topicref element."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditamaps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditamaps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-simple-map-w-reltable.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_xxv_rt5_qp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: DITA map that references a subordinate map</title>
+</head>
+<body id="concept_xxv_rt5_qp">
+
+
+ <h1 class="title topictitle1">2.2.2.5.1 Example: DITA map that references a subordinate map</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">This example illustrates how one map can reference a subordinate map using either
+      <code class="xmlelement">&lt;mapref&gt;</code> or the basic <code class="xmlelement">&lt;topicref&gt;</code>
+    element.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following code sample illustrates how a DITA map can use the specialized
+        <code class="xmlelement">&lt;mapref&gt;</code> element to reference another DITA map:</p>
+
+  <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;DITA work at OASIS&lt;/title&gt;
+  &lt;topicref href="oasis-dita-technical-committees.dita"&gt;
+    &lt;topicref href="dita_technical_committee.dita"/&gt;
+    &lt;topicref href="dita_adoption_technical_committee.dita"/&gt;
+  &lt;/topicref&gt;
+  &lt;mapref href="oasis-processes.ditamap"/&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;mapref&gt;</code> element is a specialized <code class="xmlelement">&lt;topicref&gt;</code>
+      intended to make it easier to reference another map; use of <code class="xmlelement">&lt;mapref&gt;</code> is
+      not required for this task. This map also could be tagged in the following way:</p>
+
+  <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;DITA work at OASIS&lt;/title&gt;
+  &lt;topicref href="oasis-dita-technical-committees.dita"&gt;
+    &lt;topicref href="dita_technical_committee.dita"/&gt;
+    &lt;topicref href="dita_adoption_technical_committee.dita"/&gt;
+  &lt;/topicref&gt;
+&lt;topicref href="oasis-processes.ditamap" format="ditamap"/&gt;
+&lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">With either of the above examples, during processing, the map is resolved in the following
+   way:</p>
+
+  <pre class="pre codeblock">&lt;map&gt;
+  &lt;title&gt;DITA work at OASIS&lt;/title&gt;
+  &lt;topicref href="oasis-dita-technical-committees.dita"&gt;
+    &lt;topicref href="dita_technical_committee.dita"/&gt;
+    &lt;topicref href="dita_adoption_technical_committee.dita"/&gt;
+  &lt;/topicref&gt;
+  &lt;!-- Contents of the oasis-processes.ditamap file --&gt;
+  &lt;topicref href="oasis-processes.dita"&gt;
+    &lt;!-- ... --&gt;
+  &lt;/topicref&gt;
+  &lt;!-- ... --&gt;
+&lt;/map&gt;</pre>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/example-ditamaps.html" title="This section of the specification contains simple examples of DITA maps. The examples illustrate a few of the ways that DITA maps are used.">2.2.2.5 Examples of DITA maps</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-ditamaps.html" title="This section of the specification contains simple examples of DITA maps. The examples illustrate a few of the ways that DITA maps are used.">2.2.2.5 Examples of DITA maps</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-simple-map-w-reltable.html" title="This example illustrates how to interpret a basic three-column relationship table used to maintain links between concept, task, and reference material.">2.2.2.5.2 Example: DITA map with a simple relationship table</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_xxv_rt5_qp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Sharing elements across specializations"/>
+<meta name="abstract" content="Specialization enables easy reuse of elements from ancestor specializations. However, it is also possible to reuse elements from non-ancestor specializations, as long as the dependency is properly declared in order to prevent invalid generalization or conref processing."/>
+<meta name="description" content="Specialization enables easy reuse of elements from ancestor specializations. However, it is also possible to reuse elements from non-ancestor specializations, as long as the dependency is properly declared in order to prevent invalid generalization or conref processing."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/specialization-including-non-dita-content.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/generalization.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="topic_nt3_b12_zl"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Sharing elements across specializations</title>
+</head>
+<body id="topic_nt3_b12_zl">
+
+
+  <h1 class="title topictitle1">2.5.3.9 Sharing elements across specializations</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Specialization enables easy reuse of elements from ancestor specializations. However,
+    it is also possible to reuse elements from non-ancestor specializations, as long as the
+    dependency is properly declared in order to prevent invalid generalization or conref
+    processing.</p>
+
+    <div class="section" id="topic_nt3_b12_zl__sharing">
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A structural specialization can incorporate elements from unrelated domains or other
+        structural specializations by referencing them in the content model of a specialized
+        element. The elements included in this manner must be specialized from ancestor content that
+        is valid in the new context. If the reusing and reused specializations share common
+        ancestry, the reused elements must be valid in the reusing context at every level they share
+        in common.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Although a well-designed structural specialization hierarchy with controlled use of domains
+        is still the primary means of sharing and reusing elements in DITA, the ability to also
+        share elements declared elsewhere in the hierarchy allows for situations where relevant
+        markup comes from multiple sources and would otherwise be developed redundantly.</p>
+
+    </div>
+
+    <div class="example" id="topic_nt3_b12_zl__conceptexample"><h2 class="title sectiontitle">Example: A specialization of <code class="xmlelement">&lt;concept&gt;</code> reuses an element from
+        the task module</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A specialized concept topic could declare a specialized <code class="xmlelement">&lt;process&gt;</code>
+        section that contains the <code class="xmlelement">&lt;steps&gt;</code> element that is defined in the task
+        module. This is possible because of the following factors:</p>
+
+      <ul class="ul">
+        <li class="li">The <code class="xmlelement">&lt;steps&gt;</code> element is specialized from
+            <code class="xmlelement">&lt;ol&gt;</code>.</li>
+
+        <li class="li">The <code class="xmlelement">&lt;process&gt;</code> element is specialized from
+            <code class="xmlelement">&lt;section&gt;</code>, and the content model of
+            <code class="xmlelement">&lt;section&gt;</code> includes <code class="xmlelement">&lt;ol&gt;</code>.</li>
+
+      </ul>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;steps&gt;</code> element in <code class="xmlelement">&lt;process&gt;</code> always can
+        be generalized back to <code class="xmlelement">&lt;ol&gt;</code> in <code class="xmlelement">&lt;section&gt;</code>.</p>
+
+    </div>
+
+    <div class="example" id="topic_nt3_b12_zl__referenceexample"><h2 class="title sectiontitle">Example: A specialization of <code class="xmlelement">&lt;reference&gt;</code> reuses an element from
+        the programming domain</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A specialized reference topic could declare a specialized list
+          (<code class="xmlelement">&lt;apilist&gt;</code>) in which each <code class="xmlelement">&lt;apilistitem&gt;</code>
+        contains an <code class="xmlelement">&lt;apiname&gt;</code> element that is borrowed from the programming
+        domain. </p>
+
+      
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/specialization.html" title="The specialization feature of DITA allows for the creation of new element types and attributes that are explicitly and formally derived from existing types. This facilitates interchange of conforming DITA content and ensures a minimum level of common processing for all DITA content. It also allows specialization-aware processors to add specialization-specific processing to existing base processing.">2.5.3 Specialization</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/specialization-including-non-dita-content.html" title="You can extend DITA to incorporate standard vocabularies for non-textual content, such as MathML and SVG, as markup within DITA documents. This is done by specializing the foreign or unknown elements.">2.5.3.8 Specializing to include non-DITA content</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/generalization.html" title="Generalization is the process of reversing a specialization. It converts specialized elements or attributes into the original types from which they were derived.">2.5.4 Generalization</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#topic_nt3_b12_zl">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

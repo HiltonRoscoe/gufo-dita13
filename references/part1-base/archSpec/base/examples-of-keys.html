@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Examples of keys"/>
+<meta name="abstract" content="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used."/>
+<meta name="description" content="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/processing-keyref-for-text.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-definition.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-definition.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-definition-for-variable-text.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-scoped-keys-for-variable-text.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-resolution-of-duplicate-key-definitions.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-resolution-of-duplicate-key-definitions-multiple-maps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keydef-with-keyref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-scoped-key-references.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-nested-key-scopes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-use-for-link-redirection.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-removing-link.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-links-to-terms.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-conref-redirection.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-key-scopes-omnibus-publications.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-scope-defining-precedence.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-keys-splitting-combining-targets.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="examples_of_keys"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Examples of keys</title>
+</head>
+<body id="examples_of_keys">
+
+
+    <h1 class="title topictitle1">2.3.4.10 Examples of keys</h1>
+
+    <p class="shortdesc">This section of the specification contains examples and scenarios. They illustrate a
+        wide variety of ways that keys can be used.</p>
+
+<div class="related-links">
+<ul xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="linkpreviews">
+<li class="link olchildlink"><a href="../../archSpec/base/example-key-definition.html">2.3.4.10.1 Examples: Key definition</a><br/>
+The <code class="xmlelement">&lt;topicref&gt;</code> element, and any specialization of       <code class="xmlelement">&lt;topicref&gt;</code> that allows the <code class="xmlatt">@keys</code> attribute, can be used     to define keys.</li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-key-definition-for-variable-text.html">2.3.4.10.2 Examples: Key definitions for variable text</a><br/>
+Key definitions can be used to store variable text, such as product names and   user-interface labels. Depending on the key definition, the rendered output might have a link to a   related resource.</li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-scoped-keys-for-variable-text.html">2.3.4.10.3 Example: Scoped key definitions for variable text</a><br/>
+Scoped key definitions can be used for variable text. This enables you to use the same     DITA topic multiple times in a DITA map, and in each instance the variable text can resolve     differently.</li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-resolution-of-duplicate-key-definitions.html">2.3.4.10.4 Example: Duplicate key definitions within a single map</a><br/>
+<span class="ph">In this scenario, a DITA map contains duplicate key       definitions.</span> How a processor finds the effective key definition depends on document order       <span class="ph">and the effect of filtering applied to the key     definitions.</span></li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-resolution-of-duplicate-key-definitions-multiple-maps.html">2.3.4.10.5 Example: Duplicate key definitions across multiple maps</a><br/>
+In this scenario, the root map contains references to two submaps,     each of which defines the same key. The effective key definition depends upon the document order     of the direct URI references to the maps.</li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-keydef-with-keyref.html">2.3.4.10.6 Example: Key definition with key reference</a><br/>
+When a key definition also specifies a key reference, the key reference must also be     resolved in order to determine the effective resources bound to that key definition.</li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-scoped-key-references.html">2.3.4.10.7 Example: References to scoped keys</a><br/>
+You can address scoped keys from outside the key scope <span class="ph">in which the    keys are defined</span>.</li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-nested-key-scopes.html">2.3.4.10.8 Example: Key definitions in nested key scopes</a><br/>
+In this scenario, the root map contains nested key scopes, each of 	 which contain duplicate key definitions. The effective key definition depends 	 on key-scope precedence rules.    </li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-key-use-for-link-redirection.html">2.3.4.10.9 Example: Link redirection</a><br/>
+This scenario outlines how different authors can redirect links to a common topic by     using key definitions. <span class="ph">This could apply to         <code class="xmlelement">&lt;xref&gt;</code>, <code class="xmlelement">&lt;link&gt;</code>, or any elements (such as         <code class="xmlelement">&lt;keyword&gt;</code> or <code class="xmlelement">&lt;term&gt;</code>) that become navigation       links.</span></li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-keys-removing-link.html">2.3.4.10.10 Example: Link modification or removal</a><br/>
+This scenario outlines how different authors can <span class="ph">effectively</span>     remove or modify a <code class="xmlelement">&lt;link&gt;</code> element in a shared topic.</li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-keys-links-to-terms.html">2.3.4.10.11 Example: Links from term or keyword elements</a><br/>
+The <code class="xmlatt">@keyref</code> attribute enables authors to specify that references to   keywords or terms in a DITA topic can be rendered as a link to an associated resource.</li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-keys-conref-redirection.html">2.3.4.10.12 Example: conref redirection</a><br/>
+The <code class="xmlatt">@conkeyref</code> attribute enables authors to share DITA topics that reuse     content. It also enables <span class="ph">map authors</span> to specify different key     definitions for common keys. </li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-key-scopes-omnibus-publications.html">2.3.4.10.13 Example: Key scopes and omnibus publications</a><br/>
+Key scopes enable you to create omnibus publications that include multiple submaps that     define the same <span class="ph">key names for common items, such as product names or common       topic clusters.</span></li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-keys-scope-defining-precedence.html">2.3.4.10.14 Example: How key scopes affect key precedence</a><br/>
+<span class="ph">For purposes of key definition           precedence, the scope-qualified key definitions from a child scope are considered to occur           at the location of the scope-defining element within the parent scope.</span></li>
+<li class="link olchildlink"><a href="../../archSpec/base/example-keys-splitting-combining-targets.html">2.3.4.10.15 Example: Keys and collaboration</a><br/>
+Keys enable authors to collaborate and work with evolving content with a minimum of time     spent reworking topic references.</li>
+</ul>
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/processing-keyref-for-text.html" title="Key references can be used to pull text from the key definition. This topic explains how to generate text from a key definition, regardless of whether the key reference also results in a link.">2.3.4.9 Processing key references to generate text or link text</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-key-definition.html" title="The topicref element, and any specialization of topicref that allows the keys attribute, can be used to define keys.">2.3.4.10.1 Examples: Key definition</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#examples_of_keys">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

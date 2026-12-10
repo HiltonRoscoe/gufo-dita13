@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="ID attribute"/>
+<meta name="abstract" content="The id attribute assigns an identifier to DITA elements so that the elements can be referenced."/>
+<meta name="description" content="The id attribute assigns an identifier to DITA elements so that the elements can be referenced."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditaaddressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/ditaaddressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dita-linking.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="id"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>ID attribute</title>
+</head>
+<body id="id">
+
+
+  <h1 class="title topictitle1">2.3.1 ID attribute</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">The <code class="xmlatt">@id</code> attribute assigns an identifier to DITA elements so that the
+    elements can be referenced.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@id</code> attribute is available for most elements. An element must have a
+      valid value for the <code class="xmlatt">@id</code> attribute  before it can be referenced using a
+      fragment identifier. The requirements for the <code class="xmlatt">@id</code> attribute differ depending
+      on whether it is used on a topic element, a map element, or an element within a topic or
+      map.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">All values for the <code class="xmlatt">@id</code> attribute must be XML name tokens.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlatt">@id</code> attributes for topic and map elements <span class="ph">are
+        declared as XML attribute type ID</span>; therefore, they must be unique with respect to other
+      XML IDs within the XML document that contains the topic or map element. The
+        <code class="xmlatt">@id</code> attribute for most other elements within topics and maps are not
+      declared to be XML IDs; this means that XML parsers do not require that the values of those
+      attributes be unique. <span class="ph">However, the DITA specification requires that all IDs
+        be unique within the context of a topic. For this reason, tools might provide an additional
+        layer of validation to flag violations of this rule.</span></p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Within documents that contain multiple topics, the values of the <code class="xmlatt">@id</code>
+      attribute for all non-topic elements that have the same nearest-ancestor-topic element should
+      be unique with respect to each other. The values of the <code class="xmlatt">@id</code> attribute for
+      non-topic elements can be the same as non-topic elements with different nearest-ancestor-topic
+      elements. Therefore, within a single DITA document that contains more than one topic, the
+      values of the <code class="xmlatt">@id</code> attribute of the non-topic elements need only to be unique
+      within each topic.</p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Within a map document, the values of the <code class="xmlatt">@id</code> attributes for all elements
+        <dfn class="term RFC-2119">SHOULD</dfn> be unique. When two elements
+      within a map have the same value for the <code class="xmlatt">@id</code> attribute, processors <dfn class="term RFC-2119">MUST</dfn> resolve references to that ID to the
+      first element with the given ID value in document order.</p>
+
+    <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. Summary of requirements for the <code class="xmlatt">@id</code> attribute</span></div>
+      
+      <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+          <th valign="bottom" align="left" id="d22759e90" class="stentry">Element</th>
+
+          <th valign="bottom" align="left" id="d22759e93" class="stentry">XML attribute type for <code class="xmlatt">@id</code></th>
+
+          <th valign="bottom" align="left" id="d22759e98" class="stentry">Must be unique within</th>
+
+          <th valign="bottom" align="left" id="d22759e101" class="stentry">Required?</th>
+
+         
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d22759e90" class="stentry"><code class="xmlelement">&lt;map&gt;</code></td>
+
+          <td valign="top" headers="d22759e93" class="stentry">ID</td>
+
+          <td valign="top" headers="d22759e98" class="stentry">document</td>
+
+          <td valign="top" headers="d22759e101" class="stentry">No</td>
+
+          
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d22759e90" class="stentry"><code class="xmlelement">&lt;topic&gt;</code></td>
+
+          <td valign="top" headers="d22759e93" class="stentry">ID</td>
+
+          <td valign="top" headers="d22759e98" class="stentry">document</td>
+
+          <td valign="top" headers="d22759e101" class="stentry">Yes</td>
+
+          
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d22759e90" class="stentry">sub-map (elements nested within a map)</td>
+
+          <td valign="top" headers="d22759e93" class="stentry">NMTOKEN</td>
+
+          <td valign="top" headers="d22759e98" class="stentry">document</td>
+
+          <td valign="top" headers="d22759e101" class="stentry">Usually no, with some exceptions</td>
+
+         
+        </tr>
+<tr class="strow">
+          <td valign="top" headers="d22759e90" class="stentry">sub-topic (elements nested within a topic)</td>
+
+          <td valign="top" headers="d22759e93" class="stentry">NMTOKEN</td>
+
+          <td valign="top" headers="d22759e98" class="stentry">individual topic</td>
+
+          <td valign="top" headers="d22759e101" class="stentry">Usually no, with some exceptions</td>
+
+         
+        </tr>
+</table>
+
+    </div>
+
+    <div class="note note"><span class="notetitle">Note:</span> For all elements other than footnote (<code class="xmlelement">&lt;fn&gt;</code>), the
+      presence of a value for the <code class="xmlatt">@id</code> attribute has no impact on processing. For
+        <code class="xmlelement">&lt;fn&gt;</code>, the presence or absence of a valid <code class="xmlatt">@id</code>
+      attribute affects how the element is processed. This is important for tools that automatically
+      assign <code class="xmlatt">@id</code> attributes to all elements.</div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/ditaaddressing.html" title="DITA provides two addressing mechanisms. DITA addresses either are direct URI-based addresses, or they are indirect key-based addresses. Within DITA documents, individual elements are addressed by unique identifiers specified on the id attribute. DITA defines two fragment-identifier syntaxes; one is the full fragment-identifier syntax, and the other is an abbreviated fragment-identifier syntax that can be used when addressing non-topic elements from within the same topic.">2.3 DITA addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/ditaaddressing.html" title="DITA provides two addressing mechanisms. DITA addresses either are direct URI-based addresses, or they are indirect key-based addresses. Within DITA documents, individual elements are addressed by unique identifiers specified on the id attribute. DITA defines two fragment-identifier syntaxes; one is the full fragment-identifier syntax, and the other is an abbreviated fragment-identifier syntax that can be used when addressing non-topic elements from within the same topic.">2.3 DITA addressing</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dita-linking.html" title="DITA supports many different linking elements, but they all use the same set of attributes to describe relationships between content.">2.3.2 DITA linking</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#id">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Reconciling topic and map metadata elements"/>
+<meta name="abstract" content="The topicmeta element in maps contains numerous elements that can be used to declare metadata. These metadata elements have an effect on the parent topicref element, any child topicref elements, and – if a direct child of the map element – on the map as a whole."/>
+<meta name="description" content="The topicmeta element in maps contains numerous elements that can be used to declare metadata. These metadata elements have an effect on the parent topicref element, any child topicref elements, and – if a direct child of the map element – on the map as a whole."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dita-metadata.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/cascading-in-a-ditamap.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/map-to-map-cascading-of-metadata.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="reconciling-topic-and-map-metadata"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Reconciling topic and map metadata elements</title>
+</head>
+<body id="reconciling-topic-and-map-metadata">
+
+
+<h1 class="title topictitle1">2.2.4.5 <span class="ph">Reconciling topic and map metadata elements</span></h1>
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;topicmeta&gt;</code> element in maps contains numerous elements that
+  can be used to declare metadata. These metadata elements have an effect on the parent
+   <code class="xmlelement">&lt;topicref&gt;</code> element, any child <code class="xmlelement">&lt;topicref&gt;</code> elements,
+  and – if a direct child of the <code class="xmlelement">&lt;map&gt;</code> element – on the map as a
+  whole.</p>
+
+<div class="section" id="reconciling-topic-and-map-metadata__section"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For each element that can be contained in the <code class="xmlelement">&lt;topicmeta&gt;</code> element, the
+    following table addresses the following questions:<dl class="dl">
+     
+      <dt class="dt dlterm">How does it apply to the topic?</dt>
+      <dd class="dd">This column describes how the metadata specified within the
+        <code class="xmlelement">&lt;topicmeta&gt;</code> element interacts with the metadata specified in the
+       topic. In most cases, the properties are additive. For example, when the
+        <code class="xmlelement">&lt;audience&gt;</code> element is set to "user" at the map level, the value
+       "user" is added during processing to any audience metadata that is specified within the
+       topic.</dd>
+
+     
+     
+      <dt class="dt dlterm">Does it cascade to other topics in the map?</dt>
+      <dd class="dd">This column indicates whether the specified metadata value cascades to nested
+                <code class="xmlelement">&lt;topicref&gt;</code> elements. For example, when an
+                <code class="xmlelement">&lt;audience&gt;</code> element is set to "user" at the map level, all
+              child <code class="xmlelement">&lt;topicref&gt;</code> elements implicitly have an
+                <code class="xmlelement">&lt;audience&gt;</code> element set to "user" also. Elements that can
+              apply only to the specific <code class="xmlelement">&lt;topicref&gt;</code> element, such as
+                <code class="xmlelement">&lt;linktext&gt;</code>, do not cascade.</dd>
+
+     
+     
+      <dt class="dt dlterm">What is the purpose when specified on the <code class="xmlelement">&lt;map&gt;</code> element?</dt>
+      <dd class="dd">The map element allows metadata to be specified for the entire map. This column describes
+       what effect, if any, an element has when specified at this level.</dd>
+
+     
+    </dl>
+</div>
+</div>
+
+
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 1. Topicmeta elements and their properties</span></caption>
+
+<thead class="thead" align="left">
+<tr class="row" valign="bottom">
+<th class="entry" valign="bottom" id="d25896e107">Element</th>
+
+<th class="entry" valign="bottom" id="d25896e110">How does it apply to the topic?</th>
+
+<th class="entry" valign="bottom" id="d25896e113"><span class="ph">Does it cascade to child <code class="xmlelement">&lt;topicref&gt;</code> elements?</span></th>
+
+<th class="entry" valign="bottom" id="d25896e120">What is the purpose when set on the <code class="xmlelement">&lt;map&gt;</code>
+element?</th>
+
+</tr>
+
+</thead>
+
+<tbody class="tbody">
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;audience&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify an audience for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;author&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify an author for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;category&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify a category for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;copyright&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify a copyright for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;critdates&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify critical dates for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;data&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No, unless specialized for a purpose that
+cascades</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">No stated purpose, until the element is specialized</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;data-about&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add the property to the specified target</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No, unless specialized for a purpose that
+cascades</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">No stated purpose, until the element is
+specified</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;foreign&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No, unless specialized for a purpose that
+cascades</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">No stated purpose, until the element is
+specified</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;keywords&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">No stated purpose</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;linktext&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Not added to the topic; applies only to links
+created based on this occurrence in the map</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">No stated purpose</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;metadata&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify metadata for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;navtitle&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Not added to the topic; applies only to navigation that is created based on
+              this occurrence in the map. The navigation title will be used whenever the
+                <code class="xmlatt">@locktitle</code> attribute on the containing
+                <code class="xmlelement">&lt;topicref&gt;</code> element is set to "yes".</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">No stated purpose</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;othermeta&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Define metadata for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;permissions&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify permissions for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;prodinfo&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify product info for the entire map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;publisher&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">Yes</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify a publisher for the map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;resourceid&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify a resource ID for the map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;searchtitle&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Replace the one in the topic. If multiple <code class="xmlelement">&lt;searchtitle&gt;</code>
+              elements are specified for a single target, processors <span class="ph">can</span> choose to issue a warning.</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">No stated purpose</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;shortdesc&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 "><span class="ph">Only added to the topic when the <code class="xmlelement">&lt;topicref&gt;</code> element
+        specifies a <code class="xmlatt">@copy-to</code> attribute. Otherwise, it applies only to links created
+        based on this occurrence in the map.</span><div class="note note"><span class="notetitle">Note:</span> Processors <dfn class="term RFC-2119">MAY</dfn> or <dfn class="term RFC-2119">MAY NOT</dfn> implement this
+       behavior.</div>
+</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Provide a description of the map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;source&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">Specify a source for the map</td>
+
+</tr>
+
+<tr class="row">
+<td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;unknown&gt;</code></td>
+
+<td class="entry" valign="top" headers="d25896e110 ">Add to the topic</td>
+
+<td class="entry" valign="top" headers="d25896e113 ">No, unless specialized for a purpose that
+cascades</td>
+
+<td class="entry" valign="top" headers="d25896e120 ">No stated purpose, until the element is
+specified</td>
+
+</tr>
+
+<tr class="row">
+  <td class="entry" valign="top" headers="d25896e107 "><code class="xmlelement">&lt;ux-window&gt;</code></td>
+
+  <td class="entry" valign="top" headers="d25896e110 ">Not added to the topic</td>
+
+  <td class="entry" valign="top" headers="d25896e113 ">No</td>
+
+  <td class="entry" valign="top" headers="d25896e120 ">Definitions are global, so setting at map level is equivalent to setting
+              anywhere else.</td>
+
+</tr>
+
+</tbody>
+
+</table>
+</div>
+
+    <div class="example" id="reconciling-topic-and-map-metadata__attr-cascade-example"><h2 class="title sectiontitle">Example of metadata elements cascading in a DITA map</h2>
+      
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following code sample illustrates how an information architect can apply certain
+        metadata to all the DITA topics in a
+        map:<pre class="pre codeblock">&lt;map title="DITA maps" xml:lang="en-us"&gt;
+	&lt;topicmeta&gt;
+		&lt;author&gt;Kristen James Eberlein&lt;/author&gt;
+		&lt;copyright&gt;
+			&lt;copyryear year="2009"/&gt;
+			&lt;copyrholder&gt;OASIS&lt;/copyrholder&gt;
+		&lt;/copyright&gt;
+	&lt;/topicmeta&gt;
+	&lt;topicref href="dita_maps.dita" navtitle="DITA maps"&gt;
+		&lt;topicref href="definition_ditamaps.dita" navtitle="Definition of DITA maps"&gt;&lt;/topicref&gt;
+		&lt;topicref href="purpose_ditamaps.dita" navtitle="Purpose of DITA maps"&gt;&lt;/topicref&gt;
+		&lt;!-- ... --&gt;
+       &lt;/topicref&gt;
+&lt;/map&gt;</pre>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The author and copyright information cascades to each of the DITA topics referenced in the
+        DITA map. When the DITA map is processed to XHTML, for example, each XHTML file contains the
+        metadata information.</p>
+
+    </div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dita-metadata.html" title="Metadata can be applied in both DITA topics and DITA maps. Metadata that is assigned in DITA topics can be supplemented or overridden by metadata that is assigned in a DITA map; this design facilitates the reuse of DITA topics in different DITA maps and use-specific contexts.">2.2.4 DITA metadata</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/cascading-in-a-ditamap.html" title="Certain map-level attributes cascade throughout a map, which facilitates attribute and metadata management. When attributes cascade, they apply to the elements that are children of the element where the attributes were specified. Cascading applies to a containment hierarchy, as opposed to a element-type hierarchy.">2.2.4.4 Cascading of metadata attributes in a DITA map</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/map-to-map-cascading-of-metadata.html" title="When a DITA map (or branch of a DITA map) is referenced by another DITA map, by default, certain rules apply. These rules pertain to the cascading behaviors of attributes, metadata elements, and roles assigned to content (for example, the role of &#34;Chapter&#34; assigned by a chapter element). Attributes and elements that cascade within a map generally follow the same rules when cascading from one map to another map, but there are some exceptions and additional rules that apply.">2.2.4.6 Map-to-map cascading behaviors</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#reconciling-topic-and-map-metadata">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

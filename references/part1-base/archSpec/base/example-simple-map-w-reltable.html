@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: DITA map with a simple relationship table"/>
+<meta name="abstract" content="This example illustrates how to interpret a basic three-column relationship table used to maintain links between concept, task, and reference material."/>
+<meta name="description" content="This example illustrates how to interpret a basic three-column relationship table used to maintain links between concept, task, and reference material."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-ditamaps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-simple-map-w-submap.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-collection-type-and-linking-atts.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_e5c_3t5_qp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: DITA map with a simple relationship table</title>
+</head>
+<body id="concept_e5c_3t5_qp">
+
+
+ <h1 class="title topictitle1">2.2.2.5.2 Example: DITA map with a simple relationship table</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">This example illustrates how to interpret a basic three-column relationship table used
+    to maintain links between concept, task, and reference material.</p>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example contains the markup for a simple relationship table:</p>
+
+  <pre class="pre codeblock">&lt;map&gt;
+&lt;!-- ... --&gt;
+&lt;reltable&gt;
+  &lt;relheader&gt;
+    &lt;relcolspec type="concept"/&gt;
+    &lt;relcolspec type="task"/&gt;
+    &lt;relcolspec type="reference"/&gt;
+  &lt;/relheader&gt;
+  &lt;relrow&gt;
+    &lt;relcell&gt;
+      &lt;topicref href="A.dita"/&gt;
+    &lt;/relcell&gt;
+    &lt;relcell&gt;
+      &lt;topicref href="B.dita"/&gt;
+    &lt;/relcell&gt;
+    &lt;relcell&gt;
+      &lt;topicref href="C1.dita"/&gt;
+      &lt;topicref href="C2.dita"/&gt;
+    &lt;/relcell&gt;
+  &lt;/relrow&gt;
+&lt;/reltable&gt;
+&lt;/map&gt;</pre>
+
+  <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A DITA-aware tool might represent the relationship table graphically:<table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletable"><tr class="sthead">
+     <th valign="bottom" align="left" id="d18233e27" class="stentry">type="concept"</th>
+
+     <th valign="bottom" align="left" id="d18233e30" class="stentry">type="task"</th>
+
+     <th valign="bottom" align="left" id="d18233e33" class="stentry">type="reference"</th>
+
+    </tr>
+<tr class="strow">
+     <td valign="top" headers="d18233e27" class="stentry">A</td>
+
+     <td valign="top" headers="d18233e30" class="stentry">B</td>
+
+     <td valign="top" headers="d18233e33" class="stentry">
+      <p class="lines">C1<br/>
+C2</p>
+
+     </td>
+
+    </tr>
+</table>
+</div>
+
+  <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the output is generated, the topics contain the following linkage:</p>
+
+  <dl class="dl">
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">A</dt>
+    <dd class="dd">Links to B, C1, and C2</dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">B</dt>
+    <dd class="dd">Links to A, C1, and C2</dd>
+
+   
+   
+    <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">C1, C2</dt>
+    <dd class="dd">Links to A and B</dd>
+
+   
+  </dl>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/example-ditamaps.html" title="This section of the specification contains simple examples of DITA maps. The examples illustrate a few of the ways that DITA maps are used.">2.2.2.5 Examples of DITA maps</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-simple-map-w-submap.html" title="This example illustrates how one map can reference a subordinate map using either mapref or the basic topicref element.">2.2.2.5.1 Example: DITA map that references a subordinate map</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-collection-type-and-linking-atts.html" title="In this scenario, a simple map establishes basic hierarchical and relationship table links. The collection-type and linking attributes are then added to modify how links are generated.">2.2.2.5.3 Example: How the collection-type and linking attributes determine links</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_e5c_3t5_qp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

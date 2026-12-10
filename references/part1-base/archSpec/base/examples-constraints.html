@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Examples: Constraints"/>
+<meta name="abstract" content="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells."/>
+<meta name="description" content="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells."/>
+<meta name="DC.subject" content="constraints, examples"/>
+<meta name="keywords" content="constraints, examples"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/constraints-conref-compatibility.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-redefine-content-model.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-redefine-content-model.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-redefine-content-model-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-subset-domain.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-replace-base-element-w-domain-extensions.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-apply-multiple-constraints.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_ghv_45r_5p"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Examples: Constraints</title>
+</head>
+<body id="concept_ghv_45r_5p">
+
+
+ <h1 class="title topictitle1">2.5.5.6 Examples: Constraints</h1>
+
+ <p class="shortdesc">This section of the specification contains examples and scenarios. They illustrate a
+  variety of ways that constraints can be used; they also provide examples of the DTD coding
+  requirements for constraints and how constraints are integrated into document-type
+  shells.</p>
+
+ 
+ 
+<div class="related-links">
+<ul class="ullinks">
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-contraints-redefine-content-model.html">2.5.5.6.1 Example: Redefine the content model for the topic element</a></strong><br/>
+In this scenario, an information architect for Acme, Incorporated wants to redefine the     content model for the topic document type. She wants to omit the       <code class="xmlelement">&lt;abstract&gt;</code> element and make the <code class="xmlelement">&lt;shortdesc&gt;</code>     element required; she also wants to omit the <code class="xmlelement">&lt;related-links&gt;</code> element and     disallow topic nesting.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-contraints-redefine-content-model-attributes.html">2.5.5.6.2 Example: Constrain attributes for the section element</a></strong><br/>
+In this scenario, an information architect wants to <span class="ph">redefine       the attributes</span> for the <code class="xmlelement">&lt;section&gt;</code> element. He wants to make the       <code class="xmlatt">@id</code> attribute required and omit the <code class="xmlatt">@spectitle</code>     attribute.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-contraints-subset-domain.html">2.5.5.6.3 Example: Constrain a domain module</a></strong><br/>
+In this scenario, an information architect wants to use only a subset of the elements     defined in the highlighting domain. She wants to use <code class="xmlelement">&lt;b&gt;</code> and       <code class="xmlelement">&lt;i,&gt;</code> but not <code class="xmlelement">&lt;line-through&gt;</code>,       <code class="xmlelement">&lt;overline&gt;</code>, <code class="xmlelement">&lt;sup&gt;</code>, <code class="xmlelement">&lt;sup&gt;</code>,       <code class="xmlelement">&lt;tt&gt;</code>, or <code class="xmlelement">&lt;u&gt;</code>. She wants to integrate this     constraint into the document-type shell for task.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-contraints-replace-base-element-w-domain-extensions.html">2.5.5.6.4 Example: Replace a base element with the domain extensions</a></strong><br/>
+In this scenario, an information architect wants to remove the       <code class="xmlelement">&lt;ph&gt;</code> element but allow the extensions of <code class="xmlelement">&lt;ph&gt;</code>     that exist in the highlighting, programming, software, and user interface domains.</li>
+<li class="link ulchildlink"><strong><a href="../../archSpec/base/example-contraints-apply-multiple-constraints.html">2.5.5.6.5 Example: Apply multiple constraints to a single document-type shell</a></strong><br/>
+You can apply multiple constraints to a single document-type shell. However, there can     be only one constraint for a given element or domain. </li>
+</ul>
+
+
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/constraints.html" title="Constraint modules define additional constraints for vocabulary modules in order to restrict content models or attribute lists for specific element types, remove certain extension elements from an integrated domain module, or replace base element types with domain-provided, extension element types.">2.5.5 Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/constraints-conref-compatibility.html" title="To determine compatibility between two document instances, a conref processor checks the domains attribute to confirm whether the referencing document has a superset of the vocabulary modules in the referenced document. If one or both of the document instances are constrained, the conref processor checks to confirm the compatibility of the constraints.">2.5.5.5 Conref compatibility with constraints</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-redefine-content-model.html" title="In this scenario, an information architect for Acme, Incorporated wants to redefine the content model for the topic document type. She wants to omit the abstract element and make the shortdesc element required; she also wants to omit the related-links element and disallow topic nesting.">2.5.5.6.1 Example: Redefine the content model for the topic element</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_ghv_45r_5p">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

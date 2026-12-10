@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Setting conditional processing values and groups"/>
+<meta name="abstract" content="Conditional processing attributes can be used to classify content using either individual values or using groups."/>
+<meta name="description" content="Conditional processing attributes can be used to classify content using either individual values or using groups."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-conditional-processing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-conditional-processing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/evaluating-conditional-processing-attributes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="example-condproc-values"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Setting conditional processing values and groups</title>
+</head>
+<body id="example-condproc-values">
+
+
+  <h1 class="title topictitle1">2.4.3.5.1 Example: Setting conditional processing values and groups</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">Conditional processing attributes can be used to classify content
+    using either individual values or using groups.</p>
+
+    <div class="example" id="example-condproc-values__example"><h2 class="title sectiontitle">Example: Simple product values</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the first configuration option applies only to the "extendedprod"
+        product, while the second option applies to both "extendedprod" and to "baseprod". The
+        entire <code class="xmlelement">&lt;p&gt;</code> element containing the list applies to an audience of
+        "administrator".</p>
+
+      <pre class="pre codeblock">&lt;p audience="administrator"&gt;Set the configuration options:
+  &lt;ul&gt;
+    &lt;li product="extendedprod"&gt;Set foo to bar&lt;/li&gt;
+    &lt;li product="basicprod extendedprod"&gt;Set your blink rate&lt;/li&gt;
+    &lt;li&gt;Do some other stuff&lt;/li&gt;
+    &lt;li&gt;Do a special thing for Linux&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/p&gt;
+</pre>
+
+    </div>
+
+    <div class="example" id="example-condproc-values__groupexample"><h2 class="title sectiontitle">Example: Grouped values on an attribute</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example indicates that a step applies to one application server and two
+        databases. Specifically, this step only applies when it is taken on the server "mySERVER";
+        likewise, it only applies when used with the databases "ABC" or "dbOtherName". </p>
+
+      <pre class="pre codeblock" id="example-condproc-values__groupcodesample">&lt;steps&gt;
+  &lt;step&gt;&lt;cmd&gt;Common step&lt;/cmd&gt;&lt;/step&gt;
+  &lt;step product="appserver(mySERVER) database(ABC dbOtherName)"&gt;
+    &lt;cmd&gt;Do something special for databases ABC or OtherName when installing on mySERVER&lt;/cmd&gt;
+  &lt;/step&gt;
+  &lt;!-- additional steps --&gt;
+&lt;/steps&gt;</pre>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-conditional-processing.html" title="This section provides examples that illustrate the ways that conditional processing attributes can be set and used.">2.4.3.5 Examples of conditional processing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/examples-of-conditional-processing.html" title="This section provides examples that illustrate the ways that conditional processing attributes can be set and used.">2.4.3.5 Examples of conditional processing</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/evaluating-conditional-processing-attributes.html" title="A publisher might want to flag information that applies to administrators, and to exclude information that applies to the extended product.">2.4.3.5.2 Example: Filtering and flagging topic content</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#example-condproc-values">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

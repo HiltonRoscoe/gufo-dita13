@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: Constrain a domain module"/>
+<meta name="abstract" content="In this scenario, an information architect wants to use only a subset of the elements defined in the highlighting domain. She wants to use b and i, but not line-through, overline, sup, sup, tt, or u. She wants to integrate this constraint into the document-type shell for task."/>
+<meta name="description" content="In this scenario, an information architect wants to use only a subset of the elements defined in the highlighting domain. She wants to use b and i, but not line-through, overline, sup, sup, tt, or u. She wants to integrate this constraint into the document-type shell for task."/>
+<meta name="DC.subject" content="constraints, examples, restricting content model for a domain"/>
+<meta name="keywords" content="constraints, examples, restricting content model for a domain"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-constraints.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-redefine-content-model-attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-contraints-replace-base-element-w-domain-extensions.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="reference_cfb_ck4_5p"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: Constrain a domain module</title>
+</head>
+<body id="reference_cfb_ck4_5p">
+
+
+  <h1 class="title topictitle1">2.5.5.6.3 Example: Constrain a domain module</h1>
+
+  
+  
+  <div class="body conbody"><p class="shortdesc">In this scenario, an information architect wants to use only a subset of the elements
+    defined in the highlighting domain. She wants to use <code class="xmlelement">&lt;b&gt;</code> and
+      <code class="xmlelement">&lt;i,&gt;</code> but not <code class="xmlelement">&lt;line-through&gt;</code>,
+      <code class="xmlelement">&lt;overline&gt;</code>, <code class="xmlelement">&lt;sup&gt;</code>, <code class="xmlelement">&lt;sup&gt;</code>,
+      <code class="xmlelement">&lt;tt&gt;</code>, or <code class="xmlelement">&lt;u&gt;</code>. She wants to integrate this
+    constraint into the document-type shell for task.</p>
+
+    <div class="example" id="reference_cfb_ck4_5p__example">
+      <ol class="ol">
+        <li class="li">She creates
+            <span class="ph filepath">reducedHighlightingDomainConstraint.mod</span>, where "reduced" is a
+          string that characterizes the constraint.</li>
+
+        <li class="li">She adds the following content to <span class="ph filepath">reducedHighlightingDomainConstraint.mod</span>:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--      CONSTRAINED HIGHLIGHTING DOMAIN ENTITIES                 --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY HighlightingDomain-constraints     
+  "(topic hi-d basic-HighlightingDomain-c)"
+&gt;
+
+&lt;!ENTITY % HighlightingDomain-c-ph     "b | i"                 &gt;  </pre>
+</li>
+
+        <li class="li">She then integrates the constraint module into her company-specific, document-type shell
+          for the task topic by adding the following section directly before the "DOMAIN ENTITY
+          DECLARATIONS"
+          comment:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                    DOMAIN CONSTRAINT INTEGRATION              --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY % HighlightingDomain-c-dec  
+  PUBLIC "-//ACME//ENTITIES DITA Highlighting Domain Constraint//EN" 
+  "acme-HighlightingDomainConstraint.mod"
+&gt;%basic-HighlightingDomain-c-dec;</pre>
+</li>
+
+        <li class="li">In the "DOMAIN EXTENSIONS" section, she replaces the parameter entity for the
+          highlighting domain with the parameter entity for the constrained highlighting
+          domain:<pre class="pre codeblock">&lt;!ENTITY % ph           "ph |
+                         <strong class="ph b">%HighlightingDomain-c-ph;</strong> |
+                         %sw-d-ph; | 
+                         %ui-d-ph;
+                        "&gt;</pre>
+</li>
+
+        <li class="li">She then adds the constraint to the list of domains and constraints that need to be
+          included in the value of the <code class="xmlatt">@domains</code> attribute for
+            <code class="xmlelement">&lt;task&gt;</code>:<pre class="pre codeblock">&lt;!-- ============================================================= --&gt;
+&lt;!--                    DOMAINS ATTRIBUTE OVERRIDE                 --&gt;
+&lt;!-- ============================================================= --&gt;
+
+&lt;!ENTITY included-domains 
+                          "&amp;task-att;
+                           &amp;hi-d-att; 
+                           &amp;indexing-d-att;
+                           &amp;pr-d-att; 
+                           &amp;sw-d-att;
+                           &amp;ui-d-att;
+                           &amp;taskbody-constraints;
+                           <strong class="ph b">&amp;HighlightingDomain-constraints;</strong>
+  "
+&gt;</pre>
+</li>
+
+        <li class="li">After updating the <span class="ph filepath">catalog.xml</span> file to include the new constraints
+          file, her work is done.</li>
+
+      </ol>
+
+    </div>
+
+  </div>
+
+  
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-constraints.html" title="This section of the specification contains examples and scenarios. They illustrate a variety of ways that constraints can be used; they also provide examples of the DTD coding requirements for constraints and how constraints are integrated into document-type shells.">2.5.5.6 Examples: Constraints</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-redefine-content-model-attributes.html" title="In this scenario, an information architect wants to redefine the attributes for the section element. He wants to make the id attribute required and omit the spectitle attribute.">2.5.5.6.2 Example: Constrain attributes for the section element</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-contraints-replace-base-element-w-domain-extensions.html" title="In this scenario, an information architect wants to remove the ph element but allow the extensions of ph that exist in the highlighting, programming, software, and user interface domains.">2.5.5.6.4 Example: Replace a base element with the domain extensions</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#reference_cfb_ck4_5p">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Architectural attribute group"/>
+<meta name="abstract" content="The architectural attributes group includes a set of attributes defined for document level elements such as topic and map. These attributes are intended to provide information about the DITA namespace, what level of DITA is in use, and what vocabulary modules are in use."/>
+<meta name="description" content="The architectural attributes group includes a set of attributes defined for document level elements such as topic and map. These attributes are intended to provide information about the DITA namespace, what level of DITA is in use, and what vocabulary modules are in use."/>
+<meta name="DC.subject" content="Architectural attribute group, Commonly referenced attribute descriptions, Architectural attributes"/>
+<meta name="keywords" content="Architectural attribute group, Commonly referenced attribute descriptions, Architectural attributes"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/attributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/debugAttributes.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/attributes/commonMapAttributes.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="arch-atts"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Architectural attribute group</title>
+</head>
+<body id="arch-atts">
+
+
+ <h1 class="title topictitle1">3.10.2 Architectural attribute group</h1>
+
+ 
+ 
+ <div class="body refbody"><p class="shortdesc">The architectural attributes group includes a set of attributes defined for document
+    level elements such as <code class="xmlelement">&lt;topic&gt;</code> and <code class="xmlelement">&lt;map&gt;</code>. These
+    attributes are intended to provide information about the DITA namespace, what level of DITA is
+    in use, and what vocabulary modules are in use.</p>
+
+  <div class="section" id="arch-atts__section-1">
+   <dl class="dl">
+        
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="arch-atts__DITAArchVersion"><!-- --></a><code class="xmlatt">@DITAArchVersion</code></dt>
+     <dd class="dd">Designates
+            the version of the architecture that is in use. The default value will increase with
+            each release of DITA. This attribute is in the namespace
+            "http://dita.​oasis-open.​org/​architecture/​2005/".  This attribute is defined with the
+            XML data type CDATA, but uses a default value of the current version of DITA. The
+            current default is "1.3".</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="arch-atts__xmlnsditaarch"><!-- --></a><code class="xmlatt">@xmlns:ditaarch</code></dt>
+     <dd class="dd">Declares
+            the default DITA
+            namespace.
+            Although this is technically a namespace rather than an attribute, it is included here
+            because it is specified as an attribute in the DTD grammar files distributed by OASIS.
+            The value is fixed to "http://dita.​oasis-open.​org/​architecture/​2005/".</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="arch-atts__domains"><!-- --></a><code class="xmlatt">@domains</code></dt>
+     <dd class="dd">Indicates
+            the specialized domains that are included in the DTD or Schema. This attribute is
+            defined with the XML data type CDATA, and each new document type <dfn class="term RFC-2119">SHOULD</dfn> specify a default. The value
+            will differ depending on what domains are included in the current DTD or Schema; a
+            sample value is "(topic ui-d) (topic hi-d) (topic pr-d) (topic sw-d) (topic ut-d) (topic
+            indexing-d)".</dd>
+
+    
+   </dl>
+
+  </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/attributes/attributes.html" title="This section collects commonly used attributes, with common definitions. If an element uses a different definition, or narrows the scope of, an otherwise common attribute, it will be called out in the topic that defines the element.">3.10 Attributes</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/attributes/debugAttributes.html" title="The debug attributes group includes a set of debugging attributes that are normally hidden from authoring view. These attributes are defined for every DITA element.">3.10.1.4 Debug attribute group</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/attributes/commonMapAttributes.html" title="This attribute group collects several attributes that are used on a variety of map elements. For a few elements, the group is modified slightly to remove an attribute such as toc or format; in those cases the element definition will clarify that the element does not use this full set. That is generally done in order to specify a default for one attribute, such as defaulting format to &#34;ditamap&#34; on the mapref element.">3.10.3 Attributes common to many map elements</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#arch-atts">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

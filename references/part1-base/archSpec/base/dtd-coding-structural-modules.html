@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="DTD: Coding requirements for structural modules"/>
+<meta name="abstract" content="A structural vocabulary module defines a new topic or map type as a specialization of a topic or map type."/>
+<meta name="description" content="A structural vocabulary module defines a new topic or map type as a specialization of a topic or map type."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-element-types.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-coding-element-domains.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="dtdStructuralCoding"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>DTD: Coding requirements for structural modules</title>
+</head>
+<body id="dtdStructuralCoding">
+
+
+  <h1 class="title topictitle1">2.6.3.4 DTD: Coding requirements for structural modules</h1>
+
+  
+  <div class="body conbody"><p class="shortdesc">A structural vocabulary module defines a new topic or map type as a specialization of a
+    topic or map type.</p>
+
+    <div class="section" id="dtdStructuralCoding__architectural-attributes"><h2 class="title sectiontitle">Required topic and map element attributes</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The topic or map element type must set the <code class="xmlatt">@DITAArchVersion</code> attribute to
+        the version of DITA in use, typically by referencing the <samp class="ph codeph">arch-atts</samp>
+        parameter entity. It must also set the <code class="xmlatt">@domains</code> attribute to the
+          <samp class="ph codeph">included-domains</samp> entity. These attributes give processors a reliable way
+        to check the architecture version and look up the list of domains available in the document
+        type.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following example shows how these attributes are defined for the
+          <code class="xmlelement">&lt;concept&gt;</code> element in DITA 1.3:</p>
+
+      <pre class="pre codeblock">&lt;!ATTLIST concept    
+  %concept.attributes;
+  %arch-atts;
+  domains  CDATA  "&amp;included-domains;"&gt;</pre>
+
+    </div>
+
+    <div class="section" id="dtdStructuralCoding__topic-nesting"><h2 class="title sectiontitle">Controlling nesting in topic types</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Specialized topics typically use a parameter entity to define what topic types are
+        permitted to nest. While there are known exceptions described below, the following rules
+        apply when using parameter entities to control nesting.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Parameter entity name</dt>
+          <dd class="dd">
+            The name of the parameter entity is the topic element name plus the
+                <samp class="ph codeph">-info-types</samp> suffix.
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the name of the parameter
+              entity for the concept topic is <samp class="ph codeph">concept-info-types</samp>. </p>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Parameter entity value</dt>
+          <dd class="dd">
+            To set up default topic nesting rules, set the entity to the desired topic elements.
+              The default topic nesting will be used when a document-type shell does not set up
+              different rules. 
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, the following parameter entity sets up default
+              nesting so that <code class="xmlelement">&lt;concept&gt;</code> will nest only other
+                <code class="xmlelement">&lt;concept&gt;</code> topics:</p>
+
+            <pre class="pre codeblock">&lt;!ENTITY % concept-info-types "%concept;"&gt;</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">As an additional example, the following parameter entity sets
+              up a default that will not allow any nesting:</p>
+
+            <pre class="pre codeblock">&lt;!ENTITY % glossentry-info-types "no-topic-nesting"&gt;</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Default topic nesting in a structural module often set up to
+              use the <samp class="ph codeph">%info-types;</samp> parameter entity rather than using a specific
+              element. When this is done consistently, a shell that includes multiple structural
+              modules can set common nesting rules for all topic types by setting
+                <samp class="ph codeph">%info-types;</samp> entity. The following example shows a structural
+              module that uses <samp class="ph codeph">%info-types;</samp> for default topic nesting:</p>
+
+            <pre class="pre codeblock">&lt;!ENTITY % concept-info-types "%info-types;"&gt;</pre>
+
+          </dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Content model of the root element</dt>
+          <dd class="dd">
+            The last position in the content model defined for the root element of a topic type
+                <dfn class="term RFC-2119">SHOULD</dfn> be the
+                  <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">topictype</span>-info-types</samp> parameter entity. A
+              document-type shell then can control how topics are allowed to nest for this specific
+              topic type by redefining the <samp class="ph codeph"><span xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="keyword varname">topictype</span>-info-types</samp>
+              entity for each topic type. If default nesting rules reference the
+                <samp class="ph codeph">info-types</samp> parameter entity, a shell can efficiently create common
+              nesting rules by redefining the <samp class="ph codeph">info-types</samp> entity.
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">For example, with the following content
+              model defined for <code class="xmlelement">&lt;concept&gt;</code>, a document-type shell that uses
+              the concept specialization can control which topics are nested in
+                <code class="xmlelement">&lt;concept&gt;</code> by redefining the
+                <samp class="ph codeph">concept-info-types</samp> parameter entity:</p>
+
+            <pre class="pre codeblock">&lt;!ENTITY % concept.content
+  "((%title;), 
+    (%titlealts;)?,
+    (%abstract; | %shortdesc;)?, 
+    (%prolog;)?, 
+    (%conbody;)?, 
+    (%related-links;)?,
+    <strong class="ph b">(%concept-info-types;)*</strong>)"
+&gt;</pre>
+
+          </dd>
+
+        
+      </dl>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In rare cases, it <span class="ph">might not</span> be desirable to control topic
+        nesting with a parameter entity. For example:</p>
+
+      <ul class="ul">
+        <li class="li">If a specialized topic type should never allow any nested topics, regardless of context,
+          it can be defined without any entity or any nested topics.</li>
+
+        <li class="li">If a specialized topic type should only ever allow specific nesting patterns, such as
+          allowing only other topic types that are defined in the same module, it can nest those
+          topics directly in the same way that other nested elements are defined.</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-element-types.html" title="This topic covers general coding requirements for defining element types in both structural and element-domain vocabulary modules. In addition, it covers how to create the domains attribute contribution for these modules.">2.6.3.3 DTD: Coding requirements for element type declarations</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dtd-coding-element-domains.html" title="The vocabulary modules that define element domains have an additional coding requirement. The entity declaration file must include a parameter entity for each element that the domain extends.">2.6.3.5 DTD: Coding requirements for element domain modules</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#dtdStructuralCoding">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

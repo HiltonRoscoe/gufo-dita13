@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="index-base"/>
+<meta name="abstract" content="The index-base element allows indexing extensions to be added by specializing this element."/>
+<meta name="description" content="The index-base element allows indexing extensions to be added by specializing this element."/>
+<meta name="DC.subject" content="index-base, specialization elements"/>
+<meta name="keywords" content="index-base, specialization elements"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/specialization-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/foreign.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/itemgroup.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="index-base"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>index-base</title>
+</head>
+<body id="index-base">
+
+
+<h1 class="title topictitle1">3.7.5 <code class="xmlelement">&lt;index-base&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;index-base&gt;</code> element allows indexing extensions to be added by
+    specializing this element.</p>
+
+<div class="section" id="index-base__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;index-base&gt;</code> element can only exist as a child of an
+          <code class="xmlelement">&lt;indexterm&gt;</code> element. This characteristic makes it the appropriate
+        element to specialize to add indexing extensions. For example, the <a class="xref" href="index-see.html" title="An index-see element within an indexterm element redirects the reader to another index entry that the reader should reference instead of the current one."><code class="xmlelement">&lt;index-see&gt;</code></a>, <a class="xref" href="index-see-also.html" title="An index-see-also element within an indexterm redirects the reader to another index entry that the reader should reference in addition to the current one."><code class="xmlelement">&lt;index-see-also&gt;</code></a>, and <a class="xref" href="index-sort-as.html" title="The index-sort-as element specifies a sort phrase under which an index entry would be sorted."><code class="xmlelement">&lt;index-sort-as&gt;</code></a> elements only make
+        sense as children of <code class="xmlelement">&lt;indexterm&gt;</code> and so are specializations of
+          <code class="xmlelement">&lt;index-base&gt;</code>. Those elements are all part of the <a class="xref" href="../containers/indexing-d.html" title="The indexing domain provides elements for use with indexing. The elements allow authors to define &#34;See&#34; and &#34;See also&#34; references, and to override the default sort order for a term.">indexing domain</a>.</p>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">On its own, <code class="xmlelement">&lt;index-base&gt;</code> has no meaning. Processors should ignore this
+        element and its content if encountered in its unspecialized form.</p>
+</div>
+
+<div class="section" id="index-base__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbasei.html#cmbasei__index-base">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="index-base__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/index-base </p>
+</div>
+
+<div class="example" id="index-base__example"><h2 class="title sectiontitle">Example</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The <code class="xmlelement">&lt;index-see-also&gt;</code> element is specialized from
+          <code class="xmlelement">&lt;index-base&gt;</code>; see <a class="xref" href="index-see-also.html" title="An index-see-also element within an indexterm redirects the reader to another index entry that the reader should reference in addition to the current one.">index-see-also</a> for an example
+        of how <code class="xmlelement">&lt;index-base&gt;</code>
+        <span class="ph">can</span> be used with specialization.</p>
+</div>
+
+<div class="section" id="index-base__attributes"><h2 class="title sectiontitle">Attributes</h2>
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a> and <a class="xref" href="../attributes/thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. When the DITA content is processed, the key references are resolved using key definitions from DITA maps."><code class="xmlatt">@keyref</code></a>.</p>
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/specialization-elements.html" title="Several DITA elements exist either for architectural reasons or for support of specialized markup yet to be designed. Although there is little need to use these elements unless you are directed to, some of them, such as state, can be used if your content makes use of these semantic distinctions. For example, a discussion of signals on a gate of an integrated logic circuit might use the state element to represent either on or off conditions of that gate.">3.7 Specialization elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/base/foreign.html" title="The foreign element allows the introduction of non-DITA content, for example, MathML, SVG, or Rich Text Format (RTF). The foreign element or a specialization can contain more than one type of non-DITA content or a mix of DITA and non-DITA content. Specialization of the foreign element generally is implemented as a domain, but architects looking for more control over the content can implement foreign vocabularies as structural specializations.">3.7.4 foreign</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/itemgroup.html" title="The itemgroup element can be used to sub-divide or organize elements that occur inside a list item, definition, or parameter definition.">3.7.6 itemgroup</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#index-base">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

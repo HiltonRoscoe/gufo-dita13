@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Example: How hierarchies defined in a subject scheme map affect filtering"/>
+<meta name="abstract" content="This scenario demonstrates how a processor evaluates attribute values when it performs conditional processing for an attribute that is bound to a set of controlled values."/>
+<meta name="description" content="This scenario demonstrates how a processor evaluates attribute values when it performs conditional processing for an attribute that is bound to a set of controlled values."/>
+<meta name="DC.subject" content="examples, subjectScheme, filtering or flagging a hierarchy, processing, filtering or flagging a hierarchy"/>
+<meta name="keywords" content="examples, subjectScheme, filtering or flagging a hierarchy, processing, filtering or flagging a hierarchy"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-subjectScheme-maps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-subjectScheme-maps.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/example-subjectScheme-extension.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_hxl_2sz_vp"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Example: How hierarchies defined in a subject scheme map affect filtering</title>
+</head>
+<body id="concept_hxl_2sz_vp">
+
+
+ <h1 class="title topictitle1">2.2.3.8.1 Example: How hierarchies defined in a subject scheme map affect filtering</h1>
+
+ 
+ 
+ <div class="body conbody"><p class="shortdesc">This scenario demonstrates how a processor evaluates attribute values when it performs
+  conditional processing for an attribute that is bound to a set of controlled values.</p>
+
+  <div class="example" id="concept_hxl_2sz_vp__example">
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">A company defines a subject category for "Operating system", with a key set to "os". There are
+    sub-categories for Linux, Windows, and z/OS, as well as specific Linux variants: Red Hat Linux
+    and SuSE Linux. The company then binds the values that are enumerated in the "Operating system"
+    category to the <code class="xmlatt">@platform</code> attribute.</p>
+
+   <pre class="pre codeblock">&lt;!-- This examples uses @navtitle rather than &lt;navtitle&gt; solely
+to conserve space. Best practises for translate include using &lt;navtitle&gt;. --&gt;
+&lt;subjectScheme&gt;
+  &lt;subjectdef keys="os" navtitle="Operating system"&gt;
+    &lt;subjectdef keys="linux" navtitle="Linux"&gt;
+      &lt;subjectdef keys="redhat" navtitle="RedHat Linux"/&gt;
+      &lt;subjectdef keys="suse" navtitle="SuSE Linux"/&gt;
+    &lt;/subjectdef&gt;
+    &lt;subjectdef keys="windows" navtitle="Windows"/&gt;
+    &lt;subjectdef keys="zos" navtitle="z/OS"/&gt;
+  &lt;/subjectdef&gt;
+  &lt;enumerationdef&gt;
+    &lt;attributedef name="platform"/&gt;
+    &lt;subjectdef keyref="os"/&gt;
+  &lt;/enumerationdef&gt;
+&lt;/subjectScheme&gt;</pre>
+
+   <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The enumeration limits valid values for the <code class="xmlatt">@platform</code> attribute to the
+    following: "linux", "redhat", "suse", "windows", and "zos". If any other values are encountered,
+    processors validating against the scheme should issue a warning.</p>
+
+   
+   <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following table illustrates how filtering and flagging operate when the above map is
+    processed by a processor. The first two columns provide the values specified in the DITAVAL
+    file; the third and fourth columns indicate the results of the filtering or flagging
+     operation
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" class="table" frame="border" border="1" rules="all">
+      
+      
+      
+      
+      <thead class="thead" align="left">
+       <tr class="row" valign="bottom">
+        <th class="entry" valign="bottom" width="24.752475247524753%" id="d18893e87">att="platform" val="linux"</th>
+
+        <th class="entry" valign="bottom" width="25.247524752475247%" id="d18893e90">att="platform" val="redhat"</th>
+
+        <th class="entry" valign="bottom" width="25.247524752475247%" id="d18893e93">How platform="redhat" is evaluated</th>
+
+        <th class="entry" valign="bottom" width="24.752475247524753%" id="d18893e96">How platform="linux" is evaluated</th>
+
+       </tr>
+
+      </thead>
+
+      <tbody class="tbody">
+       <tr class="row">
+        <td class="entry" rowspan="3" valign="top" width="24.752475247524753%" headers="d18893e87 ">action="exclude"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="exclude"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Excluded.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Excluded.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="include" or action="flag"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Excluded. This is an error condition, because if all "linux" content
+         is excluded, "redhat" also is excluded. Applications <span class="ph">can</span>
+         recover by generating an error message.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Excluded.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">Unspecified</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Excluded, because "redhat" is a kind of "linux", and "linux" is
+         excluded.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Excluded.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" rowspan="4" valign="top" width="24.752475247524753%" headers="d18893e87 ">action="include"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="exclude"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Excluded, because all "redhat" content is excluded.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="include"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Included.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="flag"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Included and flagged with the "redhat" flag.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">Unspecified</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Included, because all "linux" content is included.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" rowspan="4" valign="top" width="24.752475247524753%" headers="d18893e87 ">action="flag"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="exclude"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Excluded, because all "redhat" content is excluded.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included and flagged with the "linux" flag.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="include"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Included and flagged with the "linux" flag, because "linux" is flagged
+         and "redhat" is a type of "linux".</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included and flagged with the "linux" flag.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="flag"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Included and flagged with the "redhat" flag, because a flag is
+         available that is specifically for "redhat".</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included and flagged with the "linux" flag.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">Unspecified</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Included and flagged with the "linux" flag, because "linux" is flagged
+         and "redhat" is a type of linux</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included and flagged with the "linux" flag.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" rowspan="4" valign="top" width="24.752475247524753%" headers="d18893e87 ">Unspecified</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="exclude"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Excluded, because all "redhat" content is excluded</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">If the default for <code class="xmlatt">@platform</code> values is "include",
+         this is included. If the default for <code class="xmlatt">@platform</code> values is "exclude", this is
+         excluded.</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="include"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Included.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included, because all "redhat" content is included, and general
+         Linux content also applies to RedHat</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">action="flag"</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">Included and flagged with the "redhat" flag.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">Included, because all "redhat" content is included, and general
+         Linux content also applies to RedHat</td>
+
+       </tr>
+
+       <tr class="row">
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e90 ">Unspecified</td>
+
+        <td class="entry" valign="top" width="25.247524752475247%" headers="d18893e93 ">If the default for <code class="xmlatt">@platform</code> values is "include", this
+         is included. If the default for <code class="xmlatt">@platform</code> values is "exclude", this is
+         excluded.</td>
+
+        <td class="entry" valign="top" width="24.752475247524753%" headers="d18893e96 ">If the default for <code class="xmlatt">@platform</code> values is "include",
+         this is included. If the default for <code class="xmlatt">@platform</code> values is "exclude", this is
+         excluded.</td>
+
+       </tr>
+
+      </tbody>
+
+     </table>
+</div>
+</div>
+
+  </div>
+
+  
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-subjectScheme-maps.html" title="This section contains examples and scenarios that illustrate the use of subject scheme maps.">2.2.3.8 Examples of subject scheme maps</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/examples-subjectScheme-maps.html" title="This section contains examples and scenarios that illustrate the use of subject scheme maps.">2.2.3.8 Examples of subject scheme maps</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/example-subjectScheme-extension.html" title="You can extend a subject scheme by creating another subject scheme map and referencing the original map using a schemeref element. This enables information architects to add new relationships to existing subjects and extend enumerations of controlled values.">2.2.3.8.2 Example: Extending a subject scheme</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#concept_hxl_2sz_vp">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

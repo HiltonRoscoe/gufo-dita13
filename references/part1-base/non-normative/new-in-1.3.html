@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Changes from DITA 1.2 to DITA 1.3"/>
+<meta name="abstract" content="DITA 1.3 adds a number of new features and refinements to DITA."/>
+<meta name="description" content="DITA 1.3 adds a number of new features and refinements to DITA."/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/changes-from-previous-versions.html"/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/changes-from-previous-versions.html"/>
+<meta name="DC.Relation" scheme="URI" content="../non-normative/new-in-1.2.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="new-in-1.3"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../oasis.css"/>
+<title>Changes from DITA 1.2 to DITA 1.3</title>
+</head>
+<body id="new-in-1.3">
+
+
+ <h1 class="title topictitle1">B.2.1 Changes from DITA 1.2 to DITA 1.3</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">DITA 1.3 adds a number of new features and refinements to DITA.</p>
+
+  <div class="section" id="new-in-1.3__enhancements">
+   <dl class="dl">
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Enhancements to keys</dt>
+     <dd class="dd">
+      <ul class="ul">
+       <li class="li">Added scoped keys</li>
+
+       <li class="li">Added facility for key-based, cross-deliverable <span class="ph">addressing</span></li>
+
+      </ul>
+
+     </dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">New XML grammars</dt>
+     <dd class="dd">The DITA standard now supports RELAX NG.</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Enhancements to conditional processing (filtering)</dt>
+     <dd class="dd">
+      <ul class="ul">
+       <li class="li">Enabled information architects to associate DITAVAL conditions with
+                specific topic collections in a map (branch filtering). Prior to DITA 1.3, a set of
+                DITAVAL conditions could only be associated with a root map.</li>
+
+       <li class="li">Expanded syntax for filtering attributes. The original property
+        attributes (<code class="xmlatt">@audience</code>, <code class="xmlatt">@platform</code>, <code class="xmlatt">@product</code>,
+        and <code class="xmlatt">@otherprops</code>) now accept grouped values, using the same syntax for
+        generalized attribute values within <code class="xmlatt">@props</code> and <code class="xmlatt">@base</code>.</li>
+
+      </ul>
+
+     </dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Enhancements to addressing</dt>
+     <dd class="dd">Added new (abbreviated) syntax for addressing an element within the same DITA topic</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Enhancements to specialization</dt>
+     <dd class="dd">Enabled <span class="ph">individual element types</span> of structural
+            specializations to be reused by other structural specializations without requiring one
+            to be specialized from the other. For example, allowed the
+              <code class="xmlelement">&lt;steps&gt;</code> element from <code class="xmlelement">&lt;task&gt;</code> to be reused
+            in place of an <code class="xmlelement">&lt;ol&gt;</code> within a <code class="xmlelement">&lt;remedy&gt;</code>
+            section of the troubleshooting document type.</dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Increased support for producing troubleshooting information</dt>
+     <dd class="dd">
+      <ul class="ul">
+       <li class="li">Added a new value, "trouble", for the <code class="xmlatt">@type</code>
+                attribute of the <code class="xmlelement">&lt;note&gt;</code> element</li>
+
+       
+       
+       
+      </ul>
+
+     </dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Increased support for producing user assistance</dt>
+     <dd class="dd">
+      <ul class="ul">
+       <li class="li">Added the following new attributes to
+         <code class="xmlelement">&lt;resourceid&gt;</code>:<ul class="ul">
+         <li class="li"><code class="xmlatt">@appid</code></li>
+
+         <li class="li"><code class="xmlatt">@ux-context-string</code>
+         </li>
+
+         <li class="li"><code class="xmlatt">@ux-source-priority</code></li>
+
+         <li class="li"><code class="xmlatt">@ux-windowref</code>
+         </li>
+
+        </ul>
+</li>
+
+       <li class="li">Added a new element, <code class="xmlelement">&lt;ux-window&gt;</code>, designed to
+                specify a window or viewport in which an online help topic or Web page is
+                displayed</li>
+
+      </ul>
+
+     </dd>
+
+    
+    
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">New base elements and attributes</dt>
+     <dd class="dd">
+      <ul class="ul">
+       <li class="li">Added the <code class="xmlelement">&lt;div&gt;</code> element. This element enables
+                arbitrary grouping of content within a topic. It is primarily intended as a way to
+                group content for content referencing or as a basis for specialization.</li>
+
+       <li class="li">Added new conditional processing attribute,
+                  <code class="xmlatt">@deliveryTarget</code>, to replace the now-deprecated
+                  <code class="xmlatt">@print</code> attribute. Users can set controlled values for the
+                  <code class="xmlatt">@deliveryTarget</code> attribute by using a subject scheme map.</li>
+
+       <li class="li">Added <code class="xmlatt">@orient</code> to <code class="xmlelement">&lt;table&gt;</code> and
+         <code class="xmlatt">@rotate</code> to <code class="xmlelement">&lt;entry&gt;</code>. These new attributes enable
+        authors to control formatting more precisely for print-based output formats.</li>
+
+       <li class="li">Added <code class="xmlatt">@scope</code> and <code class="xmlatt">@headers</code> attributes to
+        the <code class="xmlelement">&lt;entry&gt;</code> element in tables. These new attributes are intended for
+        extremely complex tables where accessibility cannot be handled based on existing header
+        markup.</li>
+
+       <li class="li">Added a new attribute, <code class="xmlatt">@cascade</code>, to better control
+        how metadata attributes cascade within a DITA map</li>
+
+      </ul>
+
+     </dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Modifications to the base content model</dt>
+     <dd class="dd">
+      <ul class="ul">
+       <li class="li">Enabled <code class="xmlelement">&lt;draft-comment&gt;</code> in more places</li>
+
+       <li class="li">Enabled <code class="xmlelement">&lt;text&gt;</code> in more places</li>
+
+       <li class="li">Extended content model of <code class="xmlelement">&lt;data&gt;</code> to allow
+        additional phrase level markup. </li>
+
+       <li class="li">Extended the list of values allowed for the <code class="xmlatt">@style</code>
+        attribute on <code class="xmlelement">&lt;prop&gt;</code> and <code class="xmlelement">&lt;revprop&gt;</code> elements in
+        DITAVAL files.</li>
+
+       <li class="li">Enabled <code class="xmlelement">&lt;ph&gt;</code> within
+         <code class="xmlelement">&lt;indexterm&gt;</code>. This makes it possible to use specializations of the
+         <code class="xmlelement">&lt;ph&gt;</code> element, such as <code class="xmlelement">&lt;sup&gt;</code> and
+         <code class="xmlelement">&lt;sub&gt;</code>, within index entries.</li>
+
+       <li class="li">Enabled <code class="xmlatt">@keyref</code> for <code class="xmlelement">&lt;object&gt;</code>
+        and <code class="xmlelement">&lt;param&gt;</code></li>
+
+       <li class="li">Added <code class="xmlelement">&lt;data&gt;</code> to the content model for
+        lists</li>
+
+       <li class="li">Added new default values for the <code class="xmlatt">@format</code> and
+                  <code class="xmlatt">@scope</code> attributes</li>
+
+       <li class="li">Added <code class="xmlatt">@rev</code> attribute to
+         <code class="xmlelement">&lt;title&gt;</code></li>
+
+       <li class="li">Added <code class="xmlelement">&lt;cite&gt;</code> to the content model of
+         <code class="xmlelement">&lt;title&gt;</code> and similar elements</li>
+
+       <li class="li">Added <code class="xmlelement">&lt;xref&gt;</code> to the content model for
+         <code class="xmlelement">&lt;shortdesc&gt;</code></li>
+
+      </ul>
+
+     </dd>
+
+    
+    
+     <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Refinements to base domains</dt>
+     <dd class="dd">
+      <ul class="ul">
+       <li class="li">Added element for sorting, <code class="xmlelement">&lt;sort-as&gt;</code>, to the
+        utilities domain</li>
+
+       <li class="li">Added new elements <code class="xmlelement">&lt;line-through&gt;</code> and
+         <code class="xmlelement">&lt;overline&gt;</code> to the highlighting domain </li>
+
+      </ul>
+
+     </dd>
+
+    
+   </dl>
+
+  </div>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../non-normative/changes-from-previous-versions.html" title="The following topics outline the changes from earlier versions of DITA to the current version. Each version of the DITA specification is designed to be backwards-compatible with applications that conform to earlier versions of the DITA specification.">B.2 Changes from previous versions</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../non-normative/changes-from-previous-versions.html" title="The following topics outline the changes from earlier versions of DITA to the current version. Each version of the DITA specification is designed to be backwards-compatible with applications that conform to earlier versions of the DITA specification.">B.2 Changes from previous versions</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../non-normative/new-in-1.2.html" title="DITA 1.2 added a number of new features to DITA, including indirect addressing using map-defined keys; the ability to define content-model constraints for DITA document types; specializations for learning content and the machine industry; and taxonomies, ontologies, and controlled vocabularies. Other refinements include extended markup for glossaries and terminology.">B.2.2 Changes from DITA 1.1 to DITA 1.2</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../dita-v1.3-os-part1-base.html#new-in-1.3">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

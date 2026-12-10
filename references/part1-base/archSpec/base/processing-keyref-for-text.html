@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Processing key references to generate text or link text"/>
+<meta name="abstract" content="Key references can be used to pull text from the key definition. This topic explains how to generate text from a key definition, regardless of whether the key reference also results in a link."/>
+<meta name="description" content="Key references can be used to pull text from the key definition. This topic explains how to generate text from a key definition, regardless of whether the key reference also results in a link."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/key-based-addressing.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/processing-keyref-on-topicref.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/examples-of-keys.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="processing_key_references"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Processing key references to generate text or link text</title>
+</head>
+<body id="processing_key_references">
+
+
+    <h1 class="title topictitle1">2.3.4.9 Processing key references to generate text or link text</h1>
+
+    
+    <div class="body conbody"><p class="shortdesc">Key references can be used to pull text from the key definition. This topic explains
+        how to generate text from a key definition, regardless of whether the key reference also
+        results in a link.</p>
+
+        <div class="note note"><span class="notetitle">Note:</span> The processing described in this topic is unrelated to the <code class="xmlatt">@conkeyref</code>
+            attribute. In that case <code class="xmlatt">@conkeyref</code> is used to determine the target of a
+                <code class="xmlatt">@conref</code> attribute, after which the normal <code class="xmlatt">@conref</code>
+            rules apply.</div>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Empty elements that include a key reference with a defined key might get their effective
+            content from the key definition. Empty elements are defined as elements that meet the
+            following criteria:</p>
+
+        <ul class="ul">
+            <li class="li">Have no text content<span class="ph">, including white space</span></li>
+
+            <li class="li">Have no
+                sub-elements</li>
+
+            <li class="li">Have no attributes that would be used as text content (such as <code class="xmlatt">@alt</code>
+                on the <code class="xmlelement">&lt;image&gt;</code> element)</li>
+
+        </ul>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When an empty element as defined above references a key definition that
+            has a child <code class="xmlelement">&lt;topicmeta&gt;</code> element, content from that
+                <code class="xmlelement">&lt;topicmeta&gt;</code> element is used to determine the effective
+            content of the referencing element. Effective content from the key definition becomes
+            the element content, with the following exceptions: </p>
+
+        <ul class="ul">
+            <li class="li">For empty <code class="xmlelement">&lt;image&gt;</code> elements, effective content is used as
+                alternate text, equivalent to creating an <code class="xmlelement">&lt;alt&gt;</code> sub-element
+                to hold that content.</li>
+
+            <li class="li">For empty <code class="xmlelement">&lt;link&gt;</code> elements, effective content is used as link
+                text, equivalent to creating a <code class="xmlelement">&lt;linktext&gt;</code> sub-element to hold
+                that content.</li>
+
+            <li class="li">For empty <code class="xmlelement">&lt;link&gt;</code> and <code class="xmlelement">&lt;xref&gt;</code> elements,
+                a key definition can be used to provide a short description in addition to the
+                normal effective content. If the key definition includes
+                    <code class="xmlelement">&lt;shortdesc&gt;</code> inside of <code class="xmlelement">&lt;topicmeta&gt;</code>,
+                that <code class="xmlelement">&lt;shortdesc&gt;</code> should be used to provide effective content
+                for a <code class="xmlelement">&lt;desc&gt;</code>
+                sub-element.</li>
+
+            <li class="li">The <code class="xmlelement">&lt;longdescref&gt;</code> and <code class="xmlelement">&lt;longquoteref&gt;</code>
+                elements are empty elements with no effective content. Key definitions are not used
+                to set effective text for these elements.</li>
+
+            <li class="li">The <code class="xmlelement">&lt;param&gt;</code> element does not have any effective content, <span class="ph">so key definitions do not result in any effective content
+                    for <code class="xmlelement">&lt;param&gt;</code> elements.</span></li>
+
+            <li class="li">The <code class="xmlelement">&lt;indextermref&gt;</code> element is not completely defined, so
+                determining effective content for this element is also left undefined.</li>
+
+            
+        </ul>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Effective text content is determined using the following set of rules:</p>
+
+        <ol class="ol">
+            
+            <li class="li">For elements that also exist as a child of
+                    <code class="xmlelement">&lt;topicmeta&gt;</code> in the key definition, effective content is
+                taken from the first matching direct child of <code class="xmlelement">&lt;topicmeta&gt;</code>.
+                For example, given the following key definition, an empty
+                    <code class="xmlelement">&lt;author&gt;</code> element with the attribute
+                    <samp class="ph codeph">keyref="justMe"</samp> would result in the matching content "Just M.
+                Name":<pre class="pre codeblock">&lt;keydef keys="justMe" href="http://www.example.com/my-profile" format="html" scope="external"&gt;
+  &lt;topicmeta&gt;
+    &lt;author&gt;Just M. Name&lt;/author&gt;
+  &lt;/topicmeta&gt;
+&lt;/keydef&gt;</pre>
+</li>
+
+            <li class="li">For elements that do not allow the <code class="xmlatt">@href</code> attribute, content is taken
+                from the first <code class="xmlelement">&lt;keyword&gt;</code> element inside of
+                    <code class="xmlelement">&lt;keywords&gt;</code> inside of the
+                    <code class="xmlelement">&lt;topicmeta&gt;</code>. For example, given the following key
+                definition, empty <code class="xmlelement">&lt;keyword&gt;</code>, <code class="xmlelement">&lt;term&gt;</code>,
+                and <code class="xmlelement">&lt;dt&gt;</code> elements with the attribute
+                    <samp class="ph codeph">keyref="nohref"</samp> would all result in the matching content
+                "first":<pre class="pre codeblock">&lt;keydef keys="nohref"&gt;
+  &lt;topicmeta&gt;
+    &lt;keywords&gt;&lt;keyword&gt;first&lt;/keyword&gt;&lt;keyword&gt;second&lt;/keyword&gt;&lt;keyword&gt;third&lt;/keyword&gt;&lt;/keywords&gt;
+  &lt;/topicmeta&gt;
+&lt;/keydef&gt;</pre>
+</li>
+
+            <li class="li">For elements that do allow <code class="xmlatt">@href</code>, elements from within
+                    <code class="xmlelement">&lt;topicmeta&gt;</code> that are legal within the element using
+                    <code class="xmlatt">@keyref</code> are considered matching text. For example, the
+                    <code class="xmlelement">&lt;xref&gt;</code> element allows <code class="xmlatt">@href</code>, and also
+                allows <code class="xmlelement">&lt;keyword&gt;</code> as a child. Using the code sample from the
+                previous item, an empty <code class="xmlelement">&lt;xref&gt;</code> with <samp class="ph codeph">keyref="nohref"</samp> would use all three of these
+                elements as text content; after processing, the result would be equivalent
+                to:<pre class="pre codeblock">&lt;xref keyref="test"&gt;&lt;keyword&gt;first&lt;/keyword&gt;&lt;keyword&gt;second&lt;/keyword&gt;&lt;keyword&gt;third&lt;/keyword&gt;&lt;/xref&gt;</pre>
+</li>
+
+            <li class="li">Otherwise, if <code class="xmlelement">&lt;linktext&gt;</code> is specified inside of
+                    <code class="xmlelement">&lt;topicmeta&gt;</code>, the contents of
+                    <code class="xmlelement">&lt;linktext&gt;</code> are used as the effective content. <div class="note note"><span class="notetitle">Note:</span> Because all elements that <span class="ph">get effective
+                        content</span> will eventually look for content in the
+                        <code class="xmlelement">&lt;linktext&gt;</code> element, using
+                        <code class="xmlelement">&lt;linktext&gt;</code> for effective content is a best practice
+                    for cases where all elements getting text from a key definition should result in
+                    the same value.</div>
+</li>
+
+            <li class="li">Otherwise, if the element with the key reference results in a link, normal link text
+                determination rules apply as they would for <code class="xmlelement">&lt;xref&gt;</code> (for
+                example, using the <code class="xmlelement">&lt;navtitle&gt;</code> or falling back to the URI of
+                the link target).</li>
+
+        </ol>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">When the effective content for a key reference element results in <span class="ph">invalid elements,
+                those elements <dfn class="term RFC-2119">SHOULD</dfn> be generalized to produce
+                a valid result.</span> For example, <code class="xmlelement">&lt;linktext&gt;</code> in the key
+            definition <span class="ph">might</span> use a domain specialization of
+                <code class="xmlelement">&lt;keyword&gt;</code> that is not valid in the key reference context, in
+            which case the specialized element should be generalized to
+                <code class="xmlelement">&lt;keyword&gt;</code>. If the generalized content is also not valid, a
+            text equivalent should be used instead. For example, <code class="xmlelement">&lt;linktext&gt;</code>
+            <span class="ph">might</span> include <code class="xmlelement">&lt;ph&gt;</code> or a
+            specialized <code class="xmlelement">&lt;ph&gt;</code> in the key definition, but neither of those are
+            valid as the effective content for a <code class="xmlelement">&lt;keyword&gt;</code>. In that case, the
+            text content of the <code class="xmlelement">&lt;ph&gt;</code> should be used.</p>
+
+        
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources (for example, URIs, metadata, or variable text strings) can be defined at the DITA map level instead of locally in each topic.">2.3.4 Indirect key-based addressing</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/processing-keyref-on-topicref.html" title="While topicref elements are used to define keys, they also can reference keys that are defined elsewhere. This topic explains how to evaluate key references on topicref elements and its specializations.">2.3.4.8 Processing key references on topicref elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/examples-of-keys.html" title="This section of the specification contains examples and scenarios. They illustrate a wide variety of ways that keys can be used.">2.3.4.10 Examples of keys</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#processing_key_references">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

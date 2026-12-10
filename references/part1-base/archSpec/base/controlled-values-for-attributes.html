@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Defining controlled values for attributes"/>
+<meta name="abstract" content="Subject scheme maps can define controlled values for DITA attributes without having to define specializations or constraints. The list of available values can be modified quickly to adapt to new situations."/>
+<meta name="description" content="Subject scheme maps can define controlled values for DITA attributes without having to define specializations or constraints. The list of available values can be modified quickly to adapt to new situations."/>
+<meta name="DC.subject" content="controlled values, overview, examples, subjectScheme, providing a subject-definition resource, processing expectations, controlled values, subject-definition resources, subject-definition resources, defining controlled values, providing a subject-definition resource"/>
+<meta name="keywords" content="controlled values, overview, examples, subjectScheme, providing a subject-definition resource, processing expectations, controlled values, subject-definition resources, subject-definition resources, defining controlled values, providing a subject-definition resource"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/subject-scheme-maps-and-usage.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/subjectSchema.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/binding-controlled-values-to-attribute.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="controlled-values-for-attributes"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Defining controlled values for attributes</title>
+</head>
+<body id="controlled-values-for-attributes">
+
+
+    <h1 class="title topictitle1">2.2.3.2 <span class="ph">Defining</span> controlled values for attributes</h1>
+
+    
+    
+    <div class="body conbody"><p class="shortdesc">Subject scheme maps can define controlled values for DITA attributes without having
+            <span class="ph">to define specializations or constraints</span>. The list of
+        available values can be modified quickly to adapt to new situations.</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">Each controlled value is defined using a <code class="xmlelement">&lt;subjectdef&gt;</code> element,
+            which is a specialization of the <code class="xmlelement">&lt;topicref&gt;</code> element. The
+                <code class="xmlelement">&lt;subjectdef&gt;</code> element is used to define both a <span class="ph">subject</span> category and a list of controlled values. The
+            parent  <code class="xmlelement">&lt;subjectdef&gt;</code> element defines the category, and the
+            children <code class="xmlelement">&lt;subjectdef&gt;</code> elements define the controlled values.</p>
+
+        <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The subject definitions can include additional information within a
+                <code class="xmlelement">&lt;topicmeta&gt;</code> element to clarify the meaning of a value:<ul class="ul">
+                <li class="li">The <code class="xmlelement">&lt;navtitle&gt;</code> element can provide a more readable value
+                    name.</li>
+
+                <li class="li">The <code class="xmlelement">&lt;shortdesc&gt;</code>
+                    <span class="ph">element</span> can provide a definition.</li>
+
+            </ul>
+</div>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In addition, the <code class="xmlelement">&lt;subjectdef&gt;</code> element can reference a more
+            detailed definition of the subject, for example, another DITA topic or an external
+            resource..</p>
+
+        <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following behavior is expected of processors:</p>
+
+        <ul class="ul">
+            <li class="li">Authoring tools <dfn class="term RFC-2119">SHOULD</dfn> use
+                these lists of controlled values to provide lists from which authors can select
+                values when they specify attribute values.</li>
+
+            <li class="li">Authoring tools <dfn class="term RFC-2119">MAY</dfn> give an
+                organization a list of readable labels, a hierarchy of values to simplify selection,
+                and a shared definition of the value.</li>
+
+            <li class="li">An editor <dfn class="term RFC-2119">MAY</dfn>
+                <span class="ph">support accessing and displaying the content of the
+                    subject definition resource in order to provide users with</span> a detailed
+                explanation of the subject.</li>
+
+            <li class="li">Tools <dfn class="term RFC-2119">MAY</dfn> produce a help file,
+                PDF, or other readable catalog to help authors better understand the controlled
+                values.</li>
+
+        </ul>
+
+        <div class="example" id="controlled-values-for-attributes__example"><h2 class="title sectiontitle">Example: Controlled values that provide additional information about the
+                subject</h2>
+            
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following code fragment illustrates how a subject definition can provide a richer
+                level of information about a controlled value:</p>
+
+            <pre class="pre codeblock">&lt;subjectdef keys="terminology" href="https://www.oasis-open.org/policies-guidelines/keyword-guidelines"&gt;
+  &lt;subjectdef keys="rfc2119" href="rfc-2119.dita"&gt;
+    &lt;topicmeta&gt;
+      &lt;navtitle&gt;RFC-2119 terminology&lt;/navtitle&gt;
+      &lt;shortdesc&gt;The normative terminology that the DITA TC uses for the DITA specification&lt;/shortdesc&gt;
+    &lt;/topicmeta&gt;
+  &lt;/subjectdef&gt;
+  &lt;subjectdef keys="iso" href="iso-terminology.dita"&gt;
+    &lt;topicmeta&gt;
+      &lt;navtitle&gt;ISO keywords&lt;/navtitle&gt;
+      &lt;shortdesc&gt;The normative terminology used by some other OASIS technical committees&lt;/shortdesc&gt;
+    &lt;/topicmeta&gt;
+  &lt;/subjectdef&gt;
+&lt;/subjectdef&gt;</pre>
+
+            <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The content of the <code class="xmlelement">&lt;navtitle&gt;</code> and
+                    <code class="xmlelement">&lt;shortdesc&gt;</code> elements provide additional information that
+                a processor might display to users as they select attribute values or classify
+                content. The resources referenced by the <code class="xmlatt">@href</code> attributes provide
+                even more detailed information; a processor might render clickable links as part of
+                a user interface that implements a progressive disclosure strategy</p>
+
+        </div>
+
+    </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/subject-scheme-maps-and-usage.html" title="Subject scheme maps can be used to define controlled values and subject definitions. The controlled values can be bound to attributes, as well as element and attribute pairs. The subject definitions can contain metadata and provide links to more detailed information; they can be used to classify content and provide semantics that can be used in taxonomies and ontologies.">2.2.3 Subject scheme maps and their usage</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/subjectSchema.html" title="Subject scheme maps use key definitions to define collections of controlled values and subject definitions.">2.2.3.1 Subject scheme maps</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/binding-controlled-values-to-attribute.html" title="The controlled values defined in a subject scheme map can be bound to an attribute or an element and attribute pair. This affects the expected behavior for processors and authoring tools.">2.2.3.3 Binding controlled values to an attribute</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#controlled-values-for-attributes">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

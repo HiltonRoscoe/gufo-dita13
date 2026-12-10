@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="table"/>
+<meta name="abstract" content="The table element organizes arbitrarily complex relationships of tabular information. This standard table markup allows column or row spanning and table captions or descriptions. An optional title allowed inside the table element provides a caption to describe the table."/>
+<meta name="description" content="The table element organizes arbitrarily complex relationships of tabular information. This standard table markup allows column or row spanning and table captions or descriptions. An optional title allowed inside the table element provides a caption to describe the table."/>
+<meta name="DC.subject" content="element, table elements, table"/>
+<meta name="keywords" content="element, table elements, table"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/table-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/containers/table-elements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../langRef/base/tgroup.html"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="table"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>table</title>
+</head>
+<body id="table">
+
+
+<h1 class="title topictitle1">3.2.3.1 <code class="xmlelement">&lt;table&gt;</code></h1>
+
+
+
+<div class="body refbody"><p class="shortdesc">The <code class="xmlelement">&lt;table&gt;</code> element organizes arbitrarily complex relationships of
+    tabular information. This standard table markup allows column or row spanning and table captions
+    or descriptions. An optional title allowed inside the <code class="xmlelement">&lt;table&gt;</code> element
+    provides a caption to describe the table.</p>
+
+<div class="section" id="table__section-1"><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DITA table is based on the OASIS Exchange Table Model, augmented with DITA attributes that
+        enable it for accessibility, specialization, conref, and other DITA processing. In addition,
+        the table includes a <code class="xmlelement">&lt;desc&gt;</code> element, which enables table description
+        that is parallel with figure description. See <a class="xref" href="simpletable.html" title="The simpletable element is used for tables that are regular in structure and do not need a caption. Choose the simpletable element when you want to show information in regular rows and columns. For example, multi-column tabular data such as phone directory listings or parts lists are good candidates for simpletable. Another good use of simpletable is for information that seems to beg for a three-part definition list; the keycol attribute can be used to indicate which column represents the &#34;key&#34; or term-like column of your structure.">simpletable</a> for a
+        simplified table model that can be specialized to represent more regular relationships of
+        data.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In DITA tables, in place of the
+                                        <code class="xmlatt">@expanse</code> attribute used by other DITA
+                                elements, the <code class="xmlatt">@pgwide</code> attribute is used in order to
+                                conform to the OASIS Exchange Table Model. The
+                                        <code class="xmlatt">@pgwide</code> attribute has a similar semantic
+                                (1=page width; 0=resize to galley or column). </p>
+<div class="note note"><span class="notetitle">Note:</span> The <code class="xmlatt">@scale</code> attribute represents a stylistic markup property that is currently
+        maintained in tables for legacy purposes. External stylesheets should enable less dependency
+        on this attribute. Use the <code class="xmlatt">@scale</code> attribute judiciously.</div>
+</div>
+
+<div class="section" id="table__contains"><h2 class="title sectiontitle">Content models</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">See <a class="xref" href="../../contentmodels/cmbaset.html#cmbaset__table">appendix</a> for information about this element in OASIS document type shells.</p>
+</div>
+
+<div class="section" id="table__inheritance"><h2 class="title sectiontitle">Inheritance</h2><p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">-
+topic/table </p>
+</div>
+
+<div class="example" id="table__example"><h2 class="title sectiontitle">Example</h2>
+      <div class="fig fignone"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 1. DITA source</span></div>
+        
+        <pre class="pre codeblock">&lt;table&gt;
+&lt;tgroup cols="2"&gt;
+&lt;colspec colname="COLSPEC0" colwidth="121*"/&gt;
+&lt;colspec colname="COLSPEC1" colwidth="76*"/&gt;
+&lt;thead&gt;
+&lt;row&gt;
+&lt;entry colname="COLSPEC0" valign="top"&gt;Animal&lt;/entry&gt;
+&lt;entry colname="COLSPEC1" valign="top"&gt;Gestation&lt;/entry&gt;
+&lt;/row&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;row&gt;
+&lt;entry&gt;Elephant (African and Asian)&lt;/entry&gt;
+&lt;entry&gt;19-22 months&lt;/entry&gt;
+&lt;/row&gt;
+&lt;row&gt;
+&lt;entry&gt;Giraffe&lt;/entry&gt;
+&lt;entry&gt;15 months&lt;/entry&gt;
+&lt;/row&gt;
+&lt;row&gt;
+&lt;entry&gt;Rhinoceros&lt;/entry&gt;
+&lt;entry&gt;14-16 months&lt;/entry&gt;
+&lt;/row&gt;
+&lt;row&gt;
+&lt;entry&gt;Hippopotamus&lt;/entry&gt;
+&lt;entry&gt;7 1/2 months&lt;/entry&gt;
+&lt;/row&gt;
+&lt;/tbody&gt;
+&lt;/tgroup&gt;
+&lt;/table&gt;</pre>
+
+      </div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The formatted output might be displayed as follows:</p>
+
+      
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" class="table" frame="border" border="1" rules="all">
+          
+          
+          <thead class="thead" align="left">
+            <tr class="row">
+              <th class="entry" valign="top" width="61.42131979695431%" id="d126228e134">Animal</th>
+
+              <th class="entry" valign="top" width="38.578680203045685%" id="d126228e137">Gestation</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody class="tbody">
+            <tr class="row">
+              <td class="entry" valign="top" width="61.42131979695431%" headers="d126228e134 ">Elephant (African and Asian)</td>
+
+              <td class="entry" valign="top" width="38.578680203045685%" headers="d126228e137 ">19-22 months</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" width="61.42131979695431%" headers="d126228e134 ">Giraffe</td>
+
+              <td class="entry" valign="top" width="38.578680203045685%" headers="d126228e137 ">15 months</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" width="61.42131979695431%" headers="d126228e134 ">Rhinoceros</td>
+
+              <td class="entry" valign="top" width="38.578680203045685%" headers="d126228e137 ">14-16 months</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" width="61.42131979695431%" headers="d126228e134 ">Hippopotamus</td>
+
+              <td class="entry" valign="top" width="38.578680203045685%" headers="d126228e137 ">7 1/2 months</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this example, the use of the <code class="xmlelement">&lt;thead&gt;</code> element for the header
+        allows processors or screen readers to identify a header relationship between any cell in
+        the table body and the matching header cell above that column.</p>
+</div>
+
+    <div class="example" id="table__implied-accessibility"><h2 class="title sectiontitle">Example: Complex table with implied accessibility markup</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following example, the table uses <code class="xmlelement">&lt;thead&gt;</code> to identify header
+        rows and <code class="xmlatt">@rowheader</code> to identify a header column. This header relationship
+        can be used to automatically create renderings of the table in other formats, such as HTML,
+        that can be navigated using a screen reader or other assistive technology.</p>
+
+      <div class="fig fignone" id="table__source-implied-accessibility"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 2. DITA source</span></div>
+        
+        <pre class="pre codeblock">&lt;table frame="all" rowheader="firstcol"&gt;
+  &lt;title&gt;Sample of automated table accessibility&lt;/title&gt;
+&lt;desc&gt;Names are listed in the column c1. Points are listed in both data columns, with
+expected points in column c2 and actual points in column c3.&lt;/desc&gt;
+  &lt;tgroup cols="3"&gt;
+    &lt;colspec colname="c1"/&gt;
+    &lt;colspec colname="c2"/&gt;
+    &lt;colspec colname="c3"/&gt;
+    &lt;thead&gt;
+      &lt;row&gt;
+        &lt;entry morerows="1"&gt;Name&lt;/entry&gt;
+        &lt;entry namest="c2" nameend="c3"&gt;points&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;expected&lt;/entry&gt;
+        &lt;entry&gt;actual&lt;/entry&gt;
+      &lt;/row&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Mark&lt;/entry&gt;
+        &lt;entry&gt;10,000&lt;/entry&gt;
+        &lt;entry&gt;11,123.45&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Peter&lt;/entry&gt;
+        &lt;entry&gt;9,000&lt;/entry&gt;
+        &lt;entry&gt;11,012.34&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Cindy&lt;/entry&gt;
+        &lt;entry&gt;10,000&lt;/entry&gt;
+        &lt;entry&gt;10,987.64&lt;/entry&gt;
+      &lt;/row&gt;
+     &lt;/tbody&gt;
+   &lt;/tgroup&gt;
+&lt;/table&gt;</pre>
+
+      </div>
+
+      <div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this sample, navigation information for assistive technology is derived from two sources:<ul class="ul">
+          <li class="li">The <code class="xmlelement">&lt;thead&gt;</code> element contains two rows, and indicates that each
+              <code class="xmlelement">&lt;entry&gt;</code> in those rows is a header cell for that column. This
+            means that each body cell can be associated with the header cell or cells above the
+            column. For example, in the second body row, the entry "Peter" can be associated with
+            the header "Name"; similarly, the entry "9,000" can be associated with the headers
+            "expected" and "points".</li>
+
+          <li class="li">The <code class="xmlatt">@rowheader</code> attribute implies that the first column plays a similar
+            roll as a header. This means that each body cell in columns two and three can be
+            associated with the header cell in column one. For example, in the second body row, the
+            entry "9,000" can be associated with the header "Peter".</li>
+
+        </ul>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">As a result of these two sets of headers, a rendering of the table can associate the entry
+        "9,000" with three headers: "Peter", "expected", and "points", making it fully navigable by
+        a screen reader or other assistive technology.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The formatted output might be displayed as follows:</p>
+
+      
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" id="table__table_eww_xxl_4n" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 1. Sample of automated table accessibility</span>. <span class="desc tabledesc">Names are listed in the column c1. Points are listed in both data columns, with
+          expected points in column c2 and actual points in column c3.</span></caption>
+          
+          
+          
+          <thead class="thead" align="left">
+            <tr class="row">
+              <th class="firstcol" rowspan="2" valign="top" id="d126228e259">Name</th>
+
+              <th class="entry" colspan="2" valign="top" id="d126228e262">points</th>
+
+            </tr>
+
+            <tr class="row">
+              <th class="firstcol" valign="top" id="d126228e268">expected</th>
+
+              <th class="entry" valign="top" id="d126228e271">actual</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody class="tbody">
+            <tr class="row">
+              <th class="firstcol" valign="top" id="d126228e280" headers="d126228e259 d126228e268 ">Mark</th>
+
+              <td class="entry" valign="top" headers="d126228e280 d126228e262 d126228e271 ">10,000</td>
+
+              <td class="entry" valign="top" headers="d126228e280 d126228e262 ">11,123.45</td>
+
+            </tr>
+
+            <tr class="row">
+              <th class="firstcol" valign="top" id="d126228e292" headers="d126228e259 d126228e268 ">Peter</th>
+
+              <td class="entry" valign="top" headers="d126228e292 d126228e262 d126228e271 ">9,000</td>
+
+              <td class="entry" valign="top" headers="d126228e292 d126228e262 ">11,012.34</td>
+
+            </tr>
+
+            <tr class="row">
+              <th class="firstcol" valign="top" id="d126228e304" headers="d126228e259 d126228e268 ">Cindy</th>
+
+              <td class="entry" valign="top" headers="d126228e304 d126228e262 d126228e271 ">10,000</td>
+
+              <td class="entry" valign="top" headers="d126228e304 d126228e262 ">10,987.64</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+</div>
+
+    </div>
+
+  <div class="example" id="table__accessibility-manual"><h2 class="title sectiontitle">Complex table with some manually specified accessibility markup</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In some complex tables, the <code class="xmlelement">&lt;thead&gt;</code> element and
+          <code class="xmlatt">@rowheader</code> attribute <span class="ph">might</span> not be enough to
+        support all accessibility needs. Assume that the table above is flipped so that the names
+        are listed across the top row, instead of in the first column, as follows:</p>
+
+      
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" id="table__table_nzp_zzl_4n" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 2. Sample with two header columns</span></caption>
+          
+          
+          
+          
+          
+          <thead class="thead" align="left">
+            <tr class="row">
+              <th class="entry" colspan="2" valign="top" id="d126228e358"> Name</th>
+
+              <th class="entry" valign="top" width="20%" id="d126228e361">Mark</th>
+
+              <th class="entry" valign="top" width="20%" id="d126228e364">Peter</th>
+
+              <th class="entry" valign="top" width="20%" id="d126228e367">Cindy</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody class="tbody">
+            <tr class="row">
+              <td class="entry" rowspan="2" valign="top" width="20%" headers="d126228e358 "><strong class="ph b">points</strong></td>
+
+              <td class="entry" valign="top" width="20%" headers="d126228e358 "><strong class="ph b">expected</strong></td>
+
+              <td class="entry" valign="top" width="20%" headers="d126228e361 ">10,000</td>
+
+              <td class="entry" valign="top" width="20%" headers="d126228e364 ">9,000</td>
+
+              <td class="entry" valign="top" width="20%" headers="d126228e367 ">10,000</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" width="20%" headers="d126228e358 "><strong class="ph b">actual</strong></td>
+
+              <td class="entry" valign="top" width="20%" headers="d126228e361 ">11,123.45</td>
+
+              <td class="entry" valign="top" width="20%" headers="d126228e364 ">11,012.34</td>
+
+              <td class="entry" valign="top" width="20%" headers="d126228e367 ">10,987.64</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+</div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In this case the <code class="xmlatt">@rowheader</code> attribute cannot be used, because it is only
+        able to specify the first column as a header column. In this case, the
+          <code class="xmlatt">@scope</code> attribute can be used to indicate that entries in the first and
+        second columns function as headers for the entire row (or row group, in the case of a cell
+        that spans more than one row). The following code sample demonstrates the use of
+          <code class="xmlatt">@scope</code> to facilitate navigation of these rows by a screen reader or other
+        assistive technology; note that the <code class="xmlelement">&lt;thead&gt;</code> element is still used to
+        imply a header relationship with the names at the top of each column.</p>
+
+      <pre class="pre codeblock">&lt;table frame="all"&gt;
+ &lt;title&gt;Sample with two header columns&lt;/title&gt;
+ &lt;tgroup cols="5"&gt;
+  &lt;colspec colname="c1"/&gt;
+  &lt;colspec colname="c2"/&gt;
+  &lt;colspec colname="c3"/&gt;
+  &lt;colspec colname="c4"/&gt;
+  &lt;colspec colname="c5"/&gt;
+  &lt;thead&gt;
+   &lt;row&gt;
+    &lt;entry namest="c1" nameend="c2"&gt;Name&lt;/entry&gt;
+    &lt;entry&gt;Mark&lt;/entry&gt;
+    &lt;entry&gt;Peter&lt;/entry&gt;
+    &lt;entry&gt;Cindy&lt;/entry&gt;
+   &lt;/row&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+   &lt;row&gt;
+    &lt;entry morerows="1" <strong class="ph b">scope="rowgroup"</strong>&gt;&lt;b&gt;points&lt;/b&gt;&lt;/entry&gt;
+    &lt;entry <strong class="ph b">scope="row"</strong>&gt;&lt;b&gt;expected&lt;/b&gt;&lt;/entry&gt;
+    &lt;entry&gt;10,000&lt;/entry&gt;
+    &lt;entry&gt;9,000&lt;/entry&gt;
+    &lt;entry&gt;10,000&lt;/entry&gt;
+   &lt;/row&gt;
+   &lt;row&gt;
+    &lt;entry <strong class="ph b">scope="row"</strong>&gt;&lt;b&gt;actual&lt;/b&gt;&lt;/entry&gt;
+    &lt;entry&gt;11,123.45&lt;/entry&gt;
+    &lt;entry&gt;11,012.34&lt;/entry&gt;
+    &lt;entry&gt;10,987.64&lt;/entry&gt;
+   &lt;/row&gt;
+  &lt;/tbody&gt;
+ &lt;/tgroup&gt;
+&lt;/table&gt;</pre>
+
+    </div>
+
+    <div class="example" id="table__complex-manual-accessibility"><h2 class="title sectiontitle">Example: complex table with manual accessibility markup</h2>
+      
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In extremely complex tables, such as those with a single header cell in the middle of the
+        table, extremely fine grained accessibility controls are available to explicitly associate
+        any content cell with any header cell. This <span class="ph">might</span> also be
+        useful for cases where processors do not support the implied accessibility relationships
+        described above.</p>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In the following sample, header cells are identified using the <code class="xmlatt">@id</code>
+        attribute, which is referenced using the <code class="xmlatt">@headers</code> attribute on appropriate
+        content cells. This makes all header relationships in the table explicit. Note that this
+        sample ignores the <code class="xmlatt">@scope</code> attribute, which could be used to exercise manual
+        control without setting as many attribute values; it also ignores the fact that
+          <code class="xmlelement">&lt;thead&gt;</code> creates a header relationship even when the
+          <code class="xmlatt">@id</code> and <code class="xmlatt">@headers</code> attributes are not used.</p>
+
+      <div class="fig fignone" id="table__fig_qt4_sbm_4n"><div xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="figcapblock"><span class="figcap">Figure 3. DITA source</span></div>
+        
+        <pre class="pre codeblock">&lt;table frame="all"&gt;
+  &lt;title&gt;Sample with fully manual accessibility control&lt;/title&gt;
+&lt;desc&gt;Names are listed in the column c1. Points are listed in both data columns, with
+expected points in column c2 and actual points in column c3.&lt;/desc&gt;
+  &lt;tgroup cols="3"&gt;
+    &lt;colspec colname="c1"/&gt;
+    &lt;colspec colname="c2"/&gt;
+    &lt;colspec colname="c3"/&gt;
+    &lt;thead&gt;
+      &lt;row&gt;
+        &lt;entry morerows="1"&gt; &lt;/entry&gt;
+        &lt;entry namest="c2" nameend="c3" <strong class="ph b">id="pts"</strong>&gt;points&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry <strong class="ph b">id="exp" headers="pts"</strong>&gt;expected&lt;/entry&gt;
+        &lt;entry <strong class="ph b">id="act" headers="pts"</strong>&gt;actual&lt;/entry&gt;
+      &lt;/row&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;row&gt;
+        &lt;entry <strong class="ph b">id="name1"</strong>&gt;Mark&lt;/entry&gt;
+        &lt;entry <strong class="ph b">headers="name1 exp pts"</strong>&gt;10,000&lt;/entry&gt;
+        &lt;entry <strong class="ph b">headers="name1 act pts"</strong>&gt;11,123.45&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry <strong class="ph b">id="name2"</strong>&gt;Peter&lt;/entry&gt;
+        &lt;entry <strong class="ph b">headers="name2 exp pts"</strong>&gt;9,000&lt;/entry&gt;
+        &lt;entry <strong class="ph b">headers="name2 act pts"</strong>&gt;11,012.34&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry <strong class="ph b">id="name3"</strong>&gt;Cindy&lt;/entry&gt;
+        &lt;entry <strong class="ph b">headers="name3 exp pts"</strong>&gt;10,000&lt;/entry&gt;
+        &lt;entry <strong class="ph b">headers="name3 act pts"</strong>&gt;10,987.64&lt;/entry&gt;
+      &lt;/row&gt;
+     &lt;/tbody&gt;
+   &lt;/tgroup&gt;
+&lt;/table&gt;</pre>
+
+      </div>
+
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The formatted output might be displayed as follows:</p>
+
+      
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" id="table__table_yrp_sbm_4n" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 3. Sample with fully manual accessibility control</span>. <span class="desc tabledesc">Names are listed in the column c1. Points are listed in both data columns, with
+          expected points in column c2 and actual points in column c3.</span></caption>
+          
+          
+          
+          <thead class="thead" align="left">
+            <tr class="row">
+              <th class="entry" rowspan="2" valign="top" id="d126228e545"> </th>
+
+              <th class="entry" colspan="2" valign="top" id="d126228e548">points</th>
+
+            </tr>
+
+            <tr class="row">
+              <th class="entry" valign="top" id="d126228e554">expected</th>
+
+              <th class="entry" valign="top" id="d126228e557">actual</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody class="tbody">
+            <tr class="row">
+              <td class="entry" valign="top" headers="d126228e545 d126228e554 ">Mark</td>
+
+              <td class="entry" valign="top" headers="d126228e548 d126228e557 ">10,000</td>
+
+              <td class="entry" valign="top" headers="d126228e548 ">11,123.45</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" headers="d126228e545 d126228e554 ">Peter</td>
+
+              <td class="entry" valign="top" headers="d126228e548 d126228e557 ">9,000</td>
+
+              <td class="entry" valign="top" headers="d126228e548 ">11,012.34</td>
+
+            </tr>
+
+            <tr class="row">
+              <td class="entry" valign="top" headers="d126228e545 d126228e554 ">Cindy</td>
+
+              <td class="entry" valign="top" headers="d126228e548 d126228e557 ">10,000</td>
+
+              <td class="entry" valign="top" headers="d126228e548 ">10,987.64</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+</div>
+
+    </div>
+
+<div class="section" id="table__attributes"><h2 class="title sectiontitle">Attributes</h2>
+      <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The following attributes are available on this element: <a class="xref" href="../attributes/universalAttributes.html" title="The universal attribute group defines a set of common attributes available on most DITA elements. The universal attribute group includes all attributes from the metadata, ID, localization, and debug attribute groups, plus the class attribute.">Universal attribute group</a>, <a class="xref" href="../attributes/commonAttributes.html#common-atts__outputclass">outputclass</a>,
+          <code class="xmlatt">@display</code> and <code class="xmlatt">@scale</code> from <a class="xref" href="../attributes/displayAttributes.html" title="The display attribute group includes attributes whose values can be used for affecting the display of many elements.">Display attribute group</a>, and the attributes defined below. This
+        element also uses <code class="xmlatt">@colsep</code>, <code class="xmlatt">@rowsep</code>, and
+          <code class="xmlatt">@rowheader</code> from <a class="xref" href="../attributes/calsTableAttributes.html" title="The Complex-table attribute group includes several attributes that are defined on complex table elements. Most of these attributes are part of the OASIS Exchange model; table elements generally use only a subset of the attributes defined in this group. These attributes are not available for the simpletable elements.">Complex-table attribute group</a>.</p>
+
+      <dl class="dl">
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><a name="table__orient"><!-- --></a><code class="xmlatt">@orient</code></dt>
+          <dd class="dd">Specifies the orientation of the table in page-based outputs. <span class="ph">This attribute is
+              primarily useful for print-oriented display.</span> Allowable values are:<dl class="dl">
+              
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">port</dt>
+                <dd class="dd">The same orientation as the text flow.</dd>
+
+              
+              
+                <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">land</dt>
+                <dd class="dd">90 degrees counterclockwise from the text flow.</dd>
+
+              
+              
+                                        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">-dita-use-conref-target </dt>
+                                        <dd class="dd">See <a class="xref" href="../attributes/ditauseconreftarget.html" title="The value -dita-use-conref-target is available on enumerated attributes and can also be specified on other attributes. When an element uses conref to pull in content, for any of its attributes assigned a value of &#34;-dita-use-conref-target&#34;, the resulting value for those attributes is also pulled in from the referenced element.">Using the -dita-use-conref-target value</a> for more information. </dd>
+
+                                
+            </dl>
+<p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">In situations where a stylesheet or other formatting mechanism specifies table
+              orientation based on other criteria, or for non-paginated outputs, the
+                <code class="xmlatt">@orient</code> attribute can be ignored.</p>
+</dd>
+
+        
+        
+          <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm"><code class="xmlatt">@pgwide</code></dt>
+          <dd class="dd">Determines the horizontal placement of the element. Supported values are 1 and 0,
+            although these are not mandated by the DTD, Schema, or RNG.For print-oriented
+              display, the value "1" places the element on the left page margin;
+              "0" aligns the element with the left margin of the current text line and
+              takes indention into account. 
+</dd>
+
+        
+      </dl>
+</div>
+
+</div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../langRef/containers/table-elements.html" title="DITA topics support two types of tables. The table element uses the OASIS Exchange Table Model (formerly known as the CALS table model). The OASIS table supports the spanning of multiple rows or columns for special layout or organizational needs, and provides a wide variety of controls over the display properties of the data and even the table structure itself.">3.2.3 Table elements</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../langRef/containers/table-elements.html" title="DITA topics support two types of tables. The table element uses the OASIS Exchange Table Model (formerly known as the CALS table model). The OASIS table supports the spanning of multiple rows or columns for special layout or organizational needs, and provides a wide variety of controls over the display properties of the data and even the table structure itself.">3.2.3 Table elements</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../langRef/base/tgroup.html" title="The tgroup element in a table contains the header and body rows of a table.">3.2.3.2 tgroup</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#table">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>

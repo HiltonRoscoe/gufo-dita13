@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en-us" lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2005"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Normative versions of DITA grammar files"/>
+<meta name="abstract" content="The OASIS DITA Technical Committee uses the RELAX NG XML syntax for the normative versions of the XML grammar files that comprise the DITA release."/>
+<meta name="description" content="The OASIS DITA Technical Committee uses the RELAX NG XML syntax for the normative versions of the XML grammar files that comprise the DITA release."/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/coding-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/recognizedconstraintmechanisms.html"/>
+<meta name="DC.Relation" scheme="URI" content="../../archSpec/base/dtd-requirements.html"/>
+<meta name="DC.Relation" scheme="URI" content="http://dita.xml.org/resource/relax-ng-to-dtd-or-xsd-tools"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="using-relax-ng"/>
+<meta name="DC.Language" content="en-us"/>
+<link rel="stylesheet" type="text/css" href="../../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../../oasis.css"/>
+<title>Normative versions of DITA grammar files</title>
+</head>
+<body id="using-relax-ng">
+
+
+ <h1 class="title topictitle1">2.6.2 Normative versions of DITA grammar files</h1>
+
+ 
+ <div class="body conbody"><p class="shortdesc">The OASIS DITA Technical Committee uses the RELAX NG XML syntax for the normative
+    versions of the XML grammar files that comprise the DITA release. </p>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DITA Technical Committee chose the RELAX NG XML syntax for the following reasons:</p>
+
+    <dl class="dl">
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Easy use of foreign markup</dt>
+        <dd class="dd">The DITA grammar files maintained by OASIS depend on this feature of RELAX NG in order
+          to capture metadata about document-type shells and modules; such metadata is used to
+          generate the DTD- and XSD-based versions of the grammar files.The foreign vocabulary
+            feature also can be used to include Schematron rules directly in RELAX NG grammars.
+            Schematron rules can check for patterns that either are not expressible with RELAX NG
+            directly or that would be difficult to express.
+</dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">RELAX NG <code class="xmlelement">&lt;div&gt;</code> element </dt>
+        <dd class="dd">This general grouping element allows for arbitrary organization and grouping of patterns
+          within grammar documents. Such grouping tends to make the grammar documents easier to work
+          with, especially in XML-aware editors. <span class="ph">The use or non-use of the RELAX
+            NG <code class="xmlelement">&lt;div&gt;</code> element does not affect the meaning of the patterns that
+            are defined in a RELAX NG schema.</span></dd>
+
+      
+      
+        <dt xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="dt dlterm">Capability of expressing precise restrictions</dt>
+        <dd class="dd">RELAX NG is capable of expressing constraints that are more precise than is possible
+          with either DTDs or XSDs. For example, RELAX NG patterns can be context specific such that
+          the same element type can allow different content or attributes in different
+            contexts.If you plan to generate DTD- or XSD-based modules from RELAX NG modules,
+            avoid RELAX NG features that cannot be translated into DTD or XSD constructs. When RELAX
+            NG is used directly for DITA document validation, the document-type shells for those
+            documents can integrate constraint modules that use the full power of RELAX NG to
+            enforce constraints that cannot be enforced by DTDs or XSDs. The grammar files provided
+            by the OASIS DITA Technical Committee do not use any features of RELAX NG that cannot be
+            translated into equivalent DTD or XSD constructs.
+</dd>
+
+      
+    </dl>
+
+    <p xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" class="p">The DITA use of RELAX NG depends on the <cite class="cite">RELAX NG DTD Compatibility</cite>
+      specification, which provides a mechanism for defining default attribute values and embedded
+      documentation. Processors that use RELAX NG for DITA documents in which required attributes
+      (for example, the <code class="xmlatt">@domains</code> and <code class="xmlatt">@class</code> attributes)  are not
+      explicitly present must implement the DTD compatibility specification in order to get default
+      attribute values.</p>
+
+ </div>
+
+<div class="related-links">
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/coding-requirements.html" title="This section collects all of the rules for creating modular DTD, RELAX NG, or XML Schema grammar files to represent DITA document types, specializations, and constraints.">2.6 Coding practices for DITA grammar files</a></div>
+<div class="previouslink"><strong>Previous topic:</strong> <a class="link" href="../../archSpec/base/recognizedconstraintmechanisms.html" title="The DITA standard recognizes three XML-document grammar mechanisms by which conforming DITA vocabulary modules and document types can be constructed: document type declarations (DTDs), XML Schema declarations (XSDs), and RELAX NG grammars.">2.6.1 Recognized XML-document grammar mechanisms</a></div>
+<div class="nextlink"><strong>Next topic:</strong> <a class="link" href="../../archSpec/base/dtd-requirements.html" title="This section explains how to implement DTD based document-type shells, specializations, and constraints.">2.6.3 DTD coding requirements</a></div>
+</div>
+<div class="relinfo"><strong>Related information</strong><br/>
+<div><a class="link" href="http://dita.xml.org/resource/relax-ng-to-dtd-or-xsd-tools" target="_blank">Tools for generating DTD or XSD from RELAX NG</a></div>
+</div>
+</div>
+<div><p/><p>Return to <a href="../../dita-v1.3-os-part1-base.html#using-relax-ng">main page</a>.</p><table class="footer-table"><colgroup><col width="25%"/><col width="55%"/><col width="20%"/></colgroup><tr><td class="footer-left"><p>dita-v1.3-os-part1-base</p><p>Standards Track Work Product</p></td><td class="footer-center">
+Copyright © OASIS Open 2015. All Rights Reserved.</td><td class="footer-right">17 December 2015</td></tr></table></div>
+</body>
+</html>
