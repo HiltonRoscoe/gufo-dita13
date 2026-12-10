@@ -1,0 +1,51 @@
+machine ConrefPull_flag /* Single-element pull and range pull. renderedFlag records that the referenced content was rendered in place. */
+
+refines ConrefPull
+
+sees DitaConref
+
+variables
+  phase /* Retained from ConrefPull. */
+  renderedFlag /* The referenced content was rendered in place. Not an element and not the content reference. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag renderedFlag∈BOOL
+  @glue phase=rendered⇔renderedFlag=TRUE /* Gluing invariant. The rendered phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag renderedFlag ≔ FALSE
+  end
+
+  event pull_single /* @conref or @conkeyref alone. One referenced element is rendered in place. */
+  refines pull
+  any form span
+  where
+  @grd_phase phase=pending
+  @grd_form form∈TargetForm
+  @grd_admitted form=admitted
+  @grd_span span∈Span
+  @grd_single span=single
+  then
+  @act_phase phase ≔ rendered
+  @act_flag renderedFlag ≔ TRUE
+  end
+
+  event pull_range /* @conrefend with @conref or @conkeyref. The range is rendered in place. */
+  refines pull
+  any form span
+  where
+  @grd_phase phase=pending
+  @grd_form form∈TargetForm
+  @grd_admitted form=admitted
+  @grd_span span∈Span
+  @grd_range span=range
+  then
+  @act_phase phase ≔ rendered
+  @act_flag renderedFlag ≔ TRUE
+  end
+
+end

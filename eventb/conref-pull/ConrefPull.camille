@@ -1,0 +1,28 @@
+machine ConrefPull /* Abstract pull of clause 2.4.2.1. The content reference stays a relator. The elements stay elements. */
+
+sees DitaConref
+
+variables
+  phase /* Resolution phase of one content reference. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event pull /* Referenced content is rendered in place of the referencing element. A bare fragment does not enable this event. */
+  any form span
+  where
+  @grd_phase phase=pending
+  @grd_form form∈TargetForm
+  @grd_admitted form=admitted
+  @grd_span span∈Span
+  then
+  @act_phase phase ≔ rendered
+  end
+
+end
