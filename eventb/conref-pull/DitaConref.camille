@@ -1,0 +1,27 @@
+context DitaConref /* Clause 2.4.2.1, pull direction. Phase, target form, and span are machine state. They are not gUFO classes and not a second enumeration of dita:Element. */
+
+sets
+  Phase /* Pending while the referencing element is a placeholder, or rendered after the referenced content stands in its place. */
+  TargetForm /* Admitted or a bare fragment. Not dita:Element, dita:TopicDocument, or dita:MapDocument. */
+  Span /* One element, or a range of elements. Not a content-model grammar. */
+
+constants
+  pending
+  rendered
+  admitted
+  bareFragment
+  single
+  range
+
+axioms
+  @ty_pending pending∈Phase
+  @ty_rendered rendered∈Phase
+  @ty_admitted admitted∈TargetForm
+  @ty_bare bareFragment∈TargetForm
+  @ty_single single∈Span
+  @ty_range range∈Span
+  @phases partition(Phase,{pending},{rendered}) /* The placeholder has not been replaced, or the referenced content has been rendered in its place. */
+  @targetForms partition(TargetForm,{admitted},{bareFragment}) /* A bare fragment is not one of the four targets clause 2.4.2.1 admits. */
+  @spans partition(Span,{single},{range}) /* Pull of one element, or pull of a range. Both end rendered in place. */
+
+end

@@ -1,0 +1,129 @@
+@prefix dita: <https://hiltonroscoe.com/ns/gufo/dita13#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Clause 2.4.2.1 pull, and the other sentences read while choosing that machine.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/dita13#conref-pull-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "DITA conref pull Event-B coverage"@en ;
+    rdfs:comment "The development is eventb/conref-pull/. The closure document of clause conref is the spine, because that leaf addresses only dita:ContentReference. Push, attribute merging, and key fallback are recorded. Cascading, branch filtering, chunking, and sort-phrase concatenation have no closure document and are not rows here."@en .
+
+dita:EventB-conref-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DitaConref.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or rendered. Machine state for one content reference. Not a gUFO class."@en ;
+    rdfs:label "conref phase Event-B coverage"@en .
+
+dita:EventB-conref-target a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DitaConref.buc" ;
+    ebcov:rodinElement "TargetForm" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: target form is admitted or a bare fragment. Machine state. Not a second enumeration of dita:Element, dita:TopicDocument, or dita:MapDocument. Clause 2.4.2.1 admits an element in a map, an element in a topic, an entire map, or an entire topic, and those four classes stay on the spine."@en ;
+    rdfs:label "conref target form Event-B coverage"@en .
+
+dita:EventB-conref-span a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DitaConref.buc" ;
+    ebcov:rodinElement "Span" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: span is single or range. Machine state. Not a content particle and not an element class."@en ;
+    rdfs:label "conref span Event-B coverage"@en .
+
+dita:EventB-conref-pull a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ConrefPull.bum" ;
+    ebcov:rodinElement "pull" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "form∈TargetForm" ;
+    ebcov:guard "form=admitted" ;
+    ebcov:guard "span∈Span" ;
+    ebcov:action "phase ≔ rendered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dita13#ProcessingRun; carrier: none; class: Transition; claim: phase=pending and form=admitted and span∈Span, then phase ≔ rendered. Clause 2.4.2.1 renders the referenced content in place of the referencing element when the reference is used alone or as a range. A bare fragment does not enable the event. The content reference stays a relator and the elements stay elements. dita:pullsFrom and dita:placesInto stay the links they are."@en ;
+    rdfs:label "conref pull Event-B coverage"@en .
+
+dita:EventB-conref-single a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ConrefPull_flag.bum" ;
+    ebcov:rodinElement "pull_single" ;
+    ebcov:refines "pull" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "form∈TargetForm" ;
+    ebcov:guard "form=admitted" ;
+    ebcov:guard "span∈Span" ;
+    ebcov:guard "span=single" ;
+    ebcov:action "phase ≔ rendered" ;
+    ebcov:action "renderedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dita13#ProcessingRun; carrier: none; class: Transition; claim: phase=pending and form=admitted and span=single, then phase ≔ rendered and renderedFlag ≔ TRUE. One referenced element is rendered in place of the placeholder."@en ;
+    rdfs:label "conref single pull Event-B coverage"@en .
+
+dita:EventB-conref-range a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ConrefPull_flag.bum" ;
+    ebcov:rodinElement "pull_range" ;
+    ebcov:refines "pull" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "form∈TargetForm" ;
+    ebcov:guard "form=admitted" ;
+    ebcov:guard "span∈Span" ;
+    ebcov:guard "span=range" ;
+    ebcov:action "phase ≔ rendered" ;
+    ebcov:action "renderedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dita13#ProcessingRun; carrier: none; class: Transition; claim: phase=pending and form=admitted and span=range, then phase ≔ rendered and renderedFlag ≔ TRUE. The range is rendered in place of the referencing element. The same-type rule is the classification row, not this flag."@en ;
+    rdfs:label "conref range pull Event-B coverage"@en .
+
+dita:EventB-conref-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ConrefPull_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dita13#ProcessingRun; carrier: none; class: Transition; claim: phase=rendered exactly when renderedFlag is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "conref gluing invariant"@en .
+
+dita:EventB-conref-same-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject dita:Element ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dita13#Element; class: Classification; claim: subclass, the start and the end are the referencing element's type or a specialization of that type, and the elements inside the range are not given a second type. The three elements are present together. The shape is not a phase. dita:ElementType stays the powertype."@en ;
+    rdfs:label "conref range type Event-B coverage"@en .
+
+dita:EventB-conref-push a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "conref" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dita13#ProcessingRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/dita13#attributes. Clause 2.4.2.1 renders the referencing element before, after, or in place of the referenced element, and the conaction attribute chooses which. That attribute is declared only in the attributes document, which the spine does not import. conrefend disables a pushed range; that disablement stays on this sentence. A flag would drop the location the edition calculates."@en ;
+    rdfs:label "conref push Event-B coverage"@en .
+
+dita:EventB-attribute-specialization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "specialization-rules-attributes" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject dita:Attribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dita13#Attribute; class: Classification; claim: a specialized attribute is global, its values are not wider than the attribute it specializes, and the values are alphanumeric tokens. Clause 2.5.3.5 states that of the attribute with no before and no after. dita:ElementType is the other addressed term and stays the powertype."@en ;
+    rdfs:label "attribute specialization Event-B coverage"@en .
+
+dita:EventB-conref-validity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "concept_wf2_3sb_lq" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/dita13# and not-imported https://hiltonroscoe.com/ns/gufo/dita13#conformance. Clause 2.4.2.2 addresses dita:ConrefValidityConstraint and dita:ContentReference. Those terms are declared in documents that do not import each other. The sentence is recorded. No machine chooses one document so the other class becomes a carrier."@en ;
+    rdfs:label "conref validity Event-B coverage"@en .
+
+dita:EventB-conref-attributes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "concept_m3j_jvb_lq" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/dita13# and not-imported https://hiltonroscoe.com/ns/gufo/dita13#conformance. Clause 2.4.2.3 addresses dita:UseConrefTargetConstraint and dita:ContentReference. Those terms are declared in documents that do not import each other. Combining attributes is the priority the edition states, and a flag would drop that priority. The sentence is recorded."@en ;
+    rdfs:label "conref attribute merge Event-B coverage"@en .
+
+dita:EventB-undefined-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "processing_key_references__processing-undefined-keys" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/dita13# and not-imported https://hiltonroscoe.com/ns/gufo/dita13#conformance. The undefined-key leaf addresses dita:KeyReferenceFallbackConstraint and dita:KeyBinding. Those terms are declared in documents that do not import each other. The fallback address stays recorded. No machine chooses one document so the other class becomes a carrier."@en ;
+    rdfs:label "undefined key fallback Event-B coverage"@en .
